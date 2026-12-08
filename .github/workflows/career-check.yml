@@ -64,3 +64,21 @@ jobs:
           assert p.ability==before
           print('Mentoring regression passed')
           PY
+      - run: |
+          python - <<'PY'
+          from fielding import opportunity, record
+          from collections import Counter
+          import random
+          row=Counter()
+          record(row,.7,True,False)
+          record(row,.4,False,True)
+          record(row,.25,False,False)
+          assert dict(row)==dict(FCH=3,FXO=1350000,FO=1,FE=1), row
+          a=random.Random(42); b=random.Random(42)
+          line=list(range(9))
+          for _ in range(1000):
+              x=opportunity(a,line)
+              assert x==opportunity(b,line)
+              assert x[0] in line[:8] and -1<=x[1]<=1
+          print('Fielding opportunity and ledger unit regression passed')
+          PY
