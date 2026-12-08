@@ -119,13 +119,19 @@ jobs:
           from types import SimpleNamespace
           def player(i,role,stats):
               return SimpleNamespace(id=i,role=role,club=0,records={'2027:first':stats})
-          a=player(1,'B',dict(G=100,OUT=300,FCH=400,FXO=300000000,FO=330))
-          b=player(2,'B',dict(G=100,OUT=300,FCH=400,FXO=300000000,FO=270))
+          a=player(1,'B',dict(G=100,OUT=400,FCH=400,FXO=300000000,FO=330))
+          b=player(2,'B',dict(G=100,OUT=400,FCH=400,FXO=300000000,FO=270))
           p=player(3,'P',dict(G=100,O=600,R=100))
           standings=[dict(W=70,L=73,T=0)]
           w=evaluate([a,b,p],2027,143,standings)['war']
           assert abs(w[1]-w[2]-4.5)<1e-8,w
           assert abs(sum(w.values())-.206*143)<1e-8,w
+          dh=player(4,'B',dict(G=100,K=300))
+          wd=evaluate([a,b,p,dh],2027,143,standings)['war']
+          assert abs(wd[1]-wd[2]-4.5)<1e-8,wd
+          a.records['2027:first']['FCH']-=1
+          wm=evaluate([a,b,p,dh],2027,143,standings)['war']
+          assert abs(wm[1]-wm[2])<1e-8,wm
           for x in (a,b):
               for k in ('FCH','FXO','FO'):x.records['2027:first'].pop(k)
           w=evaluate([a,b,p],2027,143,standings)['war']
