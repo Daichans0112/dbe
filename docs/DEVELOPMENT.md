@@ -8,3 +8,10 @@
 - Verify GitHub Pages deployment and published version after merge.
 
 This document is also a non-runtime write-access verification. It does not change gameplay or save data.
+
+## Continuous code quality
+- Simplify unnecessary branches and dependencies; consolidate duplicated logic.
+- Add regression tests for existing behavior, including save compatibility.
+- Derive team counts and configuration from canonical state rather than hardcoded UI constants.
+- Profile performance before optimization; avoid speculative abstractions.
+- Batch implementation, tests and review into meaningful milestones; defer nonblocking improvements to backlog.
