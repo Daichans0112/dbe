@@ -43,3 +43,24 @@ jobs:
           assert b.view()['year']==2028
           print('Career regression passed')
           PY
+      - run: |
+          python - <<'PY'
+          from mentoring import session
+          from types import SimpleNamespace
+          import copy
+          a=dict(id=1,skill=[30.,30.,30.],talent=[40.,40.,40.],traits={'learning':'mimic'})
+          b=dict(id=2,skill=[95.,95.,95.],profile={'name':'mentor'})
+          p=SimpleNamespace(id=1,club=0,role='B',league='farm',injured_until=-1,fatigue=0.,ability=a)
+          q=SimpleNamespace(id=2,club=0,role='B',league='first',injured_until=-1,fatigue=0.,ability=b)
+          c=copy.deepcopy(p)
+          for day in range(0,365,7):
+              session(p,q,day,42)
+              session(c,q,day,42)
+          assert p.ability==c.ability
+          assert sum(p.ability['skill'])<=93.000001
+          assert p.ability.get('mentor_history')
+          before=copy.deepcopy(p.ability)
+          session(p,p,364,42)
+          assert p.ability==before
+          print('Mentoring regression passed')
+          PY
