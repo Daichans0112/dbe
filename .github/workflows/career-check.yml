@@ -98,3 +98,18 @@ jobs:
                   assert 0<=c['FO']+c['FE']<=c['FCH']
           print('Full season fielding reconciliation passed', {k:b[k] for k in ('FCH','FXO','FO','FE')})
           PY
+      - run: |
+          python - <<'PY'
+          from integrated import run
+          from collections import Counter
+          result=run(seed=42,games=(143,120))
+          for league in ('first','farm'):
+              rows=[Counter(p['records'].get('2027:'+league,{})) for p in result['players'] if p['role']=='B']
+              b=sum(rows,Counter())
+              assert b['FCH']>0
+              assert b['FCH']==sum(b[k] for k in ('1B','2B','3B','OUT','DP','SF','ROE'))
+              assert b['FO']==b['OUT']+b['DP']+b['SF']
+              assert b['FE']==b['ROE']
+              assert all(0<=s['FXO']<=1000000*s['FCH'] and 0<=s['FO']+s['FE']<=s['FCH'] for s in rows)
+              print(league,'annual player ledger reconciliation passed')
+          PY
