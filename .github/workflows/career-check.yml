@@ -82,3 +82,19 @@ jobs:
               assert x[0] in line[:8] and -1<=x[1]<=1
           print('Fielding opportunity and ledger unit regression passed')
           PY
+      - run: |
+          python - <<'PY'
+          from match import season
+          from collections import Counter
+          result=season(seed=42)
+          b=sum((Counter(s) for t in result['teams'] for s in t['B']),Counter())
+          assert b['FCH']==sum(b[k] for k in ('1B','2B','3B','OUT','DP','SF','ROE'))
+          assert b['FO']==b['OUT']+b['DP']+b['SF']
+          assert b['FE']==b['ROE']==result['errors']
+          for t in result['teams']:
+              for s in t['B']:
+                  c=Counter(s)
+                  assert 0<=c['FXO']<=1000000*c['FCH']
+                  assert 0<=c['FO']+c['FE']<=c['FCH']
+          print('Full season fielding reconciliation passed', {k:b[k] for k in ('FCH','FXO','FO','FE')})
+          PY
