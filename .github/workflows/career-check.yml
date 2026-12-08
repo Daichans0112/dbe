@@ -113,3 +113,22 @@ jobs:
               assert all(0<=s['FXO']<=1000000*s['FCH'] and 0<=s['FO']+s['FE']<=s['FCH'] for s in rows)
               print(league,'annual player ledger reconciliation passed')
           PY
+      - run: |
+          python - <<'PY'
+          from awards import evaluate
+          from types import SimpleNamespace
+          def player(i,role,stats):
+              return SimpleNamespace(id=i,role=role,club=0,records={'2027:first':stats})
+          a=player(1,'B',dict(G=100,OUT=300,FCH=400,FXO=300000000,FO=330))
+          b=player(2,'B',dict(G=100,OUT=300,FCH=400,FXO=300000000,FO=270))
+          p=player(3,'P',dict(G=100,O=600,R=100))
+          standings=[dict(W=70,L=73,T=0)]
+          w=evaluate([a,b,p],2027,143,standings)['war']
+          assert abs(w[1]-w[2]-4.5)<1e-8,w
+          assert abs(sum(w.values())-.206*143)<1e-8,w
+          for x in (a,b):
+              for k in ('FCH','FXO','FO'):x.records['2027:first'].pop(k)
+          w=evaluate([a,b,p],2027,143,standings)['war']
+          assert abs(w[1]-w[2])<1e-8,w
+          print('Observed defensive WAR and legacy fallback passed')
+          PY
