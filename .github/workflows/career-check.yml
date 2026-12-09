@@ -116,6 +116,8 @@ jobs:
         run: PYTHONPATH=. python tests/tactical_matchup_regression.py
       - name: Annual decision integration and event catalog coverage
         run: PYTHONPATH=. python tests/annual_projects_regression.py
+      - name: World RNG domains and legacy replay
+        run: PYTHONPATH=. python tests/world_random_regression.py
   full:
     name: Full integration and audits
     runs-on: ubuntu-latest
