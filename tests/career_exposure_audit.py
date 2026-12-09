@@ -35,9 +35,9 @@ def audit_world(seed, years, teams, games, role, plan, checkpoint=None):
         state = advance_days(new(seed, teams, games), 1, True)
     rookies = {
         p['id']: dict(
-            seed=seed, focus=False, role=p['role'], plan='autonomous',
+            seed=seed, player_id=p['id'], birth_year=p['ability']['profile'].get('birth_year'), focus=False, role=p['role'], plan='autonomous',
             entry_age=p['ability']['age'], entry_route=p['ability']['profile']['entry_route'],
-            entry_potential=p['ability']['traits']['potential'], exit_year=None, outcomes={})
+            entry_potential=p['ability']['traits']['potential'], exit_year=None, outcomes={}, annual=[])
         for p in state['partial']['players']
         if p['ability']['profile']['entry_route'] != '不明'
     }
@@ -58,6 +58,11 @@ def audit_world(seed, years, teams, games, role, plan, checkpoint=None):
             row = rookies.get(player['id'])
             if row is None or row['exit_year'] is not None:
                 continue
+            from awakening import candidates
+            a = player['ability']
+            row['annual'].append(dict(year=year, age=a['age'], league=player['league'],
+                skill_mean=round(sum(a['skill'])/len(a['skill']), 3),
+                eligible_next=len(candidates(a, a['age'], a['peak'])) if player['league'] != 'retired' else None))
             if player['league'] == 'retired':
                 row['exit_year'] = year
             for label in evidence(player['ability']):
