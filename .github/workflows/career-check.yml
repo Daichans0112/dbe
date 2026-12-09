@@ -118,6 +118,8 @@ jobs:
         run: PYTHONPATH=. python tests/annual_projects_regression.py
       - name: World RNG domains and legacy replay
         run: PYTHONPATH=. python tests/world_random_regression.py
+      - name: Career retention and legacy policy regression
+        run: PYTHONPATH=. python tests/retention_regression.py
   full:
     name: Full integration and audits
     runs-on: ubuntu-latest
