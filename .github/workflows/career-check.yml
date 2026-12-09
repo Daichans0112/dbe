@@ -37,6 +37,10 @@ jobs:
           for _ in range(7):c.act(dict(op='advance',days=1))
           assert c.state==expected, 'split progression differs'
           b.act(dict(op='advance',days=200))
+          if not b.view()['offseason']:
+              assert b.view()['choices'], 'expected midseason choice'
+              for e in b.view()['choices']:b.act(dict(op='choose',key=e['key'],decision='accept'))
+              b.act(dict(op='advance',days=200))
           b.act(dict(op='training',plan='power'))
           for e in b.view()['choices']:b.act(dict(op='choose',key=e['key'],decision='accept'))
           b.act(dict(op='finish'))
