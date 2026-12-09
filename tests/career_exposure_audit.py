@@ -8,6 +8,7 @@ from contextlib import redirect_stdout
 from io import StringIO
 import json
 import math
+from pathlib import Path
 import sys
 
 from checkpoint import new
@@ -28,7 +29,7 @@ def evidence(ability):
     return outcomes
 
 
-def audit_world(seed, years, teams, games, role, plan):
+def audit_world(seed, years, teams, games, role, plan, checkpoint=None):
     # Same first documented rookie and first day as the career bridge.
     with redirect_stdout(StringIO()):
         state = advance_days(new(seed, teams, games), 1, True)
@@ -51,6 +52,8 @@ def audit_world(seed, years, teams, games, role, plan):
         # No custom retirement logic, guaranteed rewards or manual rest.
         with redirect_stdout(StringIO()):
             state = finish(advance_days(state, max(games), True))
+        if checkpoint is not None:
+            checkpoint(year, state)
         for player in state['players']:
             row = rookies.get(player['id'])
             if row is None or row['exit_year'] is not None:
@@ -107,16 +110,27 @@ def main():
     parser.add_argument('--games', nargs=2, type=int, default=[143, 120])
     parser.add_argument('--role', choices=['B', 'P', 'alternate'], default='alternate')
     parser.add_argument('--plan', choices=['balanced', 'analysis'], default='balanced')
+    parser.add_argument('--backup-at', type=int, help='Export one completed season checkpoint')
+    parser.add_argument('--backup-file', type=Path)
     args = parser.parse_args()
+    if args.backup_at is not None or args.backup_file is not None:
+        if not (args.backup_file and args.backup_at and 1 <= args.backup_at <= args.years
+                and len(args.seeds) == 1):
+            parser.error('backup requires one seed, a reachable --backup-at and --backup-file')
+
+    def checkpoint(year, state):
+        if year == args.backup_at:
+            payload = dict(format='DBE-slots-1', slots={'auto':json.dumps(state,allow_nan=False)})
+            args.backup_file.write_text(json.dumps(payload), encoding='utf-8')
     if (args.years < 1 or args.teams < 2 or args.teams % 2 or min(args.games) < 2
             or len(set(args.seeds)) != len(args.seeds)):
         parser.error('years >= 1, even team count >= 2, both seasons >= 2 days and unique seeds required')
     rows = []
     for index, seed in enumerate(args.seeds):
         role = ('B', 'P')[index % 2] if args.role == 'alternate' else args.role
-        rows.extend(audit_world(seed, args.years, args.teams, tuple(args.games), role, args.plan))
+        rows.extend(audit_world(seed, args.years, args.teams, tuple(args.games), role, args.plan, checkpoint))
         print(f'completed seed={seed}, focus role={role}, plan={args.plan}', file=sys.stderr, flush=True)
-    print(json.dumps(dict(config=vars(args), cohorts=summary(rows, args.years), careers=rows),
+    print(json.dumps(dict(config={k:v for k,v in vars(args).items() if k not in ('backup_at','backup_file')}, cohorts=summary(rows, args.years), careers=rows),
                      ensure_ascii=False, indent=2))
 
 
