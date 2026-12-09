@@ -1,0 +1,77 @@
+"""Regression for queued reveals across a coaching choice, save and reload."""
+from copy import deepcopy
+from random import Random
+from unittest.mock import patch
+
+from browser_bridge import Bridge
+from notifications import queue
+
+
+def focus(state):
+    return next(p for p in state['partial']['players'] if p['id'] == state['focus'])
+
+
+def discoveries(state, days, _):
+    updated = deepcopy(state)
+    updated['partial']['day'] += days
+    ability = focus(updated)['ability']
+    # Two committed entries can be acquired/replaced in one advance. The
+    # retired predecessor is part of lineage history but not a new discovery.
+    for index, kind in enumerate(('invent', 'predecessor', 'learn')):
+        technique = dict(id=f't{index}', name=f'Technique {index}', skill=0,
+                         power=1.5, day=updated['partial']['day']-1, teacher_name='Mentor')
+        ability.setdefault('technology_history', []).append(
+            dict(event=kind, day=technique['day'], technology=technique))
+    return updated
+
+
+def check_choice_and_reload():
+    b = Bridge()
+    b.act(dict(op='new', seed=42, role='B'))
+    pid = b.state['focus']
+    trigger = Random(f'offer:42:2027:{pid}').randint(25, 65)
+    b.state['partial']['day'] = trigger - 1
+    with patch('browser_bridge.advance_days', side_effect=discoveries):
+        view = b.act(dict(op='advance', days=7))
+    assert len(view['choices']) == 1 and len(view['notifications']) == 2
+    first, second = view['notifications']
+    assert first['id'] != second['id']
+    assert [n['event']['event'] for n in view['notifications']] == ['invent', 'learn']
+
+    c = Bridge()
+    restored = c.restore(dict(b.slots))
+    assert restored['notifications'] == view['notifications']
+    chosen = c.act(dict(op='choose', key=view['choices'][0]['key'], decision='decline'))
+    assert not chosen['choices'] and chosen['notifications'] == view['notifications']
+    try:
+        c.act(dict(op='ack_notices', ids=['invalid']))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('invalid notice ID accepted')
+    assert c.view()['notifications'] == view['notifications']
+    c.act(dict(op='ack_notices', ids=[first['id']]))
+    assert c.view()['notifications'] == [second]
+    c.act(dict(op='ack_notices', ids=[second['id']]))
+    assert not Bridge().restore(dict(c.slots))['notifications']
+
+
+def check_career_provenance():
+    state = dict(focus=7, events=[])
+    new = dict(focus=7, events=[
+        dict(id=1, year=2027, event='awakening', outcome='secret'),
+        dict(id=7, year=2027, event='form_rebuild', outcome='success'),
+        dict(id=7, year=2027, event='awakening', outcome='secret'),
+    ])
+    player = dict(ability={})
+    queue(state, new, player, player)
+    assert [n['id'] for n in new['notifications']] == ['career:1', 'career:2']
+    queue(new, new, player, player)
+    assert len(new['notifications']) == 2
+
+
+if __name__ == '__main__':
+    check_choice_and_reload()
+    check_career_provenance()
+    print('PASS batched acquisition, coaching choice, save/reload and acknowledgement')
+    print('PASS career provenance and NPC exclusion')
