@@ -124,6 +124,8 @@ jobs:
         run: PYTHONPATH=. python tests/career_rarity_regression.py
       - name: Event semantic routes and combined reveal regression
         run: PYTHONPATH=. python tests/event_catalog_review.py
+      - name: Lossless IndexedDB save codec regression
+        run: node --test tests/persistence_save_regression.cjs
   full:
     name: Full integration and audits
     runs-on: ubuntu-latest
