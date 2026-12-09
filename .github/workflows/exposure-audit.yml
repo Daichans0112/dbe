@@ -1,4 +1,4 @@
-name: Retirement-inclusive exposure audit
+name: Retirement-inclusive exposure and eligibility audit
 on:
   push:
     branches: ['dev/v237']
