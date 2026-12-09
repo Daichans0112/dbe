@@ -29,6 +29,10 @@ def direct_choices():
             found[kind] = (player, changes, evidence)
     assert set(found) == set(PROJECTS)
     assert len(set(EVENTS) | set(COPY) | set(PROJECTS)) == 60
+    retired_mentor = deepcopy(pitcher)
+    retired_mentor.ability['technology_history'] = [dict(event='learn', technology=dict(teacher=8))]
+    assert 'mentor_succession' in {k for k, _, _ in options(retired_mentor, 2027, 143, {8})}
+    assert 'mentor_succession' not in {k for k, _, _ in options(retired_mentor, 2027, 143, set())}
     for kind, (player, changes, evidence) in found.items():
         yes, no = deepcopy(player), deepcopy(player)
         proposal = apply(player, kind, changes, evidence, 2027, None)
