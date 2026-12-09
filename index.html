@@ -233,6 +233,15 @@ function museumMoments(player){
     notice.details.map(detail=>'<p class="muted">'+esc(detail)+'</p>').join('');
   }).join('')+'</details>';
 }
+function museumCareerComparison(player){
+ const sample=player.career_comparison;
+ if(!sample?.comparisons?.length)return '';
+ return '<details><summary>通算成績の球界内比較</summary>'+
+  '<p class="muted">同じ世界で入団が記録された同じ役割の選手を、入団から'+esc(sample.horizon)+
+  '年で比較。途中で引退した選手を含む'+esc(sample.entrants)+'人の観測値です。</p>'+
+  '<ul>'+sample.comparisons.map(row=>'<li>'+esc(row.label)+' '+esc(row.value)+'以上：'+esc(row.observed)+
+   ' / '+esc(sample.entrants)+'人</li>').join('')+'</ul></details>';
+}
 let museum=null,museumPage=0,museumFilter='all',museumToken=0;
 async function renderMuseum(){
  const c=$('content'),token=++museumToken;
@@ -242,7 +251,7 @@ async function renderMuseum(){
  if(tab!=='MUSEUM'||token!==museumToken)return;
  const rows=museum.filter(p=>museumFilter==='all'||p.league===museumFilter).sort((a,b)=>b.achievements.length-a.achievements.length||a.id-b.id);
  const pages=Math.max(1,Math.ceil(rows.length/20));museumPage=Math.min(museumPage,pages-1);
- c.innerHTML+='<section><p>収録選手 '+rows.length+' 人</p><select id="museumFilter">'+[['all','全選手'],['first','一軍'],['farm','二軍'],['retired','引退']].map(([k,v])=>'<option value="'+k+'" '+(museumFilter===k?'selected':'')+'>'+v+'</option>').join('')+'</select></section>'+rows.slice(museumPage*20,museumPage*20+20).map(p=>'<section><h3>'+esc(p.name)+'</h3><p class="muted">'+(p.role==='B'?'野手':'投手')+' / '+({first:'一軍',farm:'二軍',retired:'引退'}[p.league]||esc(p.league))+'</p>'+p.achievements.map(a=>'<p style="color:#e8c36b">◆ '+esc(a.name)+'</p><p class="muted">'+esc(a.evidence)+' · '+esc(a.year)+'年</p>').join('')+museumMoments(p)+'</section>').join('')+(rows.length?'':'<section>まだ収録選手はいません。</section>')+'<section><button id="museumPrev" '+(museumPage===0?'disabled':'')+'>前へ</button> '+(museumPage+1)+' / '+pages+' <button id="museumNext" '+(museumPage+1>=pages?'disabled':'')+'>次へ</button></section>';
+ c.innerHTML+='<section><p>収録選手 '+rows.length+' 人</p><select id="museumFilter">'+[['all','全選手'],['first','一軍'],['farm','二軍'],['retired','引退']].map(([k,v])=>'<option value="'+k+'" '+(museumFilter===k?'selected':'')+'>'+v+'</option>').join('')+'</select></section>'+rows.slice(museumPage*20,museumPage*20+20).map(p=>'<section><h3>'+esc(p.name)+'</h3><p class="muted">'+(p.role==='B'?'野手':'投手')+' / '+({first:'一軍',farm:'二軍',retired:'引退'}[p.league]||esc(p.league))+'</p>'+p.achievements.map(a=>'<p style="color:#e8c36b">◆ '+esc(a.name)+'</p><p class="muted">'+esc(a.evidence)+' · '+esc(a.year)+'年</p>').join('')+museumMoments(p)+museumCareerComparison(p)+'</section>').join('')+(rows.length?'':'<section>まだ収録選手はいません。</section>')+'<section><button id="museumPrev" '+(museumPage===0?'disabled':'')+'>前へ</button> '+(museumPage+1)+' / '+pages+' <button id="museumNext" '+(museumPage+1>=pages?'disabled':'')+'>次へ</button></section>';
  $('museumFilter').onchange=e=>{museumFilter=e.target.value;museumPage=0;renderMuseum()};
  $('museumPrev').onclick=()=>{museumPage--;renderMuseum()};$('museumNext').onclick=()=>{museumPage++;renderMuseum()};
  }catch(e){if(tab==='MUSEUM'&&token===museumToken)c.innerHTML+='<section>'+esc(e.message)+'<button id="museumRetry">再取得</button></section>';if($('museumRetry'))$('museumRetry').onclick=()=>{museum=null;renderMuseum()}}
