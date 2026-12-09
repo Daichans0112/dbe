@@ -140,3 +140,29 @@ jobs:
           PY
 
       - run: PYTHONPATH=. python tests/save_regression.py
+
+      - run: |
+          python - <<'PY'
+          from technology import research, transmit, effective, bonus
+          from player_store import Player
+          from collections import Counter
+          import json
+          def player(i,role):
+              return Player(i,role,dict(id=i,skill=[75,75,75],catching=75,arm=75,field=75,latent=dict(learning=75,adaptation=75,innovation=75)),0,'first')
+          names=Counter(); powers=[]; inventions=0
+          for i in range(600):
+              p=player(i,'B' if i%2 else 'P')
+              q=player(i,p.role)
+              for day in range(0,365*15,91):
+                  assert research(p,day,42)==research(q,day,42)
+              assert p.ability==q.ability
+              assert len(p.ability['technologies'])<=3
+              assert all(-3<=bonus(p.ability,j)<=5 for j in range(6))
+              assert all(0<=v<=100 for v in effective(p.ability))
+              for e in p.ability.get('technology_history',[]):
+                  if e['event']=='invent':
+                      t=e['technology'];names[t['name']]+=1;powers.append(t['power']);inventions+=1
+              assert json.loads(json.dumps(p.ability))==p.ability
+          assert inventions>0
+          print('TECH AUDIT',inventions,'inventions',len(names),'distinct names',min(powers),max(powers),'mean',sum(powers)/len(powers))
+          PY
