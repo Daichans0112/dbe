@@ -33,7 +33,8 @@ def selection_tests():
         'secondary_position': ('B', {'G': 30}, {'pos': 'SS', 'apt': {'SS': 70, '2B': 68}}, 0),
     }
     assert event_fixtures.keys() == TACTICS.keys() - {
-        'relief_return', 'late_advance', 'two_out_power', 'hold_runner'}
+        'relief_return', 'late_advance', 'two_out_power', 'hold_runner',
+        'groundball_escape', 'productive_contact', 'open_base_escape'}
     for kind, (role, row, ability, fatigue) in event_fixtures.items():
         identity = dict(id=1, role=role, club=0, league='first', records={'2027:first': row},
                         ability=dict(age=27, skill=[60]*3, talent=[61]*3, **ability),

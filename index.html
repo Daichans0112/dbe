@@ -149,7 +149,8 @@ function tacticalProjectPanel(){
  if(remaining<=0)return '';
  const titles={protect_catcher:'捕手負担の軽減',running_red_light:'盗塁サイン停止',short_start:'早めの継投',
   save_trial:'抑え候補',zone_trial:'制球を優先',relief_return:'救援で復帰',late_advance:'終盤の積極走塁',
-  two_out_power:'二死の長打狙い',hold_runner:'一塁走者への警戒',secondary_position:'第二守備位置（'+(tactic.position||'')+'）'};
+  two_out_power:'二死の長打狙い',hold_runner:'一塁走者への警戒',groundball_escape:'併殺狙い',
+  productive_contact:'三塁走者を返す打撃',open_base_escape:'条件付き敬遠',secondary_position:'第二守備位置（'+(tactic.position||'')+'）'};
  return '<p>実施中の起用・作戦：'+esc(titles[tactic.kind]||'作戦調整')+' · 残り '+remaining+' 日</p>';
 }
 function trainingPanel(inSeason=false){const labels=trainingLabels;const project=inSeason?state.career_project:null;const choices=inSeason?state.season_options:state.training_options;const selected=inSeason?state.season_training:state.training;return '<section><h3>'+ (inSeason?'日常の育成方針':'オフシーズン育成方針')+'</h3><p>'+ (inSeason?'変更するまで同じ方針で進行します。疲労と成長を考慮して選択してください。':'重点能力を伸ばす代わりに、他の能力の練習時間が減ります。')+'</p>'+(project?`<p>実施中の育成：${esc(labels[project.plan])} · 残り ${project.days} 日。方針を変更すると終了します。</p>`:'')+(inSeason?tacticalProjectPanel():'')+(selected==='revival'?'<p>育成方針：失われた技術の復活研究</p>':'')+ (choices||[]).map(k=>btn(trainingLabels[k],{op:inSeason?'season_training':'training',plan:k},selected===k)).join('')+'</section>'}
