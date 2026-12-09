@@ -114,6 +114,8 @@ jobs:
         run: PYTHONPATH=. python tests/tactical_followup_regression.py
       - name: Situational tactical events and lineup ledger regression
         run: PYTHONPATH=. python tests/tactical_matchup_regression.py
+      - name: Annual decision integration and event catalog coverage
+        run: PYTHONPATH=. python tests/annual_projects_regression.py
   full:
     name: Full integration and audits
     runs-on: ubuntu-latest
