@@ -316,7 +316,7 @@ function noticeDetails(notice,role=state.player.role){
   if(e.secret.name==='前世の記憶')details.push('技術を習得しやすくなる');
  }else{
   const changes=[];
-  const labels=state.player.role==='B'?['コンタクト','長打力','選球眼']:['奪三振','打球抑制','制球'];
+  const labels=role==='B'?['コンタクト','長打力','選球眼']:['奪三振','打球抑制','制球'];
   const fields={speed:'走力',dur:'耐久性',stamina:'持久力',recovery:'回復力',field:'守備範囲',arm:'肩力'};
   const add=(label,before,after)=>{
    if(typeof before!=='number'||typeof after!=='number')return;
@@ -325,6 +325,12 @@ function noticeDetails(notice,role=state.player.role){
   };
   for(const [i,label] of labels.entries())add(label,e.before?.skill?.[i],e.after?.skill?.[i]);
   for(const [key,label] of Object.entries(fields))add(label,e.before?.[key],e.after?.[key]);
+  if(role==='B'){
+   const before=e.before?.apt||{}, after=e.after?.apt||{};
+   for(const pos of Object.keys({...before,...after}).sort()){
+    add(`守備適性 ${pos}`,before[pos]??0,after[pos]??0);
+   }
+  }
   if(changes.length)details.push(changes.join(' ／ '));
  }
  return {title:outcome||'キャリアイベント',rare:e.outcome==='secret',details};
