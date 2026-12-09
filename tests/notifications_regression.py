@@ -116,7 +116,7 @@ def check_lifecycle_museum():
     ]
     queue(old, current, player, candidate)
     assert [n['event'].get('event') for n in current['notifications']] == [
-        'rookie', 'learn', 'awakening', 'no_offer_retire']
+        'rookie', 'learn', 'invent', 'awakening', 'no_offer_retire']
     museum = archive_entry(candidate, current['events'])
     assert [m['event']['event'] for m in museum['moments']] == [
         'rookie', 'learn', 'awakening', 'no_offer_retire']
