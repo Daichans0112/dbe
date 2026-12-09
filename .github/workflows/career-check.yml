@@ -106,6 +106,8 @@ jobs:
         run: PYTHONPATH=. python tests/career_info_regression.py
       - name: Awakening eligibility and effect regression
         run: PYTHONPATH=. python tests/awakening_regression.py
+      - name: Archival revival and replay regression
+        run: PYTHONPATH=. python tests/revival_regression.py
   full:
     name: Full integration and audits
     runs-on: ubuntu-latest

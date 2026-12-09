@@ -50,17 +50,18 @@ function technologyEffects(t,role){
 function technologyPanel(a){
  const known=(a.technologies||[]).map(t=>`<h3>◆ ${esc(t.name)}</h3>
   <p>発明 ${esc(careerDayLabel(t.day))} ／ ${esc(t.inventor_name||'選手 '+t.inventor)}</p>
+  ${t.revived_day!=null?`<p>復活 ${esc(careerDayLabel(t.revived_day))}</p>`:''}
   ${t.teacher!=null?`<p>習得 ${esc(careerDayLabel(t.learned_day))} ／ 指導 ${esc(t.teacher_name||'選手 '+t.teacher)}</p>`:''}
   <p>効果 ${esc(technologyEffects(t,state.player.role))} · 習得難度 ${esc(t.difficulty??1)}${t.parent?' · 派生技術':''}</p>
   ${technologyContext(t)}
   ${lineageDisclosure(t)}`).join('');
- const history=(a.technology_history||[]).filter(e=>e.event==='invent'||e.event==='learn');
+ const history=(a.technology_history||[]).filter(e=>['invent','learn','revive'].includes(e.event));
  const timeline=history.length?`<details><summary>技術履歴（${history.length}件）</summary><ol>${history.map(e=>{
   const t=e.technology;
-  const action=e.event==='learn'?`習得（指導 ${t.teacher_name||'選手 '+t.teacher}）`:t.parent?'改良':'発明';
+  const action=e.event==='revive'?'復活':e.event==='learn'?`習得（指導 ${t.teacher_name||'選手 '+t.teacher}）`:t.parent?'改良':'発明';
   return `<li>${esc(careerDayLabel(e.day))} · ${esc(action)} · ${esc(t.name)}${lineageDisclosure(t)}</li>`;
  }).join('')}</ol></details>`:'';
- return '<section><h2>習得技術</h2>'+(known||'<p>未習得。技術研究や合同練習で新しい技術に出会えます。</p>')+timeline+'</section>';
+ return '<section><h2>習得技術</h2>'+(known||'<p>未習得。技術研究や合同練習で新しい技術に出会えます。</p>')+timeline+revivalDisclosure()+'</section>';
 }
 function technologyContext(t){
  if(!t.legendary)return '';
@@ -76,6 +77,37 @@ function technologyContext(t){
  };
  return descriptions[t.name]?`<p>${esc(descriptions[t.name])}</p>`:'';
 }
+function revivalDisclosure(){
+ return state.offseason||state.player.league==='retired'?'':`<details data-revival><summary>失われた技術の復活研究</summary><div aria-live="polite"></div></details>`;
+}
+document.addEventListener('toggle',async e=>{
+ const details=e.target;
+ if(!details.matches?.('details[data-revival]')||!details.open||details.dataset.loaded)return;
+ details.dataset.loaded='pending';
+ const content=details.querySelector('div');
+ content.textContent='記録を調査中…';
+ try{
+  const data=await request({op:'revival_candidates'});
+  if(!details.isConnected)return;
+  if(!data.candidates.length)content.textContent='研究できる技術はありません。記録が残り、現役の保有者がいない適性内の技術が対象です。';
+  else{
+   const options=data.candidates.map(t=>`<option value="${esc(t.id)}"${t.id===data.selected?' selected':''}>${esc(t.name)}（研究 ${t.sessions}回）</option>`).join('');
+   content.innerHTML=`<p>育成方針を復活研究に切り替えます。出場可能な週の研究で少し疲労し、少なくとも${data.minimum}回の研究が必要です。</p>
+    <p>習得の可否は研究結果によります。練習方針を変更すると中断できます。</p>
+    <label>研究対象 <select data-revival-choice>${options}</select></label><button type="button" data-revival-start>復活研究を始める</button>`;
+   const selector=content.querySelector('[data-revival-choice]');
+   const button=content.querySelector('[data-revival-start]');
+   const label=()=>{button.disabled=selector.value===data.selected;button.textContent=button.disabled?'研究中':'復活研究を始める'};
+   label();
+   selector.onchange=label;
+   button.onclick=()=>act({op:'study_revival',id:selector.value});
+  }
+  details.dataset.loaded='ready';
+ }catch(e){
+  if(details.isConnected)content.textContent='記録を取得できません。閉じて開き直してください。';
+  delete details.dataset.loaded;
+ }
+},true);
 function lineageDisclosure(t){
  return t.id?`<details data-lineage-id="${esc(t.id)}"><summary>技術系譜と普及</summary><div aria-live="polite"></div></details>`:'';
 }
@@ -94,8 +126,8 @@ document.addEventListener('toggle',async e=>{
    if(t.status==='undocumented')return title;
    const holders=[...t.active_holders,...t.retired_holders].map(p=>`${esc(p.name)}（${esc(leagueName(p.league))}）`).join('、');
    const events=t.events.map(ev=>{
-    const source=({learn:'習得',invent:t.parent?'改良':'発明',predecessor:'旧版を記録'})[ev.kind]||ev.kind;
-    return `<li>${esc(careerDayLabel(ev.day))} · ${esc(source)} · 選手 ${esc(ev.player)}${ev.teacher!=null?' ／ 指導 '+esc(ev.teacher_name||ev.teacher):''}</li>`;
+    const source=({learn:'習得',invent:t.parent?'改良':'発明',predecessor:'旧版を記録',revive:'復活'})[ev.kind]||ev.kind;
+    return `<li>${esc(careerDayLabel(ev.day))} · ${esc(source)} · 選手 ${esc(ev.player)}${ev.teacher!=null?' ／ 指導 '+esc(ev.teacher_name||ev.teacher):''}${ev.source?' ／ 資料 選手 '+esc(ev.source.player)+'・'+esc(careerDayLabel(ev.source.day)):''}</li>`;
    }).join('');
    return title+`<p>発明 ${esc(t.inventor_name||t.inventor)} · ${esc(careerDayLabel(t.day))}</p>
     <p>確認済み保有者 ${t.observed_holders}人 · 現役 ${t.active_holders.length}人（${t.active_clubs}球団） · 引退保有 ${t.retired_holders.length}人</p>
@@ -110,7 +142,7 @@ document.addEventListener('toggle',async e=>{
 function achievementPanel(){let a=state.achievements||[];return '<section><small>CAREER LEGACY</small><h2>獲得した称号 · '+a.length+'</h2>'+(a.length?a.map(x=>'<p style="color:#e8c36b">◆ '+esc(x.name)+'</p><p class="muted">'+esc(x.evidence)+(x.year?' · '+esc(x.year)+'年獲得':'')+'</p>').join(''):'<p>まだ称号はありません。あなただけの野球人生を刻みましょう。</p>')+'</section>'}
 function mentorPanel(){const history=state.player?.ability?.mentor_history||[];return '<section><h3>合同練習</h3><p>同じ球団の選手から技術を学びます。</p>'+ (state.mentor_options||[]).map(q=>btn(q.name+(q.technologies?.length?' ／ 習得候補：'+q.technologies.join('・'):''),{op:'mentor',partner:q.id},state.season_training==='mentor'&&state.mentor_partner===q.id)).join('')+history.slice(-5).reverse().map(e=>'<p>'+esc(e.partner_name)+'：'+esc(({great:'大成功',success:'成功',failure:'失敗'})[e.outcome])+' / 能力 +'+Number(e.gain).toFixed(2)+'</p>').join('')+'</section>'}
 const trainingLabels={balanced:'バランス',contact:'コンタクト',power:'長打力',discipline:'選球眼',strikeout:'奪三振',suppression:'打球抑制',control:'与四球抑制',analysis:'動作解析・技術研究',adaptation:'適応力トレーニング',sprint:'走力強化',fielding:'守備練習',throwing:'送球練習',catching:'捕球練習',endurance:'持久力強化',quickness:'クイック練習',mentor:'合同練習'};
-function trainingPanel(inSeason=false){const labels=trainingLabels;const project=inSeason?state.career_project:null;const choices=inSeason?state.season_options:state.training_options;const selected=inSeason?state.season_training:state.training;return '<section><h3>'+ (inSeason?'日常の育成方針':'オフシーズン育成方針')+'</h3><p>'+ (inSeason?'変更するまで同じ方針で進行します。疲労と成長を考慮して選択してください。':'重点能力を伸ばす代わりに、他の能力の練習時間が減ります。')+'</p>'+(project?`<p>実施中の育成：${esc(labels[project.plan])} · 残り ${project.days} 日。方針を変更すると終了します。</p>`:'')+ (choices||[]).map(k=>btn(trainingLabels[k],{op:inSeason?'season_training':'training',plan:k},selected===k)).join('')+'</section>'}
+function trainingPanel(inSeason=false){const labels=trainingLabels;const project=inSeason?state.career_project:null;const choices=inSeason?state.season_options:state.training_options;const selected=inSeason?state.season_training:state.training;return '<section><h3>'+ (inSeason?'日常の育成方針':'オフシーズン育成方針')+'</h3><p>'+ (inSeason?'変更するまで同じ方針で進行します。疲労と成長を考慮して選択してください。':'重点能力を伸ばす代わりに、他の能力の練習時間が減ります。')+'</p>'+(project?`<p>実施中の育成：${esc(labels[project.plan])} · 残り ${project.days} 日。方針を変更すると終了します。</p>`:'')+(selected==='revival'?'<p>育成方針：失われた技術の復活研究</p>':'')+ (choices||[]).map(k=>btn(trainingLabels[k],{op:inSeason?'season_training':'training',plan:k},selected===k)).join('')+'</section>'}
 function growthPanel(){
  const growth=state.career_info?.growth;
  if(!growth)return '';
