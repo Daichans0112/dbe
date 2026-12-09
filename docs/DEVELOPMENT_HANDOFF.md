@@ -9,6 +9,8 @@ Cycle A changes: health estimates now show an illustrative three-appearance prob
 
 Cycle D/E reveal work: new player recruitment and confirmed retirement enter the durable queue. The museum currently shows the focus career only, with actual lifecycle events, secret outcomes and legendary technique acquisitions as well as titles. The recruitment notice preserves entry traits as evidence without assigning an empirical rarity. Old saves without a recorded recruitment are not backfilled by inference.
 
+Cycle C verification: each of the eight legendary techniques changed measured match outcomes in 30 matched games per technique. Pitching and batting contexts are role-gated; catching, throwing and range have separate effect routes. The precision delivery retains its international effect and gets a reduced late-close domestic effect. Technique lineage is fetched lazily by exact ID with documented parents, teachers and active/retired holders; absent records stay undocumented.
+
 ## Latest health batch
 - Shared availability covers lineup, pitcher selection, emergency roster, lineup records, practice, mentoring and technology. At the existing post-appearance injury check, fatigue at 100 guarantees injury. Sampled severity is independent. At least one subsequent day is missed and clearance allows enough recovery to reach 65% load under normal daily recovery. No new injury probability coefficients.
 - Voluntary rest is a 1/3/7-day interruptible break. It preserves the training plan and blocks matches, practice and technique work. A recovery offer schedules 3 days. Legacy saves load with default availability fields, and a saved rest-weighted training plan becomes a one-time 7-day break on next advance.
