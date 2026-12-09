@@ -2,6 +2,11 @@
 ## Current state
 Repo Daichans0112/dbe, dev/v237. Engine source: engine_bundle.json. UI: index.html. Batch base 2780ab84e80cf135134729e24519e12d06a7bc07 passed CI [48244949558](https://github.com/Daichans0112/dbe/actions/runs/48244949558). Public LAB Daichans0112/dbe-lab 0.237 r8 at 55dbbaeb4c0597c1267681ddfe33a615458e5585. Release requires integrated rainbow awakening, legendary technology, rarity and acquisition UI, P0 verification, and explicit approval.
 
+## Fourth update expansion
+Worklist: [UPDATE4_BACKLOG.md](UPDATE4_BACKLOG.md), 26 scoped tasks. Batch base c7921cb passed [CI 48246984658](https://github.com/Daichans0112/dbe/actions/runs/48246984658).
+
+Cycle A changes: health estimates now show an illustrative three-appearance probability using independent checks at the current risk, plus a conservative no-exposure estimate to fatigue 65%. Forced clearance and voluntary rest remain separate. New tests cover overlapping deadlines, round-trip, and the formula. The audit now splits pitchers by starter/reliever, days since their previous appearance, and consecutive appearance days; elapsed simulation days include both leagues and reset the streak at the season boundary.
+
 ## Latest health batch
 - Shared availability covers lineup, pitcher selection, emergency roster, lineup records, practice, mentoring and technology. At the existing post-appearance injury check, fatigue at 100 guarantees injury. Sampled severity is independent. At least one subsequent day is missed and clearance allows enough recovery to reach 65% load under normal daily recovery. No new injury probability coefficients.
 - Voluntary rest is a 1/3/7-day interruptible break. It preserves the training plan and blocks matches, practice and technique work. A recovery offer schedules 3 days. Legacy saves load with default availability fields, and a saved rest-weighted training plan becomes a one-time 7-day break on next advance.

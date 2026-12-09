@@ -6,7 +6,8 @@ from unittest.mock import patch
 
 from browser_bridge import Bridge
 from emergency import plan
-from health import available, fatigue_limit, fatigue_score, injury_deadline, injury_probability
+from health import (available, fatigue_limit, fatigue_score, injury_deadline,
+                    injury_probability, repeated_exposure_probability)
 from integrated import run
 from league_config import LeagueConfig
 from match import season_steps
@@ -34,6 +35,26 @@ def check_threshold():
         assert injury_deadline(5, role, 0, .65, 0) == 7
         deadline = injury_deadline(5, role, limit, .65, 0)
         assert limit - (deadline - 6) * .65 <= .65 * limit
+
+
+def check_risk_and_clearance():
+    for role in ('B', 'P'):
+        player = dict(role=role, league='first', fatigue=fatigue_limit(role),
+                      ability={'dur': 0, 'recovery': 50}, injured_until=6, rest_until=9)
+        estimate = condition(player, 4)
+        assert estimate['status'] == 'injured' and estimate['rest_days'] == 5
+        assert estimate['recovery_estimate_days'] > 0
+        assert estimate['repeat_risk_percent'] == 100
+        assert not estimate['estimate_available']
+        assert condition(player, 6)['status'] == 'resting'
+        assert condition(player, 9)['status'] == 'normal'
+        assert condition(player, 9, offseason=True)['recovery_estimate_days'] is None
+        entity = Player(42, role, player['ability'], 0, 'first', injured_until=6, rest_until=9)
+        assert [available(entity, day) for day in (5, 6, 8, 9)] == [False, False, False, True]
+        assert Store.loads(Store([entity]).dumps()).players[42] == entity
+    assert repeated_exposure_probability(.25, 0) == 0
+    assert math.isclose(repeated_exposure_probability(.25, 3), 1 - .75**3)
+    assert repeated_exposure_probability(1, 3) == 1
 
 
 def check_unavailable_training():
@@ -168,7 +189,7 @@ def check_bridge_rest():
 
 
 if __name__ == '__main__':
-    checks = (check_threshold, check_unavailable_training, check_emergency,
+    checks = (check_threshold, check_risk_and_clearance, check_unavailable_training, check_emergency,
               check_match_availability, check_integrated_recovery, check_bridge_rest)
     for check in checks:
         check()

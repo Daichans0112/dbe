@@ -19,9 +19,11 @@ function conditionPanel(){
  const trend=q.fatigue_change==null?'':` · 前日比 ${q.fatigue_change>0?'+':''}${q.fatigue_change}`;
  const out=Math.max(q.injured_days,q.rest_days);
  const status=q.status==='injured'?'強制療養中':q.status==='resting'?'自主休養中':'';
+ const exposure=q.injury_risk_basis==='appearance'?'登板':'出場';
  const risk=q.estimate_available
-  ? `<p>怪我リスクの目安 ${q.injury_risk_percent.toFixed(3)}%（現在の疲労度・${q.injury_risk_basis==='appearance'?'登板':'出場'}1回の判定）</p>
-     <p class="muted">実際の判定は出場後に行われます。判定時に疲労度が100なら負傷します。</p>`
+  ? `<p>怪我リスクの目安 ${q.injury_risk_percent.toFixed(3)}%（現在の疲労度・${exposure}1回の判定）</p>
+     <p>${exposure}${q.repeat_exposures}回以内に1回以上負傷する目安 ${q.repeat_risk_percent.toFixed(3)}%</p>
+     <p class="muted">疲労と確率が各回同じと仮定した目安です。実際は出場後に判定し、疲労度100で負傷します。</p>`
   : '';
  const rest=(state.rest_options||[]).map(days=>btn(`${days}日休む`,{op:'rest',days})).join('');
  const cancel=q.rest_days>0&&state.rest_options?.length?btn('自主休養を終了',{op:'rest',days:0}):'';
@@ -30,6 +32,7 @@ function conditionPanel(){
   <progress aria-label="疲労度" max="100" value="${n}" style="width:100%;accent-color:${n>=85?'#e67878':n>=65?'#d99a38':'#7bd4a3'}"></progress>
   <p>調子 ${q.form>0?'+':''}${q.form.toFixed(2)}</p>
   ${status?`<p>${status} · 復帰まで ${out} 日（目安）</p>`:''}
+  ${q.recovery_estimate_days>0?`<p>疲労度${q.recovery_target}以下まで約${q.recovery_estimate_days}日（出場・練習なしの場合）</p>`:''}
   ${risk}${rest||cancel?`<p class="muted">自主休養中は試合・通常練習・合同練習を休みます。</p>${rest}${cancel}`:''}
  </section>`;
 }
