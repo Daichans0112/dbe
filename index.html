@@ -84,6 +84,16 @@ function careerSummary(p){return '<section><h2>通算成績</h2>'+Object.entries
 function careerTimeline(p){return '<section><h2>キャリア年表</h2>'+Object.entries(p.records||{}).sort().map(([key,row])=>'<p>'+esc(key.split(':')[0])+'年 · '+esc(leagueName(key.split(':')[1]))+' · '+esc(row.G||0)+'試合</p>').join('')+(String(p.id)===String(state.player.id)?state.events.map(e=>'<p>'+esc(e.year||'')+' '+esc(eventText(e))+'</p>').join(''):'')+'</section>'}
 function leagueName(x){return ({first:'一軍',farm:'二軍',retired:'引退'})[x]||x}
 function playerName(p){return p.ability?.profile?.name||('選手 '+p.id)}
+function museumMoments(player){
+ const moments=player.moments||[];
+ if(!moments.length)return '';
+ return '<details><summary>キャリアの記録（'+moments.length+'件）</summary>'+
+  moments.map(entry=>{
+   const notice=noticeDetails(entry,player.role);
+   return '<h4'+(notice.rare?' class="rare-notice"':'')+'>'+esc(notice.title)+'</h4>'+
+    notice.details.map(detail=>'<p class="muted">'+esc(detail)+'</p>').join('');
+  }).join('')+'</details>';
+}
 let museum=null,museumPage=0,museumFilter='all',museumToken=0;
 async function renderMuseum(){
  const c=$('content'),token=++museumToken;
@@ -93,7 +103,7 @@ async function renderMuseum(){
  if(tab!=='MUSEUM'||token!==museumToken)return;
  const rows=museum.filter(p=>museumFilter==='all'||p.league===museumFilter).sort((a,b)=>b.achievements.length-a.achievements.length||a.id-b.id);
  const pages=Math.max(1,Math.ceil(rows.length/20));museumPage=Math.min(museumPage,pages-1);
- c.innerHTML+='<section><p>収録選手 '+rows.length+' 人</p><select id="museumFilter">'+[['all','全選手'],['first','一軍'],['farm','二軍'],['retired','引退']].map(([k,v])=>'<option value="'+k+'" '+(museumFilter===k?'selected':'')+'>'+v+'</option>').join('')+'</select></section>'+rows.slice(museumPage*20,museumPage*20+20).map(p=>'<section><h3>'+esc(p.name)+'</h3><p class="muted">'+(p.role==='B'?'野手':'投手')+' / '+({first:'一軍',farm:'二軍',retired:'引退'}[p.league]||esc(p.league))+'</p>'+p.achievements.map(a=>'<p style="color:#e8c36b">◆ '+esc(a.name)+'</p><p class="muted">'+esc(a.evidence)+' · '+esc(a.year)+'年</p>').join('')+'</section>').join('')+(rows.length?'':'<section>まだ収録選手はいません。</section>')+'<section><button id="museumPrev" '+(museumPage===0?'disabled':'')+'>前へ</button> '+(museumPage+1)+' / '+pages+' <button id="museumNext" '+(museumPage+1>=pages?'disabled':'')+'>次へ</button></section>';
+ c.innerHTML+='<section><p>収録選手 '+rows.length+' 人</p><select id="museumFilter">'+[['all','全選手'],['first','一軍'],['farm','二軍'],['retired','引退']].map(([k,v])=>'<option value="'+k+'" '+(museumFilter===k?'selected':'')+'>'+v+'</option>').join('')+'</select></section>'+rows.slice(museumPage*20,museumPage*20+20).map(p=>'<section><h3>'+esc(p.name)+'</h3><p class="muted">'+(p.role==='B'?'野手':'投手')+' / '+({first:'一軍',farm:'二軍',retired:'引退'}[p.league]||esc(p.league))+'</p>'+p.achievements.map(a=>'<p style="color:#e8c36b">◆ '+esc(a.name)+'</p><p class="muted">'+esc(a.evidence)+' · '+esc(a.year)+'年</p>').join('')+museumMoments(p)+'</section>').join('')+(rows.length?'':'<section>まだ収録選手はいません。</section>')+'<section><button id="museumPrev" '+(museumPage===0?'disabled':'')+'>前へ</button> '+(museumPage+1)+' / '+pages+' <button id="museumNext" '+(museumPage+1>=pages?'disabled':'')+'>次へ</button></section>';
  $('museumFilter').onchange=e=>{museumFilter=e.target.value;museumPage=0;renderMuseum()};
  $('museumPrev').onclick=()=>{museumPage--;renderMuseum()};$('museumNext').onclick=()=>{museumPage++;renderMuseum()};
  }catch(e){if(tab==='MUSEUM'&&token===museumToken)c.innerHTML+='<section>'+esc(e.message)+'<button id="museumRetry">再取得</button></section>';if($('museumRetry'))$('museumRetry').onclick=()=>{museum=null;renderMuseum()}}
@@ -108,18 +118,30 @@ c.innerHTML='<section><small>BASEBALL WORLD</small><h2>選手名鑑</h2><input i
 async function loadWorld(){if(busy||window.recoveryRequired)return;busy=true;worldError='';try{try{world=await request({op:'world'})}catch(first){if(!worker){state=await request({op:'restore',slots:await readSlots()})}world=await request({op:'world'})}if(tab==='WORLD')renderWorld()}catch(e){worldError=e.message;$('status').textContent=e.message;if(tab==='WORLD')renderWorld()}finally{busy=false}}
 document.addEventListener('change',e=>{const id=e.target.id;if(!['worldSearch','worldClub','worldLeague','worldSort'].includes(id))return;if(id==='worldSearch')worldFilter=e.target.value;if(id==='worldClub')worldClub=e.target.value;if(id==='worldLeague')worldLeague=e.target.value;if(id==='worldSort')worldSort=e.target.value;worldPage=0;renderWorld()});
 document.addEventListener('click',e=>{if(busy||tab!=='WORLD')return;const b=e.target.closest('button');if(!b)return;if(b.id==='worldRetry'){loadWorld()}else if(b.dataset.worldId){worldSelected=b.dataset.worldId;renderWorld()}else if(b.id==='worldBack'){worldSelected=null;renderWorld()}else if(b.id==='worldPrev'){worldPage--;renderWorld()}else if(b.id==='worldNext'){worldPage++;renderWorld()}});
-function noticeDetails(notice){
+function noticeDetails(notice,role=state.player.role){
  const e=notice.event;
  if(notice.kind==='title'){
   return {title:e.name,rare:false,details:[`${e.year}年 · 称号獲得`,e.evidence]};
  }
  if(notice.kind==='technology'){
   const t=e.technology;
-  const cause=e.event==='learn'?`合同練習で習得：${t.teacher_name||t.teacher}`:t.parent?'保有技術を改良':'新技術を発明';
+  const cause=e.event==='revive'?'途絶えた技術を復活':e.event==='learn'?`合同練習で習得：${t.teacher_name||t.teacher}`:t.parent?'保有技術を改良':'新技術を発明';
   return {
    title:`${t.legendary?'✦ LEGENDARY ':''}${t.name}`, rare:!!t.legendary,
-   details:[`${careerDayLabel(e.day)} · ${cause}`,technologyEffects(t,state.player.role)]
+   details:[`${careerDayLabel(e.day)} · ${cause}`,technologyEffects(t,role)]
   };
+ }
+ if(e.event==='rookie'){
+  const tags=Object.values(e.traits||{}).filter(key=>['exceptional','ageless','golden','ultra_early','ultra_late'].includes(key));
+  return {title:'プロ入り',rare:false,details:[
+   [`${e.year}年`,`球団 ${e.club+1}`,leagueName(e.league),e.route,e.age==null?'':`${e.age}歳`].filter(Boolean).join(' · '),
+   ...tags.map(key=>`入団時の特性：${traitLabels[key]}`)
+  ]};
+ }
+ if(e.event==='voluntary_retire'||e.event==='no_offer_retire'){
+  return {title:'現役引退',rare:false,details:[
+   `${e.year}年 · ${e.event==='voluntary_retire'?'自主引退':'契約先が見つからず引退'}`
+  ]};
  }
  const outcome={secret:'✦ SECRET 限界突破',great:'★ 大成功',success:'成功',failure:'失敗',declined:'辞退'}[e.outcome];
  const details=[`${e.year}年 · ${eventLabels[e.event]||'キャリアの転機'}`];

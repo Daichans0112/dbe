@@ -4,6 +4,7 @@ from random import Random
 from unittest.mock import patch
 
 from browser_bridge import Bridge
+from career_archive import archive_entry
 from notifications import queue
 
 
@@ -27,7 +28,9 @@ def discoveries(state, days, _):
 
 def check_choice_and_reload():
     b = Bridge()
-    b.act(dict(op='new', seed=42, role='B'))
+    entry = b.act(dict(op='new', seed=42, role='B'))['notifications']
+    assert len(entry) == 1 and entry[0]['event']['event'] == 'rookie'
+    b.act(dict(op='ack_notices', ids=[entry[0]['id']]))
     pid = b.state['focus']
     trigger = Random(f'offer:42:2027:{pid}').randint(25, 65)
     b.state['partial']['day'] = trigger - 1
@@ -92,9 +95,38 @@ def check_split_notification_order():
     assert [n['kind'] for n in two['notifications']] == ['title', 'technology']
 
 
+def check_lifecycle_museum():
+    b = Bridge()
+    view = b.act(dict(op='new', seed=42, role='P'))
+    player = view['player']
+    pid = player['id']
+    assert b.archive()[0]['moments'][0]['event']['id'] == pid
+    old = deepcopy(b.state)
+    current = deepcopy(old)
+    current['events'].extend([
+        dict(event='release', year=2028, id=pid),
+        dict(event='rookie', year=2028, id=pid+1),
+        dict(event='no_offer_retire', year=2028, id=pid),
+        dict(event='awakening', year=2028, day=300, id=pid, outcome='secret'),
+    ])
+    candidate = deepcopy(player)
+    candidate['ability']['technology_history'] = [
+        dict(event='learn', day=28, technology=dict(legendary=True)),
+        dict(event='invent', day=29, technology=dict(legendary=False)),
+    ]
+    queue(old, current, player, candidate)
+    assert [n['event'].get('event') for n in current['notifications']] == [
+        'rookie', 'learn', 'awakening', 'no_offer_retire']
+    museum = archive_entry(candidate, current['events'])
+    assert [m['event']['event'] for m in museum['moments']] == [
+        'rookie', 'learn', 'awakening', 'no_offer_retire']
+    assert Bridge().restore(b.slots)['notifications'] == view['notifications']
+
+
 if __name__ == '__main__':
     check_choice_and_reload()
     check_career_provenance()
     check_split_notification_order()
+    check_lifecycle_museum()
     print('PASS batched acquisition, coaching choice, save/reload and acknowledgement')
     print('PASS career provenance, NPC exclusion and split ordering')
