@@ -170,3 +170,5 @@ jobs:
           assert inventions>0
           print('TECH AUDIT',inventions,'inventions',len(names),'distinct names',min(powers),max(powers),'mean',sum(powers)/len(powers))
           PY
+
+      - run: python rarity_audit.py
