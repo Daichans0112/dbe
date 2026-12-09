@@ -5,7 +5,8 @@ on:
 permissions:
   contents: read
 jobs:
-  check:
+  quick:
+    name: Quick regressions
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -14,7 +15,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install numpy scipy
-      - run: |
+      - name: Extract engine bundle and check UI syntax
+        run: |
           python - <<'PY'
           import json,pathlib,re
           for name,source in json.load(open('engine_bundle.json')).items():
@@ -23,31 +25,8 @@ jobs:
           pathlib.Path('ui-check.js').write_text('\n'.join(re.findall(r'<script>(.*?)</script>',pathlib.Path('index.html').read_text(),re.S)))
           PY
           node --check ui-check.js
-      - run: |
-          python - <<'PY'
-          from browser_bridge import Bridge
-          import json
-          b=Bridge()
-          b.act(dict(op='new',seed=42,role='B'))
-          b.act(dict(op='season_training',plan='contact'))
-          saved=json.loads(json.dumps(b.slots))
-          b.act(dict(op='advance',days=7))
-          expected=b.state
-          c=Bridge();c.restore(saved)
-          for _ in range(7):c.act(dict(op='advance',days=1))
-          assert c.state==expected, 'split progression differs'
-          b.act(dict(op='advance',days=200))
-          if not b.view()['offseason']:
-              assert b.view()['choices'], 'expected midseason choice'
-              for e in b.view()['choices']:b.act(dict(op='choose',key=e['key'],decision='accept'))
-              b.act(dict(op='advance',days=200))
-          b.act(dict(op='training',plan='power'))
-          for e in b.view()['choices']:b.act(dict(op='choose',key=e['key'],decision='accept'))
-          b.act(dict(op='finish'))
-          assert b.view()['year']==2028
-          print('Career regression passed')
-          PY
-      - run: |
+      - name: Mentoring regression
+        run: |
           python - <<'PY'
           from mentoring import session
           from types import SimpleNamespace
@@ -68,7 +47,8 @@ jobs:
           assert p.ability==before
           print('Mentoring regression passed')
           PY
-      - run: |
+      - name: Fielding ledger unit regression
+        run: |
           python - <<'PY'
           from fielding import opportunity, record
           from collections import Counter
@@ -86,38 +66,8 @@ jobs:
               assert x[0] in line[:8] and -1<=x[1]<=1
           print('Fielding opportunity and ledger unit regression passed')
           PY
-      - run: |
-          python - <<'PY'
-          from match import season
-          from collections import Counter
-          result=season(seed=42)
-          b=sum((Counter(s) for t in result['teams'] for s in t['B']),Counter())
-          assert b['FCH']==sum(b[k] for k in ('1B','2B','3B','OUT','DP','SF','ROE'))
-          assert b['FO']==b['OUT']+b['DP']+b['SF']
-          assert b['FE']==b['ROE']==result['errors']
-          for t in result['teams']:
-              for s in t['B']:
-                  c=Counter(s)
-                  assert 0<=c['FXO']<=1000000*c['FCH']
-                  assert 0<=c['FO']+c['FE']<=c['FCH']
-          print('Full season fielding reconciliation passed', {k:b[k] for k in ('FCH','FXO','FO','FE')})
-          PY
-      - run: |
-          python - <<'PY'
-          from integrated import run
-          from collections import Counter
-          result=run(seed=42,games=(143,120))
-          for league in ('first','farm'):
-              rows=[Counter(p['records'].get('2027:'+league,{})) for p in result['players'] if p['role']=='B']
-              b=sum(rows,Counter())
-              assert b['FCH']>0
-              assert b['FCH']==sum(b[k] for k in ('1B','2B','3B','OUT','DP','SF','ROE'))
-              assert b['FO']==b['OUT']+b['DP']+b['SF']
-              assert b['FE']==b['ROE']
-              assert all(0<=s['FXO']<=1000000*s['FCH'] and 0<=s['FO']+s['FE']<=s['FCH'] for s in rows)
-              print(league,'annual player ledger reconciliation passed')
-          PY
-      - run: |
+      - name: Defensive WAR regression
+        run: |
           python - <<'PY'
           from awards import evaluate
           from types import SimpleNamespace
@@ -142,10 +92,90 @@ jobs:
           assert abs(w[1]-w[2])<1e-8,w
           print('Observed defensive WAR and legacy fallback passed')
           PY
-
-      - run: PYTHONPATH=. python tests/save_regression.py
-
-      - run: |
+      - name: Save compatibility
+        run: PYTHONPATH=. python tests/save_regression.py
+      - name: Health and availability regression
+        run: PYTHONPATH=. python tests/health_regression.py
+  full:
+    name: Full integration and audits
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - name: Extract engine bundle and check UI syntax
+        run: |
+          python - <<'PY'
+          import json,pathlib,re
+          for name,source in json.load(open('engine_bundle.json')).items():
+              compile(source,name,'exec')
+              pathlib.Path(name).write_text(source)
+          pathlib.Path('ui-check.js').write_text('\n'.join(re.findall(r'<script>(.*?)</script>',pathlib.Path('index.html').read_text(),re.S)))
+          PY
+          node --check ui-check.js
+      - name: Career and deterministic split progression
+        run: |
+          python - <<'PY'
+          from browser_bridge import Bridge
+          import json
+          b=Bridge()
+          b.act(dict(op='new',seed=42,role='B'))
+          b.act(dict(op='season_training',plan='contact'))
+          saved=json.loads(json.dumps(b.slots))
+          b.act(dict(op='advance',days=7))
+          expected=b.state
+          c=Bridge();c.restore(saved)
+          for _ in range(7):c.act(dict(op='advance',days=1))
+          assert c.state==expected, 'split progression differs'
+          b.act(dict(op='advance',days=200))
+          if not b.view()['offseason']:
+              assert b.view()['choices'], 'expected midseason choice'
+              for e in b.view()['choices']:b.act(dict(op='choose',key=e['key'],decision='accept'))
+              b.act(dict(op='advance',days=200))
+          b.act(dict(op='training',plan='power'))
+          for e in b.view()['choices']:b.act(dict(op='choose',key=e['key'],decision='accept'))
+          b.act(dict(op='finish'))
+          assert b.view()['year']==2028
+          print('Career regression passed')
+          PY
+      - name: Full season fielding reconciliation
+        run: |
+          python - <<'PY'
+          from match import season
+          from collections import Counter
+          result=season(seed=42)
+          b=sum((Counter(s) for t in result['teams'] for s in t['B']),Counter())
+          assert b['FCH']==sum(b[k] for k in ('1B','2B','3B','OUT','DP','SF','ROE'))
+          assert b['FO']==b['OUT']+b['DP']+b['SF']
+          assert b['FE']==b['ROE']==result['errors']
+          for t in result['teams']:
+              for s in t['B']:
+                  c=Counter(s)
+                  assert 0<=c['FXO']<=1000000*c['FCH']
+                  assert 0<=c['FO']+c['FE']<=c['FCH']
+          print('Full season fielding reconciliation passed', {k:b[k] for k in ('FCH','FXO','FO','FE')})
+          PY
+      - name: First and farm season integration
+        run: |
+          python - <<'PY'
+          from integrated import run
+          from collections import Counter
+          result=run(seed=42,games=(143,120))
+          for league in ('first','farm'):
+              rows=[Counter(p['records'].get('2027:'+league,{})) for p in result['players'] if p['role']=='B']
+              b=sum(rows,Counter())
+              assert b['FCH']>0
+              assert b['FCH']==sum(b[k] for k in ('1B','2B','3B','OUT','DP','SF','ROE'))
+              assert b['FO']==b['OUT']+b['DP']+b['SF']
+              assert b['FE']==b['ROE']
+              assert all(0<=s['FXO']<=1000000*s['FCH'] and 0<=s['FO']+s['FE']<=s['FCH'] for s in rows)
+              print(league,'annual player ledger reconciliation passed')
+          PY
+      - name: Technology audit
+        run: |
           python - <<'PY'
           from technology import research, transmit, effective, bonus
           from player_store import Player
@@ -170,5 +200,5 @@ jobs:
           assert inventions>0
           print('TECH AUDIT',inventions,'inventions',len(names),'distinct names',min(powers),max(powers),'mean',sum(powers)/len(powers))
           PY
-
-      - run: python rarity_audit.py
+      - name: Rarity audit
+        run: python rarity_audit.py
