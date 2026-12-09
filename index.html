@@ -228,10 +228,12 @@ function noticeDetails(notice,role=state.player.role){
   };
  }
  if(e.event==='rookie'){
+  const predicates={exceptional_aptitude:'規格外の才能',ultra_late_development:'超晩成',golden_durability:'黄金の身体',early_and_fragile:'早熟かつガラスの身体',strong_arm_low_contact:'強肩でコンタクトが低い',high_stamina_low_control:'持久力が高く制球が低い'};
+  const evidence=(e.rarity_evidence||[]).map(row=>`${predicates[row.predicate]||row.predicate}：参考監査で ${row.count} / ${row.sample} 人（12球団・50世界の初期入団選手）`);
   const tags=Object.values(e.traits||{}).filter(key=>['exceptional','ageless','golden','ultra_early','ultra_late'].includes(key));
   return {title:'プロ入り',rare:false,details:[
    [`${e.year}年`,`球団 ${e.club+1}`,leagueName(e.league),e.route,e.age==null?'':`${e.age}歳`].filter(Boolean).join(' · '),
-   ...tags.map(key=>`入団時の特性：${traitLabels[key]}`)
+   ...tags.map(key=>`入団時の特性：${traitLabels[key]}`),...evidence
   ]};
  }
  if(e.event==='voluntary_retire'||e.event==='no_offer_retire'){
@@ -245,6 +247,17 @@ function noticeDetails(notice,role=state.player.role){
   const special={potential_breakthrough:'潜在能力',skill_breakthrough:'能力',iron_body:'耐久性',genius_awakening:'潜在能力合計'};
   details.push(e.secret.kind==='exclusive_trait'?`覚醒特性：${e.secret.name}`:
    `${special[e.secret.kind]||'覚醒'} ${e.secret.gain>=0?'+':''}${Number(e.secret.gain).toFixed(2)}`);
+  const changes=e.secret.changes||{};
+  if(changes.durability){
+   const gain=changes.durability.after-changes.durability.before;
+   details.push(`耐久性 ${gain>=0?'+':''}${gain.toFixed(2)}`);
+  }
+  if(changes.peak){
+   const duration=changes.peak.after-changes.peak.starting_age;
+   details.push(`能力が再成長する期間：${changes.peak.starting_age}歳から${duration}年`);
+  }
+  if(e.secret.name==='天賦の慧眼')details.push('技術を発明する機会が増える');
+  if(e.secret.name==='前世の記憶')details.push('技術を習得しやすくなる');
  }else{
   const changes=[];
   const labels=state.player.role==='B'?['コンタクト','長打力','選球眼']:['奪三振','打球抑制','制球'];
