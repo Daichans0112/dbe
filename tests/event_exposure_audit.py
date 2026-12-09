@@ -30,6 +30,7 @@ def run(seed, years, teams, games):
             state = finish(advance_days(state,max(games),True))
     assert selected, 'no NPC offers observed'
     assert all(n <= selected[k] for k,n in accepted.items())
+    assert all(n <= eligible[k] for k,n in selected.items()), 'selected event missing eligibility evidence'
     return [dict(role=r,kind=k,eligible=eligible[r,k],selected=selected[r,k],accepted=accepted[r,k])
             for r,k in sorted(eligible.keys() | selected.keys())]
 
