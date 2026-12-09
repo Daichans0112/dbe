@@ -108,6 +108,8 @@ jobs:
         run: PYTHONPATH=. python tests/awakening_regression.py
       - name: Archival revival and replay regression
         run: PYTHONPATH=. python tests/revival_regression.py
+      - name: Tactical event match and replay regression
+        run: PYTHONPATH=. python tests/tactical_regression.py
   full:
     name: Full integration and audits
     runs-on: ubuntu-latest
