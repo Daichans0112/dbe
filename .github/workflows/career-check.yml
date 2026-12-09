@@ -102,6 +102,8 @@ jobs:
         run: PYTHONPATH=. python tests/technology_regression.py
       - name: Contextual player and NPC event regression
         run: PYTHONPATH=. python tests/event_regression.py
+      - name: Career information and training evidence regression
+        run: PYTHONPATH=. python tests/career_info_regression.py
   full:
     name: Full integration and audits
     runs-on: ubuntu-latest
