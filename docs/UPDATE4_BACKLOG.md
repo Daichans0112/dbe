@@ -1,6 +1,6 @@
 # Fourth update worklist
 
-Statuses and evidence are recorded in DEVELOPMENT_HANDOFF.md. Sizes are relative estimates (S = focused change, M = subsystem change, L = several integration surfaces). Dependency order is A → B → C → D → E where they share state, with F running throughout.
+Statuses and evidence are recorded in DEVELOPMENT_HANDOFF.md. Current acceptance: 23 complete; D1, D4 and F4 are partial. Sizes are relative estimates (S = focused change, M = subsystem change, L = several integration surfaces). Dependency order is A → B → C → D → E where they share state, with F running throughout.
 
 | ID | Priority | Size | Task and acceptance |
 |---|---|---|---|

@@ -13,6 +13,7 @@ from lineage import technology_lineage
 from integrated import run
 from player_store import Player
 from revival import npc_study, revival_sources, revive_step
+from technology import transmit
 
 TECH = dict(id='old', name='記録に残る技術', inventor=10000, inventor_name='創始者',
             skill=0, power=2, day=0)
@@ -109,18 +110,27 @@ def assert_npc_selection():
 def assert_npc_world_replay():
     with redirect_stdout(StringIO()), patch('match.injury_probability', return_value=0):
         first = run(42, 2, (65, 62), stop_day=1)
-        player = next(p for p in first['players'] if p['role']=='B')
+        player = next(p for p in first['players'] if p['role']=='B' and p['id']%13==7)
         player_id = player['id']
         player['ability'].update(latent=LATENT, skill=[90.] * 3, technologies=[],
                                  technology_history=[],
                                  mentor_history=[dict(partner=10000, gain=.5, day=1)],
                                  season_event_log=[dict(kind='coach_focus', year=2027, accepted=False)])
         player['injured_until'] = 0
+        peer = next(p for p in first['players'] if p['role']=='B' and p['club']==player['club'] and p['id']!=player_id)
+        peer['ability']['technologies']=[dict(TECH,id='wholly-current',skill=1)]
+        peer['ability']['season_event_log']=[dict(kind='coach_focus',year=2027,accepted=False)]
         first['players'].append(vars(archive()))
         seed = next(s for s in range(500)
                     if (player_id+s+2027) % 13 == 0
                     and Random(f'DBE-revival:{s}:56:{player_id}:old').random()<.15)
-        with_study = run(seed, 2, (65, 62), resume=deepcopy(first), stop_day=57)
+        attempted = []
+        def trace(learner, teacher, day, rng_seed):
+            attempted.append((learner.id,day))
+            return transmit(learner,teacher,day,rng_seed)
+        with patch('integrated.transmit', side_effect=trace):
+            with_study = run(seed, 2, (65, 62), resume=deepcopy(first), stop_day=57)
+        assert (player_id,42) not in attempted
         split = run(seed, 2, (65, 62), resume=deepcopy(first), stop_day=47)
         assert run(seed, 2, (65, 62), resume=split, stop_day=57) == with_study
         after = next(p for p in with_study['players'] if p['id']==player_id)['ability']
