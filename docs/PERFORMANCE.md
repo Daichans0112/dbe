@@ -9,3 +9,6 @@ Provisional targets: day 0.2s, week 0.5s, month 1s, season 2s, save 0.5s, search
 - PERF-06 Evaluate alternative runtimes only after profiling.
 - PERF-07 Monitor long-career memory and storage.
 Targets are provisional, not measured guarantees.
+
+## r8 device feedback
+User reports approximately 30 seconds to launch on iPhone (not instrumented). Prioritize cold/warm startup breakdown: service worker registration/control, runtime download/init, engine bundle loading, save restore, first render. Historical worlds must not require decades of simulation on startup; optional precomputed snapshots only after size/load benchmarking. Do not fabricate missing history.
