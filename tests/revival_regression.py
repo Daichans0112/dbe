@@ -1,14 +1,18 @@
 """Provenance, healthy weekly practice and exact save/resume for archive study."""
+from contextlib import redirect_stdout
 from copy import deepcopy
+from io import StringIO
 import json
 from random import Random
+from unittest.mock import patch
 
 from browser_bridge import Bridge
 from daily_checkpoint import advance_days
 from checkpoint import new
 from lineage import technology_lineage
+from integrated import run
 from player_store import Player
-from revival import revival_sources, revive_step
+from revival import npc_study, revival_sources, revive_step
 
 TECH = dict(id='old', name='記録に残る技術', inventor=10000, inventor_name='創始者',
             skill=0, power=2, day=0)
@@ -86,6 +90,49 @@ def assert_live_progress():
     print('Revival: 3 weekly sessions, original inventor retained, ages 1→22 match for daily and weekly saves')
 
 
+def assert_npc_selection():
+    p = Player(2, 'B', dict(id=2, skill=[90, 90, 90], latent=LATENT), 0, 'first')
+    q = archive()
+    seed = next(s for s in range(13) if (p.id+s+2027) % 13 == 0)
+    assert npc_study(p, [p,q], 42, 42, seed, 2027) is None
+    p.ability['mentor_history'] = [dict(partner=q.id, gain=.5)]
+    assert npc_study(p, [p,q], 35, 35, seed, 2027) is None
+    assert npc_study(p, [p,q], 42, 42, seed, 2027) == 'old'
+    assert npc_study(p, [p,q], 49, 49, seed, 2027) == 'old'
+    assert npc_study(p, [p,q], 112, 112, seed, 2027) is None
+    assert revive_step(p, [p,q], 'old', 42, seed) == 'studying'
+    p.rest_until = 56
+    assert revive_step(p, [p,q], 'old', 49, seed) == 'paused'
+    assert p.ability['revival_study']['old']['sessions'] == 1
+
+
+def assert_npc_world_replay():
+    with redirect_stdout(StringIO()), patch('match.injury_probability', return_value=0):
+        first = run(42, 2, (65, 62), stop_day=1)
+        player = next(p for p in first['players'] if p['role']=='B')
+        player_id = player['id']
+        player['ability'].update(latent=LATENT, skill=[90.] * 3, technologies=[],
+                                 technology_history=[],
+                                 mentor_history=[dict(partner=10000, gain=.5, day=1)],
+                                 season_event_log=[dict(kind='coach_focus', year=2027, accepted=False)])
+        player['injured_until'] = 0
+        first['players'].append(vars(archive()))
+        seed = next(s for s in range(500)
+                    if (player_id+s+2027) % 13 == 0
+                    and Random(f'DBE-revival:{s}:56:{player_id}:old').random()<.15)
+        with_study = run(seed, 2, (65, 62), resume=deepcopy(first), stop_day=57)
+        split = run(seed, 2, (65, 62), resume=deepcopy(first), stop_day=47)
+        assert run(seed, 2, (65, 62), resume=split, stop_day=57) == with_study
+        after = next(p for p in with_study['players'] if p['id']==player_id)['ability']
+        assert after['revival_study']['old']['sessions'] == 3
+        assert after['technology_history'][-1]['event']=='revive'
+        focused = run(seed, 2, (65, 62), resume=first, stop_day=57, focus=player_id)
+        focus_ability = next(p for p in focused['players'] if p['id']==player_id)['ability']
+        assert all(r['event']!='revive' for r in focus_ability.get('technology_history', []))
+
+
 if __name__ == '__main__':
     assert_condition_gates()
+    assert_npc_selection()
+    assert_npc_world_replay()
     assert_live_progress()
