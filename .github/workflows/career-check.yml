@@ -214,3 +214,5 @@ jobs:
           PY
       - name: Rarity audit
         run: python rarity_audit.py
+      - name: Multi-seed multi-season save and split replay
+        run: PYTHONPATH=. python tests/career_replay_audit.py
