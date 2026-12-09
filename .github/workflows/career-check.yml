@@ -138,3 +138,5 @@ jobs:
           assert abs(w[1]-w[2])<1e-8,w
           print('Observed defensive WAR and legacy fallback passed')
           PY
+
+      - run: PYTHONPATH=. python tests/save_regression.py
