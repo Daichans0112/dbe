@@ -63,15 +63,38 @@ def check_career_provenance():
         dict(id=7, year=2027, event='form_rebuild', outcome='success'),
         dict(id=7, year=2027, event='awakening', outcome='secret'),
     ])
-    player = dict(ability={})
-    queue(state, new, player, player)
-    assert [n['id'] for n in new['notifications']] == ['career:1', 'career:2']
+    previous = dict(ability={'achievements': {'known': {}}})
+    player = deepcopy(previous)
+    player['ability']['achievements']['milestone'] = dict(
+        key='milestone', year=2027, day=28, name='Title', evidence='Recorded achievement')
+    queue(state, new, previous, player)
+    assert [n['id'] for n in new['notifications']] == ['title:7:milestone', 'career:1', 'career:2']
+    assert new['notifications'][0]['event']['evidence'] == 'Recorded achievement'
     queue(new, new, player, player)
-    assert len(new['notifications']) == 2
+    assert len(new['notifications']) == 3
+
+
+def check_split_notification_order():
+    empty = dict(focus=7, events=[])
+    before = dict(ability={})
+    middle = dict(ability={'achievements': {'early': dict(year=2027, day=10)}})
+    after = deepcopy(middle)
+    after['ability']['technology_history'] = [
+        dict(event='invent', day=12, technology=dict(id='late'))
+    ]
+    whole = deepcopy(empty)
+    queue(empty, whole, before, after)
+    one = deepcopy(empty)
+    queue(empty, one, before, middle)
+    two = deepcopy(one)
+    queue(one, two, middle, after)
+    assert whole['notifications'] == two['notifications']
+    assert [n['kind'] for n in two['notifications']] == ['title', 'technology']
 
 
 if __name__ == '__main__':
     check_choice_and_reload()
     check_career_provenance()
+    check_split_notification_order()
     print('PASS batched acquisition, coaching choice, save/reload and acknowledgement')
-    print('PASS career provenance and NPC exclusion')
+    print('PASS career provenance, NPC exclusion and split ordering')
