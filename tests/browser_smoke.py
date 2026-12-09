@@ -21,7 +21,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
-def exercise(page, url, expect_cumulative, expect_recruitment, expect_lineage):
+def exercise(page, url, expect_cumulative, expect_recruitment, expect_lineage, expect_information):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(url, wait_until="domcontentloaded")
@@ -58,6 +58,15 @@ def exercise(page, url, expect_cumulative, expect_recruitment, expect_lineage):
         assert box and box["x"] >= -1 and box["x"] + box["width"] <= page.viewport_size["width"] + 1, (tab, box)
         expect(page.get_by_role("heading", name=heading, exact=True).first).to_be_visible(timeout=15000)
         page.wait_for_function("!busy")
+        if expect_information and tab == "PLAYER":
+            for section in ("能力推移", "練習効果", "チーム内競争"):
+                expect(page.get_by_role("heading", name=section, exact=True)).to_be_visible()
+        if expect_information and tab == "RECORDS":
+            expect(page.get_by_role("heading", name="キャリア目標", exact=True)).to_be_visible()
+        if expect_information and tab == "MUSEUM":
+            timeline = page.get_by_text("キャリアの記録（1件）", exact=True)
+            timeline.click(timeout=15000)
+            expect(page.get_by_role("heading", name="プロ入り", exact=True)).to_be_visible()
 
     expect(page.locator("progress").first).to_be_visible()
     expect(page.get_by_text("怪我リスクの目安", exact=False)).to_be_visible()
@@ -81,7 +90,7 @@ def exercise(page, url, expect_cumulative, expect_recruitment, expect_lineage):
     expect(page.get_by_role("button", name="自主休養を終了")).to_have_count(0)
 
     if expect_cumulative:
-        backup = page.evaluate("""async withLineage => {
+        backup = page.evaluate("""async ([withLineage, withInformation]) => {
             const slots = await readSlots();
             const career = JSON.parse(slots.auto);
             const roster = (career.partial || career).players;
@@ -96,9 +105,16 @@ def exercise(page, url, expect_cumulative, expect_recruitment, expect_lineage):
                 player.ability.technologies = [technique];
                 player.ability.technology_history = [{event:"invent", day:0, technology:technique}];
             }
+            if (withLineage && withInformation) {
+                const archived = {id:"smoke-archived", name:"復活研究テスト", inventor:player.id,
+                    day:0, skill:1, power:1.5, effects:{"1":1.5}, difficulty:1};
+                player.ability.skill[1] = 80;
+                player.ability.latent = {learning:80, adaptation:80, innovation:80};
+                player.ability.technology_history.push({event:"predecessor", day:1, technology:archived});
+            }
             slots.auto = JSON.stringify(career);
             return JSON.stringify({format:"DBE-slots-1", slots});
-        }""", expect_lineage)
+        }""", [expect_lineage, expect_information])
         nav.get_by_role("button", name="SYSTEM").click()
         page.once("dialog", lambda prompt: prompt.accept())
         page.locator("#restorefile").set_input_files({
@@ -114,6 +130,14 @@ def exercise(page, url, expect_cumulative, expect_recruitment, expect_lineage):
             disclosure.get_by_text("技術系譜と普及").click()
             expect(disclosure).to_contain_text("現役保有あり", timeout=65000)
             expect(disclosure).to_contain_text("確認済み保有者 1人")
+            if expect_information:
+                revival = page.locator("details[data-revival]")
+                revival.get_by_text("失われた技術の復活研究").click()
+                expect(revival.get_by_role("combobox", name="研究対象")).to_have_value("smoke-archived", timeout=65000)
+                revival.get_by_role("button", name="復活研究を始める").click()
+                page.wait_for_function("state.season_training === 'revival' && !busy", timeout=65000)
+                revival.get_by_text("失われた技術の復活研究").click()
+                expect(revival.get_by_role("button", name="研究中")).to_be_disabled(timeout=65000)
     assert not errors, errors
     assert startup["total"] > 0 and restart["total"] > 0
     return startup, restart
@@ -128,6 +152,7 @@ def main():
     parser.add_argument("--expect-cumulative", action="store_true")
     parser.add_argument("--expect-recruitment", action="store_true")
     parser.add_argument("--expect-lineage", action="store_true")
+    parser.add_argument("--expect-information", action="store_true")
     args = parser.parse_args()
     if args.expect_lineage and not args.expect_cumulative:
         parser.error("--expect-lineage requires --expect-cumulative for the backup fixture")
@@ -157,7 +182,7 @@ def run(args, site):
                     page = browser.new_page(viewport={"width": width, "height": 844}, is_mobile=True, has_touch=True)
                     url = "http://127.0.0.1:" + str(server.server_port)
                     startup, restart = exercise(page, url, args.expect_cumulative,
-                                                args.expect_recruitment, args.expect_lineage)
+                                                args.expect_recruitment, args.expect_lineage, args.expect_information)
                     print(json.dumps({"width": width, "navigation_tabs": 7, "startup_ms": startup,
                                       "restart_ms": restart, "health_persistence": "PASS"}, ensure_ascii=False))
                     page.close()
