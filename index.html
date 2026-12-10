@@ -148,7 +148,7 @@ function mentorPanel(){
  const cards=(state.mentor_options||[]).map(q=>{
  const skills=q.skill||[], gaps=skills.map((v,i)=>v-own[i]), best=gaps.length?gaps.indexOf(Math.max(...gaps)):-1;
  const selected=state.season_training==='mentor'&&state.mentor_partner===q.id;
- return '<div class="mentor-card"><h4>'+esc(q.name)+(selected?' · 練習中':'')+'</h4><small>'+esc(q.age??'—')+'歳 / '+esc(q.league||'')+'</small><p>'+ (best>=0&&gaps[best]>0?'重点候補：'+names[best]:'能力向上の余地は未確認')+'</p>'+skills.map((v,i)=>'<div class="mentor-stat"><span>'+names[i]+'</span><span>自分 '+Number(own[i]).toFixed(1)+' / 相手 '+Number(v).toFixed(1)+'</span></div>').join('')+'<p class="muted">習得候補：'+esc(q.technologies?.join('・')||'現在なし')+'</p>'+btn(selected?'選択中の相手':'この選手と練習',{op:'mentor',partner:q.id},selected)+'</div>';
+ return '<div class="mentor-card"><h4>'+esc(q.name)+(selected?' · 練習中':'')+'</h4><small>'+esc(q.age??'—')+'歳 / '+esc(q.league||'')+'</small><p>'+ (best>=0&&gaps[best]>0?'重点候補：'+names[best]:'能力向上の余地は未確認')+'</p>'+'<p>指導力：'+esc(q.teaching>=75?'非常に高い':q.teaching>=60?'高い':q.teaching>=40?'標準':Number.isFinite(q.teaching)?'低め':'不明')+'</p><details><summary>能力比較を見る</summary>'+skills.map((v,i)=>'<div class="mentor-stat"><span>'+names[i]+'</span><span>自分 '+Number(own[i]).toFixed(1)+' / 相手 '+Number(v).toFixed(1)+'</span></div>').join('')+'</details>'+'<p class="muted">習得候補：'+esc(q.technologies?.join('・')||'現在なし')+'</p>'+btn(selected?'選択中の相手':'この選手と練習',{op:'mentor',partner:q.id},selected)+'</div>';
  }).join('');
  return '<section><h3>合同練習</h3><p>通常の重点練習に代えて、同じ球団の選手と週単位で練習します。能力差が大きい項目の向上や技術継承を狙えます。成功は保証されず、追加疲労があります。</p>'+(cards||'<p>現在、練習可能な相手はいません。</p>')+history.slice(-5).reverse().map(e=>'<p>'+esc(e.partner_name)+'：'+esc(({great:'大成功',success:'成功',failure:'失敗'})[e.outcome])+' / '+esc(names[e.skill]||'能力')+' +'+Number(e.gain).toFixed(2)+'</p>').join('')+'</section>';
 }
@@ -288,11 +288,11 @@ document.addEventListener('toggle',async event=>{
 let museum=null,museumPage=0,museumFilter='all',museumToken=0;
 async function renderMuseum(){
  const c=$('content'),token=++museumToken;
- c.innerHTML='<section><small>CAREER LEGACY</small><h2>球界博物館</h2><p>歴史を刻んだ選手たち</p></section>';
+ c.innerHTML='<section><small>CAREER LEGACY</small><h2>マイキャリア博物館</h2><p>自分が育てた選手の記録</p></section>';
  try{
  if(!museum)museum=await request({op:'archive'});
  if(tab!=='MUSEUM'||token!==museumToken)return;
- const rows=museum.filter(p=>museumFilter==='all'||p.league===museumFilter).sort((a,b)=>b.achievements.length-a.achievements.length||a.id-b.id);
+ const rows=museum.filter(p=>String(p.id)===String(state.player.id)).filter(p=>museumFilter==='all'||p.league===museumFilter).sort((a,b)=>b.achievements.length-a.achievements.length||a.id-b.id);
  const pages=Math.max(1,Math.ceil(rows.length/20));museumPage=Math.min(museumPage,pages-1);
  c.innerHTML+='<section><p>収録選手 '+rows.length+' 人</p><select id="museumFilter">'+[['all','全選手'],['first','一軍'],['farm','二軍'],['retired','引退']].map(([k,v])=>'<option value="'+k+'" '+(museumFilter===k?'selected':'')+'>'+v+'</option>').join('')+'</select></section>'+rows.slice(museumPage*20,museumPage*20+20).map(p=>'<section><h3>'+esc(p.name)+'</h3><p class="muted">'+(p.role==='B'?'野手':'投手')+' / '+({first:'一軍',farm:'二軍',retired:'引退'}[p.league]||esc(p.league))+'</p>'+p.achievements.map(a=>'<p style="color:#e8c36b">◆ '+esc(a.name)+'</p><p class="muted">'+esc(a.evidence)+' · '+esc(a.year)+'年</p>').join('')+museumMoments(p)+museumCareerComparison(p)+'</section>').join('')+(rows.length?'':'<section>まだ収録選手はいません。</section>')+'<section><button id="museumPrev" '+(museumPage===0?'disabled':'')+'>前へ</button> '+(museumPage+1)+' / '+pages+' <button id="museumNext" '+(museumPage+1>=pages?'disabled':'')+'>次へ</button></section>';
  $('museumFilter').onchange=e=>{museumFilter=e.target.value;museumPage=0;renderMuseum()};
