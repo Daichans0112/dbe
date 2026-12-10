@@ -443,13 +443,19 @@ function showNotifications(){
  document.body.append(dialog);
  dialog.showModal();
 }
-function showProgressFeedback(before,after){
+function showProgressFeedback(before,after,previousInfo,nextInfo){
  if(!before||!after||before.id!==after.id)return;
  const names=after.role==='B'?['コンタクト','長打力','選球眼']:['奪三振','打球抑制','制球'];
  const a=before.ability||{},b=after.ability||{};
  const gains=(b.skill||[]).map((v,i)=>({name:names[i],gain:v-(a.skill||[])[i]})).filter(x=>x.name&&x.gain>=.05);
  const mentors=(b.mentor_history||[]).slice((a.mentor_history||[]).length).filter(e=>e.gain>0);
  const lines=gains.map(x=>x.name+' +'+x.gain.toFixed(2));
+ const oldCompetition=previousInfo?.competition,newCompetition=nextInfo?.competition;
+ if(oldCompetition&&newCompetition&&before.league===after.league&&oldCompetition.total===newCompetition.total&&newCompetition.rank<oldCompetition.rank)lines.push('編成順位：'+oldCompetition.rank+'位 → '+newCompetition.rank+'位');
+ const oldGoals=previousInfo?.goals||[],newGoals=nextInfo?.goals||[];
+ for(const goal of newGoals){const old=oldGoals.find(g=>g.label===goal.label&&g.target===goal.target);if(old&&goal.current>old.current)lines.push(goal.label+'：'+old.current+' → '+goal.current);}
+ const achieved=Object.values(b.achievements||{}).filter(x=>!Object.values(a.achievements||{}).some(y=>y.key===x.key));
+ for(const award of achieved)lines.push('実績達成：'+award.name);
  if(before.league!==after.league)lines.unshift('所属：'+leagueName(before.league)+' → '+leagueName(after.league));
  if(mentors.length)lines.push('合同練習：'+mentors.length+'回の能力向上');
  if(!lines.length)return;
@@ -457,10 +463,10 @@ function showProgressFeedback(before,after){
  const title=document.createElement('h3');title.textContent=mentors.some(e=>e.outcome==='great')?'合同練習 大成功！':'今回の進行結果';section.append(title);
  for(const line of lines){const p=document.createElement('p');p.textContent=line;section.append(p)}
  $('content').prepend(section);
- const major=mentors.some(e=>e.outcome==='great')||before.league==='farm'&&after.league==='first';
+ const major=achieved.length>0||mentors.some(e=>e.outcome==='great')||before.league==='farm'&&after.league==='first';
  if(!major||document.querySelector('dialog[open]'))return;
  const dialog=document.createElement('dialog');dialog.id='progressDialog';dialog.className='notice-dialog progress-celebration';
- const heading=document.createElement('h2');heading.textContent=before.league==='farm'&&after.league==='first'?'一軍昇格！':'合同練習 大成功！';dialog.append(heading);
+ const heading=document.createElement('h2');heading.textContent=before.league==='farm'&&after.league==='first'?'一軍昇格！':achieved.length?'キャリア実績達成！':'合同練習 大成功！';dialog.append(heading);
  for(const line of lines){const p=document.createElement('p');p.textContent=line;dialog.append(p)}
  const close=document.createElement('button');close.textContent='続ける';close.onclick=()=>dialog.close();dialog.append(close);
  dialog.addEventListener('close',()=>dialog.remove(),{once:true});document.body.append(dialog);dialog.showModal();
@@ -471,7 +477,7 @@ async function act(d){
  $('status').textContent='処理中…';
  const locked=[...document.querySelectorAll('button')].filter(b=>!b.disabled);locked.forEach(b=>b.disabled=true);
  try{
-  const before=state.player;
+  const before=state.player,previousInfo=state.career_info;
   state=await durableAction(d);
   const renderStart=performance.now();
   if(d.op==='advance'&&state.offseason)tab='HOME';
@@ -481,7 +487,7 @@ async function act(d){
   worldSelected=null;
   $('status').textContent='完了';
   render();
-  if(d.op==='advance')showProgressFeedback(before,state.player);
+  if(d.op==='advance')showProgressFeedback(before,state.player,previousInfo,state.career_info);
   if(window.lastPerformance)window.lastPerformance.render=performance.now()-renderStart;
  }catch(e){
   const message='エラー：'+e.message;
