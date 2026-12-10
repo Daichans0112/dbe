@@ -246,3 +246,6 @@ jobs:
 
       - name: Experimental awakening policy bounds and cumulative probabilities
         run: python tests/awakening_policy_probe.py
+
+      - name: Release multi-season walkthrough stress
+        run: PYTHONPATH=. python tests/release_walkthrough.py
