@@ -98,6 +98,8 @@ jobs:
         run: PYTHONPATH=. python tests/contract_market_regression.py
       - name: Contract choices, compatibility and once-only settlement
         run: PYTHONPATH=. python tests/market_choices_regression.py
+      - name: Experimental valuation conservation, prices and replay
+        run: PYTHONPATH=. python tests/valuation_regression.py
       - name: FA candidate and clearing trace preserves market decisions
         run: PYTHONPATH=. python tests/fa_market_trace_regression.py
       - name: NPB-informed experimental economy and legacy invariants

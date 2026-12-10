@@ -144,7 +144,7 @@ def run_world(seed,args):
             seed=bridge.state['seed']
         else:
             bridge.step(dict(op='new',seed=seed,role=args.role,teams=args.teams,games=args.games,
-                             economy_policy=args.economy_policy,foundation_policy=args.foundation_policy))
+                             economy_policy=args.economy_policy,foundation_policy=args.foundation_policy,valuation_policy=args.valuation_policy))
         if args.inject:
             injection=json.loads(args.inject.read_text())
             player=next(p for p in current_players(bridge.state) if p['id']==injection['id'])
@@ -174,6 +174,14 @@ def run_world(seed,args):
                 record['active']=sum(p['league']!='retired' for p in roster)
                 record['retired']=len(roster)-record['active']
                 record['focus_league']=next(p['league'] for p in roster if p['id']==state['focus'])
+            if 'valuation' in args.stats and 'economy' in state:
+                from phasec_audit import describe
+                contracts=state['economy']['active']
+                record['valuation']=dict(
+                    salaries=describe([c['salary'] for c in contracts.values()]),
+                    first_team=describe([contracts[str(p['id'])]['salary'] for p in roster if p['league']=='first']),
+                    farm=describe([contracts[str(p['id'])]['salary'] for p in roster if p['league']=='farm']),
+                    active_terms=dict(Counter(c['end']-c['start']+1 for c in contracts.values())))
             if 'ratings' in args.stats:
                 from technology import effective
                 active=[p for p in roster if p['league']!='retired']
@@ -225,6 +233,8 @@ def package(path):
                      'tests/market_attribution.py','tests/training_returns_audit.py',
                      'tests/exceptional_career_audit.py','docs/audits/update6-market-workload.json',
                      'tests/fa_market_trace.py','tests/run_environment_audit.py',
+                     'tests/valuation_regression.py','docs/UPDATE6_VALUATION_CANDIDATES.md',
+                     'docs/audits/update6-valuation-candidates.json',
                      'docs/audits/update6-fa-trace.json','docs/audits/npb-2025-run-environment.json',
                      'docs/UPDATE6_MARKET_WORKLOAD.md'):
             bundle.write(repo/name,name)
@@ -266,12 +276,13 @@ def main():
     simulation.add_argument('--years',type=int,default=10)
     simulation.add_argument('--role',choices=('B','P'),default='P')
     simulation.add_argument('--economy-policy',type=int,choices=(0,1,2,3),default=2)
+    simulation.add_argument('--valuation-policy',type=int,choices=(0,1,2),default=0)
     simulation.add_argument('--foundation-policy',type=int,choices=(0,1),default=1)
     simulation.add_argument('--decision',choices=('accept','decline'),default='decline')
     simulation.add_argument('--workers',type=int,default=1)
     simulation.add_argument('--checkpoints',type=Path)
     simulation.add_argument('--checkpoint-every',type=int,default=0)
-    simulation.add_argument('--stats',choices=('roster','events','market','ratings'),nargs='*',default=['roster','events'])
+    simulation.add_argument('--stats',choices=('roster','events','market','ratings','valuation'),nargs='*',default=['roster','events'])
     simulation.add_argument('--resume',type=Path)
     simulation.add_argument('--inject',type=Path)
     simulation.add_argument('--output',type=Path)
