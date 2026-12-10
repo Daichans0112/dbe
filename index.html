@@ -240,6 +240,11 @@ function careerSummary(p){return '<section><h2>通算成績</h2>'+Object.entries
 function careerTimeline(p){return '<section><h2>キャリア年表</h2>'+Object.entries(p.records||{}).sort().map(([key,row])=>'<p>'+esc(key.split(':')[0])+'年 · '+esc(leagueName(key.split(':')[1]))+' · '+esc(row.G||0)+'試合</p>').join('')+(String(p.id)===String(state.player.id)?state.events.map(e=>'<p>'+esc(e.year||'')+' '+esc(eventText(e))+'</p>').join(''):'')+'</section>'}
 function leagueName(x){return ({first:'一軍',farm:'二軍',retired:'引退'})[x]||x}
 function playerName(p){return p.ability?.profile?.name||('選手 '+p.id)}
+function museumSeasonHistory(player){
+ const rows=Object.entries(player.records||{}).sort(([a],[b])=>a.localeCompare(b));
+ if(!rows.length)return '';
+ return '<details><summary>年度別キャリア成績</summary><table><tr><th>年度</th><th>所属</th>'+stats({},player.role).map(x=>'<th>'+esc(x[0])+'</th>').join('')+'</tr>'+rows.map(([key,v])=>'<tr><td>'+esc(key.split(':')[0])+'</td><td>'+esc(leagueName(key.split(':')[1]))+'</td>'+stats(v,player.role).map(x=>'<td>'+esc(x[1])+'</td>').join('')+'</tr>').join('')+'</table></details>';
+}
 function museumMoments(player){
  const moments=player.moments||[];
  if(!moments.length)return '';
@@ -298,12 +303,12 @@ async function renderMuseum(){
  const exhibits=(await readExhibits()).sort((a,b)=>Number(!!b.favorite)-Number(!!a.favorite));
  if(tab!=='MUSEUM'||token!==museumToken)return;
  const current=state.player;
- c.innerHTML+='<section><h3>展示コレクション</h3><p>保存した時点のキャリアを残します。</p><button id="saveExhibit">現在の選手を展示保存</button>'+exhibits.map((x,i)=>'<details><summary>'+(x.favorite?'★ ':'')+esc(x.name)+' · '+esc(x.year)+'年 / '+esc(leagueName(x.league))+'</summary>'+x.achievements.map(a=>'<p>'+esc(a.name)+'</p>').join('')+distinctionPanel(x)+museumMoments(x)+'<p><button data-exhibit-favorite="'+i+'">'+(x.favorite?'お気に入り解除':'お気に入り登録')+'</button> <button data-exhibit-delete="'+i+'">展示削除</button></p></details>').join('')+'</section>';
+ c.innerHTML+='<section><h3>展示コレクション</h3><p>保存した時点のキャリアを残します。</p><button id="saveExhibit">現在の選手を展示保存</button>'+exhibits.map((x,i)=>'<details><summary>'+(x.favorite?'★ ':'')+esc(x.name)+' · '+esc(x.year)+'年 / '+esc(leagueName(x.league))+'</summary>'+x.achievements.map(a=>'<p>'+esc(a.name)+'</p>').join('')+distinctionPanel(x)+museumSeasonHistory(x)+museumMoments(x)+'<p><button data-exhibit-favorite="'+i+'">'+(x.favorite?'お気に入り解除':'お気に入り登録')+'</button> <button data-exhibit-delete="'+i+'">展示削除</button></p></details>').join('')+'</section>';
  for(const action of ['favorite','delete'])for(const b of c.querySelectorAll('[data-exhibit-'+action+']'))b.onclick=async()=>{if(busy)return;const x=exhibits[Number(b.getAttribute('data-exhibit-'+action))];if(!x)return;if(action==='delete'&&!confirm(x.name+'の展示を削除しますか？ キャリアのセーブは残ります。'))return;busy=true;try{await manageExhibit(x.key,action);await renderMuseum()}catch(e){$('status').textContent='展示更新失敗：'+e.message}finally{busy=false}};
  $('saveExhibit').onclick=async()=>{if(busy)return;busy=true;try{
  const slots=await readSlots(),snapshot=JSON.parse(slots.auto);
  const evidence=museum.find(p=>String(p.id)===String(current.id));
- await saveExhibit({key:JSON.stringify([snapshot.career_instance||snapshot.seed,current.id,current.role]),id:current.id,name:playerName(current),role:current.role,league:current.league,year:state.year,achievements:evidence?.achievements||[],moments:evidence?.moments||[],distinctions:evidence?.distinctions||[]});
+ await saveExhibit({key:JSON.stringify([snapshot.career_instance||snapshot.seed,current.id,current.role]),id:current.id,name:playerName(current),role:current.role,league:current.league,year:state.year,achievements:evidence?.achievements||[],moments:evidence?.moments||[],distinctions:evidence?.distinctions||[],records:current.records||{}});
  await renderMuseum();
  }catch(e){$('status').textContent='展示保存失敗：'+e.message}finally{busy=false}};
  const rows=museum.filter(p=>String(p.id)===String(state.player.id)).filter(p=>museumFilter==='all'||p.league===museumFilter).sort((a,b)=>b.achievements.length-a.achievements.length||a.id-b.id);
