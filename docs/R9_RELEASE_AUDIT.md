@@ -17,3 +17,10 @@ Status: OPEN. No LAB deployment or main merge until review and explicit approval
 
 ## Existing evidence
 Final Quick/Full 48443686931 passed; standard 50-year Python 48441034312 and Chromium 48443255769 passed. These are inputs, not substitutes for this audit. iPhone hardware remains untested.
+
+## Review round 4
+- P1 mentor credit and direct simulate policy fixed in 38374f4; Quick/Full 48444855813 passed. Effort rather than positive gain qualifies for C by design (P2 closed).
+- 18 paired short seasons (42/509/3201 x B/P x 3) passed exact bulk/mixed JSON replay and roster/ID/awakening bounds. Not a standard league incidence audit.
+- Mobile Chromium WT 48445031877 running. Fresh B/P, seven tabs, training, advance and persisted policy/reload.
+- Release asset review: sw.js lists index, persistence, worker, engine bundle, manifest and service worker; worker fetches the same bundle and pinned Pyodide 0.27.7. Cache key dbe-237-r9 is already present on dev; must change to a fresh candidate key if any earlier r9 assets were served under it. Verify actual LAB cache key before deployment; no deployment performed. Manifest start_url relative to scope.
+- UX hypotheses (P2): training choice guidance, qualitative awakening effort explanation, retirement navigation and revival discoverability. Avoid exposing exact hidden odds; defer nonblocking redesign.
