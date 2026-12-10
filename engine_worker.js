@@ -1,6 +1,7 @@
 // Pinned runtime. Initial download required; offline cache is a later gate.
 const boot=(async()=>{
  const timing={};
+ const build='r10-dev';
  const start=performance.now();
  const base='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
  importScripts(base+'pyodide.js');
@@ -9,14 +10,15 @@ const boot=(async()=>{
  const py=await loadPyodide({indexURL:base});
  const runtimeReady=performance.now();
  timing.runtimeInit=runtimeReady-scriptReady;
- const response=await fetch('./engine_bundle.json');if(!response.ok)throw Error('Engine bundle unavailable');
+ const response=await fetch('./engine_bundle.json?build='+build,{cache:'no-cache'});if(!response.ok)throw Error('Engine bundle unavailable');
  const files=await response.json();
+ if(!files['career_rarity.py']||!files['awakening_policy.py']||!files['browser_bridge.py']?.includes('def career_comparison'))throw Error('Engine build mismatch: reload after update');
  const bundleReady=performance.now();
  timing.bundleLoad=bundleReady-runtimeReady;
  for(const [name,source] of Object.entries(files))py.FS.writeFile('/home/pyodide/'+name,source);
  await py.runPythonAsync("import sys; sys.path.insert(0, '/home/pyodide'); from browser_bridge import dispatch");
  timing.engineImport=performance.now()-bundleReady;
- self.postMessage({type:'startup-timing',timing});
+ self.postMessage({type:'startup-timing',timing,build});
  return py;
 })();
 let queue=Promise.resolve();
