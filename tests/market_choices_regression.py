@@ -66,6 +66,14 @@ def choices_and_reload():
     alternate=next(o for o in proposals if o['slot']!=plan['default'])
     expected=projection(plan,alternate['slot'])
     manual.act(dict(op='market_decision',decision=alternate['slot']))
+    for action in (dict(op='market_retire'),dict(op='market_decision',decision='auto')):
+        saved = dict(manual.slots)
+        try:
+            manual.act(action)
+        except ValueError:
+            assert manual.slots==saved
+        else:
+            raise AssertionError('accepted a second market decision')
     reloaded=Bridge()
     assert reloaded.restore(manual.slots)==manual.view()
     result=handle(reloaded)
