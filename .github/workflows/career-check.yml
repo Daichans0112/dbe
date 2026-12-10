@@ -126,6 +126,8 @@ jobs:
         run: PYTHONPATH=. python tests/event_catalog_review.py
       - name: Lossless IndexedDB save codec regression
         run: node --test tests/persistence_save_regression.cjs
+      - name: Versioned midseason choice selection
+        run: PYTHONPATH=. python tests/event_selection_regression.py
   full:
     name: Full integration and audits
     runs-on: ubuntu-latest

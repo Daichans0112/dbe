@@ -1,0 +1,1311 @@
+{
+  "groups": {
+    "focus:all": {
+      "by_year": {
+        "5": {
+          "entrants": 24,
+          "encounters": 6,
+          "active": 18,
+          "active_encounters": 6,
+          "retired": 6,
+          "retired_without_encounter": 6,
+          "ever_eligible": 20,
+          "eligible_draws": 78,
+          "distinct_keys": 78,
+          "subtypes": {
+            "awakening:skill_breakthrough": 3,
+            "awakening:potential_breakthrough": 3
+          },
+          "active_subtypes": {
+            "awakening:skill_breakthrough": 3,
+            "awakening:potential_breakthrough": 3
+          }
+        },
+        "10": {
+          "entrants": 24,
+          "encounters": 7,
+          "active": 17,
+          "active_encounters": 6,
+          "retired": 7,
+          "retired_without_encounter": 6,
+          "ever_eligible": 20,
+          "eligible_draws": 129,
+          "distinct_keys": 129,
+          "subtypes": {
+            "awakening:potential_breakthrough": 4,
+            "awakening:skill_breakthrough": 3
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 4,
+            "awakening:skill_breakthrough": 2
+          }
+        },
+        "20": {
+          "entrants": 24,
+          "encounters": 13,
+          "active": 3,
+          "active_encounters": 3,
+          "retired": 21,
+          "retired_without_encounter": 11,
+          "ever_eligible": 20,
+          "eligible_draws": 154,
+          "distinct_keys": 154,
+          "subtypes": {
+            "awakening:potential_breakthrough": 4,
+            "awakening:skill_breakthrough": 9
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 2,
+            "awakening:skill_breakthrough": 1
+          }
+        }
+      },
+      "early_retired": 5
+    },
+    "focus:B": {
+      "by_year": {
+        "5": {
+          "entrants": 12,
+          "encounters": 4,
+          "active": 9,
+          "active_encounters": 4,
+          "retired": 3,
+          "retired_without_encounter": 3,
+          "ever_eligible": 10,
+          "eligible_draws": 37,
+          "distinct_keys": 37,
+          "subtypes": {
+            "awakening:skill_breakthrough": 3,
+            "awakening:potential_breakthrough": 1
+          },
+          "active_subtypes": {
+            "awakening:skill_breakthrough": 3,
+            "awakening:potential_breakthrough": 1
+          }
+        },
+        "10": {
+          "entrants": 12,
+          "encounters": 5,
+          "active": 8,
+          "active_encounters": 4,
+          "retired": 4,
+          "retired_without_encounter": 3,
+          "ever_eligible": 10,
+          "eligible_draws": 58,
+          "distinct_keys": 58,
+          "subtypes": {
+            "awakening:potential_breakthrough": 2,
+            "awakening:skill_breakthrough": 3
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 2,
+            "awakening:skill_breakthrough": 2
+          }
+        },
+        "20": {
+          "entrants": 12,
+          "encounters": 6,
+          "active": 2,
+          "active_encounters": 2,
+          "retired": 10,
+          "retired_without_encounter": 6,
+          "ever_eligible": 10,
+          "eligible_draws": 67,
+          "distinct_keys": 67,
+          "subtypes": {
+            "awakening:potential_breakthrough": 2,
+            "awakening:skill_breakthrough": 4
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 1,
+            "awakening:skill_breakthrough": 1
+          }
+        }
+      },
+      "early_retired": 2
+    },
+    "focus:P": {
+      "by_year": {
+        "5": {
+          "entrants": 12,
+          "encounters": 2,
+          "active": 9,
+          "active_encounters": 2,
+          "retired": 3,
+          "retired_without_encounter": 3,
+          "ever_eligible": 10,
+          "eligible_draws": 41,
+          "distinct_keys": 41,
+          "subtypes": {
+            "awakening:potential_breakthrough": 2
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 2
+          }
+        },
+        "10": {
+          "entrants": 12,
+          "encounters": 2,
+          "active": 9,
+          "active_encounters": 2,
+          "retired": 3,
+          "retired_without_encounter": 3,
+          "ever_eligible": 10,
+          "eligible_draws": 71,
+          "distinct_keys": 71,
+          "subtypes": {
+            "awakening:potential_breakthrough": 2
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 2
+          }
+        },
+        "20": {
+          "entrants": 12,
+          "encounters": 7,
+          "active": 1,
+          "active_encounters": 1,
+          "retired": 11,
+          "retired_without_encounter": 5,
+          "ever_eligible": 10,
+          "eligible_draws": 87,
+          "distinct_keys": 87,
+          "subtypes": {
+            "awakening:skill_breakthrough": 5,
+            "awakening:potential_breakthrough": 2
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 1
+          }
+        }
+      },
+      "early_retired": 3
+    },
+    "focus:late": {
+      "by_year": {
+        "5": {
+          "entrants": 1,
+          "encounters": 1,
+          "active": 1,
+          "active_encounters": 1,
+          "retired": 0,
+          "retired_without_encounter": 0,
+          "ever_eligible": 1,
+          "eligible_draws": 1,
+          "distinct_keys": 1,
+          "subtypes": {
+            "awakening:potential_breakthrough": 1
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 1
+          }
+        },
+        "10": {
+          "entrants": 1,
+          "encounters": 1,
+          "active": 1,
+          "active_encounters": 1,
+          "retired": 0,
+          "retired_without_encounter": 0,
+          "ever_eligible": 1,
+          "eligible_draws": 1,
+          "distinct_keys": 1,
+          "subtypes": {
+            "awakening:potential_breakthrough": 1
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 1
+          }
+        },
+        "20": {
+          "entrants": 1,
+          "encounters": 1,
+          "active": 1,
+          "active_encounters": 1,
+          "retired": 0,
+          "retired_without_encounter": 0,
+          "ever_eligible": 1,
+          "eligible_draws": 1,
+          "distinct_keys": 1,
+          "subtypes": {
+            "awakening:potential_breakthrough": 1
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 1
+          }
+        }
+      },
+      "early_retired": 0
+    },
+    "focus:late_B": {
+      "by_year": {
+        "5": {
+          "entrants": 0,
+          "encounters": 0,
+          "active": 0,
+          "active_encounters": 0,
+          "retired": 0,
+          "retired_without_encounter": 0,
+          "ever_eligible": 0,
+          "eligible_draws": 0,
+          "distinct_keys": 0,
+          "subtypes": {},
+          "active_subtypes": {}
+        },
+        "10": {
+          "entrants": 0,
+          "encounters": 0,
+          "active": 0,
+          "active_encounters": 0,
+          "retired": 0,
+          "retired_without_encounter": 0,
+          "ever_eligible": 0,
+          "eligible_draws": 0,
+          "distinct_keys": 0,
+          "subtypes": {},
+          "active_subtypes": {}
+        },
+        "20": {
+          "entrants": 0,
+          "encounters": 0,
+          "active": 0,
+          "active_encounters": 0,
+          "retired": 0,
+          "retired_without_encounter": 0,
+          "ever_eligible": 0,
+          "eligible_draws": 0,
+          "distinct_keys": 0,
+          "subtypes": {},
+          "active_subtypes": {}
+        }
+      },
+      "early_retired": 0
+    },
+    "focus:late_P": {
+      "by_year": {
+        "5": {
+          "entrants": 1,
+          "encounters": 1,
+          "active": 1,
+          "active_encounters": 1,
+          "retired": 0,
+          "retired_without_encounter": 0,
+          "ever_eligible": 1,
+          "eligible_draws": 1,
+          "distinct_keys": 1,
+          "subtypes": {
+            "awakening:potential_breakthrough": 1
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 1
+          }
+        },
+        "10": {
+          "entrants": 1,
+          "encounters": 1,
+          "active": 1,
+          "active_encounters": 1,
+          "retired": 0,
+          "retired_without_encounter": 0,
+          "ever_eligible": 1,
+          "eligible_draws": 1,
+          "distinct_keys": 1,
+          "subtypes": {
+            "awakening:potential_breakthrough": 1
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 1
+          }
+        },
+        "20": {
+          "entrants": 1,
+          "encounters": 1,
+          "active": 1,
+          "active_encounters": 1,
+          "retired": 0,
+          "retired_without_encounter": 0,
+          "ever_eligible": 1,
+          "eligible_draws": 1,
+          "distinct_keys": 1,
+          "subtypes": {
+            "awakening:potential_breakthrough": 1
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 1
+          }
+        }
+      },
+      "early_retired": 0
+    },
+    "NPC_without_either_focus:all": {
+      "by_year": {
+        "5": {
+          "entrants": 264,
+          "encounters": 83,
+          "active": 186,
+          "active_encounters": 75,
+          "retired": 78,
+          "retired_without_encounter": 70,
+          "ever_eligible": 228,
+          "eligible_draws": 804,
+          "distinct_keys": 804,
+          "subtypes": {
+            "awakening:skill_breakthrough": 26,
+            "awakening:potential_breakthrough": 55,
+            "awakening:天賦の慧眼": 1,
+            "awakening:前世の記憶": 1
+          },
+          "active_subtypes": {
+            "awakening:skill_breakthrough": 26,
+            "awakening:potential_breakthrough": 47,
+            "awakening:天賦の慧眼": 1,
+            "awakening:前世の記憶": 1
+          }
+        },
+        "10": {
+          "entrants": 264,
+          "encounters": 115,
+          "active": 156,
+          "active_encounters": 98,
+          "retired": 108,
+          "retired_without_encounter": 91,
+          "ever_eligible": 228,
+          "eligible_draws": 1165,
+          "distinct_keys": 1165,
+          "subtypes": {
+            "awakening:skill_breakthrough": 46,
+            "awakening:potential_breakthrough": 66,
+            "awakening:前世の記憶": 2,
+            "awakening:天賦の慧眼": 1
+          },
+          "active_subtypes": {
+            "awakening:skill_breakthrough": 42,
+            "awakening:potential_breakthrough": 53,
+            "awakening:前世の記憶": 2,
+            "awakening:天賦の慧眼": 1
+          }
+        },
+        "20": {
+          "entrants": 264,
+          "encounters": 137,
+          "active": 40,
+          "active_encounters": 37,
+          "retired": 224,
+          "retired_without_encounter": 124,
+          "ever_eligible": 228,
+          "eligible_draws": 1399,
+          "distinct_keys": 1399,
+          "subtypes": {
+            "awakening:skill_breakthrough": 64,
+            "awakening:potential_breakthrough": 67,
+            "awakening:前世の記憶": 4,
+            "awakening:天賦の慧眼": 1,
+            "awakening:第二の原点": 1
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 20,
+            "awakening:skill_breakthrough": 15,
+            "awakening:前世の記憶": 2
+          }
+        }
+      },
+      "early_retired": 46
+    },
+    "NPC_without_either_focus:B": {
+      "by_year": {
+        "5": {
+          "entrants": 132,
+          "encounters": 47,
+          "active": 97,
+          "active_encounters": 41,
+          "retired": 35,
+          "retired_without_encounter": 29,
+          "ever_eligible": 121,
+          "eligible_draws": 422,
+          "distinct_keys": 422,
+          "subtypes": {
+            "awakening:skill_breakthrough": 15,
+            "awakening:potential_breakthrough": 31,
+            "awakening:天賦の慧眼": 1
+          },
+          "active_subtypes": {
+            "awakening:skill_breakthrough": 15,
+            "awakening:potential_breakthrough": 25,
+            "awakening:天賦の慧眼": 1
+          }
+        },
+        "10": {
+          "entrants": 132,
+          "encounters": 60,
+          "active": 90,
+          "active_encounters": 52,
+          "retired": 42,
+          "retired_without_encounter": 34,
+          "ever_eligible": 121,
+          "eligible_draws": 634,
+          "distinct_keys": 634,
+          "subtypes": {
+            "awakening:skill_breakthrough": 24,
+            "awakening:potential_breakthrough": 34,
+            "awakening:前世の記憶": 1,
+            "awakening:天賦の慧眼": 1
+          },
+          "active_subtypes": {
+            "awakening:skill_breakthrough": 22,
+            "awakening:potential_breakthrough": 28,
+            "awakening:前世の記憶": 1,
+            "awakening:天賦の慧眼": 1
+          }
+        },
+        "20": {
+          "entrants": 132,
+          "encounters": 71,
+          "active": 28,
+          "active_encounters": 27,
+          "retired": 104,
+          "retired_without_encounter": 60,
+          "ever_eligible": 121,
+          "eligible_draws": 787,
+          "distinct_keys": 787,
+          "subtypes": {
+            "awakening:skill_breakthrough": 34,
+            "awakening:potential_breakthrough": 34,
+            "awakening:前世の記憶": 2,
+            "awakening:天賦の慧眼": 1
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 13,
+            "awakening:skill_breakthrough": 12,
+            "awakening:前世の記憶": 2
+          }
+        }
+      },
+      "early_retired": 20
+    },
+    "NPC_without_either_focus:P": {
+      "by_year": {
+        "5": {
+          "entrants": 132,
+          "encounters": 36,
+          "active": 89,
+          "active_encounters": 34,
+          "retired": 43,
+          "retired_without_encounter": 41,
+          "ever_eligible": 107,
+          "eligible_draws": 382,
+          "distinct_keys": 382,
+          "subtypes": {
+            "awakening:potential_breakthrough": 24,
+            "awakening:skill_breakthrough": 11,
+            "awakening:前世の記憶": 1
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 22,
+            "awakening:skill_breakthrough": 11,
+            "awakening:前世の記憶": 1
+          }
+        },
+        "10": {
+          "entrants": 132,
+          "encounters": 55,
+          "active": 66,
+          "active_encounters": 46,
+          "retired": 66,
+          "retired_without_encounter": 57,
+          "ever_eligible": 107,
+          "eligible_draws": 531,
+          "distinct_keys": 531,
+          "subtypes": {
+            "awakening:potential_breakthrough": 32,
+            "awakening:skill_breakthrough": 22,
+            "awakening:前世の記憶": 1
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 25,
+            "awakening:skill_breakthrough": 20,
+            "awakening:前世の記憶": 1
+          }
+        },
+        "20": {
+          "entrants": 132,
+          "encounters": 66,
+          "active": 12,
+          "active_encounters": 10,
+          "retired": 120,
+          "retired_without_encounter": 64,
+          "ever_eligible": 107,
+          "eligible_draws": 612,
+          "distinct_keys": 612,
+          "subtypes": {
+            "awakening:potential_breakthrough": 33,
+            "awakening:skill_breakthrough": 30,
+            "awakening:前世の記憶": 2,
+            "awakening:第二の原点": 1
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 7,
+            "awakening:skill_breakthrough": 3
+          }
+        }
+      },
+      "early_retired": 26
+    },
+    "NPC_without_either_focus:late": {
+      "by_year": {
+        "5": {
+          "entrants": 17,
+          "encounters": 4,
+          "active": 10,
+          "active_encounters": 3,
+          "retired": 7,
+          "retired_without_encounter": 6,
+          "ever_eligible": 15,
+          "eligible_draws": 50,
+          "distinct_keys": 50,
+          "subtypes": {
+            "awakening:potential_breakthrough": 4
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 3
+          }
+        },
+        "10": {
+          "entrants": 17,
+          "encounters": 5,
+          "active": 9,
+          "active_encounters": 3,
+          "retired": 8,
+          "retired_without_encounter": 6,
+          "ever_eligible": 15,
+          "eligible_draws": 76,
+          "distinct_keys": 76,
+          "subtypes": {
+            "awakening:potential_breakthrough": 5
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 3
+          }
+        },
+        "20": {
+          "entrants": 17,
+          "encounters": 9,
+          "active": 4,
+          "active_encounters": 4,
+          "retired": 13,
+          "retired_without_encounter": 8,
+          "ever_eligible": 15,
+          "eligible_draws": 97,
+          "distinct_keys": 97,
+          "subtypes": {
+            "awakening:potential_breakthrough": 5,
+            "awakening:skill_breakthrough": 4
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 1,
+            "awakening:skill_breakthrough": 3
+          }
+        }
+      },
+      "early_retired": 3
+    },
+    "NPC_without_either_focus:late_B": {
+      "by_year": {
+        "5": {
+          "entrants": 8,
+          "encounters": 3,
+          "active": 5,
+          "active_encounters": 2,
+          "retired": 3,
+          "retired_without_encounter": 2,
+          "ever_eligible": 7,
+          "eligible_draws": 22,
+          "distinct_keys": 22,
+          "subtypes": {
+            "awakening:potential_breakthrough": 3
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 2
+          }
+        },
+        "10": {
+          "entrants": 8,
+          "encounters": 3,
+          "active": 5,
+          "active_encounters": 2,
+          "retired": 3,
+          "retired_without_encounter": 2,
+          "ever_eligible": 7,
+          "eligible_draws": 32,
+          "distinct_keys": 32,
+          "subtypes": {
+            "awakening:potential_breakthrough": 3
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 2
+          }
+        },
+        "20": {
+          "entrants": 8,
+          "encounters": 5,
+          "active": 3,
+          "active_encounters": 3,
+          "retired": 5,
+          "retired_without_encounter": 3,
+          "ever_eligible": 7,
+          "eligible_draws": 41,
+          "distinct_keys": 41,
+          "subtypes": {
+            "awakening:potential_breakthrough": 3,
+            "awakening:skill_breakthrough": 2
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 1,
+            "awakening:skill_breakthrough": 2
+          }
+        }
+      },
+      "early_retired": 1
+    },
+    "NPC_without_either_focus:late_P": {
+      "by_year": {
+        "5": {
+          "entrants": 9,
+          "encounters": 1,
+          "active": 5,
+          "active_encounters": 1,
+          "retired": 4,
+          "retired_without_encounter": 4,
+          "ever_eligible": 8,
+          "eligible_draws": 28,
+          "distinct_keys": 28,
+          "subtypes": {
+            "awakening:potential_breakthrough": 1
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 1
+          }
+        },
+        "10": {
+          "entrants": 9,
+          "encounters": 2,
+          "active": 4,
+          "active_encounters": 1,
+          "retired": 5,
+          "retired_without_encounter": 4,
+          "ever_eligible": 8,
+          "eligible_draws": 44,
+          "distinct_keys": 44,
+          "subtypes": {
+            "awakening:potential_breakthrough": 2
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 1
+          }
+        },
+        "20": {
+          "entrants": 9,
+          "encounters": 4,
+          "active": 1,
+          "active_encounters": 1,
+          "retired": 8,
+          "retired_without_encounter": 5,
+          "ever_eligible": 8,
+          "eligible_draws": 56,
+          "distinct_keys": 56,
+          "subtypes": {
+            "awakening:skill_breakthrough": 2,
+            "awakening:potential_breakthrough": 2
+          },
+          "active_subtypes": {
+            "awakening:skill_breakthrough": 1
+          }
+        }
+      },
+      "early_retired": 2
+    },
+    "all_entrants_one_world_per_seed:all": {
+      "by_year": {
+        "5": {
+          "entrants": 288,
+          "encounters": 89,
+          "active": 203,
+          "active_encounters": 80,
+          "retired": 85,
+          "retired_without_encounter": 76,
+          "ever_eligible": 248,
+          "eligible_draws": 881,
+          "distinct_keys": 881,
+          "subtypes": {
+            "awakening:skill_breakthrough": 29,
+            "awakening:potential_breakthrough": 58,
+            "awakening:天賦の慧眼": 1,
+            "awakening:前世の記憶": 1
+          },
+          "active_subtypes": {
+            "awakening:skill_breakthrough": 29,
+            "awakening:potential_breakthrough": 49,
+            "awakening:天賦の慧眼": 1,
+            "awakening:前世の記憶": 1
+          }
+        },
+        "10": {
+          "entrants": 288,
+          "encounters": 122,
+          "active": 172,
+          "active_encounters": 104,
+          "retired": 116,
+          "retired_without_encounter": 98,
+          "ever_eligible": 248,
+          "eligible_draws": 1292,
+          "distinct_keys": 1292,
+          "subtypes": {
+            "awakening:skill_breakthrough": 49,
+            "awakening:potential_breakthrough": 70,
+            "awakening:前世の記憶": 2,
+            "awakening:天賦の慧眼": 1
+          },
+          "active_subtypes": {
+            "awakening:skill_breakthrough": 45,
+            "awakening:potential_breakthrough": 56,
+            "awakening:前世の記憶": 2,
+            "awakening:天賦の慧眼": 1
+          }
+        },
+        "20": {
+          "entrants": 288,
+          "encounters": 149,
+          "active": 43,
+          "active_encounters": 40,
+          "retired": 245,
+          "retired_without_encounter": 136,
+          "ever_eligible": 248,
+          "eligible_draws": 1551,
+          "distinct_keys": 1551,
+          "subtypes": {
+            "awakening:skill_breakthrough": 72,
+            "awakening:potential_breakthrough": 71,
+            "awakening:前世の記憶": 4,
+            "awakening:天賦の慧眼": 1,
+            "awakening:第二の原点": 1
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 22,
+            "awakening:skill_breakthrough": 16,
+            "awakening:前世の記憶": 2
+          }
+        }
+      },
+      "early_retired": 51
+    },
+    "all_entrants_one_world_per_seed:B": {
+      "by_year": {
+        "5": {
+          "entrants": 144,
+          "encounters": 51,
+          "active": 106,
+          "active_encounters": 45,
+          "retired": 38,
+          "retired_without_encounter": 32,
+          "ever_eligible": 131,
+          "eligible_draws": 459,
+          "distinct_keys": 459,
+          "subtypes": {
+            "awakening:skill_breakthrough": 18,
+            "awakening:potential_breakthrough": 32,
+            "awakening:天賦の慧眼": 1
+          },
+          "active_subtypes": {
+            "awakening:skill_breakthrough": 18,
+            "awakening:potential_breakthrough": 26,
+            "awakening:天賦の慧眼": 1
+          }
+        },
+        "10": {
+          "entrants": 144,
+          "encounters": 65,
+          "active": 99,
+          "active_encounters": 57,
+          "retired": 45,
+          "retired_without_encounter": 37,
+          "ever_eligible": 131,
+          "eligible_draws": 692,
+          "distinct_keys": 692,
+          "subtypes": {
+            "awakening:skill_breakthrough": 27,
+            "awakening:potential_breakthrough": 36,
+            "awakening:前世の記憶": 1,
+            "awakening:天賦の慧眼": 1
+          },
+          "active_subtypes": {
+            "awakening:skill_breakthrough": 25,
+            "awakening:potential_breakthrough": 30,
+            "awakening:前世の記憶": 1,
+            "awakening:天賦の慧眼": 1
+          }
+        },
+        "20": {
+          "entrants": 144,
+          "encounters": 77,
+          "active": 30,
+          "active_encounters": 29,
+          "retired": 114,
+          "retired_without_encounter": 66,
+          "ever_eligible": 131,
+          "eligible_draws": 855,
+          "distinct_keys": 855,
+          "subtypes": {
+            "awakening:skill_breakthrough": 38,
+            "awakening:potential_breakthrough": 36,
+            "awakening:前世の記憶": 2,
+            "awakening:天賦の慧眼": 1
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 14,
+            "awakening:skill_breakthrough": 13,
+            "awakening:前世の記憶": 2
+          }
+        }
+      },
+      "early_retired": 22
+    },
+    "all_entrants_one_world_per_seed:P": {
+      "by_year": {
+        "5": {
+          "entrants": 144,
+          "encounters": 38,
+          "active": 97,
+          "active_encounters": 35,
+          "retired": 47,
+          "retired_without_encounter": 44,
+          "ever_eligible": 117,
+          "eligible_draws": 422,
+          "distinct_keys": 422,
+          "subtypes": {
+            "awakening:potential_breakthrough": 26,
+            "awakening:skill_breakthrough": 11,
+            "awakening:前世の記憶": 1
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 23,
+            "awakening:skill_breakthrough": 11,
+            "awakening:前世の記憶": 1
+          }
+        },
+        "10": {
+          "entrants": 144,
+          "encounters": 57,
+          "active": 73,
+          "active_encounters": 47,
+          "retired": 71,
+          "retired_without_encounter": 61,
+          "ever_eligible": 117,
+          "eligible_draws": 600,
+          "distinct_keys": 600,
+          "subtypes": {
+            "awakening:potential_breakthrough": 34,
+            "awakening:skill_breakthrough": 22,
+            "awakening:前世の記憶": 1
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 26,
+            "awakening:skill_breakthrough": 20,
+            "awakening:前世の記憶": 1
+          }
+        },
+        "20": {
+          "entrants": 144,
+          "encounters": 72,
+          "active": 13,
+          "active_encounters": 11,
+          "retired": 131,
+          "retired_without_encounter": 70,
+          "ever_eligible": 117,
+          "eligible_draws": 696,
+          "distinct_keys": 696,
+          "subtypes": {
+            "awakening:potential_breakthrough": 35,
+            "awakening:skill_breakthrough": 34,
+            "awakening:前世の記憶": 2,
+            "awakening:第二の原点": 1
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 8,
+            "awakening:skill_breakthrough": 3
+          }
+        }
+      },
+      "early_retired": 29
+    },
+    "all_entrants_one_world_per_seed:late": {
+      "by_year": {
+        "5": {
+          "entrants": 18,
+          "encounters": 5,
+          "active": 11,
+          "active_encounters": 4,
+          "retired": 7,
+          "retired_without_encounter": 6,
+          "ever_eligible": 16,
+          "eligible_draws": 51,
+          "distinct_keys": 51,
+          "subtypes": {
+            "awakening:potential_breakthrough": 5
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 4
+          }
+        },
+        "10": {
+          "entrants": 18,
+          "encounters": 6,
+          "active": 10,
+          "active_encounters": 4,
+          "retired": 8,
+          "retired_without_encounter": 6,
+          "ever_eligible": 16,
+          "eligible_draws": 77,
+          "distinct_keys": 77,
+          "subtypes": {
+            "awakening:potential_breakthrough": 6
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 4
+          }
+        },
+        "20": {
+          "entrants": 18,
+          "encounters": 10,
+          "active": 5,
+          "active_encounters": 5,
+          "retired": 13,
+          "retired_without_encounter": 8,
+          "ever_eligible": 16,
+          "eligible_draws": 98,
+          "distinct_keys": 98,
+          "subtypes": {
+            "awakening:potential_breakthrough": 6,
+            "awakening:skill_breakthrough": 4
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 2,
+            "awakening:skill_breakthrough": 3
+          }
+        }
+      },
+      "early_retired": 3
+    },
+    "all_entrants_one_world_per_seed:late_B": {
+      "by_year": {
+        "5": {
+          "entrants": 8,
+          "encounters": 3,
+          "active": 5,
+          "active_encounters": 2,
+          "retired": 3,
+          "retired_without_encounter": 2,
+          "ever_eligible": 7,
+          "eligible_draws": 22,
+          "distinct_keys": 22,
+          "subtypes": {
+            "awakening:potential_breakthrough": 3
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 2
+          }
+        },
+        "10": {
+          "entrants": 8,
+          "encounters": 3,
+          "active": 5,
+          "active_encounters": 2,
+          "retired": 3,
+          "retired_without_encounter": 2,
+          "ever_eligible": 7,
+          "eligible_draws": 32,
+          "distinct_keys": 32,
+          "subtypes": {
+            "awakening:potential_breakthrough": 3
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 2
+          }
+        },
+        "20": {
+          "entrants": 8,
+          "encounters": 5,
+          "active": 3,
+          "active_encounters": 3,
+          "retired": 5,
+          "retired_without_encounter": 3,
+          "ever_eligible": 7,
+          "eligible_draws": 41,
+          "distinct_keys": 41,
+          "subtypes": {
+            "awakening:potential_breakthrough": 3,
+            "awakening:skill_breakthrough": 2
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 1,
+            "awakening:skill_breakthrough": 2
+          }
+        }
+      },
+      "early_retired": 1
+    },
+    "all_entrants_one_world_per_seed:late_P": {
+      "by_year": {
+        "5": {
+          "entrants": 10,
+          "encounters": 2,
+          "active": 6,
+          "active_encounters": 2,
+          "retired": 4,
+          "retired_without_encounter": 4,
+          "ever_eligible": 9,
+          "eligible_draws": 29,
+          "distinct_keys": 29,
+          "subtypes": {
+            "awakening:potential_breakthrough": 2
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 2
+          }
+        },
+        "10": {
+          "entrants": 10,
+          "encounters": 3,
+          "active": 5,
+          "active_encounters": 2,
+          "retired": 5,
+          "retired_without_encounter": 4,
+          "ever_eligible": 9,
+          "eligible_draws": 45,
+          "distinct_keys": 45,
+          "subtypes": {
+            "awakening:potential_breakthrough": 3
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 2
+          }
+        },
+        "20": {
+          "entrants": 10,
+          "encounters": 5,
+          "active": 2,
+          "active_encounters": 2,
+          "retired": 8,
+          "retired_without_encounter": 5,
+          "ever_eligible": 9,
+          "eligible_draws": 57,
+          "distinct_keys": 57,
+          "subtypes": {
+            "awakening:skill_breakthrough": 2,
+            "awakening:potential_breakthrough": 3
+          },
+          "active_subtypes": {
+            "awakening:potential_breakthrough": 1,
+            "awakening:skill_breakthrough": 1
+          }
+        }
+      },
+      "early_retired": 2
+    }
+  },
+  "divergent_duplicate_npcs": 102,
+  "focus": [
+    {
+      "seed": 3201,
+      "role": "B",
+      "exit_year": 3,
+      "entry_timing": "normal",
+      "outcomes": {}
+    },
+    {
+      "seed": 3201,
+      "role": "P",
+      "exit_year": 1,
+      "entry_timing": "normal",
+      "outcomes": {}
+    },
+    {
+      "seed": 3202,
+      "role": "B",
+      "exit_year": null,
+      "entry_timing": "normal",
+      "outcomes": {
+        "awakening:potential_breakthrough": 6
+      }
+    },
+    {
+      "seed": 3202,
+      "role": "P",
+      "exit_year": 16,
+      "entry_timing": "normal",
+      "outcomes": {
+        "awakening:skill_breakthrough": 11
+      }
+    },
+    {
+      "seed": 3203,
+      "role": "B",
+      "exit_year": 14,
+      "entry_timing": "ultra_early",
+      "outcomes": {
+        "awakening:skill_breakthrough": 3
+      }
+    },
+    {
+      "seed": 3203,
+      "role": "P",
+      "exit_year": null,
+      "entry_timing": "late",
+      "outcomes": {
+        "awakening:potential_breakthrough": 1
+      }
+    },
+    {
+      "seed": 3204,
+      "role": "B",
+      "exit_year": 1,
+      "entry_timing": "normal",
+      "outcomes": {}
+    },
+    {
+      "seed": 3204,
+      "role": "P",
+      "exit_year": 14,
+      "entry_timing": "normal",
+      "outcomes": {
+        "awakening:skill_breakthrough": 12
+      }
+    },
+    {
+      "seed": 3205,
+      "role": "B",
+      "exit_year": 16,
+      "entry_timing": "normal",
+      "outcomes": {
+        "awakening:potential_breakthrough": 2
+      }
+    },
+    {
+      "seed": 3205,
+      "role": "P",
+      "exit_year": 1,
+      "entry_timing": "normal",
+      "outcomes": {}
+    },
+    {
+      "seed": 3206,
+      "role": "B",
+      "exit_year": 13,
+      "entry_timing": "normal",
+      "outcomes": {
+        "awakening:skill_breakthrough": 11
+      }
+    },
+    {
+      "seed": 3206,
+      "role": "P",
+      "exit_year": 12,
+      "entry_timing": "normal",
+      "outcomes": {}
+    },
+    {
+      "seed": 3207,
+      "role": "B",
+      "exit_year": 18,
+      "entry_timing": "normal",
+      "outcomes": {}
+    },
+    {
+      "seed": 3207,
+      "role": "P",
+      "exit_year": 20,
+      "entry_timing": "normal",
+      "outcomes": {
+        "awakening:skill_breakthrough": 15
+      }
+    },
+    {
+      "seed": 3208,
+      "role": "B",
+      "exit_year": 11,
+      "entry_timing": "normal",
+      "outcomes": {}
+    },
+    {
+      "seed": 3208,
+      "role": "P",
+      "exit_year": 17,
+      "entry_timing": "normal",
+      "outcomes": {
+        "awakening:skill_breakthrough": 13
+      }
+    },
+    {
+      "seed": 3209,
+      "role": "B",
+      "exit_year": 4,
+      "entry_timing": "normal",
+      "outcomes": {}
+    },
+    {
+      "seed": 3209,
+      "role": "P",
+      "exit_year": 18,
+      "entry_timing": "normal",
+      "outcomes": {
+        "awakening:skill_breakthrough": 14
+      }
+    },
+    {
+      "seed": 3210,
+      "role": "B",
+      "exit_year": 16,
+      "entry_timing": "normal",
+      "outcomes": {}
+    },
+    {
+      "seed": 3210,
+      "role": "P",
+      "exit_year": 12,
+      "entry_timing": "early",
+      "outcomes": {}
+    },
+    {
+      "seed": 3211,
+      "role": "B",
+      "exit_year": 10,
+      "entry_timing": "ultra_early",
+      "outcomes": {
+        "awakening:skill_breakthrough": 2
+      }
+    },
+    {
+      "seed": 3211,
+      "role": "P",
+      "exit_year": 3,
+      "entry_timing": "normal",
+      "outcomes": {}
+    },
+    {
+      "seed": 3212,
+      "role": "B",
+      "exit_year": null,
+      "entry_timing": "normal",
+      "outcomes": {
+        "awakening:skill_breakthrough": 3
+      }
+    },
+    {
+      "seed": 3212,
+      "role": "P",
+      "exit_year": 18,
+      "entry_timing": "normal",
+      "outcomes": {
+        "awakening:potential_breakthrough": 4
+      }
+    }
+  ]
+}
