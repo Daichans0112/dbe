@@ -1,5 +1,5 @@
 const SCOPE=self.registration.scope;
-const CACHE='dbe-237-r10-dev-2:'+SCOPE;
+const CACHE='dbe-237-r10-dev-3:'+SCOPE;
 const PRIOR_CACHE='dbe-237:'+SCOPE;
 const LOCAL=['./','./index.html','./persistence.js','./engine_worker.js?build=r10-dev','./engine_bundle.json?build=r10-dev','./manifest.webmanifest','./sw.js'];
 const BASE='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';

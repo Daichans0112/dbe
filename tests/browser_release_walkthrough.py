@@ -2,6 +2,8 @@ from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from threading import Thread
 from playwright.sync_api import sync_playwright,expect
 import json
+import shutil
+import sys
 
 def acknowledge(page):
     for _ in range(10):
@@ -56,9 +58,14 @@ def run(browser,url,role):
     page.wait_for_function("state.season_training==='analysis'",timeout=120000)
     page.get_by_role('button',name='1週間',exact=True).click()
     page.wait_for_function('state.day>=7',timeout=120000)
-    acknowledge(page)
     page.wait_for_function('!busy',timeout=120000)
     page.wait_for_function("window.lastPerformance != null",timeout=120000)
+    practice=page.evaluate("state.career_info.growth.practice.analysis?.sessions || 0")
+    assert practice>0
+    expect(page.locator('.progress-feedback')).to_contain_text(f'動作解析・技術研究：{practice}日実施')
+    acknowledge(page)
+    page.locator('[data-tab=RECORDS]').click()
+    expect(page.locator('section').filter(has=page.get_by_role('heading',name='キャリア年表'))).to_contain_text('プロ入り')
     page.locator('[data-tab=SYSTEM]').click()
     before=page.evaluate("async()=>await readSlots()")
     assert json.loads(before['auto'])['awakening_policy']==2
@@ -71,8 +78,19 @@ def run(browser,url,role):
     assert page.evaluate('async()=>await readExhibits()')==[]
     page.evaluate("""async exhibits=>{const slots=await readSlots();await importBackup(new File([JSON.stringify({format:'DBE-slots-2',slots,exhibits})],'test.json'));}""",exhibits)
     assert page.evaluate('async()=>await readExhibits()')==exhibits
-    page.evaluate("""async()=>{const slots=await readSlots();await importBackup(new File([JSON.stringify({format:'DBE-slots-1',slots})],'legacy.json'));}""")
+    page.locator('[data-tab=MUSEUM]').click()
+    expect(page.locator('#saveExhibit')).to_be_visible(timeout=120000)
+    assert page.evaluate('museum!==null')
+    page.locator('[data-tab=SYSTEM]').click()
+    legacy=json.dumps({'format':'DBE-slots-1','slots':before})
+    page.once('dialog',lambda d:d.accept())
+    page.locator('#restorefile').set_input_files({
+        'name':'legacy.json','mimeType':'application/json','buffer':legacy.encode(),
+    })
+    expect(page.locator('#status')).to_have_text('復元完了',timeout=120000)
+    assert page.evaluate('museum===null')
     assert page.evaluate('async()=>await readExhibits()')==exhibits
+    assert page.evaluate('async()=>await readSlots()')==before
     page.evaluate("async()=>await durableAction({op:'save',slot:'1'})")
     manual=page.evaluate("async()=>(await readSlots())['1']")
     page.evaluate("async()=>await durableAction({op:'new',seed:123456,role:'P',confirm:true})")
@@ -85,6 +103,29 @@ def run(browser,url,role):
     assert page.evaluate('async()=>(await readExhibits())[0].favorite') is True
     page.evaluate('async()=>{const x=(await readExhibits())[0];await saveExhibit({...x,favorite:false})}')
     assert page.evaluate('async()=>(await readExhibits())[0].favorite') is True
+    page.evaluate("""async()=>await saveExhibit({
+      key:'older-exhibit',name:'比較用の過去選手',role:'P',year:2032,league:'retired',
+      achievements:[],moments:[],records:{'2031:first':{G:10,O:20,K:12},'2032:first':{G:5,O:3,K:2}}
+    })""")
+    page.locator('[data-tab=HOME]').click()
+    page.locator('[data-tab=MUSEUM]').click()
+    page.locator('#museumFavorites').check()
+    expect(page.locator('[data-exhibit-compare]')).to_have_count(1)
+    page.locator('#museumFavorites').uncheck()
+    expect(page.locator('[data-exhibit-compare]')).to_have_count(2)
+    for box in page.locator('[data-exhibit-compare]').all():
+        box.locator('xpath=ancestor::details[1]').locator(':scope > summary').click()
+        box.check()
+    expect(page.locator('#exhibitComparison')).to_contain_text('IP 7.2')
+    expect(page.locator('#exhibitComparison')).to_contain_text('比較用の過去選手')
+    page.locator('#museumRole').select_option('B')
+    expect(page.locator('[data-exhibit-compare]')).to_have_count(1 if role=='B' else 0)
+    expect(page.locator('#exhibitComparison')).to_contain_text('比較用の過去選手')
+    page.locator('#clearComparison').click()
+    expect(page.locator('#exhibitComparison')).to_contain_text('展示を2件')
+    page.locator('#museumRole').select_option('')
+    expect(page.locator('[data-exhibit-compare]')).to_have_count(2)
+    page.evaluate("async()=>await manageExhibit('older-exhibit','delete')")
     slots_before=page.evaluate('async()=>await readSlots()')
     page.locator('[data-tab=HOME]').click()
     page.locator('[data-tab=MUSEUM]').click()
@@ -102,7 +143,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler) as server:
     thread=Thread(target=server.serve_forever,daemon=True);thread.start()
     try:
         with sync_playwright() as p:
-            browser=p.chromium.launch(args=['--no-sandbox'])
+            browser=p.chromium.launch(args=['--no-sandbox'], executable_path=shutil.which('chromium') if '--system-chromium' in sys.argv else None)
             for role in ('B','P'):run(browser,f'http://127.0.0.1:{server.server_port}/',role)
             browser.close()
     finally:server.shutdown();thread.join()
