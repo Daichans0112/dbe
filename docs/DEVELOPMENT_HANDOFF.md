@@ -151,3 +151,9 @@ If the portable checkpoint is unavailable, reproduce the seed-509 balanced batte
 - Deferred: quality/outcome-sensitive training bonus and awakening subtype weighting; long-horizon performance optimization (especially 7-day advancement and memory); no additional large probability sweeps unless defect. Actual iPhone smoke and publication approval remain open. No LAB or main deployment.
 
 - Final dedicated policy regression run 48443686931: Quick and Full both passed at 3652030. Automated release gates listed above passed; actual iPhone Safari smoke and explicit approval to publish a LAB candidate remain outstanding. Do not treat the pre-policy 50-year checkpoint as a 50-year C+D incidence test. No deployment performed.
+
+## Final independent WT evidence
+- 48444855813 Quick/Full passed, 18 paired short seasons exact. Mentor credit and direct simulation policy aligned (38374f4).
+- Browser WT 48445031877 initially failed because mandatory recruitment notice intercepted navigation; test corrected (656b77c). 48445429531 passed B/P at 390x844, all seven tabs, analysis training, seven-day advance, policy-2 save and exact reload. No page errors. Not full retirement or Safari coverage.
+- UI guidance improved 582aed1; browser workflow now triggers on all six release asset changes (f802037). Final exact-candidate CI pending.
+- LAB main sw.js verified r8 cache; dev r9 distinct. Before publication verify six assets and source commit, preserve LAB rollback revision 55dbbaeb4c0597c1267681ddfe33a615458e5585. Explicit approval required. Actual iPhone smoke remains open; exposure targets remain unproven, bounded C+D is provisional per user direction. No deployment.
