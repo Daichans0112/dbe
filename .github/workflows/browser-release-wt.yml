@@ -2,7 +2,7 @@ name: Release browser walkthrough
 on:
   push:
     branches: ['dev/v237']
-    paths: ['tests/browser_release_walkthrough.py','.github/workflows/browser-release-wt.yml']
+    paths: ['tests/browser_release_walkthrough.py','.github/workflows/browser-release-wt.yml','index.html','engine_bundle.json','persistence.js','engine_worker.js','sw.js','manifest.webmanifest']
   workflow_dispatch:
 jobs:
   walkthrough:
