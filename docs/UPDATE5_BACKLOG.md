@@ -47,3 +47,5 @@ User highlights overseas ambition as a core motivation for continued play. Prior
 
 ## Release boundary during Update 6
 Keep release/r10-rc1 fixed at c9ea967. The development branch now adds the versioned domestic market while the Update 5 human play and iPhone Safari gates remain open. Use UPDATE6_SPEC.md for the market backlog. No implicit LAB approval.
+
+Update 6 B adds staged contract choices on dev/v237. Release/r10-rc1 and its human enjoyment and iPhone Safari gates remain separate. Update 6 C owns multi-seed and long-horizon market calibration per UPDATE6_SPEC.md.

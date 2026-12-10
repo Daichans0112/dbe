@@ -96,6 +96,8 @@ jobs:
         run: PYTHONPATH=. python tests/save_regression.py
       - name: Domestic contract market and replay boundaries
         run: PYTHONPATH=. python tests/contract_market_regression.py
+      - name: Contract choices, compatibility and once-only settlement
+        run: PYTHONPATH=. python tests/market_choices_regression.py
       - name: Health and availability regression
         run: PYTHONPATH=. python tests/health_regression.py
       - name: Persistent notification regression
