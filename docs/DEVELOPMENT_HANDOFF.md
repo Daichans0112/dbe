@@ -157,3 +157,5 @@ If the portable checkpoint is unavailable, reproduce the seed-509 balanced batte
 - Browser WT 48445031877 initially failed because mandatory recruitment notice intercepted navigation; test corrected (656b77c). 48445429531 passed B/P at 390x844, all seven tabs, analysis training, seven-day advance, policy-2 save and exact reload. No page errors. Not full retirement or Safari coverage.
 - UI guidance improved 582aed1; browser workflow now triggers on all six release asset changes (f802037). Final exact-candidate CI pending.
 - LAB main sw.js verified r8 cache; dev r9 distinct. Before publication verify six assets and source commit, preserve LAB rollback revision 55dbbaeb4c0597c1267681ddfe33a615458e5585. Explicit approval required. Actual iPhone smoke remains open; exposure targets remain unproven, bounded C+D is provisional per user direction. No deployment.
+
+- Final asset candidate f802037: Career regression 48445660367 and browser walkthrough 48445660356 both completed successfully. Automated closeout passed; release approval and actual Safari hardware smoke remain open. No LAB/main deployment. Later documentation-only commits do not alter candidate assets.
