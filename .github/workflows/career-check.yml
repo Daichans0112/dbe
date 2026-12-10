@@ -241,3 +241,6 @@ jobs:
 
       - name: Event eligibility and selection audit
         run: PYTHONPATH=. python tests/event_exposure_audit.py --years 1
+
+      - name: Experimental awakening policy bounds and cumulative probabilities
+        run: python tests/awakening_policy_probe.py
