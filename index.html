@@ -3,7 +3,7 @@
 .notice-dialog{max-width:min(90vw,560px);max-height:85vh;overflow:auto;background:#1b2832;color:#f3efe6;border:1px solid #c7ad78;border-radius:16px;padding:24px}
 .rare-notice{background:linear-gradient(90deg,#ff899b,#ffe38a,#9af0ba,#8acaff,#e4a0ff);background-clip:text;-webkit-background-clip:text;color:transparent}
 .training-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.training-card{text-align:left;min-width:0;margin:0;padding:10px;overflow-wrap:anywhere}.training-card strong,.training-card small{display:block}.training-card small{margin-top:5px;font-size:11px}.training-card.primary small{color:#263742}nav{touch-action:pan-x;overscroll-behavior-x:contain;z-index:10}nav button{min-height:44px}
-.mentor-card{border:1px solid #40515c;border-radius:12px;padding:12px;margin:10px 0}.mentor-card h4{margin:0 0 6px}.mentor-stat{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:5px 0;border-bottom:1px solid #35434d}.progress-feedback{border-color:#b9a170;animation:progressReveal .35s ease-out}.progress-feedback h3{color:#e8c36b}@keyframes progressReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.progress-feedback{animation:none}}</style><main><header>DAI BASEBALL ENGINE <span style="float:right"><span id="environment">CAREER</span> / 0.237 r10-dev</span></header><p id="status" role="status"></p><div id="content"></div></main><nav id="nav"></nav><script src="persistence.js"></script><script>
+.mentor-card{border:1px solid #40515c;border-radius:12px;padding:12px;margin:10px 0}.mentor-card h4{margin:0 0 6px}.mentor-stat{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:5px 0;border-bottom:1px solid #35434d}.progress-feedback{border-color:#b9a170;animation:progressReveal .35s ease-out}.progress-feedback h3{color:#e8c36b}@keyframes progressReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.progress-feedback{animation:none}}.progress-celebration{border:2px solid #e8c36b;box-shadow:0 0 28px #e8c36b55}.progress-celebration h2{color:#e8c36b}</style><main><header>DAI BASEBALL ENGINE <span style="float:right"><span id="environment">CAREER</span> / 0.237 r10-dev</span></header><p id="status" role="status"></p><div id="content"></div></main><nav id="nav"></nav><script src="persistence.js"></script><script>
 document.getElementById('environment').textContent=location.pathname.startsWith('/dbe-lab/')?'LAB':'LIVE';
 let worker;let seq=0;
 let workerStartupTiming;const pending=new Map();
@@ -427,6 +427,13 @@ function showProgressFeedback(before,after){
  const title=document.createElement('h3');title.textContent=mentors.some(e=>e.outcome==='great')?'合同練習 大成功！':'今回の進行結果';section.append(title);
  for(const line of lines){const p=document.createElement('p');p.textContent=line;section.append(p)}
  $('content').prepend(section);
+ const major=mentors.some(e=>e.outcome==='great')||before.league==='farm'&&after.league==='first';
+ if(!major||document.querySelector('dialog[open]'))return;
+ const dialog=document.createElement('dialog');dialog.id='progressDialog';dialog.className='notice-dialog progress-celebration';
+ const heading=document.createElement('h2');heading.textContent=before.league==='farm'&&after.league==='first'?'一軍昇格！':'合同練習 大成功！';dialog.append(heading);
+ for(const line of lines){const p=document.createElement('p');p.textContent=line;dialog.append(p)}
+ const close=document.createElement('button');close.textContent='続ける';close.onclick=()=>dialog.close();dialog.append(close);
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true});document.body.append(dialog);dialog.showModal();
 }
 async function act(d){
  if(busy||window.recoveryRequired)return;
