@@ -98,6 +98,8 @@ jobs:
         run: PYTHONPATH=. python tests/contract_market_regression.py
       - name: Contract choices, compatibility and once-only settlement
         run: PYTHONPATH=. python tests/market_choices_regression.py
+      - name: NPB-informed experimental economy and legacy invariants
+        run: PYTHONPATH=. python tests/economy_policy3_regression.py
       - name: Headless action replay and browser state
         run: PYTHONPATH=. python tests/headless_replay_regression.py
       - name: Health and availability regression

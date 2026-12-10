@@ -5,8 +5,10 @@ from concurrent.futures import ProcessPoolExecutor
 from contextlib import redirect_stdout
 import csv
 from itertools import repeat
+import hashlib
 import json
 import os
+import subprocess
 from pathlib import Path
 from random import Random
 from statistics import mean
@@ -49,9 +51,13 @@ def sample(args):
         with open(os.devnull,'w') as sink, redirect_stdout(sink):
             world = advance_days(new(args.seed,args.teams,tuple(args.games)),1,True)
         players = [Player(**p) for p in world['partial']['players']]
-        world.update(economy_policy=2,economy=initialize(world,players))
+        world['economy_policy']=args.economy_policy
+        world['economy']=initialize(world,players)
         for player in players[:args.fa_players]:
-            world['economy']['service'][str(player.id)]=6
+            if args.economy_policy==3:
+                world['economy']['registration'][str(player.id)]=145*8
+            else:
+                world['economy']['service'][str(player.id)]=6
         if args.cap is not None:
             for club in world['economy']['clubs']:
                 club['cap']=args.cap
@@ -179,14 +185,22 @@ def world(args):
 
 def package(path):
     repo=Path(__file__).resolve().parents[1]
-    source=json.loads((repo/'engine_bundle.json').read_text())
+    raw=(repo/'engine_bundle.json').read_bytes()
+    source=json.loads(raw)
+    revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip()
     with ZipFile(path,'w',ZIP_DEFLATED) as bundle:
+        bundle.writestr('manifest.json',json.dumps(dict(revision=revision,
+            engine_bundle_sha256=hashlib.sha256(raw).hexdigest(),python='3.12'),indent=2)+'\n')
         for name,module in sorted(source.items()):
             bundle.writestr('engine/'+name,module)
         for name in ('tests/simulation_lab.py','tests/performance_profile.py','tests/headless_replay_regression.py',
-                     'tests/contract_market_regression.py','tests/market_choices_regression.py','docs/PERFORMANCE_LAB.md',
+                     'tests/contract_market_regression.py','tests/market_choices_regression.py','tests/economy_policy3_regression.py',
+                     'tests/phasec_audit.py','docs/PERFORMANCE_LAB.md','docs/NPB_ECONOMY_EVIDENCE.md',
+                     'docs/audits/performance-phase-b.json',
                      'docs/audits/performance-foundation.json','docs/audits/performance-sample.json'):
             bundle.write(repo/name,name)
+        if (repo/'docs/audits/economy-phase-c.json').is_file():
+            bundle.write(repo/'docs/audits/economy-phase-c.json','docs/audits/economy-phase-c.json')
         bundle.writestr('requirements.txt','numpy\nscipy\n')
 
 
@@ -212,6 +226,7 @@ def main():
     probe.add_argument('--availability',type=float,default=1)
     probe.add_argument('--teams',type=int,default=2)
     probe.add_argument('--games',type=int,nargs=2,default=[36,30])
+    probe.add_argument('--economy-policy',type=int,choices=(2,3),default=2)
     probe.add_argument('--fa-players',type=int,default=0)
     probe.add_argument('--cap',type=int)
     probe.add_argument('--output',type=Path)
@@ -221,7 +236,7 @@ def main():
     simulation.add_argument('--games',type=int,nargs=2,default=[143,120])
     simulation.add_argument('--years',type=int,default=10)
     simulation.add_argument('--role',choices=('B','P'),default='P')
-    simulation.add_argument('--economy-policy',type=int,choices=(0,1,2),default=2)
+    simulation.add_argument('--economy-policy',type=int,choices=(0,1,2,3),default=2)
     simulation.add_argument('--decision',choices=('accept','decline'),default='decline')
     simulation.add_argument('--workers',type=int,default=1)
     simulation.add_argument('--checkpoints',type=Path)

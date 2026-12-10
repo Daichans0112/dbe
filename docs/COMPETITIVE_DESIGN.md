@@ -50,3 +50,6 @@ Legendary outcomes must use player-specific eligibility before RNG: role, physic
 - Preserve existing gold trait value; compare career outcomes and effect magnitude within comparable domains. Rainbow should unlock distinctive possibilities, not unconditional dominance. Audit rarity labels against existing UI.
 - Store listing/onboarding: show an illustrative rainbow awakening and legendary technique discovery as a hook, alongside ordinary career gameplay. Never imply guaranteed acquisition; use actual captured UI before release. Preserve surprise by revealing only a few examples, not the full catalog. SNS sharing should expose provenance and actual outcomes, not fabricated rarity.
 - Before LAB publication: measure protagonist exposure by career length, archetype, training and role; calibrate aggregate opportunities while preserving eligibility, test effect strength and acquisition provenance. Current probabilities are uncalibrated.
+
+## Permanent design principle
+「現実を起点とし、現実を超えるドラマを生み出す」。全機能で一次資料の制度・統計・事例を調べ、制度の目的と機能を理解してから、DBEが再現する部分と簡略化する部分を記録する。根拠のある暫定値を使い、内部整合性、現実との比較、操作性と長期の面白さを分けて検証する。第7弾以降にも適用する。

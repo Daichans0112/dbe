@@ -148,11 +148,30 @@ def run(browser,url,role):
     print('BROWSER WT PASS',role,flush=True)
     context.close()
 
+def institutional_draft(browser,url):
+    page=browser.new_page(viewport={'width':390,'height':844})
+    page.goto(url)
+    page.wait_for_function('window.startupPerformance != null',timeout=120000)
+    page.locator('#start').click()
+    page.locator('#institutionalEconomy').check(timeout=120000)
+    page.locator('[data-pick]').first.click()
+    page.wait_for_function('state?.contracts?.policy===3',timeout=120000)
+    acknowledge(page)
+    page.locator('#nav [data-tab=PLAYER]').click()
+    expect(page.locator('#content')).to_contain_text('登録換算')
+    expect(page.locator('#content')).to_contain_text('海外FA')
+    page.reload()
+    page.wait_for_function('window.startupPerformance != null',timeout=120000)
+    assert page.evaluate('state.contracts.policy')==3
+    page.close()
+    print('BROWSER WT PASS institutional draft and restore',flush=True)
+
 with ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler) as server:
     thread=Thread(target=server.serve_forever,daemon=True);thread.start()
     try:
         with sync_playwright() as p:
             browser=p.chromium.launch(args=['--no-sandbox'], executable_path=shutil.which('chromium') if '--system-chromium' in sys.argv else None)
             for role in ('B','P'):run(browser,f'http://127.0.0.1:{server.server_port}/',role)
+            institutional_draft(browser,f'http://127.0.0.1:{server.server_port}/')
             browser.close()
     finally:server.shutdown();thread.join()

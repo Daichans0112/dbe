@@ -1,0 +1,23 @@
+name: Performance Lab package
+on:
+  push:
+    branches: ['dev/v237']
+    paths: ['engine_bundle.json','tests/simulation_lab.py','docs/audits/economy-phase-c.json','.github/workflows/performance-lab-artifact.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python tests/simulation_lab.py package dbe-performance-lab.zip
+          python -m zipfile -t dbe-performance-lab.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dbe-performance-lab
+          path: dbe-performance-lab.zip

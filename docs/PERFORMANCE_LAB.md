@@ -43,3 +43,7 @@ Extend the same raw baseline checkpoint without replaying completed seasons:
 python tests/performance_profile.py /tmp/checkpoints ignored.json --generate --resume /tmp/checkpoints/30.json --years 50
 ```
 Generate with the original engine revision when its trajectory is the reference. Use `--skip-profile` for uninstrumented wall/CPU time and slot hash only. Use the same input checkpoint and `--repeats 2` or more for paired measurements.
+
+The `Performance Lab package` GitHub Actions workflow publishes a downloadable artifact named `dbe-performance-lab`. Open its run page and pick the artifact, or run `gh run download RUN_ID -R Daichans0112/dbe -n dbe-performance-lab` with repository access. Extract the inner ZIP, install requirements.txt, and set `PYTHONPATH=engine`. Its manifest identifies the source commit and engine bundle SHA-256. If Actions storage is inaccessible, run the same package command from the checked-out commit.
+
+Experimental economics uses `world --economy-policy 3` or `sample market --economy-policy 3 --fa-players 12`. The default remains policy 2. Use `python tests/phasec_audit.py CHECKPOINT ...` for selected snapshots and `python tests/economy_policy3_regression.py --trials 1000` for bounded archetype samples.
