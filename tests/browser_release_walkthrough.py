@@ -7,7 +7,7 @@ def acknowledge(page):
     for _ in range(10):
         page.wait_for_function('!busy',timeout=120000)
         dialog=page.locator('#notificationDialog')
-        if page.locator('#progressDialog').count():
+        if page.locator('#progressDialog[open]').count():
             page.locator('#progressDialog button').click()
             continue
         if not dialog.count():return
@@ -34,6 +34,13 @@ def run(browser,url,role):
     expect(page.locator('[data-tab=HOME]')).to_be_visible(timeout=120000)
     assert page.evaluate('state.player.id')==chosen
     acknowledge(page)
+    page.evaluate("""()=>{const blocker=document.createElement('dialog');blocker.id='notificationDialog';document.body.append(blocker);blocker.showModal();showProgressFeedback({id:1,role:'B',league:'farm',ability:{}},{id:1,role:'B',league:'first',ability:{}},{},{});}""")
+    expect(page.locator('#progressDialog')).to_have_count(1)
+    assert not page.locator('#progressDialog').evaluate('(d)=>d.open')
+    page.evaluate('()=>render()')
+    expect(page.locator('#progressDialog[open]')).to_be_visible()
+    page.locator('#progressDialog button').click()
+    expect(page.locator('#progressDialog')).to_have_count(0)
     for tab in ('PLAYER','RECORDS','WORLD','MUSEUM','EVENTS','SYSTEM','HOME'):
         page.locator('[data-tab='+tab+']').click()
         expect(page.locator('#content section').first).to_be_visible(timeout=120000)
