@@ -1,7 +1,7 @@
 const SCOPE=self.registration.scope;
-const CACHE='dbe-237-r11b-dev2:'+SCOPE;
-const PRIOR_CACHES=['dbe-237-r11-dev','dbe-237-r10-rc1','dbe-237-r10-dev-3','dbe-237-r9','dbe-237'].map(name=>name+':'+SCOPE);
-const LOCAL=['./','./index.html','./persistence.js','./engine_worker.js?build=r11b-dev2','./engine_bundle.json?build=r11b-dev2','./manifest.webmanifest','./sw.js'];
+const CACHE='dbe-237-r12-perf-dev:'+SCOPE;
+const PRIOR_CACHES=['dbe-237-r11b-dev2','dbe-237-r11-dev','dbe-237-r10-rc1','dbe-237-r10-dev-3','dbe-237-r9','dbe-237'].map(name=>name+':'+SCOPE);
+const LOCAL=['./','./index.html','./persistence.js','./engine_worker.js?build=r12-perf-dev','./engine_bundle.json?build=r12-perf-dev','./manifest.webmanifest','./sw.js'];
 const BASE='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(LOCAL.map(url=>new Request(url,{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));

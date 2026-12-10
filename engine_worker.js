@@ -1,7 +1,7 @@
 // Pinned runtime. Initial download required; offline cache is a later gate.
 const boot=(async()=>{
  const timing={};
- const build='r11b-dev2';
+ const build='r12-perf-dev';
  const expected=new URL(self.location.href).searchParams.get('build');
  if(expected!==build)throw Error('Worker version mismatch');
  const start=performance.now();
@@ -18,7 +18,7 @@ const boot=(async()=>{
  const bundleReady=performance.now();
  timing.bundleLoad=bundleReady-runtimeReady;
  for(const [name,source] of Object.entries(files))py.FS.writeFile('/home/pyodide/'+name,source);
- await py.runPythonAsync("import sys; sys.path.insert(0, '/home/pyodide'); from browser_bridge import dispatch");
+ await py.runPythonAsync("import sys; sys.path.insert(0, '/home/pyodide'); from browser_bridge import bridge, dispatch");
  timing.engineImport=performance.now()-bundleReady;
  self.postMessage({type:'startup-timing',timing,build});
  return py;
@@ -29,8 +29,16 @@ self.onmessage=({data:{id,d}})=>{
   try{
    const py=await boot;
    const started=performance.now();
-   py.globals.set('_request',JSON.stringify(d));
-   const value=JSON.parse(await py.runPythonAsync('dispatch(_request)'));
+   let value;
+   if(d.op==='snapshot'){
+    // Slot values are already serialized JSON strings. Convert just the map.
+    const slots=py.runPython('bridge.slots');
+    try{value=slots.toJs({dict_converter:Object.fromEntries})}
+    finally{slots.destroy()}
+   }else{
+    py.globals.set('_request',JSON.stringify(d));
+    value=JSON.parse(await py.runPythonAsync('dispatch(_request)'));
+   }
    if(d.op==='restore')self.postMessage({type:'startup-timing',timing:{workerRestore:performance.now()-started}});
    self.postMessage({id,value});
   }catch(e){self.postMessage({id,error:String(e)})}

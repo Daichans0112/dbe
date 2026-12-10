@@ -1,0 +1,185 @@
+{
+  "recruit": [
+    {
+      "probe": "recruit",
+      "trials": 100000,
+      "seconds": 24.712167648991453,
+      "trials_per_second": 4046.5895756449827,
+      "means": {
+        "skill": 38.988592907515304,
+        "talent": 50.26426482502535,
+        "peak": 28.05917,
+        "learning": 50.40931536058516,
+        "adaptation": 50.30328726829215,
+        "innovation": 50.86395799361399
+      },
+      "counts": {
+        "normal": 93919,
+        "exceptional": 973,
+        "genius": 3021,
+        "limited": 2087
+      }
+    }
+  ],
+  "growth": [
+    {
+      "probe": "growth",
+      "trials": 10000,
+      "seconds": 7.945384398990427,
+      "trials_per_second": 1258.592347183434,
+      "means": {
+        "skill_delta": 1.883066600255263
+      },
+      "counts": {
+        "fielding_breakout": 175,
+        "form_rebuild": 223,
+        "awakening": 929,
+        "contact_revolution": 117,
+        "speed_reform": 222,
+        "form_collapse": 33,
+        "technology": 728,
+        "motivation_loss": 45,
+        "catcher_training": 138,
+        "coach_encounter": 165,
+        "launch_angle": 188,
+        "discipline_reform": 161,
+        "power_breakout": 161,
+        "mobility": 169,
+        "strength_reform": 173,
+        "throwing_reform": 138,
+        "rivalry": 149,
+        "yips": 17
+      }
+    }
+  ],
+  "health": [
+    {
+      "probe": "health",
+      "trials": 10000,
+      "seconds": 0.8165332130010938,
+      "trials_per_second": 12246.899257466706,
+      "means": {
+        "probability": 1.0,
+        "recovery": 7.043805694119104,
+        "absence": 2.8183
+      },
+      "counts": {
+        "sampled_injury": 10000
+      }
+    }
+  ],
+  "retention": [
+    {
+      "probe": "retention",
+      "trials": 10000,
+      "seconds": 2.2403491430013673,
+      "trials_per_second": 4463.589986069371,
+      "means": {
+        "voluntary_probability": 0.0,
+        "release_probability": 0.04401655726162123
+      },
+      "counts": {}
+    }
+  ],
+  "valuation": [
+    {
+      "probe": "valuation",
+      "trials": 10000,
+      "seconds": 2.3688864550058497,
+      "trials_per_second": 4221.392704943009,
+      "means": {
+        "expected_war": -0.38583824333146816,
+        "availability": 1.0,
+        "uncertainty": 0.4497742497963993,
+        "unconstrained_offer": 6.984
+      },
+      "counts": {}
+    }
+  ],
+  "market": [
+    {
+      "probe": "market",
+      "trials": 50,
+      "seconds": 1.1261686330108205,
+      "trials_per_second": 44.39832413581314,
+      "means": {
+        "signed": 89.26,
+        "competing": 1.42
+      },
+      "counts": {
+        "fa": 543,
+        "released": 588,
+        "reserve": 4058
+      }
+    }
+  ],
+  "short_parallel_world": [
+    {
+      "seed": 509,
+      "year": 2027,
+      "seconds": 1.8556424699927447,
+      "active": 104,
+      "retired": 14,
+      "focus_league": "farm",
+      "events": {
+        "contract_renewed": 89,
+        "speed_reform": 3,
+        "awakening": 7,
+        "release": 15,
+        "no_offer_retire": 14,
+        "transfer": 1,
+        "contract_signed": 1,
+        "stamina_reform": 1,
+        "power_breakout": 1,
+        "yips": 1,
+        "pitch_development": 1,
+        "velocity_reform": 1,
+        "sequencing": 1,
+        "fielding_breakout": 1,
+        "throwing_reform": 1,
+        "catcher_training": 1,
+        "mobility": 1,
+        "coach_encounter": 1,
+        "slump_recovery": 1,
+        "rivalry": 2,
+        "control_reform": 1,
+        "rookie": 14,
+        "contract_rookie": 14,
+        "coverage_review": 4
+      }
+    },
+    {
+      "seed": 510,
+      "year": 2027,
+      "seconds": 1.9915334000106668,
+      "active": 104,
+      "retired": 8,
+      "focus_league": "farm",
+      "events": {
+        "contract_renewed": 92,
+        "release": 12,
+        "transfer": 4,
+        "contract_signed": 4,
+        "awakening": 5,
+        "velocity_reform": 2,
+        "no_offer_retire": 8,
+        "pitch_development": 2,
+        "speed_reform": 2,
+        "slump_recovery": 3,
+        "coach_encounter": 3,
+        "stamina_reform": 5,
+        "launch_angle": 1,
+        "mobility": 1,
+        "rivalry": 1,
+        "strength_reform": 1,
+        "throwing_reform": 1,
+        "pitch_form": 1,
+        "sequencing": 1,
+        "rookie": 8,
+        "contract_rookie": 8,
+        "coverage_review": 4,
+        "rebuild_conditioning": 2
+      }
+    }
+  ]
+}

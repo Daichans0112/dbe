@@ -6,3 +6,6 @@ Report in Japanese; action status: 要判断 / 要承認 / 要継続 / 要再開
 
 ## Gameplay experience review (permanent)
 For each development batch and release review, independently evaluate anticipation, meaningful agency, attachment even to weak players, emergent surprise, and replay motivation. Technical CI success is not evidence of fun. Distinguish actual playtest observations from design hypotheses. Prioritize fixing repetitive or meaningless interactions over adding feature count. Include mobile walkthroughs and representative ordinary careers, not just rare success cases. Record findings and next actions in handoff/backlog.
+
+## Performance verification
+Use L1 production-function probes, L2 integration, L3 headless world replay and L4 full browser tests as described in docs/PERFORMANCE_LAB.md. L1–L3 skip view rendering, transport serialization, unrelated modules and per-action persistence unless those boundaries are under test. Measure comparable checkpoints and repeat timings. Preserve game decisions, RNG, durable saves and recorded evidence, then verify exact replay before calling an optimization safe. Keep desktop Python, Chromium and iPhone Safari measurements separate.
