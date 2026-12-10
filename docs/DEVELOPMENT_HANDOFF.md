@@ -135,3 +135,11 @@ PYTHONPATH=extracted python tests/save_profile.py --resume-backup /tmp/dbe-year3
 python tests/browser_save_compression.py /tmp/dbe-standard/season-50.json
 ```
 If the portable checkpoint is unavailable, reproduce the seed-509 balanced batter legacy continuation from the earlier 10-year backup as described above. Do not generate a new v3 world and label it the same sample.
+
+
+## Independent continuation — release closeout
+- Standard new v3 seed 509, 12 clubs, 143/120 games, 50 years: run 48441034312 passed. Year 30 raw 14,290,702 B / gzip 2,960,206 B; year 50 raw 23,216,971 B / gzip 4,799,774 B, exact Python restore and gzip round-trip, final season 22.508 s, restore 1.016 s, peak RSS 545604 KiB. This is not the legacy Codex trajectory or a browser result. Artifact 16353471104 contains 30/50 checkpoints, expires after 14 days.
+- Browser replay run 48443255769 reuses that artifact; pending. Safari hardware remains untested.
+- Matched analysis training run 48442058824 completed 24/24; aggregate not yet retrieved. Experimental policy run 48442840370 has 8/16 successful, remainder running at review. Policy probes are test-only, production remains 10%. User favors C/D and explicitly prefers bounded tuning rather than repeated large audits. Finish current pilot, choose provisional bounded policy with compatibility and regression tests; no further large audit absent a material defect. Practice-day proxy is not yet a quality or outcome measure.
+- Release gates: production policy implementation and legacy replay, final Quick/Full, 50-year browser replay, iPhone Safari manual smoke, explicit publication approval. No main merge or LAB deployment. Treat prior encounter targets as design goals, not proven rates.
+- Safari manual smoke on a staged candidate: fresh start, seven-day advance, reload, save export/import, notification acknowledgement and museum consistency; record device/iOS, elapsed times and any crash. Do not claim hardware coverage from desktop Chromium.
