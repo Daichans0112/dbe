@@ -30,7 +30,8 @@ def review(page, payload):
     timeline = page.locator('section').filter(has=page.get_by_role('heading', name='キャリア年表'))
     timeline.get_by_text('2028年', exact=True).click()
     expect(timeline.get_by_text('一軍・二軍とも出場記録なし')).to_be_visible()
-    expect(timeline.get_by_text('戦力外通告').first).to_be_visible()
+    drought = timeline.locator('details[open]').filter(has_text='2028年')
+    expect(drought.get_by_text('戦力外通告', exact=True)).to_be_visible()
     moves = [event for event in state['events'] if event.get('event') == 'roster_move']
     if moves:
         assert [(event['day'], event['league']) for event in moves[:3]] == [(71, 'first'), (99, 'farm'), (113, 'first')]
