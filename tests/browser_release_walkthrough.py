@@ -3,6 +3,15 @@ from threading import Thread
 from playwright.sync_api import sync_playwright,expect
 import json
 
+def acknowledge(page):
+    for _ in range(10):
+        page.wait_for_function('!busy',timeout=120000)
+        dialog=page.locator('#notificationDialog')
+        if not dialog.count():return
+        dialog.get_by_role('button',name='確認して閉じる').click()
+        page.wait_for_function('!busy',timeout=120000)
+    raise AssertionError('notification queue did not clear')
+
 def run(browser,url,role):
     context=browser.new_context(viewport={'width':390,'height':844})
     page=context.new_page()
@@ -13,6 +22,7 @@ def run(browser,url,role):
     page.locator('#role').select_option(role)
     page.locator('#start').click()
     expect(page.locator('[data-tab=HOME]')).to_be_visible(timeout=120000)
+    acknowledge(page)
     for tab in ('PLAYER','RECORDS','WORLD','MUSEUM','EVENTS','SYSTEM','HOME'):
         page.locator('[data-tab='+tab+']').click()
         expect(page.locator('#content section').first).to_be_visible(timeout=120000)
@@ -20,6 +30,8 @@ def run(browser,url,role):
     page.wait_for_function("state.season_training==='analysis'",timeout=120000)
     page.get_by_role('button',name='1週間',exact=True).click()
     page.wait_for_function('state.day>=7',timeout=120000)
+    acknowledge(page)
+    page.wait_for_function('!busy',timeout=120000)
     page.wait_for_function("window.lastPerformance != null",timeout=120000)
     page.locator('[data-tab=SYSTEM]').click()
     before=page.evaluate("async()=>await readSlots()")
