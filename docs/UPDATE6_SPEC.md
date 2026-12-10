@@ -33,3 +33,5 @@ Single writer: Codex implements after handoff; ChatGPT independent review/read o
 
 ## Update 6 C — institutional prototype
 Policy 3 is explicitly selectable on a new draft and in the Lab. The previous policies remain playable. See [verified primary sources, assumptions and pending rules](NPB_ECONOMY_EVIDENCE.md). No default switch during initial validation. Keep deferred international, detailed finance, compensation and performance work in the persistent backlog.
+
+The independent foundation review and its implementation/revalidation backlog are recorded in [UPDATE6_FOUNDATION_AUDIT.md](UPDATE6_FOUNDATION_AUDIT.md). Its five quality criteria apply to each subsequent batch.

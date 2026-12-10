@@ -144,7 +144,7 @@ def run_world(seed,args):
             seed=bridge.state['seed']
         else:
             bridge.step(dict(op='new',seed=seed,role=args.role,teams=args.teams,games=args.games,
-                             economy_policy=args.economy_policy))
+                             economy_policy=args.economy_policy,foundation_policy=args.foundation_policy))
         if args.inject:
             injection=json.loads(args.inject.read_text())
             player=next(p for p in current_players(bridge.state) if p['id']==injection['id'])
@@ -252,6 +252,7 @@ def main():
     simulation.add_argument('--years',type=int,default=10)
     simulation.add_argument('--role',choices=('B','P'),default='P')
     simulation.add_argument('--economy-policy',type=int,choices=(0,1,2,3),default=2)
+    simulation.add_argument('--foundation-policy',type=int,choices=(0,1),default=1)
     simulation.add_argument('--decision',choices=('accept','decline'),default='decline')
     simulation.add_argument('--workers',type=int,default=1)
     simulation.add_argument('--checkpoints',type=Path)
