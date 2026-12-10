@@ -2,7 +2,7 @@ name: Release browser walkthrough
 on:
   push:
     branches: ['dev/v237']
-    paths: ['tests/browser_release_walkthrough.py','.github/workflows/browser-release-wt.yml','index.html','engine_bundle.json','persistence.js','engine_worker.js','sw.js','manifest.webmanifest']
+    paths: ['tests/browser_release_walkthrough.py','tests/browser_update_upgrade.py','.github/workflows/browser-release-wt.yml','index.html','engine_bundle.json','persistence.js','engine_worker.js','sw.js','manifest.webmanifest']
   workflow_dispatch:
 jobs:
   walkthrough:
@@ -10,6 +10,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -17,3 +19,4 @@ jobs:
           pip install playwright
           playwright install --with-deps chromium
       - run: python tests/browser_release_walkthrough.py
+      - run: python tests/browser_update_upgrade.py
