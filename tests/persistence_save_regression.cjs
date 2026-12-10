@@ -63,7 +63,7 @@ function browser(stored, options = {}) {
     DecompressionStream: options.withoutStreams ? undefined : DecompressionStream,
     async request(message) {
       if (message.op === 'restore') restored.push(message.slots);
-      if (message.op === 'snapshot') return snapshot;
+      if (message.op === 'snapshot') return options.nextSnapshot ?? snapshot;
       return {};
     },
     stopWorker() { throw Error('unexpected stop'); }
@@ -124,4 +124,19 @@ test('a corrupt compressed record causes an explicit read failure and is never o
   await assert.rejects(app.run("durableAction({op:'advance'})"), /圧縮された保存データ/);
   assert.equal(app.memory.writeCount, 0);
   assert.deepEqual(app.memory.stored, invalid);
+});
+
+test('preserves an existing compressed checkpoint byte-for-byte on a later write abort', async () => {
+  const initial = browser(snapshot);
+  await initial.run("durableAction({op:'advance'})");
+  const previous = structuredClone(initial.memory.stored);
+  const altered = {...snapshot, '2':'{"slot":31}'};
+  const next = browser(previous, {nextSnapshot: altered});
+  next.memory.rejectWrites = true;
+
+  await assert.rejects(next.run("durableAction({op:'advance'})"), /injected abort/);
+  assert.equal(next.memory.writeCount, 0);
+  assert.equal(JSON.stringify(next.restored), JSON.stringify([snapshot]));
+  assert.deepEqual(next.memory.stored, previous);
+  assert.equal(JSON.stringify(await next.run("readSlots()")), JSON.stringify(snapshot));
 });

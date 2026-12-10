@@ -51,11 +51,12 @@ def measure(browser, url, backup):
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.goto(url)
     page.wait_for_function('window.startupPerformance != null', timeout=120000)
-    page.evaluate("""async slots => {
+    raw_write = page.evaluate("""async slots => {
         const db=await database;
+        const started=performance.now();
         return new Promise((resolve, reject) => {
             const t=db.transaction('saves','readwrite');
-            t.oncomplete=resolve;
+            t.oncomplete=()=>resolve(performance.now()-started);
             t.onabort=t.onerror=() => reject(t.error);
             t.objectStore('saves').put(slots,'slots');
         });
@@ -74,6 +75,7 @@ def measure(browser, url, backup):
     page.locator('#restorefile').set_input_files(str(backup.resolve()))
     expect(page.locator('#status')).to_have_text('復元完了', timeout=120000)
     import_ms = 1000 * (perf_counter() - started)
+    compressed_write = page.evaluate('window.lastPerformance.write')
     stored = page.evaluate(RAW_RECORD)
     assert stored['format'] == 'DBE-slots-gzip-1'
     compressed_boot = reload_and_verify(page, original)
@@ -93,6 +95,9 @@ def measure(browser, url, backup):
     return dict(years=len(state['history']), slot_bytes=len(original['auto'].encode()),
                 gzip_bytes=stored['bytes'], import_ms=round(import_ms, 1),
                 raw_boot_ms=round(raw_boot['total'], 1),
+                raw_write_ms=round(raw_write,1),
+                compressed_write_ms=round(compressed_write,1),
+                seven_days_write_ms=round(advance['write'],1),
                 raw_read_ms=round(raw_boot['read'], 1),
                 compressed_boot_ms=round(compressed_boot['total'], 1),
                 compressed_read_ms=round(compressed_boot['read'], 1),
