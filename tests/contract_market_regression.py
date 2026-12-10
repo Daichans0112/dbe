@@ -103,15 +103,21 @@ def replay_transaction():
     validate(bridge.state['economy'], [Player(**p) for p in after], 2028, 2)
 
     old = deepcopy(bridge.state)
-    corrupt = deepcopy(bulk)
-    values = list(corrupt['offseason']['market']['signed'])
-    corrupt['offseason']['market']['signed'][values[1]] = corrupt['offseason']['market']['signed'][values[0]]
-    try:
-        bridge.restore({'auto':json.dumps(corrupt)})
-    except ValueError:
-        assert bridge.state == old
-    else:
-        raise AssertionError('accepted one vacancy reserved twice')
+    for error in ('duplicate vacancy', 'out-of-range term'):
+        corrupt = deepcopy(bulk)
+        market = corrupt['offseason']['market']
+        first, second = list(market['signed'])[:2]
+        if error == 'duplicate vacancy':
+            market['signed'][second] = market['signed'][first]
+        else:
+            market['terms'][first]['end'] = 10**9
+            market['economy']['active'][first]['end'] = 10**9
+        try:
+            bridge.restore({'auto':json.dumps(corrupt)})
+        except ValueError:
+            assert bridge.state == old
+        else:
+            raise AssertionError(f'accepted {error}')
 
     chosen = Bridge()
     chosen.restore({'auto': json.dumps(bulk)})
