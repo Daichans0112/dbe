@@ -54,3 +54,17 @@ async function writeSlots(slots) {
 async function durableAction(d){const t0=performance.now();const before=await readSlots();const t1=performance.now();try{const v=await request(d);const t2=performance.now();const snapshot=await request({op:'snapshot'});const t3=performance.now();await writeSlots(snapshot);const t4=performance.now();window.lastPerformance={operation:d.op,days:d.days,read:t1-t0,engineRoundTrip:t2-t1,snapshotRoundTrip:t3-t2,write:t4-t3,total:t4-t0};return v}catch(e){try{await request({op:'restore',slots:before})}catch(recovery){window.recoveryRequired=true;stopWorker(recovery);throw Error('復旧失敗。保存済みデータを守るため操作を停止しました。ページを再読み込みしてください。')}throw e}}
 async function exportBackup(){const slots=await readSlots();const url=URL.createObjectURL(new Blob([JSON.stringify({format:'DBE-slots-1',slots})],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='DBE-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 async function importBackup(file){const data=JSON.parse(await file.text());if(data.format!=='DBE-slots-1')throw Error('非対応のバックアップ');return durableAction({op:'restore',slots:data.slots})}
+
+ // Collection is independent of save slots, so starting a new career cannot overwrite exhibits.
+ async function readExhibits(){
+  const db=await database;
+  return new Promise((resolve,reject)=>{const r=db.transaction('saves').objectStore('saves').get('exhibits-v1');r.onsuccess=()=>resolve(r.result??[]);r.onerror=()=>reject(r.error)});
+ }
+ async function saveExhibit(entry){
+  const db=await database;
+  return new Promise((resolve,reject)=>{
+   const tx=db.transaction('saves','readwrite'),store=tx.objectStore('saves'),r=store.get('exhibits-v1');
+   r.onsuccess=()=>{const rows=r.result??[];const i=rows.findIndex(x=>x.key===entry.key);if(i>=0)rows[i]=entry;else rows.push(entry);store.put(rows,'exhibits-v1')};
+   tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error||Error('展示保存失敗'));
+  });
+ }
