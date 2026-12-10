@@ -212,7 +212,9 @@ def package(path):
                      'tests/contract_market_regression.py','tests/market_choices_regression.py','tests/economy_policy3_regression.py',
                      'tests/phasec_audit.py','docs/PERFORMANCE_LAB.md','docs/NPB_ECONOMY_EVIDENCE.md',
                      'docs/audits/performance-phase-b.json',
-                     'docs/audits/performance-foundation.json','docs/audits/performance-sample.json'):
+                     'docs/audits/performance-foundation.json','docs/audits/performance-sample.json',
+                     'docs/audits/update6-foundation.json','docs/UPDATE6_FOUNDATION_AUDIT.md',
+                     'tests/foundation_distribution_audit.py','tests/foundation_regression.py'):
             bundle.write(repo/name,name)
         if (repo/'docs/audits/economy-phase-c.json').is_file():
             bundle.write(repo/'docs/audits/economy-phase-c.json','docs/audits/economy-phase-c.json')
