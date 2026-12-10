@@ -65,7 +65,17 @@ async function importBackup(file){const data=JSON.parse(await file.text());if(![
   const db=await database;
   return new Promise((resolve,reject)=>{
    const tx=db.transaction('saves','readwrite'),store=tx.objectStore('saves'),r=store.get('exhibits-v1');
-   r.onsuccess=()=>{const rows=r.result??[];const i=rows.findIndex(x=>x.key===entry.key);if(i>=0)rows[i]=entry;else rows.push(entry);store.put(rows,'exhibits-v1')};
+   r.onsuccess=()=>{const rows=r.result??[];const i=rows.findIndex(x=>x.key===entry.key);if(i>=0)rows[i]={...entry,favorite:!!rows[i].favorite};else rows.push(entry);store.put(rows,'exhibits-v1')};
    tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error||Error('展示保存失敗'));
   });
  }
+
+async function manageExhibit(key,action){
+ if(!['favorite','delete'].includes(action))throw Error('不明な展示操作');
+ const db=await database;
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('saves','readwrite'),store=tx.objectStore('saves'),r=store.get('exhibits-v1');
+  r.onsuccess=()=>{const rows=r.result??[];const i=rows.findIndex(x=>x.key===key);if(i<0)return;if(action==='delete')rows.splice(i,1);else rows[i].favorite=!rows[i].favorite;store.put(rows,'exhibits-v1')};
+  tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error||Error('展示更新失敗'));
+ });
+}
