@@ -286,6 +286,10 @@ document.addEventListener('toggle',async event=>{
  }
 },true);
 let museum=null,museumPage=0,museumFilter='all',museumToken=0;
+function distinctionPanel(p){
+ const rows=p.distinctions||[];
+ return rows.length?'<div class="career-distinctions"><h3>キャリア称号</h3>'+rows.map(a=>'<p style="color:#e8c36b">◆ '+esc(a.name)+'</p><p class="muted">'+esc(a.evidence)+' · '+esc(a.year)+'年</p>').join('')+'</div>':'';
+}
 async function renderMuseum(){
  const c=$('content'),token=++museumToken;
  c.innerHTML='<section><small>CAREER LEGACY</small><h2>マイキャリア博物館</h2><p>自分が育てた選手の記録</p></section>';
@@ -294,16 +298,16 @@ async function renderMuseum(){
  const exhibits=await readExhibits();
  if(tab!=='MUSEUM'||token!==museumToken)return;
  const current=state.player;
- c.innerHTML+='<section><h3>展示コレクション</h3><p>保存した時点のキャリアを残します。</p><button id="saveExhibit">現在の選手を展示保存</button>'+exhibits.map(x=>'<details><summary>'+esc(x.name)+' · '+esc(x.year)+'年 / '+esc(leagueName(x.league))+'</summary>'+x.achievements.map(a=>'<p>'+esc(a.name)+'</p>').join('')+museumMoments(x)+'</details>').join('')+'</section>';
+ c.innerHTML+='<section><h3>展示コレクション</h3><p>保存した時点のキャリアを残します。</p><button id="saveExhibit">現在の選手を展示保存</button>'+exhibits.map(x=>'<details><summary>'+esc(x.name)+' · '+esc(x.year)+'年 / '+esc(leagueName(x.league))+'</summary>'+x.achievements.map(a=>'<p>'+esc(a.name)+'</p>').join('')+distinctionPanel(x)+museumMoments(x)+'</details>').join('')+'</section>';
  $('saveExhibit').onclick=async()=>{if(busy)return;busy=true;try{
  const slots=await readSlots(),snapshot=JSON.parse(slots.auto);
  const evidence=museum.find(p=>String(p.id)===String(current.id));
- await saveExhibit({key:JSON.stringify([snapshot.career_instance||snapshot.seed,current.id,current.role]),id:current.id,name:playerName(current),role:current.role,league:current.league,year:state.year,achievements:evidence?.achievements||[],moments:evidence?.moments||[]});
+ await saveExhibit({key:JSON.stringify([snapshot.career_instance||snapshot.seed,current.id,current.role]),id:current.id,name:playerName(current),role:current.role,league:current.league,year:state.year,achievements:evidence?.achievements||[],moments:evidence?.moments||[],distinctions:evidence?.distinctions||[]});
  await renderMuseum();
  }catch(e){$('status').textContent='展示保存失敗：'+e.message}finally{busy=false}};
  const rows=museum.filter(p=>String(p.id)===String(state.player.id)).filter(p=>museumFilter==='all'||p.league===museumFilter).sort((a,b)=>b.achievements.length-a.achievements.length||a.id-b.id);
  const pages=Math.max(1,Math.ceil(rows.length/20));museumPage=Math.min(museumPage,pages-1);
- c.insertAdjacentHTML('beforeend','<section><p>収録選手 '+rows.length+' 人</p><select id="museumFilter">'+[['all','全選手'],['first','一軍'],['farm','二軍'],['retired','引退']].map(([k,v])=>'<option value="'+k+'" '+(museumFilter===k?'selected':'')+'>'+v+'</option>').join('')+'</select></section>'+rows.slice(museumPage*20,museumPage*20+20).map(p=>'<section><h3>'+esc(p.name)+'</h3><p class="muted">'+(p.role==='B'?'野手':'投手')+' / '+({first:'一軍',farm:'二軍',retired:'引退'}[p.league]||esc(p.league))+'</p>'+p.achievements.map(a=>'<p style="color:#e8c36b">◆ '+esc(a.name)+'</p><p class="muted">'+esc(a.evidence)+' · '+esc(a.year)+'年</p>').join('')+museumMoments(p)+museumCareerComparison(p)+'</section>').join('')+(rows.length?'':'<section>まだ収録選手はいません。</section>')+'<section><button id="museumPrev" '+(museumPage===0?'disabled':'')+'>前へ</button> '+(museumPage+1)+' / '+pages+' <button id="museumNext" '+(museumPage+1>=pages?'disabled':'')+'>次へ</button></section>');
+ c.insertAdjacentHTML('beforeend','<section><p>収録選手 '+rows.length+' 人</p><select id="museumFilter">'+[['all','全選手'],['first','一軍'],['farm','二軍'],['retired','引退']].map(([k,v])=>'<option value="'+k+'" '+(museumFilter===k?'selected':'')+'>'+v+'</option>').join('')+'</select></section>'+rows.slice(museumPage*20,museumPage*20+20).map(p=>'<section><h3>'+esc(p.name)+'</h3><p class="muted">'+(p.role==='B'?'野手':'投手')+' / '+({first:'一軍',farm:'二軍',retired:'引退'}[p.league]||esc(p.league))+'</p>'+p.achievements.map(a=>'<p style="color:#e8c36b">◆ '+esc(a.name)+'</p><p class="muted">'+esc(a.evidence)+' · '+esc(a.year)+'年</p>').join('')+distinctionPanel(p)+museumMoments(p)+museumCareerComparison(p)+'</section>').join('')+(rows.length?'':'<section>まだ収録選手はいません。</section>')+'<section><button id="museumPrev" '+(museumPage===0?'disabled':'')+'>前へ</button> '+(museumPage+1)+' / '+pages+' <button id="museumNext" '+(museumPage+1>=pages?'disabled':'')+'>次へ</button></section>');
  $('museumFilter').onchange=e=>{museumFilter=e.target.value;museumPage=0;renderMuseum()};
  $('museumPrev').onclick=()=>{museumPage--;renderMuseum()};$('museumNext').onclick=()=>{museumPage++;renderMuseum()};
  }catch(e){if(tab==='MUSEUM'&&token===museumToken)c.innerHTML+='<section>'+esc(e.message)+'<button id="museumRetry">再取得</button></section>';if($('museumRetry'))$('museumRetry').onclick=()=>{museum=null;renderMuseum()}}
