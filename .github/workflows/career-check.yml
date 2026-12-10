@@ -104,6 +104,8 @@ jobs:
         run: PYTHONPATH=. python tests/event_regression.py
       - name: Career information and training evidence regression
         run: PYTHONPATH=. python tests/career_info_regression.py
+      - name: Production awakening policy and split replay
+        run: PYTHONPATH=. python tests/awakening_policy_regression.py
       - name: Awakening eligibility and effect regression
         run: PYTHONPATH=. python tests/awakening_regression.py
       - name: Archival revival and replay regression
