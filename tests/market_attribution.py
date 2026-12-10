@@ -24,13 +24,14 @@ def run_market(state, switches):
     for p in players:
         p.ability['foundation_policy'] = 0
     awards = state['offseason']['market_awards']
+    awards = dict(awards, war={int(pid): value for pid, value in awards['war'].items()})
     year, days = state['next_year'], state['games'][0]
     quotes = set()
     original_clear = market_clearing.clear
 
-    def trace_clear(players, raw, *args):
+    def trace_clear(players, raw, *args, **kwargs):
         quotes.update(q['player'] for q in raw)
-        return original_clear(players, raw, *args)
+        return original_clear(players, raw, *args, **kwargs)
 
     def with_policy(func, index, switch):
         def call(*args, **kwargs):
@@ -55,17 +56,17 @@ def run_market(state, switches):
         role='BAT' if p.role=='B' else 'SP' if row.get('GS',0)>=8 else 'RP'
         qualified=(batting(row)[2]>=250 if role=='BAT' else row.get('O',0)>=(240 if role=='SP' else 90))
         if qualified:
-            cohorts.setdefault(role,[]).append((c['salary'],awards['war'].get(pid,0)))
+            cohorts.setdefault(role,[]).append((c['salary'],awards['war'].get(int(pid),0)))
     unsigned = set(result['rights']) - result['signed'].keys()
     return dict(
         unsigned=sorted(map(int, unsigned)),
         reasons=Counter((result['rights'][pid], 'quote' if pid in quotes else 'no_quote')
                         for pid in unsigned),
-        established=[dict(id=p.id, role=p.role, war=awards['war'].get(str(p.id), 0),
+        established=[dict(id=p.id, role=p.role, war=awards['war'].get(p.id, 0),
                           prior_salary=state['economy']['active'][str(p.id)]['salary'],
                           rights=result['rights'][str(p.id)], quote=str(p.id) in quotes)
                      for p in players if str(p.id) in unsigned and
-                     (awards['war'].get(str(p.id), 0) >= 2 or
+                     (awards['war'].get(p.id, 0) >= 2 or
                       first_team_workload(p, year, days) == 1)],
         regulars={role:dict(n=len(rows),median_salary=median(s for s,w in rows),
                             mean_war=round(mean(w for s,w in rows),3)) for role,rows in cohorts.items()},

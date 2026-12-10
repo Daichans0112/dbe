@@ -224,6 +224,8 @@ def package(path):
                      'tests/foundation_distribution_audit.py','tests/foundation_regression.py',
                      'tests/market_attribution.py','tests/training_returns_audit.py',
                      'tests/exceptional_career_audit.py','docs/audits/update6-market-workload.json',
+                     'tests/fa_market_trace.py','tests/run_environment_audit.py',
+                     'docs/audits/update6-fa-trace.json','docs/audits/npb-2025-run-environment.json',
                      'docs/UPDATE6_MARKET_WORKLOAD.md'):
             bundle.write(repo/name,name)
         if (repo/'docs/audits/economy-phase-c.json').is_file():
