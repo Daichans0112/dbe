@@ -9,3 +9,6 @@ For each development batch and release review, independently evaluate anticipati
 
 ## Performance verification
 Use L1 production-function probes, L2 integration, L3 headless world replay and L4 full browser tests as described in docs/PERFORMANCE_LAB.md. L1–L3 skip view rendering, transport serialization, unrelated modules and per-action persistence unless those boundaries are under test. Measure comparable checkpoints and repeat timings. Preserve game decisions, RNG, durable saves and recorded evidence, then verify exact replay before calling an optimization safe. Keep desktop Python, Chromium and iPhone Safari measurements separate.
+
+## Product design evidence
+「現実を起点とし、現実を超えるドラマを生み出す」。第7弾以降を含む全機能で、制度・統計・事例の一次資料を確認し、制度の目的、再現範囲、簡略化の理由、係数の根拠を記録する。内部整合性と実データとの外部妥当性を分けて確かめ、最後に遊び心地を評価する。単一seedへの適合や根拠のない上限で分布を強制しない。
