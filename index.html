@@ -295,10 +295,11 @@ async function renderMuseum(){
  c.innerHTML='<section><small>CAREER LEGACY</small><h2>マイキャリア博物館</h2><p>自分が育てた選手の記録</p></section>';
  try{
  if(!museum)museum=await request({op:'archive'});
- const exhibits=await readExhibits();
+ const exhibits=(await readExhibits()).sort((a,b)=>Number(!!b.favorite)-Number(!!a.favorite));
  if(tab!=='MUSEUM'||token!==museumToken)return;
  const current=state.player;
- c.innerHTML+='<section><h3>展示コレクション</h3><p>保存した時点のキャリアを残します。</p><button id="saveExhibit">現在の選手を展示保存</button>'+exhibits.map(x=>'<details><summary>'+esc(x.name)+' · '+esc(x.year)+'年 / '+esc(leagueName(x.league))+'</summary>'+x.achievements.map(a=>'<p>'+esc(a.name)+'</p>').join('')+distinctionPanel(x)+museumMoments(x)+'</details>').join('')+'</section>';
+ c.innerHTML+='<section><h3>展示コレクション</h3><p>保存した時点のキャリアを残します。</p><button id="saveExhibit">現在の選手を展示保存</button>'+exhibits.map((x,i)=>'<details><summary>'+(x.favorite?'★ ':'')+esc(x.name)+' · '+esc(x.year)+'年 / '+esc(leagueName(x.league))+'</summary>'+x.achievements.map(a=>'<p>'+esc(a.name)+'</p>').join('')+distinctionPanel(x)+museumMoments(x)+'<p><button data-exhibit-favorite="'+i+'">'+(x.favorite?'お気に入り解除':'お気に入り登録')+'</button> <button data-exhibit-delete="'+i+'">展示削除</button></p></details>').join('')+'</section>';
+ for(const action of ['favorite','delete'])for(const b of c.querySelectorAll('[data-exhibit-'+action+']'))b.onclick=async()=>{if(busy)return;const x=exhibits[Number(b.getAttribute('data-exhibit-'+action))];if(!x)return;if(action==='delete'&&!confirm(x.name+'の展示を削除しますか？ キャリアのセーブは残ります。'))return;busy=true;try{await manageExhibit(x.key,action);await renderMuseum()}catch(e){$('status').textContent='展示更新失敗：'+e.message}finally{busy=false}};
  $('saveExhibit').onclick=async()=>{if(busy)return;busy=true;try{
  const slots=await readSlots(),snapshot=JSON.parse(slots.auto);
  const evidence=museum.find(p=>String(p.id)===String(current.id));
