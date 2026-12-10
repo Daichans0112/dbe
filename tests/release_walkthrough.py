@@ -36,3 +36,20 @@ for seed in (42,509,3201):
                 assert a.get('awakening_misses',0)>=0
         print('WT PASS',seed,role,len(s['history']),len(s['players']))
 print('18 season paired walkthroughs passed')
+
+from career_distinctions import distinctions
+
+def fixture(first=(),farm=(),league='first'):
+    return {'league':league,'records':{**{f'{y}:first':{'G':1} for y in first},**{f'{y}:farm':{'G':1} for y in farm}}}
+def keys(p):return {x['key'] for x in distinctions(p)}
+assert 'late_debut' not in keys(fixture([2030],range(2027,2030)))
+assert 'late_debut' in keys(fixture([2031],range(2027,2031)))
+assert 'comeback' in keys(fixture([2027,2029],[2028]))
+assert 'comeback' not in keys(fixture([2027,2029],[]))
+assert 'ten_seasons' not in keys(fixture(range(2027,2036)))
+assert 'ten_seasons' in keys(fixture(range(2027,2037)))
+assert 'farm_lifer' not in keys(fixture([],range(2027,2037),'farm'))
+assert 'farm_lifer' in keys(fixture([],range(2027,2037),'retired'))
+assert 'farm_lifer' not in keys(fixture([2027],range(2027,2037),'retired'))
+assert distinctions(fixture())==[]
+print('10 distinction boundary checks passed')
