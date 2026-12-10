@@ -17,3 +17,18 @@ Unverified here: comprehensive foreign/development-player totals, 2026 changes t
 - Contribution rate uses observable ability, WAR and sample exposure. Small-sample per-game WAR is shrunk before application. Opportunity depends on the club's same-role depth; health is applied independently. Hiring uses marginal rate versus a role/level alternative, so lower opportunity cannot turn a negative performance rate into a better rate. The age and salary curve, scout noise, eligibility-route approximation and relative term risk are provisional. Positive valuation has no display-rank ceiling.
 - One through seven years are evaluated as priced packages with future projections. If a longer package cannot fit, a fully priced shorter package can be offered. It is never mechanically reduced to the remaining cash. The first experimental horizon stops at seven years pending contract-duration evidence and long-run capacity validation. Existing ranked bounded clearing and persisted exclusive reservation branches are reused.
 - Remaining before default adoption: actual FA declaration/re-acquisition, protecting acquisition budget before reserve renewals, an outside-option path beyond immediate retirement, FA compensation and registration-pay budgeting. Validate the calibration and character of both weak and superstar career paths across more seeds before recommending a default switch.
+
+## Validation and decision
+The same two seeds, 509 and 510, were run on the standard 12-club 143/120 calendar for 10 seasons on each policy. Year-10 next-season active base salaries, in millions of yen, were:
+| Seed | Policy | Mean | Median | P90 | P99 | Max | Seven-year contracts active |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 509 | 2 | 22.24 | 12 | 52 | 90 | 124 | 0 |
+| 509 | 3 | 19.74 | 7 | 55 | 98 | 140 | 7 |
+| 510 | 2 | 22.01 | 11 | 56 | 90 | 108 | 0 |
+| 510 | 3 | 20.04 | 8 | 56 | 104 | 142 | 4 |
+
+The prototype still falls well short of the JPBPA survey baseline. DBE uses 624 fixed roster places with half in farm groups, while the survey covers 713 registered players with a different composition. Cohort differences and omission of actual additional pay make direct calibration imperfect. The result does not establish that the present salary curve or budgets are ready as defaults. At year 10 policy-3 club cap use averaged 26.1% / 26.8% across each seed's 12 clubs. Validate paid supplements and roster cohorts before another adjustment. Under the synthetic cap fixture, a ¥260m single-year offer can replace an unaffordable ¥200m × 2 package. An offer does not become minimum salary when neither fits.
+
+The initial policy-3 run averaged 14.46/14.17 at year 10. Review found squared sample weighting discounted even substantial evidence and same-role depth penalized ordinary lineup slots. The revision stabilized the denominator for tiny samples and counted competition beyond plausible lineup slots. In a controlled 1,000-sample archetype for each of ten cases, the 25-year-old, 130-game, 22-WAR synthetic batter averaged ¥653.2m in unconstrained year-one valuation (previous prototype ¥315.3m). The 1-game, 4-WAR fixture averaged ¥30.9m, and the fully unavailable fixture had no ordinary offer. These are inputs chosen to probe edge behavior. The natural maximum was ¥142m across both worlds. The natural-market report and the preliminary study are preserved together.
+
+Policy 3 remains opt-in for further testing. More representative earnings, declaration, compensation, reserve-vs-FA budget allocation and alternatives to immediate retirement are required before declaring Update 6 C complete. Multiple-world distributions and human assessment of the market choices remain necessary.

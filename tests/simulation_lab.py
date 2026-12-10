@@ -111,13 +111,15 @@ def sample(args):
                  means={k:v/args.trials for k,v in totals.items()},counts=dict(categories))]
 
 
-def advance_season(bridge, action, decision='decline'):
+def advance_season(bridge, action, decision='decline', observe_market=None):
     """Drive the actual career decisions to one committed year boundary."""
     from offseason import market_pending, pending
     while not bridge.state.get('offseason'):
         offer=bridge.state.get('season_offer')
         command=dict(op='choose',key=offer['key'],decision=decision) if offer else dict(op='advance',days=200)
         action(command)
+    if observe_market is not None:
+        observe_market(bridge.state)
     if market_pending(bridge.state):
         action(dict(op='market_decision',decision='auto'))
     while choices:=pending(bridge.state,bridge.state['focus']):
@@ -153,7 +155,18 @@ def run_world(seed,args):
             raise ValueError('target year precedes checkpoint')
         while len(bridge.state['history'])<args.years:
             tick=perf_counter()
-            event_start=advance_season(bridge,bridge.step,args.decision)
+            market_stats={}
+            def observe(candidate):
+                staged=candidate['offseason'].get('market')
+                if staged is None:return
+                rights=staged['rights']
+                fa={key for key,status in rights.items() if status=='fa'}
+                market_stats.update(fa_entrants=len(fa),
+                    fa_assigned=len(fa & staged['signed'].keys()),
+                    competing_all_rights=staged.get('multiple_candidates'),
+                    exiting_without_reserved_slot=len(staged['openings'].keys()-staged['signed'].keys()))
+            event_start=advance_season(bridge,bridge.step,args.decision,
+                                       observe if 'market' in args.stats else None)
             state=bridge.state
             roster=current_players(state)
             record=dict(seed=seed,year=state['next_year']-1,seconds=perf_counter()-tick)
@@ -163,6 +176,7 @@ def run_world(seed,args):
                 record['focus_league']=next(p['league'] for p in roster if p['id']==state['focus'])
             if 'events' in args.stats:
                 record['events']=dict(Counter(e['event'] for e in state['events'][event_start:] if 'event' in e))
+            if 'market' in args.stats:record['market']=market_stats
             progress.append(record)
             at=len(state['history'])
             if args.checkpoints and (at==args.years or args.checkpoint_every and at%args.checkpoint_every==0):
@@ -191,6 +205,7 @@ def package(path):
     with ZipFile(path,'w',ZIP_DEFLATED) as bundle:
         bundle.writestr('manifest.json',json.dumps(dict(revision=revision,
             engine_bundle_sha256=hashlib.sha256(raw).hexdigest(),python='3.12'),indent=2)+'\n')
+        bundle.writestr('README.md',(repo/'docs/PERFORMANCE_LAB.md').read_text())
         for name,module in sorted(source.items()):
             bundle.writestr('engine/'+name,module)
         for name in ('tests/simulation_lab.py','tests/performance_profile.py','tests/headless_replay_regression.py',
@@ -241,7 +256,7 @@ def main():
     simulation.add_argument('--workers',type=int,default=1)
     simulation.add_argument('--checkpoints',type=Path)
     simulation.add_argument('--checkpoint-every',type=int,default=0)
-    simulation.add_argument('--stats',choices=('roster','events'),nargs='*',default=['roster','events'])
+    simulation.add_argument('--stats',choices=('roster','events','market'),nargs='*',default=['roster','events'])
     simulation.add_argument('--resume',type=Path)
     simulation.add_argument('--inject',type=Path)
     simulation.add_argument('--output',type=Path)

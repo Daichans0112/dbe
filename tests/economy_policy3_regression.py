@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 from browser_bridge import Bridge,current_players
 from contract_market_regression import checkpoint
-from contracts import initialize, room
+from contracts import contract, initialize, room
 from daily_checkpoint import advance_days
 from economy_policy3 import eligibility, projected, renewal_floor, salary, packages
 from market_clearing import adjusted
@@ -56,6 +56,18 @@ def run():
     offer=dict(club=0,packages=[(200,2),(260,1)])
     assert adjusted(offer,{(0,2028):255,(0,2029):0},2028)['salary']==260
     assert adjusted(offer,{(0,2028):5,(0,2029):0},2028) is None
+    guaranteed=contract(state['focus'],roster[0].club,2027,90,7,'reserve')
+    state['economy']['active'][str(state['focus'])]=guaranteed
+    with patch('career.exit_probabilities',side_effect=lambda player,*args,**kw:
+               (int(player.id==state['focus']),0)):
+        retiring=advance_days(state,36,True)
+    assert guaranteed in retiring['offseason']['market']['economy']['dead']
+    assert str(state['focus']) not in retiring['offseason']['market']['economy']['active']
+    locked=Bridge()
+    locked.restore({'auto':json.dumps(retiring)})
+    locked.act(dict(op='market_decision',decision='auto'))
+    locked.act(dict(op='finish'))
+    assert guaranteed in locked.state['economy']['dead']
     assert renewal_floor(100)==75 and renewal_floor(200)==120
     assert salary(30)>salary(15)>salary(5)
     assert len(packages([(12,1,0)]*7,5,False))==7

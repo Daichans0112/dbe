@@ -55,3 +55,19 @@ Year-10 instrumented allocation calls fell from 7,648 to 5,739 with the same res
 
 ### Isolated paired Chromium run
 Two sessions per revision on the 10-season reference, 390×844 desktop Chromium. Median seven-day end-to-end time 5.344 → 4.866 s, including persistence. Worker round trip 2.694 → 2.606 s and slot snapshot round trip 1.889 → 1.334 s. Read and write medians rose from 0.105/0.656 to 0.198/0.729 s in the small sample. The longest observed main-thread task was 390 → 391 ms. Synchronous per-tab work (five tabs, excluding async WORLD and MUSEUM) was at most 13.8 → 19.3 ms. These observations show a transfer improvement and remaining compression/transaction or scheduling pressure. Earlier concurrent Chromium samples varied widely and are preserved separately. See [raw paired runs](audits/performance-foundation.json). Safari is unmeasured.
+
+## Phase B — earned-run counterfactual
+The old match kernel copied the RNG state and constructed another generator on every plate appearance, even when earned-run reconstruction could not make a random draw. The optimized kernel reuses a scratch generator, cloning only for the single/double path. It also removes transient default lists in relief and fielding. The primary RNG draw order is untouched. On the same standard 10-year 7-day replay, profiled match half-innings stayed at 1,516. Random construction fell 6,571→195, getstate 6,406→1,262 and setstate 6,378→1,234. Instrumented wall time was under differing concurrent load. Use counts to attribute the avoided work.
+
+| Checkpoint completed seasons | After Phase A → after Phase B next-season wall s | Context |
+| --- | ---: | --- |
+| 1 | 10.23 → 11.09 | Two trials each; concurrent load |
+| 10 | 21.54 → 14.97 | Two trials each; concurrent load |
+| 30 | 20.01 → 13.91 | Two trials each; concurrent load |
+| 50 | 18.55 → 15.72 | Two sequential trials per revision after other jobs completed |
+
+The measured 50-year raw checkpoint was 28,478,858 bytes and compressed to 4,935,528 bytes. Peak per-process RSS was 654,360→654,400 KiB, effectively unchanged. From that checkpoint week time changed 3.84→3.53 s and one-day time 4.01→3.54 s. Gzip was about 5.6 s on each version. All four next-year autosave hashes matched, including economy policy 2, roster results, events, notifications and RNG. The 50-year checkpoint was continued from the previous exact 30-year reference before comparing both executables at the same boundary. The 100-year workload remains open.
+
+The next major work should prioritize reducing historical serialization/copying from the ordinary day step and evaluating compression off the main thread with atomic-write and raw-fallback parity. Another target is the remaining per-appearance object/lookup cost. No native-code migration, vectorized RNG consumption or loss of historical records was used. [Raw Phase B data](audits/performance-phase-b.json)
+
+Serial Chromium, two runs per version on the 10-year policy-2 slot at mobile viewport size, gave seven-day totals 5.33→4.71 s and worker action 2.70→2.21 s. Snapshot round trips were 1.61→1.62 s. Read took 0.16→0.21 s and write 0.87→0.67 s in this small sample. Phase B did not change the codec or transaction. Maximum observed long task was 567→418 ms, with synchronous measured tabs at most 14.6→24.6 ms. These timings are observations, not statistical claims about codec or render improvement. Separate heavily contended runs remain in the raw report. iPhone Safari remains unmeasured.
