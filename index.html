@@ -448,12 +448,13 @@ async function act(d){
  if(busy||window.recoveryRequired)return;
  busy=true;
  $('status').textContent='処理中…';
- document.querySelectorAll('button').forEach(b=>b.disabled=true);
+ const locked=[...document.querySelectorAll('button')].filter(b=>!b.disabled);locked.forEach(b=>b.disabled=true);
  try{
   const before=state.player;
   state=await durableAction(d);
   const renderStart=performance.now();
-  if(d.op==='advance'&&state.choices?.length)tab='EVENTS';
+  if(d.op==='advance'&&state.offseason)tab='HOME';
+  else if(d.op==='advance'&&state.choices?.length)tab='EVENTS';
   museum=null;
   world=null;
   worldSelected=null;
@@ -468,7 +469,7 @@ async function act(d){
   if(dialog)dialog.querySelector('[role=alert]').textContent=message;
  }finally{
   busy=false;
-  document.querySelectorAll('button').forEach(b=>b.disabled=false);
+  locked.forEach(b=>{if(b.isConnected)b.disabled=false});
  }
 }
 async function openDraft(role){
