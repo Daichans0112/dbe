@@ -29,3 +29,6 @@ Then titles, career narrative, owned museum collection, share cards, goals and s
 - Unlimited draft redraws and additional museum display slots: paid candidates; pricing and entitlement design pending.
 - Stamina monetization: optional idea, deferred because progression restrictions may undermine long-career enjoyment. No stamina restriction in current scope.
 - Draft engine 1a8311a passed CI 48466534450 and 48466534422. UI 1c85341 uses sessionStorage for same-tab draft continuity; verify role switching, cancellation, successful commit, first launch, existing-career role choice and reload. Existing browser WT may need migration from direct start to draft selection. No paid enforcement or LAB release yet.
+
+## Dedicated visual production phase
+Product owner requests high-quality player portraits, event popup imagery and overall visual polish. Plan reusable original/generated assets, consistent player appearance across career, team colors, rarity-specific effects, museum cards and trophies. Prefer bundled assets or deterministic compositing to avoid per-play generation cost. Verify mobile memory, licensing, accessibility and asset size. Separate from current gameplay implementation; no visual assets approved yet.
