@@ -26,7 +26,10 @@ def run(browser,url,role):
     for tab in ('PLAYER','RECORDS','WORLD','MUSEUM','EVENTS','SYSTEM','HOME'):
         page.locator('[data-tab='+tab+']').click()
         expect(page.locator('#content section').first).to_be_visible(timeout=120000)
-    page.get_by_role('button',name='動作解析・技術研究',exact=True).click()
+    cards=page.locator('.training-card')
+    assert cards.count()>0
+    assert all(t.strip() for t in cards.locator('strong').all_text_contents())
+    page.get_by_role('button',name='動作解析・技術研究').click()
     page.wait_for_function("state.season_training==='analysis'",timeout=120000)
     page.get_by_role('button',name='1週間',exact=True).click()
     page.wait_for_function('state.day>=7',timeout=120000)
