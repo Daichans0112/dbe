@@ -72,7 +72,7 @@ def run(browser,url,role):
     assert page.evaluate("async()=>(await readSlots())['1']")==manual
     assert page.evaluate('async()=>await readExhibits()')==exhibits
     page.locator('[data-tab=MUSEUM]').click()
-    page.locator('[data-exhibit-favorite]').first.locator('xpath=ancestor::details').locator('summary').click()
+    page.locator('[data-exhibit-favorite]').first.locator('xpath=ancestor::details[1]').locator(':scope > summary').click()
     page.locator('[data-exhibit-favorite]').first.click()
     page.wait_for_function('!busy',timeout=120000)
     assert page.evaluate('async()=>(await readExhibits())[0].favorite') is True
@@ -81,7 +81,7 @@ def run(browser,url,role):
     slots_before=page.evaluate('async()=>await readSlots()')
     page.locator('[data-tab=HOME]').click()
     page.locator('[data-tab=MUSEUM]').click()
-    page.locator('[data-exhibit-delete]').first.locator('xpath=ancestor::details').locator('summary').click()
+    page.locator('[data-exhibit-delete]').first.locator('xpath=ancestor::details[1]').locator(':scope > summary').click()
     page.once('dialog',lambda d:d.accept())
     page.locator('[data-exhibit-delete]').first.click()
     page.wait_for_function('!busy',timeout=120000)
