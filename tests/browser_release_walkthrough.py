@@ -7,6 +7,9 @@ def acknowledge(page):
     for _ in range(10):
         page.wait_for_function('!busy',timeout=120000)
         dialog=page.locator('#notificationDialog')
+        if page.locator('#progressDialog').count():
+            page.locator('#progressDialog button').click()
+            continue
         if not dialog.count():return
         dialog.get_by_role('button',name='確認して閉じる').click()
         page.wait_for_function('!busy',timeout=120000)
@@ -21,11 +24,24 @@ def run(browser,url,role):
     page.wait_for_function('window.startupPerformance != null',timeout=120000)
     page.locator('#role').select_option(role)
     page.locator('#start').click()
+    expect(page.locator('[data-pick]')).to_have_count(3,timeout=120000)
+    page.locator('#redraw').click()
+    expect(page.locator('#redraw')).to_have_text('引き直す（残り1回）',timeout=120000)
+    page.locator('#redraw').click()
+    expect(page.locator('#redraw')).to_be_disabled(timeout=120000)
+    chosen=int(page.locator('[data-pick]').first.get_attribute('data-pick'))
+    page.locator('[data-pick]').first.click()
     expect(page.locator('[data-tab=HOME]')).to_be_visible(timeout=120000)
+    assert page.evaluate('state.player.id')==chosen
     acknowledge(page)
     for tab in ('PLAYER','RECORDS','WORLD','MUSEUM','EVENTS','SYSTEM','HOME'):
         page.locator('[data-tab='+tab+']').click()
         expect(page.locator('#content section').first).to_be_visible(timeout=120000)
+    page.locator('[data-tab=MUSEUM]').click()
+    page.locator('#saveExhibit').click(timeout=120000)
+    page.wait_for_function('!busy',timeout=120000)
+    assert len(page.evaluate('async()=>await readExhibits()'))==1
+    page.locator('[data-tab=HOME]').click()
     cards=page.locator('.training-card')
     assert cards.count()>0
     assert all(t.strip() for t in cards.locator('strong').all_text_contents())
@@ -42,6 +58,7 @@ def run(browser,url,role):
     page.reload()
     page.wait_for_function('window.startupPerformance != null',timeout=120000)
     assert page.evaluate("async()=>await readSlots()")==before
+    assert len(page.evaluate('async()=>await readExhibits()'))==1
     assert not errors,errors
     print('BROWSER WT PASS',role,flush=True)
     context.close()
