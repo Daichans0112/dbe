@@ -2,6 +2,8 @@
 const boot=(async()=>{
  const timing={};
  const build='r10-dev';
+ const expected=new URL(self.location.href).searchParams.get('build');
+ if(expected!==build)throw Error('Worker version mismatch');
  const start=performance.now();
  const base='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
  importScripts(base+'pyodide.js');
@@ -12,7 +14,7 @@ const boot=(async()=>{
  timing.runtimeInit=runtimeReady-scriptReady;
  const response=await fetch('./engine_bundle.json?build='+build,{cache:'no-cache'});if(!response.ok)throw Error('Engine bundle unavailable');
  const files=await response.json();
- if(!files['career_rarity.py']||!files['awakening_policy.py']||!files['browser_bridge.py']?.includes('def career_comparison'))throw Error('Engine build mismatch: reload after update');
+ if(!files['career_rarity.py']||!files['awakening_policy.py']||!files['browser_bridge.py']?.includes('def career_comparison')||!files['browser_bridge.py']?.includes('def draft_preview'))throw Error('Engine build mismatch: reload after update');
  const bundleReady=performance.now();
  timing.bundleLoad=bundleReady-runtimeReady;
  for(const [name,source] of Object.entries(files))py.FS.writeFile('/home/pyodide/'+name,source);
