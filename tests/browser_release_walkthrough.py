@@ -44,8 +44,15 @@ def run(browser,url,role):
     page.locator('#progressDialog button').click()
     expect(page.locator('#progressDialog')).to_have_count(0)
     for tab in ('PLAYER','RECORDS','WORLD','MUSEUM','EVENTS','SYSTEM','HOME'):
-        page.locator('[data-tab='+tab+']').click()
+        page.wait_for_function('!busy',timeout=120000)
+        button=page.locator('[data-tab='+tab+']')
+        button.click()
+        expect(button).to_have_class('active')
         expect(page.locator('#content section').first).to_be_visible(timeout=120000)
+        if tab=='WORLD':
+            expect(page.locator('#worldSearch')).to_be_visible(timeout=120000)
+        if tab=='MUSEUM':
+            expect(page.locator('#saveExhibit')).to_be_visible(timeout=120000)
     page.locator('[data-tab=MUSEUM]').click()
     page.locator('#saveExhibit').click(timeout=120000)
     page.wait_for_function('!busy',timeout=120000)
