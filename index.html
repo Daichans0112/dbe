@@ -464,12 +464,12 @@ function showProgressFeedback(before,after,previousInfo,nextInfo){
  for(const line of lines){const p=document.createElement('p');p.textContent=line;section.append(p)}
  $('content').prepend(section);
  const major=achieved.length>0||mentors.some(e=>e.outcome==='great')||before.league==='farm'&&after.league==='first';
- if(!major||document.querySelector('dialog[open]'))return;
+ if(!major)return;
  const dialog=document.createElement('dialog');dialog.id='progressDialog';dialog.className='notice-dialog progress-celebration';
  const heading=document.createElement('h2');heading.textContent=before.league==='farm'&&after.league==='first'?'一軍昇格！':achieved.length?'キャリア実績達成！':'合同練習 大成功！';dialog.append(heading);
  for(const line of lines){const p=document.createElement('p');p.textContent=line;dialog.append(p)}
  const close=document.createElement('button');close.textContent='続ける';close.onclick=()=>dialog.close();dialog.append(close);
- dialog.addEventListener('close',()=>dialog.remove(),{once:true});document.body.append(dialog);dialog.showModal();
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true});document.body.append(dialog);if(!document.querySelector('dialog[open]'))dialog.showModal();else{const reveal=()=>{const active=document.querySelector('dialog[open]');if(active)active.addEventListener('close',reveal,{once:true});else if(dialog.isConnected)dialog.showModal()};reveal()}
 }
 async function act(d){
  if(busy||window.recoveryRequired)return;
