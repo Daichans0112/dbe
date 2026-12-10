@@ -35,6 +35,8 @@ def run(browser,url,role):
     page.locator('[data-pick]').first.click()
     expect(page.locator('[data-tab=HOME]')).to_be_visible(timeout=120000)
     assert page.evaluate('state.player.id')==chosen
+    expect(page.locator('#contractPanel')).to_contain_text('年俸')
+    assert page.evaluate('state.contracts.current.player')==chosen
     acknowledge(page)
     page.evaluate("""()=>{const blocker=document.createElement('dialog');blocker.id='notificationDialog';document.body.append(blocker);blocker.showModal();showProgressFeedback({id:1,role:'B',league:'farm',ability:{}},{id:1,role:'B',league:'first',ability:{}},{},{});}""")
     expect(page.locator('#progressDialog')).to_have_count(1)

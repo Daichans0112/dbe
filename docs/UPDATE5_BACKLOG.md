@@ -44,3 +44,6 @@ User highlights overseas ambition as a core motivation for continued play. Prior
 ## r10-rc1 release review
 - Implemented and measured: first appearance and career-count milestones, committed research and game/appearance feedback, real promotions and demotions in the timeline and exhibit, and retirement summary with archive navigation. Existing saves keep their prior evidence and roster policy.
 - Open release checks: representative human play of a weak batter and a typical pitcher, iPhone Safari upgrade and restarts, explicit LAB approval. The automated long-career evidence and release test commands are in DEVELOPMENT_HANDOFF.md. International routes and Update 6 remain outside the candidate.
+
+## Release boundary during Update 6
+Keep release/r10-rc1 fixed at c9ea967. The development branch now adds the versioned domestic market while the Update 5 human play and iPhone Safari gates remain open. Use UPDATE6_SPEC.md for the market backlog. No implicit LAB approval.

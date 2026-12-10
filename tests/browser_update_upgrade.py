@@ -59,12 +59,13 @@ def run(browser, candidate, legacy):
             boot(page, url)
             expect(page.locator('#nextMilestone')).to_be_visible(timeout=120000)
             assert page.evaluate('async()=>await readSlots()') == slots
+            assert page.evaluate('state.contracts') is None
             assert page.evaluate("""async()=>{
               const keys=await caches.keys();
-              const key=keys.find(x=>x.startsWith('dbe-237-r10-rc1:'));
+              const key=keys.find(x=>x.startsWith('dbe-237-r11-dev:'));
               const c=await caches.open(key);
-              return !!(await c.match('./engine_worker.js?build=r10-rc1')) &&
-                !!(await c.match('./engine_bundle.json?build=r10-rc1'));
+              return !!(await c.match('./engine_worker.js?build=r11-dev')) &&
+                !!(await c.match('./engine_bundle.json?build=r11-dev'));
             }""")
             if page.locator('#notificationDialog').count():
                 page.locator('#notificationDialog').get_by_role('button',name='確認して閉じる').click()
