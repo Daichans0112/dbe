@@ -1,1415 +1,3543 @@
 {
   "baseline_revision": "578dee5",
-  "baseline": {
-    "1": {
-      "bytes": 1575827,
-      "trials": [
-        {
-          "load": 0.039997,
-          "restore": 0.158292,
-          "view": 0.001363,
-          "dump": 0.032434,
-          "gzip": 0.214559,
-          "gunzip": 0.013213,
-          "week": 0.82786,
-          "annual": 12.364553,
-          "gzip_bytes": 292143
+  "optimized_revision": "e9ca9c7",
+  "seed": 509,
+  "clubs": 12,
+  "games": [
+    143,
+    120
+  ],
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "paired_python": {
+    "baseline": {
+      "1": {
+        "bytes": 1575827,
+        "trials": [
+          {
+            "load": 0.020754,
+            "restore": 0.051258,
+            "view": 0.001558,
+            "dump": 0.019589,
+            "gzip": 0.197642,
+            "gunzip": 0.006007,
+            "day": 0.325394,
+            "day_cpu": 0.32555877999999994,
+            "week": 0.729074,
+            "annual": 11.295494,
+            "week_cpu": 0.720886259,
+            "annual_cpu": 11.240608042,
+            "gzip_bytes": 292143
+          },
+          {
+            "load": 0.020931,
+            "restore": 0.042698,
+            "view": 0.001234,
+            "dump": 0.01884,
+            "gzip": 0.182579,
+            "gunzip": 0.00518,
+            "day": 0.350993,
+            "day_cpu": 0.34282987199999937,
+            "week": 0.679179,
+            "annual": 11.096194,
+            "week_cpu": 0.6785614199999994,
+            "annual_cpu": 11.04248859,
+            "gzip_bytes": 292143
+          }
+        ],
+        "medians": {
+          "load": 0.0208425,
+          "restore": 0.046978,
+          "view": 0.001396,
+          "dump": 0.0192145,
+          "gzip": 0.19011050000000002,
+          "gunzip": 0.0055934999999999995,
+          "day": 0.33819350000000004,
+          "day_cpu": 0.33419432599999965,
+          "week": 0.7041265,
+          "annual": 11.195844000000001,
+          "week_cpu": 0.6997238394999997,
+          "annual_cpu": 11.141548316,
+          "gzip_bytes": 292143.0
         },
-        {
-          "load": 0.01954,
-          "restore": 0.050766,
-          "view": 0.001352,
-          "dump": 0.01733,
-          "gzip": 0.199009,
-          "gunzip": 0.006011,
-          "week": 0.713343,
-          "annual": 12.108645,
-          "gzip_bytes": 292143
-        }
-      ],
-      "medians": {
-        "load": 0.029768499999999996,
-        "restore": 0.104529,
-        "view": 0.0013575,
-        "dump": 0.024882,
-        "gzip": 0.206784,
-        "gunzip": 0.009612,
-        "week": 0.7706014999999999,
-        "annual": 12.236599,
-        "gzip_bytes": 292143.0
+        "next_sha256": "603e1516f54228f7bc510a9e87192f280367761ed2185866bec21d370cdc4f2b",
+        "peak_rss_kib": 82328
       },
-      "profiled_seconds": 31.731842770999965,
-      "functions": [
-        {
-          "file": "performance_profile.py",
-          "line": 23,
-          "function": "season",
-          "calls": 1,
-          "self_seconds": 0.000122075,
-          "cumulative_seconds": 31.879270824000002
-        },
-        {
-          "file": "performance_profile.py",
-          "line": 19,
-          "function": "operation",
-          "calls": 4,
-          "self_seconds": 0.015978822,
-          "cumulative_seconds": 31.879127944
-        },
-        {
-          "file": "browser_bridge.py",
-          "line": 157,
-          "function": "act",
-          "calls": 4,
-          "self_seconds": 0.019269415,
-          "cumulative_seconds": 31.863149122000003
-        },
-        {
-          "file": "daily_checkpoint.py",
-          "line": 14,
-          "function": "advance_days",
-          "calls": 2,
-          "self_seconds": 0.002392345,
-          "cumulative_seconds": 29.748462651
-        },
-        {
-          "file": "integrated.py",
-          "line": 31,
-          "function": "run",
-          "calls": 2,
-          "self_seconds": 0.831498547,
-          "cumulative_seconds": 28.609612412
-        },
-        {
-          "file": "~",
-          "line": 0,
-          "function": "<built-in method builtins.next>",
-          "calls": 3702,
-          "self_seconds": 0.005573806000000001,
-          "cumulative_seconds": 20.079554108
-        },
-        {
-          "file": "match.py",
-          "line": 10,
-          "function": "season_steps",
-          "calls": 267,
-          "self_seconds": 0.33403887000000004,
-          "cumulative_seconds": 20.077225817000002
-        },
-        {
-          "file": "match.py",
-          "line": 51,
-          "function": "half",
-          "calls": 28583,
-          "self_seconds": 3.927144294,
-          "cumulative_seconds": 13.135188468
-        },
-        {
-          "file": "integrated.py",
-          "line": 62,
-          "function": "daily",
-          "calls": 263,
-          "self_seconds": 1.121259019,
-          "cumulative_seconds": 6.020399254
-        },
-        {
-          "file": "positioning.py",
-          "line": 20,
-          "function": "assign",
-          "calls": 8082,
-          "self_seconds": 1.6515602070000002,
-          "cumulative_seconds": 4.9121811520000005
-        },
-        {
-          "file": "random.py",
-          "line": 126,
-          "function": "__init__",
-          "calls": 127171,
-          "self_seconds": 0.098727427,
-          "cumulative_seconds": 3.1297247940000004
-        },
-        {
-          "file": "random.py",
-          "line": 135,
-          "function": "seed",
-          "calls": 127171,
-          "self_seconds": 0.439721992,
-          "cumulative_seconds": 3.0309973670000003
-        },
-        {
-          "file": "roster_policy.py",
-          "line": 10,
-          "function": "choose_batter_swap",
-          "calls": 96,
-          "self_seconds": 0.025051015000000003,
-          "cumulative_seconds": 2.974192871
-        },
-        {
-          "file": "roster_policy.py",
-          "line": 6,
-          "function": "coverage",
-          "calls": 4926,
-          "self_seconds": 0.024288297,
-          "cumulative_seconds": 2.914529742
-        },
-        {
-          "file": "~",
-          "line": 0,
-          "function": "<function Random.seed at 0x7f41e9082fc0>",
-          "calls": 127171,
-          "self_seconds": 2.4705968090000003,
-          "cumulative_seconds": 2.4705968090000003
-        },
-        {
-          "file": "~",
-          "line": 0,
-          "function": "<built-in method builtins.sum>",
-          "calls": 1802475,
-          "self_seconds": 1.1489145840000001,
-          "cumulative_seconds": 2.2055550680000002
-        },
-        {
-          "file": "~",
-          "line": 0,
-          "function": "<method 'get' of 'dict' objects>",
-          "calls": 9455734,
-          "self_seconds": 1.952282802,
-          "cumulative_seconds": 1.952282802
-        },
-        {
-          "file": "positioning.py",
-          "line": 6,
-          "function": "aptitude",
-          "calls": 1949912,
-          "self_seconds": 1.022825015,
-          "cumulative_seconds": 1.737587927
-        },
-        {
-          "file": "player_store.py",
-          "line": 27,
-          "function": "record",
-          "calls": 38239,
-          "self_seconds": 0.26741940000000003,
-          "cumulative_seconds": 1.405175537
-        },
-        {
-          "file": "player_store.py",
-          "line": 32,
-          "function": "dumps",
-          "calls": 6,
-          "self_seconds": 0.013213108000000001,
-          "cumulative_seconds": 1.3013390200000001
-        },
-        {
-          "file": "dbe_v06.py",
-          "line": 4,
-          "function": "advance",
-          "calls": 152870,
-          "self_seconds": 0.5401892070000001,
-          "cumulative_seconds": 1.294710964
-        },
-        {
-          "file": "technology.py",
-          "line": 98,
-          "function": "effective",
-          "calls": 83304,
-          "self_seconds": 0.302445198,
-          "cumulative_seconds": 1.281760747
-        },
-        {
-          "file": "technology.py",
-          "line": 11,
-          "function": "bonus",
-          "calls": 365400,
-          "self_seconds": 0.5181886560000001,
-          "cumulative_seconds": 1.199708408
-        },
-        {
-          "file": "random.py",
-          "line": 173,
-          "function": "getstate",
-          "calls": 120512,
-          "self_seconds": 0.145833696,
-          "cumulative_seconds": 1.183547547
-        },
-        {
-          "file": "dataclasses.py",
-          "line": 1308,
-          "function": "asdict",
-          "calls": 3925,
-          "self_seconds": 0.00252176,
-          "cumulative_seconds": 1.1123744800000002
-        },
-        {
-          "file": "dataclasses.py",
-          "line": 1332,
-          "function": "_asdict_inner",
-          "calls": 859957,
-          "self_seconds": 0.657546643,
-          "cumulative_seconds": 1.107657568
-        },
-        {
-          "file": "__init__.py",
-          "line": 595,
-          "function": "__init__",
-          "calls": 421979,
-          "self_seconds": 0.5394351820000001,
-          "cumulative_seconds": 1.0946994220000001
-        },
-        {
-          "file": "offseason.py",
-          "line": 94,
-          "function": "finish",
-          "calls": 1,
-          "self_seconds": 0.0054323,
-          "cumulative_seconds": 1.0549906420000001
-        },
-        {
-          "file": "~",
-          "line": 0,
-          "function": "<function Random.getstate at 0x7f41e9083060>",
-          "calls": 120512,
-          "self_seconds": 1.0377138510000001,
-          "cumulative_seconds": 1.0377138510000001
-        },
-        {
-          "file": "random.py",
-          "line": 177,
-          "function": "setstate",
-          "calls": 119992,
-          "self_seconds": 0.163599723,
-          "cumulative_seconds": 0.9627167860000001
-        },
-        {
-          "file": "copy.py",
-          "line": 118,
-          "function": "deepcopy",
-          "calls": 478459,
-          "self_seconds": 0.47625033200000005,
-          "cumulative_seconds": 0.953285118
-        },
-        {
-          "file": "copy.py",
-          "line": 217,
-          "function": "_deepcopy_dict",
-          "calls": 25358,
-          "self_seconds": 0.157275928,
-          "cumulative_seconds": 0.953048046
-        },
-        {
-          "file": "dataclasses.py",
-          "line": 1382,
-          "function": "<genexpr>",
-          "calls": 426640,
-          "self_seconds": 0.29019246800000004,
-          "cumulative_seconds": 0.93970136
-        },
-        {
-          "file": "assignment.py",
-          "line": 2,
-          "function": "linear_sum_assignment",
-          "calls": 8082,
-          "self_seconds": 0.877043518,
-          "cumulative_seconds": 0.8806787
-        },
-        {
-          "file": "__init__.py",
-          "line": 669,
-          "function": "update",
-          "calls": 465508,
-          "self_seconds": 0.391814759,
-          "cumulative_seconds": 0.846025417
-        },
-        {
-          "file": "dbe_v06.py",
-          "line": 30,
-          "function": "adj",
-          "calls": 647378,
-          "self_seconds": 0.5154362960000001,
-          "cumulative_seconds": 0.8272849790000001
-        },
-        {
-          "file": "~",
-          "line": 0,
-          "function": "<function Random.setstate at 0x7f41e9082e80>",
-          "calls": 119992,
-          "self_seconds": 0.7991170630000001,
-          "cumulative_seconds": 0.7991170630000001
-        },
-        {
-          "file": "fielding.py",
-          "line": 2,
-          "function": "opportunity",
-          "calls": 84080,
-          "self_seconds": 0.17780325000000002,
-          "cumulative_seconds": 0.7972696180000001
-        },
-        {
-          "file": "copy.py",
-          "line": 191,
-          "function": "_deepcopy_list",
-          "calls": 15333,
-          "self_seconds": 0.026367992000000003,
-          "cumulative_seconds": 0.769000043
-        },
-        {
-          "file": "offseason.py",
-          "line": 16,
-          "function": "prepare_market",
-          "calls": 1,
-          "self_seconds": 0.0007846410000000001,
-          "cumulative_seconds": 0.7421716230000001
-        },
-        {
-          "file": "__init__.py",
-          "line": 842,
-          "function": "__sub__",
-          "calls": 82056,
-          "self_seconds": 0.49696828400000004,
-          "cumulative_seconds": 0.666536246
-        },
-        {
-          "file": "__init__.py",
-          "line": 183,
-          "function": "dumps",
-          "calls": 21,
-          "self_seconds": 0.00012083700000000001,
-          "cumulative_seconds": 0.6624125750000001
-        },
-        {
-          "file": "encoder.py",
-          "line": 183,
-          "function": "encode",
-          "calls": 21,
-          "self_seconds": 0.00018114700000000002,
-          "cumulative_seconds": 0.66228682
-        },
-        {
-          "file": "encoder.py",
-          "line": 205,
-          "function": "iterencode",
-          "calls": 21,
-          "self_seconds": 0.6620488200000001,
-          "cumulative_seconds": 0.6620488200000001
-        },
-        {
-          "file": "__init__.py",
-          "line": 823,
-          "function": "__add__",
-          "calls": 41119,
-          "self_seconds": 0.47816277,
-          "cumulative_seconds": 0.606132608
-        },
-        {
-          "file": "~",
-          "line": 0,
-          "function": "<built-in method builtins.max>",
-          "calls": 1183937,
-          "self_seconds": 0.39885410200000004,
-          "cumulative_seconds": 0.5776671050000001
-        },
-        {
-          "file": "offseason.py",
-          "line": 42,
-          "function": "_plan",
-          "calls": 2,
-          "self_seconds": 0.00024086500000000002,
-          "cumulative_seconds": 0.555907524
-        },
-        {
-          "file": "tactic_events.py",
-          "line": 80,
-          "function": "lineup_adjustment",
-          "calls": 885663,
-          "self_seconds": 0.393569745,
-          "cumulative_seconds": 0.5423252030000001
-        },
-        {
-          "file": "random.py",
-          "line": 454,
-          "function": "choices",
-          "calls": 84586,
-          "self_seconds": 0.40079503800000005,
-          "cumulative_seconds": 0.532907965
-        },
-        {
-          "file": "technology.py",
-          "line": 125,
-          "function": "defensive_rating",
-          "calls": 115488,
-          "self_seconds": 0.11797668900000001,
-          "cumulative_seconds": 0.523136076
-        },
-        {
-          "file": "contract_market.py",
-          "line": 218,
-          "function": "finish_market",
-          "calls": 2,
-          "self_seconds": 0.010747963000000001,
-          "cumulative_seconds": 0.46517236100000003
-        },
-        {
-          "file": "~",
-          "line": 0,
-          "function": "<built-in method builtins.isinstance>",
-          "calls": 796716,
-          "self_seconds": 0.31432893900000003,
-          "cumulative_seconds": 0.44635082000000004
-        },
-        {
-          "file": "achievements.py",
-          "line": 52,
-          "function": "collect",
-          "calls": 822,
-          "self_seconds": 0.0037453010000000004,
-          "cumulative_seconds": 0.43502750500000004
-        },
-        {
-          "file": "achievements.py",
-          "line": 2,
-          "function": "evaluate",
-          "calls": 822,
-          "self_seconds": 0.221436514,
-          "cumulative_seconds": 0.429447354
-        },
-        {
-          "file": "contract_market.py",
-          "line": 30,
-          "function": "stage",
-          "calls": 1,
-          "self_seconds": 0.014328847,
-          "cumulative_seconds": 0.42498099800000005
-        }
-      ],
-      "modules": {
-        "~": {
-          "own_seconds": 10.130317112,
-          "calls": 20493576
-        },
-        "<frozen abc>": {
-          "own_seconds": 0.070454452,
-          "calls": 212573
-        },
-        "positioning.py": {
-          "own_seconds": 2.686160542,
-          "calls": 1999074
-        },
-        "performance_profile.py": {
-          "own_seconds": 0.016100897,
-          "calls": 5
-        },
-        "browser_bridge.py": {
-          "own_seconds": 0.02248163100000001,
-          "calls": 72
-        },
-        "match.py": {
-          "own_seconds": 4.715603695000001,
-          "calls": 393428
-        },
-        "season_events.py": {
-          "own_seconds": 0.0059856280000000015,
-          "calls": 1501
-        },
-        "contract_market.py": {
-          "own_seconds": 0.059905828,
-          "calls": 36516
-        },
-        "technology.py": {
-          "own_seconds": 1.092391707,
-          "calls": 985511
-        },
-        "emergency.py": {
-          "own_seconds": 0.061196535,
-          "calls": 147576
-        },
-        "latent.py": {
-          "own_seconds": 0.004200763000000001,
-          "calls": 15204
-        },
-        "training.py": {
-          "own_seconds": 0.002925169,
-          "calls": 389
-        },
-        "revival.py": {
-          "own_seconds": 0.006282957,
-          "calls": 12753
-        },
-        "tactic_events.py": {
-          "own_seconds": 0.568390009,
-          "calls": 1399123
-        },
-        "offseason.py": {
-          "own_seconds": 0.010722596000000001,
-          "calls": 1994
-        },
-        "annual_projects.py": {
-          "own_seconds": 0.007912286000000001,
-          "calls": 2216
-        },
-        "career_info.py": {
-          "own_seconds": 0.00340572,
-          "calls": 1172
-        },
-        "achievements.py": {
-          "own_seconds": 0.23709163599999997,
-          "calls": 30094
-        },
-        "needs.py": {
-          "own_seconds": 0.040166747,
-          "calls": 85811
-        },
-        "fractions.py": {
-          "own_seconds": 0.060024064,
-          "calls": 53428
-        },
-        "encoder.py": {
-          "own_seconds": 0.6622348850000002,
-          "calls": 52
-        },
-        "__init__.py": {
-          "own_seconds": 1.96994686,
-          "calls": 1527191
-        },
-        "copy.py": {
-          "own_seconds": 0.724335404,
-          "calls": 997621
-        },
-        "market_clearing.py": {
-          "own_seconds": 0.0013598480000000003,
-          "calls": 745
-        },
-        "dataclasses.py": {
-          "own_seconds": 1.037432734,
-          "calls": 1499760
-        },
-        "league_config.py": {
-          "own_seconds": 0.016901108,
-          "calls": 9540
-        },
-        "integrated.py": {
-          "own_seconds": 2.276854765,
-          "calls": 705422
-        },
-        "traits.py": {
-          "own_seconds": 0.08612028800000002,
-          "calls": 26610
-        },
-        "form.py": {
-          "own_seconds": 0.05300534700000001,
-          "calls": 77131
-        },
-        "random.py": {
-          "own_seconds": 1.364551975,
-          "calls": 712710
-        },
-        "statistics.py": {
-          "own_seconds": 0.040927246,
-          "calls": 32821
-        },
-        "player_store.py": {
-          "own_seconds": 0.3372928130000001,
-          "calls": 352933
-        },
-        "assignment.py": {
-          "own_seconds": 0.877043518,
-          "calls": 8082
-        },
-        "roster_policy.py": {
-          "own_seconds": 0.09682944100000002,
-          "calls": 118320
-        },
-        "roster.py": {
-          "own_seconds": 0.00043424,
-          "calls": 50
-        },
-        "dbe_v06.py": {
-          "own_seconds": 1.184673059,
-          "calls": 1411728
-        },
-        "decisions.py": {
-          "own_seconds": 0.019095018000000002,
-          "calls": 1607
-        },
-        "notifications.py": {
-          "own_seconds": 0.00015354300000000002,
-          "calls": 4
-        },
-        "retirement.py": {
-          "own_seconds": 0.018016616000000003,
-          "calls": 5102
-        },
-        "contracts.py": {
-          "own_seconds": 0.033454203,
-          "calls": 32343
-        },
-        "awards.py": {
-          "own_seconds": 0.009360176000000001,
-          "calls": 22110
-        },
-        "daily_checkpoint.py": {
-          "own_seconds": 0.005518859,
-          "calls": 1955
-        },
-        "identity.py": {
-          "own_seconds": 0.0005808100000000001,
-          "calls": 100
-        },
-        "career.py": {
-          "own_seconds": 0.011423157000000001,
-          "calls": 3172
-        },
-        "awakening.py": {
-          "own_seconds": 0.013083675000000001,
-          "calls": 3536
-        },
-        "fielding.py": {
-          "own_seconds": 0.363844469,
-          "calls": 168160
-        },
-        "awakening_policy.py": {
-          "own_seconds": 0.003080986,
-          "calls": 1024
-        },
-        "<string>": {
-          "own_seconds": 1.5158000000000001e-05,
-          "calls": 4
-        },
-        "mentoring.py": {
-          "own_seconds": 0.000379635,
-          "calls": 468
-        },
-        "health.py": {
-          "own_seconds": 0.309157124,
-          "calls": 595921
-        },
-        "world_random.py": {
-          "own_seconds": 0.011571363000000001,
-          "calls": 3108
-        },
-        "numbers.py": {
-          "own_seconds": 0.003649054,
-          "calls": 3179
-        },
-        "checkpoint.py": {
-          "own_seconds": 0.001680515,
-          "calls": 4403
-        },
-        "copyreg.py": {
-          "own_seconds": 9.858000000000001e-06,
-          "calls": 4
-        },
-        "decoder.py": {
-          "own_seconds": 0.39610504700000004,
-          "calls": 30
-        }
+      "10": {
+        "bytes": 6482777,
+        "trials": [
+          {
+            "load": 0.08409,
+            "restore": 0.322355,
+            "view": 0.003221,
+            "dump": 0.084778,
+            "gzip": 1.052312,
+            "gunzip": 0.041217,
+            "day": 1.288128,
+            "day_cpu": 1.2848248899999994,
+            "week": 1.408116,
+            "annual": 15.741051,
+            "week_cpu": 1.4011143190000013,
+            "annual_cpu": 15.678807906,
+            "gzip_bytes": 1136141
+          },
+          {
+            "load": 0.084091,
+            "restore": 0.186645,
+            "view": 0.006277,
+            "dump": 0.071626,
+            "gzip": 1.024961,
+            "gunzip": 0.020724,
+            "day": 0.980218,
+            "day_cpu": 0.9797518080000032,
+            "week": 1.399311,
+            "annual": 15.626763,
+            "week_cpu": 1.3922772909999992,
+            "annual_cpu": 15.580016569999998,
+            "gzip_bytes": 1136141
+          }
+        ],
+        "medians": {
+          "load": 0.0840905,
+          "restore": 0.2545,
+          "view": 0.004749,
+          "dump": 0.078202,
+          "gzip": 1.0386365,
+          "gunzip": 0.030970499999999998,
+          "day": 1.134173,
+          "day_cpu": 1.1322883490000013,
+          "week": 1.4037134999999998,
+          "annual": 15.683907000000001,
+          "week_cpu": 1.3966958050000002,
+          "annual_cpu": 15.629412237999999,
+          "gzip_bytes": 1136141.0
+        },
+        "next_sha256": "16ccaa359629e2a34917291611544381cb6469c4a6efa7c6e89c7d0b15d0340a",
+        "peak_rss_kib": 218328
       },
-      "next_sha256": "603e1516f54228f7bc510a9e87192f280367761ed2185866bec21d370cdc4f2b",
-      "peak_rss_kib": 77284
+      "30": {
+        "bytes": 17483933,
+        "trials": [
+          {
+            "load": 0.277546,
+            "restore": 0.704324,
+            "view": 0.005243,
+            "dump": 0.205074,
+            "gzip": 3.203601,
+            "gunzip": 0.084661,
+            "day": 3.410076,
+            "day_cpu": 3.40789615300001,
+            "week": 2.913472,
+            "annual": 20.387494,
+            "week_cpu": 2.909036213999997,
+            "annual_cpu": 20.321487781000002,
+            "gzip_bytes": 3043496
+          },
+          {
+            "load": 0.226683,
+            "restore": 0.498775,
+            "view": 0.005049,
+            "dump": 0.212707,
+            "gzip": 2.85589,
+            "gunzip": 0.074413,
+            "day": 2.595801,
+            "day_cpu": 2.593454015000006,
+            "week": 2.982205,
+            "annual": 20.95048,
+            "week_cpu": 2.971850364000005,
+            "annual_cpu": 20.869326344,
+            "gzip_bytes": 3043496
+          }
+        ],
+        "medians": {
+          "load": 0.2521145,
+          "restore": 0.6015495,
+          "view": 0.0051459999999999995,
+          "dump": 0.2088905,
+          "gzip": 3.0297454999999998,
+          "gunzip": 0.079537,
+          "day": 3.0029385,
+          "day_cpu": 3.000675084000008,
+          "week": 2.9478385,
+          "annual": 20.668987,
+          "week_cpu": 2.940443289000001,
+          "annual_cpu": 20.5954070625,
+          "gzip_bytes": 3043496.0
+        },
+        "next_sha256": "943beb9e7f69e0e554df3ac63decacf4317a2472e7b5feb419b3b04512c9d26b",
+        "peak_rss_kib": 525600
+      }
     },
-    "10": {
-      "bytes": 6482777,
-      "trials": [
-        {
-          "load": 0.08284,
-          "restore": 0.258372,
-          "view": 0.003582,
-          "dump": 0.133739,
-          "gzip": 1.088282,
-          "gunzip": 0.040652,
-          "week": 1.505535,
-          "annual": 15.949554,
-          "gzip_bytes": 1136141
+    "optimized": {
+      "1": {
+        "bytes": 1575827,
+        "trials": [
+          {
+            "load": 0.022223,
+            "restore": 0.025666,
+            "view": 0.001772,
+            "dump": 0.017414,
+            "gzip": 0.177661,
+            "gunzip": 0.005714,
+            "day": 0.257363,
+            "day_cpu": 0.257441969,
+            "week": 0.611672,
+            "annual": 9.381708,
+            "week_cpu": 0.6009105459999999,
+            "annual_cpu": 9.358333518999999,
+            "gzip_bytes": 292143
+          },
+          {
+            "load": 0.020912,
+            "restore": 0.021789,
+            "view": 0.001248,
+            "dump": 0.01772,
+            "gzip": 0.174179,
+            "gunzip": 0.00438,
+            "day": 0.274515,
+            "day_cpu": 0.26719258700000026,
+            "week": 0.626491,
+            "annual": 10.002761,
+            "week_cpu": 0.626321668000001,
+            "annual_cpu": 9.967776692000001,
+            "gzip_bytes": 292143
+          }
+        ],
+        "medians": {
+          "load": 0.0215675,
+          "restore": 0.0237275,
+          "view": 0.00151,
+          "dump": 0.017567,
+          "gzip": 0.17592000000000002,
+          "gunzip": 0.005047,
+          "day": 0.26593900000000004,
+          "day_cpu": 0.26231727800000015,
+          "week": 0.6190815000000001,
+          "annual": 9.6922345,
+          "week_cpu": 0.6136161070000005,
+          "annual_cpu": 9.6630551055,
+          "gzip_bytes": 292143.0
         },
-        {
-          "load": 0.090724,
-          "restore": 0.192438,
-          "view": 0.00756,
-          "dump": 0.099175,
-          "gzip": 1.075569,
-          "gunzip": 0.025959,
-          "week": 1.50937,
-          "annual": 44.142505,
-          "gzip_bytes": 1136141
-        }
-      ],
-      "medians": {
-        "load": 0.086782,
-        "restore": 0.225405,
-        "view": 0.0055709999999999996,
-        "dump": 0.116457,
-        "gzip": 1.0819255,
-        "gunzip": 0.0333055,
-        "week": 1.5074525,
-        "annual": 30.0460295,
-        "gzip_bytes": 1136141.0
+        "next_sha256": "603e1516f54228f7bc510a9e87192f280367761ed2185866bec21d370cdc4f2b",
+        "peak_rss_kib": 75232
       },
-      "profiled_seconds": 101.68378007799993,
-      "functions": [
-        {
-          "file": "performance_profile.py",
-          "line": 23,
-          "function": "season",
-          "calls": 1,
-          "self_seconds": 0.00021112800000000002,
-          "cumulative_seconds": 101.92050706900001
-        },
-        {
-          "file": "performance_profile.py",
-          "line": 19,
-          "function": "operation",
-          "calls": 4,
-          "self_seconds": 0.19771882400000002,
-          "cumulative_seconds": 101.92025591800001
-        },
-        {
-          "file": "browser_bridge.py",
-          "line": 157,
-          "function": "act",
-          "calls": 4,
-          "self_seconds": 0.179274326,
-          "cumulative_seconds": 101.722537094
-        },
-        {
-          "file": "daily_checkpoint.py",
-          "line": 14,
-          "function": "advance_days",
-          "calls": 2,
-          "self_seconds": 0.010307724,
-          "cumulative_seconds": 77.706355421
-        },
-        {
-          "file": "integrated.py",
-          "line": 31,
-          "function": "run",
-          "calls": 2,
-          "self_seconds": 1.9520394200000002,
-          "cumulative_seconds": 70.47823920500001
-        },
-        {
-          "file": "~",
-          "line": 0,
-          "function": "<built-in method builtins.next>",
-          "calls": 3729,
-          "self_seconds": 0.005872197,
-          "cumulative_seconds": 48.341739019
-        },
-        {
-          "file": "match.py",
-          "line": 10,
-          "function": "season_steps",
-          "calls": 267,
-          "self_seconds": 1.080340859,
-          "cumulative_seconds": 48.337545814
-        },
-        {
-          "file": "match.py",
-          "line": 51,
-          "function": "half",
-          "calls": 28399,
-          "self_seconds": 10.175607952,
-          "cumulative_seconds": 30.535633026000003
-        },
-        {
-          "file": "integrated.py",
-          "line": 62,
-          "function": "daily",
-          "calls": 263,
-          "self_seconds": 3.113145842,
-          "cumulative_seconds": 15.800250091
-        },
-        {
-          "file": "offseason.py",
-          "line": 94,
-          "function": "finish",
-          "calls": 1,
-          "self_seconds": 0.187550759,
-          "cumulative_seconds": 14.923792651000001
-        },
-        {
-          "file": "positioning.py",
-          "line": 20,
-          "function": "assign",
-          "calls": 7648,
-          "self_seconds": 4.1976104,
-          "cumulative_seconds": 11.889124172
-        },
-        {
-          "file": "~",
-          "line": 0,
-          "function": "<method 'get' of 'dict' objects>",
-          "calls": 21371418,
-          "self_seconds": 11.210910753,
-          "cumulative_seconds": 11.210910753
-        },
-        {
-          "file": "achievements.py",
-          "line": 52,
-          "function": "collect",
-          "calls": 1140,
-          "self_seconds": 0.05083685,
-          "cumulative_seconds": 11.133801535
-        },
-        {
-          "file": "achievements.py",
-          "line": 2,
-          "function": "evaluate",
-          "calls": 1140,
-          "self_seconds": 5.736221239000001,
-          "cumulative_seconds": 11.074861138000001
-        },
-        {
-          "file": "copy.py",
-          "line": 118,
-          "function": "deepcopy",
-          "calls": 1449356,
-          "self_seconds": 3.5489183160000004,
-          "cumulative_seconds": 7.435109072
-        },
-        {
-          "file": "copy.py",
-          "line": 217,
-          "function": "_deepcopy_dict",
-          "calls": 77783,
-          "self_seconds": 1.339218641,
-          "cumulative_seconds": 7.434834267
-        },
-        {
-          "file": "roster_policy.py",
-          "line": 10,
-          "function": "choose_batter_swap",
-          "calls": 96,
-          "self_seconds": 0.07958753,
-          "cumulative_seconds": 7.367651283000001
-        },
-        {
-          "file": "roster_policy.py",
-          "line": 6,
-          "function": "coverage",
-          "calls": 4492,
-          "self_seconds": 0.036826067000000004,
-          "cumulative_seconds": 7.23351508
-        },
-        {
-          "file": "~",
-          "line": 0,
-          "function": "<built-in method builtins.sum>",
-          "calls": 1891252,
-          "self_seconds": 2.887078937,
-          "cumulative_seconds": 6.899870652000001
-        },
-        {
-          "file": "copy.py",
-          "line": 191,
-          "function": "_deepcopy_list",
-          "calls": 35274,
-          "self_seconds": 0.182045472,
-          "cumulative_seconds": 6.876973831000001
-        },
-        {
-          "file": "random.py",
-          "line": 126,
-          "function": "__init__",
-          "calls": 128997,
-          "self_seconds": 0.268574547,
-          "cumulative_seconds": 6.396052536
-        },
-        {
-          "file": "random.py",
-          "line": 135,
-          "function": "seed",
-          "calls": 128997,
-          "self_seconds": 0.9336135000000001,
-          "cumulative_seconds": 6.127477989
-        },
-        {
-          "file": "player_store.py",
-          "line": 32,
-          "function": "dumps",
-          "calls": 6,
-          "self_seconds": 0.035112950000000004,
-          "cumulative_seconds": 5.366291298
-        },
-        {
-          "file": "__init__.py",
-          "line": 183,
-          "function": "dumps",
-          "calls": 21,
-          "self_seconds": 0.00017448500000000002,
-          "cumulative_seconds": 5.162695090000001
-        },
-        {
-          "file": "encoder.py",
-          "line": 183,
-          "function": "encode",
-          "calls": 21,
-          "self_seconds": 0.00034966900000000004,
-          "cumulative_seconds": 5.1625156510000005
-        },
-        {
-          "file": "encoder.py",
-          "line": 205,
-          "function": "iterencode",
-          "calls": 21,
-          "self_seconds": 5.161975438000001,
-          "cumulative_seconds": 5.161975438000001
-        },
-        {
-          "file": "~",
-          "line": 0,
-          "function": "<function Random.seed at 0x7f41e9082fc0>",
-          "calls": 128997,
-          "self_seconds": 4.890439231,
-          "cumulative_seconds": 4.890439231
-        },
-        {
-          "file": "dataclasses.py",
-          "line": 1308,
-          "function": "asdict",
-          "calls": 5818,
-          "self_seconds": 0.005030853,
-          "cumulative_seconds": 4.645182258
-        },
-        {
-          "file": "dataclasses.py",
-          "line": 1332,
-          "function": "_asdict_inner",
-          "calls": 2950181,
-          "self_seconds": 2.708281378,
-          "cumulative_seconds": 4.63673527
-        },
-        {
-          "file": "dataclasses.py",
-          "line": 1382,
-          "function": "<genexpr>",
-          "calls": 1478949,
-          "self_seconds": 1.3631606950000001,
-          "cumulative_seconds": 4.2866752770000005
-        },
-        {
-          "file": "positioning.py",
-          "line": 6,
-          "function": "aptitude",
-          "calls": 1979236,
-          "self_seconds": 2.2183609,
-          "cumulative_seconds": 4.141909689
-        },
-        {
-          "file": "technology.py",
-          "line": 11,
-          "function": "bonus",
-          "calls": 365400,
-          "self_seconds": 1.137950154,
-          "cumulative_seconds": 3.969435346
-        },
-        {
-          "file": "__init__.py",
-          "line": 299,
-          "function": "loads",
-          "calls": 15,
-          "self_seconds": 0.00022823800000000002,
-          "cumulative_seconds": 3.7461706570000004
-        },
-        {
-          "file": "decoder.py",
-          "line": 333,
-          "function": "decode",
-          "calls": 15,
-          "self_seconds": 0.000286748,
-          "cumulative_seconds": 3.74591835
-        },
-        {
-          "file": "decoder.py",
-          "line": 344,
-          "function": "raw_decode",
-          "calls": 15,
-          "self_seconds": 3.744533375,
-          "cumulative_seconds": 3.744533375
-        },
-        {
-          "file": "technology.py",
-          "line": 98,
-          "function": "effective",
-          "calls": 83304,
-          "self_seconds": 0.687763307,
-          "cumulative_seconds": 3.693188825
-        },
-        {
-          "file": "offseason.py",
-          "line": 16,
-          "function": "prepare_market",
-          "calls": 1,
-          "self_seconds": 0.0024455220000000003,
-          "cumulative_seconds": 3.5860615510000002
-        },
-        {
-          "file": "player_store.py",
-          "line": 27,
-          "function": "record",
-          "calls": 38608,
-          "self_seconds": 0.5764889480000001,
-          "cumulative_seconds": 3.2352656050000004
-        },
-        {
-          "file": "dbe_v06.py",
-          "line": 4,
-          "function": "advance",
-          "calls": 152670,
-          "self_seconds": 1.330924884,
-          "cumulative_seconds": 2.9033790880000003
-        },
-        {
-          "file": "__init__.py",
-          "line": 595,
-          "function": "__init__",
-          "calls": 423824,
-          "self_seconds": 1.112079929,
-          "cumulative_seconds": 2.56672635
-        },
-        {
-          "file": "offseason.py",
-          "line": 42,
-          "function": "_plan",
-          "calls": 2,
-          "self_seconds": 0.004371474,
-          "cumulative_seconds": 2.5598768990000003
-        },
-        {
-          "file": "random.py",
-          "line": 173,
-          "function": "getstate",
-          "calls": 120173,
-          "self_seconds": 0.340440377,
-          "cumulative_seconds": 2.46991621
-        },
-        {
-          "file": "contract_market.py",
-          "line": 30,
-          "function": "stage",
-          "calls": 1,
-          "self_seconds": 0.138706982,
-          "cumulative_seconds": 2.2610373960000003
-        },
-        {
-          "file": "assignment.py",
-          "line": 2,
-          "function": "linear_sum_assignment",
-          "calls": 7648,
-          "self_seconds": 2.13076907,
-          "cumulative_seconds": 2.1390677
-        },
-        {
-          "file": "random.py",
-          "line": 177,
-          "function": "setstate",
-          "calls": 119653,
-          "self_seconds": 0.39480072600000005,
-          "cumulative_seconds": 2.135469907
-        },
-        {
-          "file": "~",
-          "line": 0,
-          "function": "<function Random.getstate at 0x7f41e9083060>",
-          "calls": 120173,
-          "self_seconds": 2.1294758330000003,
-          "cumulative_seconds": 2.1294758330000003
-        },
-        {
-          "file": "fielding.py",
-          "line": 2,
-          "function": "opportunity",
-          "calls": 82957,
-          "self_seconds": 0.570879951,
-          "cumulative_seconds": 1.957275134
-        },
-        {
-          "file": "__init__.py",
-          "line": 669,
-          "function": "update",
-          "calls": 469023,
-          "self_seconds": 1.010718757,
-          "cumulative_seconds": 1.9084682650000002
-        },
-        {
-          "file": "dbe_v06.py",
-          "line": 30,
-          "function": "adj",
-          "calls": 641611,
-          "self_seconds": 1.151072976,
-          "cumulative_seconds": 1.81820504
-        },
-        {
-          "file": "~",
-          "line": 0,
-          "function": "<function Random.setstate at 0x7f41e9082e80>",
-          "calls": 119653,
-          "self_seconds": 1.7406691810000001,
-          "cumulative_seconds": 1.7406691810000001
-        },
-        {
-          "file": "technology.py",
-          "line": 125,
-          "function": "defensive_rating",
-          "calls": 115488,
-          "self_seconds": 0.23593480400000003,
-          "cumulative_seconds": 1.7318968240000001
-        },
-        {
-          "file": "__init__.py",
-          "line": 842,
-          "function": "__sub__",
-          "calls": 82056,
-          "self_seconds": 1.115420735,
-          "cumulative_seconds": 1.602691537
-        },
-        {
-          "file": "contract_market.py",
-          "line": 218,
-          "function": "finish_market",
-          "calls": 2,
-          "self_seconds": 0.04853434,
-          "cumulative_seconds": 1.5779947760000002
-        },
-        {
-          "file": "technology.py",
-          "line": 12,
-          "function": "<genexpr>",
-          "calls": 567143,
-          "self_seconds": 0.649310852,
-          "cumulative_seconds": 1.513313388
-        },
-        {
-          "file": "~",
-          "line": 0,
-          "function": "<built-in method builtins.max>",
-          "calls": 1230617,
-          "self_seconds": 0.874175181,
-          "cumulative_seconds": 1.439041137
-        }
-      ],
-      "modules": {
-        "~": {
-          "own_seconds": 29.450192530999985,
-          "calls": 34778351
-        },
-        "<frozen abc>": {
-          "own_seconds": 0.22539082000000002,
-          "calls": 218444
-        },
-        "positioning.py": {
-          "own_seconds": 6.468731601,
-          "calls": 2027964
-        },
-        "performance_profile.py": {
-          "own_seconds": 0.19792995200000002,
-          "calls": 5
-        },
-        "browser_bridge.py": {
-          "own_seconds": 0.19626811100000005,
-          "calls": 72
-        },
-        "match.py": {
-          "own_seconds": 12.131999073000001,
-          "calls": 397922
-        },
-        "season_events.py": {
-          "own_seconds": 0.04464204,
-          "calls": 2285
-        },
-        "contract_market.py": {
-          "own_seconds": 0.6105446600000001,
-          "calls": 266921
-        },
-        "technology.py": {
-          "own_seconds": 3.6484290480000006,
-          "calls": 1429734
-        },
-        "emergency.py": {
-          "own_seconds": 0.16666389,
-          "calls": 147648
-        },
-        "latent.py": {
-          "own_seconds": 0.0074768280000000005,
-          "calls": 13209
-        },
-        "training.py": {
-          "own_seconds": 0.004100127,
-          "calls": 347
-        },
-        "revival.py": {
-          "own_seconds": 0.018650588000000003,
-          "calls": 12772
-        },
-        "tactic_events.py": {
-          "own_seconds": 1.3795599850000002,
-          "calls": 1366861
-        },
-        "offseason.py": {
-          "own_seconds": 0.216127543,
-          "calls": 2942
-        },
-        "annual_projects.py": {
-          "own_seconds": 0.019305131,
-          "calls": 2400
-        },
-        "career_info.py": {
-          "own_seconds": 0.009840427,
-          "calls": 1170
-        },
-        "achievements.py": {
-          "own_seconds": 5.937358268999999,
-          "calls": 91688
-        },
-        "needs.py": {
-          "own_seconds": 0.18173444,
-          "calls": 184730
-        },
-        "fractions.py": {
-          "own_seconds": 0.19761074100000003,
-          "calls": 81484
-        },
-        "encoder.py": {
-          "own_seconds": 5.1623300610000005,
-          "calls": 52
-        },
-        "__init__.py": {
-          "own_seconds": 4.329291292,
-          "calls": 1529140
-        },
-        "copy.py": {
-          "own_seconds": 5.424607954000001,
-          "calls": 3011781
-        },
-        "market_clearing.py": {
-          "own_seconds": 0.055315869000000004,
-          "calls": 5345
-        },
-        "dataclasses.py": {
-          "own_seconds": 4.417079783,
-          "calls": 4986985
-        },
-        "league_config.py": {
-          "own_seconds": 0.046429404,
-          "calls": 9540
-        },
-        "integrated.py": {
-          "own_seconds": 5.804058157999998,
-          "calls": 705761
-        },
-        "traits.py": {
-          "own_seconds": 0.258659855,
-          "calls": 26072
-        },
-        "form.py": {
-          "own_seconds": 0.15911708700000002,
-          "calls": 76853
-        },
-        "random.py": {
-          "own_seconds": 3.1605804630000005,
-          "calls": 718149
-        },
-        "statistics.py": {
-          "own_seconds": 0.34247287800000004,
-          "calls": 50673
-        },
-        "player_store.py": {
-          "own_seconds": 0.7810690940000001,
-          "calls": 356809
-        },
-        "assignment.py": {
-          "own_seconds": 2.13076907,
-          "calls": 7648
-        },
-        "roster_policy.py": {
-          "own_seconds": 0.210174409,
-          "calls": 107904
-        },
-        "roster.py": {
-          "own_seconds": 0.00035581800000000004,
-          "calls": 56
-        },
-        "dbe_v06.py": {
-          "own_seconds": 2.739136865,
-          "calls": 1404961
-        },
-        "decisions.py": {
-          "own_seconds": 0.03188536100000001,
-          "calls": 1647
-        },
-        "notifications.py": {
-          "own_seconds": 0.000167572,
-          "calls": 4
-        },
-        "retirement.py": {
-          "own_seconds": 0.012380396000000002,
-          "calls": 5453
-        },
-        "contracts.py": {
-          "own_seconds": 0.123822668,
-          "calls": 60184
-        },
-        "awards.py": {
-          "own_seconds": 0.009578997,
-          "calls": 22831
-        },
-        "daily_checkpoint.py": {
-          "own_seconds": 0.017910795,
-          "calls": 2900
-        },
-        "identity.py": {
-          "own_seconds": 0.0009387270000000001,
-          "calls": 112
-        },
-        "career.py": {
-          "own_seconds": 0.014556769,
-          "calls": 3178
-        },
-        "awakening.py": {
-          "own_seconds": 0.013712686,
-          "calls": 2478
-        },
-        "fielding.py": {
-          "own_seconds": 0.991417467,
-          "calls": 165914
-        },
-        "awakening_policy.py": {
-          "own_seconds": 0.0054444820000000005,
-          "calls": 562
-        },
-        "<string>": {
-          "own_seconds": 1.7187e-05,
-          "calls": 4
-        },
-        "mentoring.py": {
-          "own_seconds": 0.0007619450000000001,
-          "calls": 456
-        },
-        "health.py": {
-          "own_seconds": 0.50683813,
-          "calls": 586963
-        },
-        "world_random.py": {
-          "own_seconds": 0.066038394,
-          "calls": 5359
-        },
-        "numbers.py": {
-          "own_seconds": 0.007065123,
-          "calls": 4908
-        },
-        "checkpoint.py": {
-          "own_seconds": 0.002409647,
-          "calls": 4403
-        },
-        "copyreg.py": {
-          "own_seconds": 9.744e-06,
-          "calls": 4
-        },
-        "decoder.py": {
-          "own_seconds": 3.7448201230000002,
-          "calls": 30
-        }
+      "10": {
+        "bytes": 6482777,
+        "trials": [
+          {
+            "load": 0.08524,
+            "restore": 0.112552,
+            "view": 0.00353,
+            "dump": 0.104032,
+            "gzip": 1.015356,
+            "gunzip": 0.042415,
+            "day": 0.907624,
+            "day_cpu": 0.9056694160000021,
+            "week": 1.016881,
+            "annual": 12.006105,
+            "week_cpu": 1.0174436249999985,
+            "annual_cpu": 11.993776244999996,
+            "gzip_bytes": 1136141
+          },
+          {
+            "load": 0.096704,
+            "restore": 0.096427,
+            "view": 0.002949,
+            "dump": 0.07562,
+            "gzip": 1.010298,
+            "gunzip": 0.023213,
+            "day": 0.761153,
+            "day_cpu": 0.7539153119999966,
+            "week": 1.039546,
+            "annual": 12.004067,
+            "week_cpu": 1.0400318290000001,
+            "annual_cpu": 11.980272098999997,
+            "gzip_bytes": 1136141
+          }
+        ],
+        "medians": {
+          "load": 0.090972,
+          "restore": 0.1044895,
+          "view": 0.0032395,
+          "dump": 0.089826,
+          "gzip": 1.012827,
+          "gunzip": 0.032814,
+          "day": 0.8343885,
+          "day_cpu": 0.8297923639999993,
+          "week": 1.0282135000000001,
+          "annual": 12.005085999999999,
+          "week_cpu": 1.0287377269999993,
+          "annual_cpu": 11.987024171999996,
+          "gzip_bytes": 1136141.0
+        },
+        "next_sha256": "16ccaa359629e2a34917291611544381cb6469c4a6efa7c6e89c7d0b15d0340a",
+        "peak_rss_kib": 197140
       },
-      "next_sha256": "16ccaa359629e2a34917291611544381cb6469c4a6efa7c6e89c7d0b15d0340a",
-      "peak_rss_kib": 234312
+      "30": {
+        "bytes": 17483933,
+        "trials": [
+          {
+            "load": 0.215916,
+            "restore": 0.369085,
+            "view": 0.005406,
+            "dump": 0.230584,
+            "gzip": 3.10158,
+            "gunzip": 0.067911,
+            "day": 2.271696,
+            "day_cpu": 2.2740850090000038,
+            "week": 2.241919,
+            "annual": 15.320338,
+            "week_cpu": 2.240949547999996,
+            "annual_cpu": 15.287138781000003,
+            "gzip_bytes": 3043496
+          },
+          {
+            "load": 0.233781,
+            "restore": 0.261948,
+            "view": 0.005328,
+            "dump": 0.191501,
+            "gzip": 3.025415,
+            "gunzip": 0.077885,
+            "day": 1.888317,
+            "day_cpu": 1.8829230199999927,
+            "week": 2.370762,
+            "annual": 13.29549,
+            "week_cpu": 2.364659062000001,
+            "annual_cpu": 13.256062319999998,
+            "gzip_bytes": 3043496
+          }
+        ],
+        "medians": {
+          "load": 0.2248485,
+          "restore": 0.3155165,
+          "view": 0.005367,
+          "dump": 0.21104250000000002,
+          "gzip": 3.0634975,
+          "gunzip": 0.07289799999999999,
+          "day": 2.0800065,
+          "day_cpu": 2.078504014499998,
+          "week": 2.3063405,
+          "annual": 14.307914,
+          "week_cpu": 2.3028043049999987,
+          "annual_cpu": 14.2716005505,
+          "gzip_bytes": 3043496.0
+        },
+        "next_sha256": "943beb9e7f69e0e554df3ac63decacf4317a2472e7b5feb419b3b04512c9d26b",
+        "peak_rss_kib": 435144
+      }
     }
+  },
+  "exploratory_profile": {
+    "baseline": {
+      "1": {
+        "bytes": 1575827,
+        "trials": [
+          {
+            "load": 0.039997,
+            "restore": 0.158292,
+            "view": 0.001363,
+            "dump": 0.032434,
+            "gzip": 0.214559,
+            "gunzip": 0.013213,
+            "week": 0.82786,
+            "annual": 12.364553,
+            "gzip_bytes": 292143
+          },
+          {
+            "load": 0.01954,
+            "restore": 0.050766,
+            "view": 0.001352,
+            "dump": 0.01733,
+            "gzip": 0.199009,
+            "gunzip": 0.006011,
+            "week": 0.713343,
+            "annual": 12.108645,
+            "gzip_bytes": 292143
+          }
+        ],
+        "medians": {
+          "load": 0.029768499999999996,
+          "restore": 0.104529,
+          "view": 0.0013575,
+          "dump": 0.024882,
+          "gzip": 0.206784,
+          "gunzip": 0.009612,
+          "week": 0.7706014999999999,
+          "annual": 12.236599,
+          "gzip_bytes": 292143.0
+        },
+        "profiled_seconds": 31.731842770999965,
+        "functions": [
+          {
+            "file": "performance_profile.py",
+            "line": 23,
+            "function": "season",
+            "calls": 1,
+            "self_seconds": 0.000122075,
+            "cumulative_seconds": 31.879270824000002
+          },
+          {
+            "file": "performance_profile.py",
+            "line": 19,
+            "function": "operation",
+            "calls": 4,
+            "self_seconds": 0.015978822,
+            "cumulative_seconds": 31.879127944
+          },
+          {
+            "file": "browser_bridge.py",
+            "line": 157,
+            "function": "act",
+            "calls": 4,
+            "self_seconds": 0.019269415,
+            "cumulative_seconds": 31.863149122000003
+          },
+          {
+            "file": "daily_checkpoint.py",
+            "line": 14,
+            "function": "advance_days",
+            "calls": 2,
+            "self_seconds": 0.002392345,
+            "cumulative_seconds": 29.748462651
+          },
+          {
+            "file": "integrated.py",
+            "line": 31,
+            "function": "run",
+            "calls": 2,
+            "self_seconds": 0.831498547,
+            "cumulative_seconds": 28.609612412
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<built-in method builtins.next>",
+            "calls": 3702,
+            "self_seconds": 0.005573806000000001,
+            "cumulative_seconds": 20.079554108
+          },
+          {
+            "file": "match.py",
+            "line": 10,
+            "function": "season_steps",
+            "calls": 267,
+            "self_seconds": 0.33403887000000004,
+            "cumulative_seconds": 20.077225817000002
+          },
+          {
+            "file": "match.py",
+            "line": 51,
+            "function": "half",
+            "calls": 28583,
+            "self_seconds": 3.927144294,
+            "cumulative_seconds": 13.135188468
+          },
+          {
+            "file": "integrated.py",
+            "line": 62,
+            "function": "daily",
+            "calls": 263,
+            "self_seconds": 1.121259019,
+            "cumulative_seconds": 6.020399254
+          },
+          {
+            "file": "positioning.py",
+            "line": 20,
+            "function": "assign",
+            "calls": 8082,
+            "self_seconds": 1.6515602070000002,
+            "cumulative_seconds": 4.9121811520000005
+          },
+          {
+            "file": "random.py",
+            "line": 126,
+            "function": "__init__",
+            "calls": 127171,
+            "self_seconds": 0.098727427,
+            "cumulative_seconds": 3.1297247940000004
+          },
+          {
+            "file": "random.py",
+            "line": 135,
+            "function": "seed",
+            "calls": 127171,
+            "self_seconds": 0.439721992,
+            "cumulative_seconds": 3.0309973670000003
+          },
+          {
+            "file": "roster_policy.py",
+            "line": 10,
+            "function": "choose_batter_swap",
+            "calls": 96,
+            "self_seconds": 0.025051015000000003,
+            "cumulative_seconds": 2.974192871
+          },
+          {
+            "file": "roster_policy.py",
+            "line": 6,
+            "function": "coverage",
+            "calls": 4926,
+            "self_seconds": 0.024288297,
+            "cumulative_seconds": 2.914529742
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<function Random.seed at 0x7f41e9082fc0>",
+            "calls": 127171,
+            "self_seconds": 2.4705968090000003,
+            "cumulative_seconds": 2.4705968090000003
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<built-in method builtins.sum>",
+            "calls": 1802475,
+            "self_seconds": 1.1489145840000001,
+            "cumulative_seconds": 2.2055550680000002
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<method 'get' of 'dict' objects>",
+            "calls": 9455734,
+            "self_seconds": 1.952282802,
+            "cumulative_seconds": 1.952282802
+          },
+          {
+            "file": "positioning.py",
+            "line": 6,
+            "function": "aptitude",
+            "calls": 1949912,
+            "self_seconds": 1.022825015,
+            "cumulative_seconds": 1.737587927
+          },
+          {
+            "file": "player_store.py",
+            "line": 27,
+            "function": "record",
+            "calls": 38239,
+            "self_seconds": 0.26741940000000003,
+            "cumulative_seconds": 1.405175537
+          },
+          {
+            "file": "player_store.py",
+            "line": 32,
+            "function": "dumps",
+            "calls": 6,
+            "self_seconds": 0.013213108000000001,
+            "cumulative_seconds": 1.3013390200000001
+          },
+          {
+            "file": "dbe_v06.py",
+            "line": 4,
+            "function": "advance",
+            "calls": 152870,
+            "self_seconds": 0.5401892070000001,
+            "cumulative_seconds": 1.294710964
+          },
+          {
+            "file": "technology.py",
+            "line": 98,
+            "function": "effective",
+            "calls": 83304,
+            "self_seconds": 0.302445198,
+            "cumulative_seconds": 1.281760747
+          },
+          {
+            "file": "technology.py",
+            "line": 11,
+            "function": "bonus",
+            "calls": 365400,
+            "self_seconds": 0.5181886560000001,
+            "cumulative_seconds": 1.199708408
+          },
+          {
+            "file": "random.py",
+            "line": 173,
+            "function": "getstate",
+            "calls": 120512,
+            "self_seconds": 0.145833696,
+            "cumulative_seconds": 1.183547547
+          },
+          {
+            "file": "dataclasses.py",
+            "line": 1308,
+            "function": "asdict",
+            "calls": 3925,
+            "self_seconds": 0.00252176,
+            "cumulative_seconds": 1.1123744800000002
+          },
+          {
+            "file": "dataclasses.py",
+            "line": 1332,
+            "function": "_asdict_inner",
+            "calls": 859957,
+            "self_seconds": 0.657546643,
+            "cumulative_seconds": 1.107657568
+          },
+          {
+            "file": "__init__.py",
+            "line": 595,
+            "function": "__init__",
+            "calls": 421979,
+            "self_seconds": 0.5394351820000001,
+            "cumulative_seconds": 1.0946994220000001
+          },
+          {
+            "file": "offseason.py",
+            "line": 94,
+            "function": "finish",
+            "calls": 1,
+            "self_seconds": 0.0054323,
+            "cumulative_seconds": 1.0549906420000001
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<function Random.getstate at 0x7f41e9083060>",
+            "calls": 120512,
+            "self_seconds": 1.0377138510000001,
+            "cumulative_seconds": 1.0377138510000001
+          },
+          {
+            "file": "random.py",
+            "line": 177,
+            "function": "setstate",
+            "calls": 119992,
+            "self_seconds": 0.163599723,
+            "cumulative_seconds": 0.9627167860000001
+          },
+          {
+            "file": "copy.py",
+            "line": 118,
+            "function": "deepcopy",
+            "calls": 478459,
+            "self_seconds": 0.47625033200000005,
+            "cumulative_seconds": 0.953285118
+          },
+          {
+            "file": "copy.py",
+            "line": 217,
+            "function": "_deepcopy_dict",
+            "calls": 25358,
+            "self_seconds": 0.157275928,
+            "cumulative_seconds": 0.953048046
+          },
+          {
+            "file": "dataclasses.py",
+            "line": 1382,
+            "function": "<genexpr>",
+            "calls": 426640,
+            "self_seconds": 0.29019246800000004,
+            "cumulative_seconds": 0.93970136
+          },
+          {
+            "file": "assignment.py",
+            "line": 2,
+            "function": "linear_sum_assignment",
+            "calls": 8082,
+            "self_seconds": 0.877043518,
+            "cumulative_seconds": 0.8806787
+          },
+          {
+            "file": "__init__.py",
+            "line": 669,
+            "function": "update",
+            "calls": 465508,
+            "self_seconds": 0.391814759,
+            "cumulative_seconds": 0.846025417
+          },
+          {
+            "file": "dbe_v06.py",
+            "line": 30,
+            "function": "adj",
+            "calls": 647378,
+            "self_seconds": 0.5154362960000001,
+            "cumulative_seconds": 0.8272849790000001
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<function Random.setstate at 0x7f41e9082e80>",
+            "calls": 119992,
+            "self_seconds": 0.7991170630000001,
+            "cumulative_seconds": 0.7991170630000001
+          },
+          {
+            "file": "fielding.py",
+            "line": 2,
+            "function": "opportunity",
+            "calls": 84080,
+            "self_seconds": 0.17780325000000002,
+            "cumulative_seconds": 0.7972696180000001
+          },
+          {
+            "file": "copy.py",
+            "line": 191,
+            "function": "_deepcopy_list",
+            "calls": 15333,
+            "self_seconds": 0.026367992000000003,
+            "cumulative_seconds": 0.769000043
+          },
+          {
+            "file": "offseason.py",
+            "line": 16,
+            "function": "prepare_market",
+            "calls": 1,
+            "self_seconds": 0.0007846410000000001,
+            "cumulative_seconds": 0.7421716230000001
+          },
+          {
+            "file": "__init__.py",
+            "line": 842,
+            "function": "__sub__",
+            "calls": 82056,
+            "self_seconds": 0.49696828400000004,
+            "cumulative_seconds": 0.666536246
+          },
+          {
+            "file": "__init__.py",
+            "line": 183,
+            "function": "dumps",
+            "calls": 21,
+            "self_seconds": 0.00012083700000000001,
+            "cumulative_seconds": 0.6624125750000001
+          },
+          {
+            "file": "encoder.py",
+            "line": 183,
+            "function": "encode",
+            "calls": 21,
+            "self_seconds": 0.00018114700000000002,
+            "cumulative_seconds": 0.66228682
+          },
+          {
+            "file": "encoder.py",
+            "line": 205,
+            "function": "iterencode",
+            "calls": 21,
+            "self_seconds": 0.6620488200000001,
+            "cumulative_seconds": 0.6620488200000001
+          },
+          {
+            "file": "__init__.py",
+            "line": 823,
+            "function": "__add__",
+            "calls": 41119,
+            "self_seconds": 0.47816277,
+            "cumulative_seconds": 0.606132608
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<built-in method builtins.max>",
+            "calls": 1183937,
+            "self_seconds": 0.39885410200000004,
+            "cumulative_seconds": 0.5776671050000001
+          },
+          {
+            "file": "offseason.py",
+            "line": 42,
+            "function": "_plan",
+            "calls": 2,
+            "self_seconds": 0.00024086500000000002,
+            "cumulative_seconds": 0.555907524
+          },
+          {
+            "file": "tactic_events.py",
+            "line": 80,
+            "function": "lineup_adjustment",
+            "calls": 885663,
+            "self_seconds": 0.393569745,
+            "cumulative_seconds": 0.5423252030000001
+          },
+          {
+            "file": "random.py",
+            "line": 454,
+            "function": "choices",
+            "calls": 84586,
+            "self_seconds": 0.40079503800000005,
+            "cumulative_seconds": 0.532907965
+          },
+          {
+            "file": "technology.py",
+            "line": 125,
+            "function": "defensive_rating",
+            "calls": 115488,
+            "self_seconds": 0.11797668900000001,
+            "cumulative_seconds": 0.523136076
+          },
+          {
+            "file": "contract_market.py",
+            "line": 218,
+            "function": "finish_market",
+            "calls": 2,
+            "self_seconds": 0.010747963000000001,
+            "cumulative_seconds": 0.46517236100000003
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<built-in method builtins.isinstance>",
+            "calls": 796716,
+            "self_seconds": 0.31432893900000003,
+            "cumulative_seconds": 0.44635082000000004
+          },
+          {
+            "file": "achievements.py",
+            "line": 52,
+            "function": "collect",
+            "calls": 822,
+            "self_seconds": 0.0037453010000000004,
+            "cumulative_seconds": 0.43502750500000004
+          },
+          {
+            "file": "achievements.py",
+            "line": 2,
+            "function": "evaluate",
+            "calls": 822,
+            "self_seconds": 0.221436514,
+            "cumulative_seconds": 0.429447354
+          },
+          {
+            "file": "contract_market.py",
+            "line": 30,
+            "function": "stage",
+            "calls": 1,
+            "self_seconds": 0.014328847,
+            "cumulative_seconds": 0.42498099800000005
+          }
+        ],
+        "modules": {
+          "~": {
+            "own_seconds": 10.130317112,
+            "calls": 20493576
+          },
+          "<frozen abc>": {
+            "own_seconds": 0.070454452,
+            "calls": 212573
+          },
+          "positioning.py": {
+            "own_seconds": 2.686160542,
+            "calls": 1999074
+          },
+          "performance_profile.py": {
+            "own_seconds": 0.016100897,
+            "calls": 5
+          },
+          "browser_bridge.py": {
+            "own_seconds": 0.02248163100000001,
+            "calls": 72
+          },
+          "match.py": {
+            "own_seconds": 4.715603695000001,
+            "calls": 393428
+          },
+          "season_events.py": {
+            "own_seconds": 0.0059856280000000015,
+            "calls": 1501
+          },
+          "contract_market.py": {
+            "own_seconds": 0.059905828,
+            "calls": 36516
+          },
+          "technology.py": {
+            "own_seconds": 1.092391707,
+            "calls": 985511
+          },
+          "emergency.py": {
+            "own_seconds": 0.061196535,
+            "calls": 147576
+          },
+          "latent.py": {
+            "own_seconds": 0.004200763000000001,
+            "calls": 15204
+          },
+          "training.py": {
+            "own_seconds": 0.002925169,
+            "calls": 389
+          },
+          "revival.py": {
+            "own_seconds": 0.006282957,
+            "calls": 12753
+          },
+          "tactic_events.py": {
+            "own_seconds": 0.568390009,
+            "calls": 1399123
+          },
+          "offseason.py": {
+            "own_seconds": 0.010722596000000001,
+            "calls": 1994
+          },
+          "annual_projects.py": {
+            "own_seconds": 0.007912286000000001,
+            "calls": 2216
+          },
+          "career_info.py": {
+            "own_seconds": 0.00340572,
+            "calls": 1172
+          },
+          "achievements.py": {
+            "own_seconds": 0.23709163599999997,
+            "calls": 30094
+          },
+          "needs.py": {
+            "own_seconds": 0.040166747,
+            "calls": 85811
+          },
+          "fractions.py": {
+            "own_seconds": 0.060024064,
+            "calls": 53428
+          },
+          "encoder.py": {
+            "own_seconds": 0.6622348850000002,
+            "calls": 52
+          },
+          "__init__.py": {
+            "own_seconds": 1.96994686,
+            "calls": 1527191
+          },
+          "copy.py": {
+            "own_seconds": 0.724335404,
+            "calls": 997621
+          },
+          "market_clearing.py": {
+            "own_seconds": 0.0013598480000000003,
+            "calls": 745
+          },
+          "dataclasses.py": {
+            "own_seconds": 1.037432734,
+            "calls": 1499760
+          },
+          "league_config.py": {
+            "own_seconds": 0.016901108,
+            "calls": 9540
+          },
+          "integrated.py": {
+            "own_seconds": 2.276854765,
+            "calls": 705422
+          },
+          "traits.py": {
+            "own_seconds": 0.08612028800000002,
+            "calls": 26610
+          },
+          "form.py": {
+            "own_seconds": 0.05300534700000001,
+            "calls": 77131
+          },
+          "random.py": {
+            "own_seconds": 1.364551975,
+            "calls": 712710
+          },
+          "statistics.py": {
+            "own_seconds": 0.040927246,
+            "calls": 32821
+          },
+          "player_store.py": {
+            "own_seconds": 0.3372928130000001,
+            "calls": 352933
+          },
+          "assignment.py": {
+            "own_seconds": 0.877043518,
+            "calls": 8082
+          },
+          "roster_policy.py": {
+            "own_seconds": 0.09682944100000002,
+            "calls": 118320
+          },
+          "roster.py": {
+            "own_seconds": 0.00043424,
+            "calls": 50
+          },
+          "dbe_v06.py": {
+            "own_seconds": 1.184673059,
+            "calls": 1411728
+          },
+          "decisions.py": {
+            "own_seconds": 0.019095018000000002,
+            "calls": 1607
+          },
+          "notifications.py": {
+            "own_seconds": 0.00015354300000000002,
+            "calls": 4
+          },
+          "retirement.py": {
+            "own_seconds": 0.018016616000000003,
+            "calls": 5102
+          },
+          "contracts.py": {
+            "own_seconds": 0.033454203,
+            "calls": 32343
+          },
+          "awards.py": {
+            "own_seconds": 0.009360176000000001,
+            "calls": 22110
+          },
+          "daily_checkpoint.py": {
+            "own_seconds": 0.005518859,
+            "calls": 1955
+          },
+          "identity.py": {
+            "own_seconds": 0.0005808100000000001,
+            "calls": 100
+          },
+          "career.py": {
+            "own_seconds": 0.011423157000000001,
+            "calls": 3172
+          },
+          "awakening.py": {
+            "own_seconds": 0.013083675000000001,
+            "calls": 3536
+          },
+          "fielding.py": {
+            "own_seconds": 0.363844469,
+            "calls": 168160
+          },
+          "awakening_policy.py": {
+            "own_seconds": 0.003080986,
+            "calls": 1024
+          },
+          "<string>": {
+            "own_seconds": 1.5158000000000001e-05,
+            "calls": 4
+          },
+          "mentoring.py": {
+            "own_seconds": 0.000379635,
+            "calls": 468
+          },
+          "health.py": {
+            "own_seconds": 0.309157124,
+            "calls": 595921
+          },
+          "world_random.py": {
+            "own_seconds": 0.011571363000000001,
+            "calls": 3108
+          },
+          "numbers.py": {
+            "own_seconds": 0.003649054,
+            "calls": 3179
+          },
+          "checkpoint.py": {
+            "own_seconds": 0.001680515,
+            "calls": 4403
+          },
+          "copyreg.py": {
+            "own_seconds": 9.858000000000001e-06,
+            "calls": 4
+          },
+          "decoder.py": {
+            "own_seconds": 0.39610504700000004,
+            "calls": 30
+          }
+        },
+        "next_sha256": "603e1516f54228f7bc510a9e87192f280367761ed2185866bec21d370cdc4f2b",
+        "peak_rss_kib": 77284
+      },
+      "10": {
+        "bytes": 6482777,
+        "trials": [
+          {
+            "load": 0.08284,
+            "restore": 0.258372,
+            "view": 0.003582,
+            "dump": 0.133739,
+            "gzip": 1.088282,
+            "gunzip": 0.040652,
+            "week": 1.505535,
+            "annual": 15.949554,
+            "gzip_bytes": 1136141
+          },
+          {
+            "load": 0.090724,
+            "restore": 0.192438,
+            "view": 0.00756,
+            "dump": 0.099175,
+            "gzip": 1.075569,
+            "gunzip": 0.025959,
+            "week": 1.50937,
+            "annual": 44.142505,
+            "gzip_bytes": 1136141
+          }
+        ],
+        "medians": {
+          "load": 0.086782,
+          "restore": 0.225405,
+          "view": 0.0055709999999999996,
+          "dump": 0.116457,
+          "gzip": 1.0819255,
+          "gunzip": 0.0333055,
+          "week": 1.5074525,
+          "annual": 30.0460295,
+          "gzip_bytes": 1136141.0
+        },
+        "profiled_seconds": 101.68378007799993,
+        "functions": [
+          {
+            "file": "performance_profile.py",
+            "line": 23,
+            "function": "season",
+            "calls": 1,
+            "self_seconds": 0.00021112800000000002,
+            "cumulative_seconds": 101.92050706900001
+          },
+          {
+            "file": "performance_profile.py",
+            "line": 19,
+            "function": "operation",
+            "calls": 4,
+            "self_seconds": 0.19771882400000002,
+            "cumulative_seconds": 101.92025591800001
+          },
+          {
+            "file": "browser_bridge.py",
+            "line": 157,
+            "function": "act",
+            "calls": 4,
+            "self_seconds": 0.179274326,
+            "cumulative_seconds": 101.722537094
+          },
+          {
+            "file": "daily_checkpoint.py",
+            "line": 14,
+            "function": "advance_days",
+            "calls": 2,
+            "self_seconds": 0.010307724,
+            "cumulative_seconds": 77.706355421
+          },
+          {
+            "file": "integrated.py",
+            "line": 31,
+            "function": "run",
+            "calls": 2,
+            "self_seconds": 1.9520394200000002,
+            "cumulative_seconds": 70.47823920500001
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<built-in method builtins.next>",
+            "calls": 3729,
+            "self_seconds": 0.005872197,
+            "cumulative_seconds": 48.341739019
+          },
+          {
+            "file": "match.py",
+            "line": 10,
+            "function": "season_steps",
+            "calls": 267,
+            "self_seconds": 1.080340859,
+            "cumulative_seconds": 48.337545814
+          },
+          {
+            "file": "match.py",
+            "line": 51,
+            "function": "half",
+            "calls": 28399,
+            "self_seconds": 10.175607952,
+            "cumulative_seconds": 30.535633026000003
+          },
+          {
+            "file": "integrated.py",
+            "line": 62,
+            "function": "daily",
+            "calls": 263,
+            "self_seconds": 3.113145842,
+            "cumulative_seconds": 15.800250091
+          },
+          {
+            "file": "offseason.py",
+            "line": 94,
+            "function": "finish",
+            "calls": 1,
+            "self_seconds": 0.187550759,
+            "cumulative_seconds": 14.923792651000001
+          },
+          {
+            "file": "positioning.py",
+            "line": 20,
+            "function": "assign",
+            "calls": 7648,
+            "self_seconds": 4.1976104,
+            "cumulative_seconds": 11.889124172
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<method 'get' of 'dict' objects>",
+            "calls": 21371418,
+            "self_seconds": 11.210910753,
+            "cumulative_seconds": 11.210910753
+          },
+          {
+            "file": "achievements.py",
+            "line": 52,
+            "function": "collect",
+            "calls": 1140,
+            "self_seconds": 0.05083685,
+            "cumulative_seconds": 11.133801535
+          },
+          {
+            "file": "achievements.py",
+            "line": 2,
+            "function": "evaluate",
+            "calls": 1140,
+            "self_seconds": 5.736221239000001,
+            "cumulative_seconds": 11.074861138000001
+          },
+          {
+            "file": "copy.py",
+            "line": 118,
+            "function": "deepcopy",
+            "calls": 1449356,
+            "self_seconds": 3.5489183160000004,
+            "cumulative_seconds": 7.435109072
+          },
+          {
+            "file": "copy.py",
+            "line": 217,
+            "function": "_deepcopy_dict",
+            "calls": 77783,
+            "self_seconds": 1.339218641,
+            "cumulative_seconds": 7.434834267
+          },
+          {
+            "file": "roster_policy.py",
+            "line": 10,
+            "function": "choose_batter_swap",
+            "calls": 96,
+            "self_seconds": 0.07958753,
+            "cumulative_seconds": 7.367651283000001
+          },
+          {
+            "file": "roster_policy.py",
+            "line": 6,
+            "function": "coverage",
+            "calls": 4492,
+            "self_seconds": 0.036826067000000004,
+            "cumulative_seconds": 7.23351508
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<built-in method builtins.sum>",
+            "calls": 1891252,
+            "self_seconds": 2.887078937,
+            "cumulative_seconds": 6.899870652000001
+          },
+          {
+            "file": "copy.py",
+            "line": 191,
+            "function": "_deepcopy_list",
+            "calls": 35274,
+            "self_seconds": 0.182045472,
+            "cumulative_seconds": 6.876973831000001
+          },
+          {
+            "file": "random.py",
+            "line": 126,
+            "function": "__init__",
+            "calls": 128997,
+            "self_seconds": 0.268574547,
+            "cumulative_seconds": 6.396052536
+          },
+          {
+            "file": "random.py",
+            "line": 135,
+            "function": "seed",
+            "calls": 128997,
+            "self_seconds": 0.9336135000000001,
+            "cumulative_seconds": 6.127477989
+          },
+          {
+            "file": "player_store.py",
+            "line": 32,
+            "function": "dumps",
+            "calls": 6,
+            "self_seconds": 0.035112950000000004,
+            "cumulative_seconds": 5.366291298
+          },
+          {
+            "file": "__init__.py",
+            "line": 183,
+            "function": "dumps",
+            "calls": 21,
+            "self_seconds": 0.00017448500000000002,
+            "cumulative_seconds": 5.162695090000001
+          },
+          {
+            "file": "encoder.py",
+            "line": 183,
+            "function": "encode",
+            "calls": 21,
+            "self_seconds": 0.00034966900000000004,
+            "cumulative_seconds": 5.1625156510000005
+          },
+          {
+            "file": "encoder.py",
+            "line": 205,
+            "function": "iterencode",
+            "calls": 21,
+            "self_seconds": 5.161975438000001,
+            "cumulative_seconds": 5.161975438000001
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<function Random.seed at 0x7f41e9082fc0>",
+            "calls": 128997,
+            "self_seconds": 4.890439231,
+            "cumulative_seconds": 4.890439231
+          },
+          {
+            "file": "dataclasses.py",
+            "line": 1308,
+            "function": "asdict",
+            "calls": 5818,
+            "self_seconds": 0.005030853,
+            "cumulative_seconds": 4.645182258
+          },
+          {
+            "file": "dataclasses.py",
+            "line": 1332,
+            "function": "_asdict_inner",
+            "calls": 2950181,
+            "self_seconds": 2.708281378,
+            "cumulative_seconds": 4.63673527
+          },
+          {
+            "file": "dataclasses.py",
+            "line": 1382,
+            "function": "<genexpr>",
+            "calls": 1478949,
+            "self_seconds": 1.3631606950000001,
+            "cumulative_seconds": 4.2866752770000005
+          },
+          {
+            "file": "positioning.py",
+            "line": 6,
+            "function": "aptitude",
+            "calls": 1979236,
+            "self_seconds": 2.2183609,
+            "cumulative_seconds": 4.141909689
+          },
+          {
+            "file": "technology.py",
+            "line": 11,
+            "function": "bonus",
+            "calls": 365400,
+            "self_seconds": 1.137950154,
+            "cumulative_seconds": 3.969435346
+          },
+          {
+            "file": "__init__.py",
+            "line": 299,
+            "function": "loads",
+            "calls": 15,
+            "self_seconds": 0.00022823800000000002,
+            "cumulative_seconds": 3.7461706570000004
+          },
+          {
+            "file": "decoder.py",
+            "line": 333,
+            "function": "decode",
+            "calls": 15,
+            "self_seconds": 0.000286748,
+            "cumulative_seconds": 3.74591835
+          },
+          {
+            "file": "decoder.py",
+            "line": 344,
+            "function": "raw_decode",
+            "calls": 15,
+            "self_seconds": 3.744533375,
+            "cumulative_seconds": 3.744533375
+          },
+          {
+            "file": "technology.py",
+            "line": 98,
+            "function": "effective",
+            "calls": 83304,
+            "self_seconds": 0.687763307,
+            "cumulative_seconds": 3.693188825
+          },
+          {
+            "file": "offseason.py",
+            "line": 16,
+            "function": "prepare_market",
+            "calls": 1,
+            "self_seconds": 0.0024455220000000003,
+            "cumulative_seconds": 3.5860615510000002
+          },
+          {
+            "file": "player_store.py",
+            "line": 27,
+            "function": "record",
+            "calls": 38608,
+            "self_seconds": 0.5764889480000001,
+            "cumulative_seconds": 3.2352656050000004
+          },
+          {
+            "file": "dbe_v06.py",
+            "line": 4,
+            "function": "advance",
+            "calls": 152670,
+            "self_seconds": 1.330924884,
+            "cumulative_seconds": 2.9033790880000003
+          },
+          {
+            "file": "__init__.py",
+            "line": 595,
+            "function": "__init__",
+            "calls": 423824,
+            "self_seconds": 1.112079929,
+            "cumulative_seconds": 2.56672635
+          },
+          {
+            "file": "offseason.py",
+            "line": 42,
+            "function": "_plan",
+            "calls": 2,
+            "self_seconds": 0.004371474,
+            "cumulative_seconds": 2.5598768990000003
+          },
+          {
+            "file": "random.py",
+            "line": 173,
+            "function": "getstate",
+            "calls": 120173,
+            "self_seconds": 0.340440377,
+            "cumulative_seconds": 2.46991621
+          },
+          {
+            "file": "contract_market.py",
+            "line": 30,
+            "function": "stage",
+            "calls": 1,
+            "self_seconds": 0.138706982,
+            "cumulative_seconds": 2.2610373960000003
+          },
+          {
+            "file": "assignment.py",
+            "line": 2,
+            "function": "linear_sum_assignment",
+            "calls": 7648,
+            "self_seconds": 2.13076907,
+            "cumulative_seconds": 2.1390677
+          },
+          {
+            "file": "random.py",
+            "line": 177,
+            "function": "setstate",
+            "calls": 119653,
+            "self_seconds": 0.39480072600000005,
+            "cumulative_seconds": 2.135469907
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<function Random.getstate at 0x7f41e9083060>",
+            "calls": 120173,
+            "self_seconds": 2.1294758330000003,
+            "cumulative_seconds": 2.1294758330000003
+          },
+          {
+            "file": "fielding.py",
+            "line": 2,
+            "function": "opportunity",
+            "calls": 82957,
+            "self_seconds": 0.570879951,
+            "cumulative_seconds": 1.957275134
+          },
+          {
+            "file": "__init__.py",
+            "line": 669,
+            "function": "update",
+            "calls": 469023,
+            "self_seconds": 1.010718757,
+            "cumulative_seconds": 1.9084682650000002
+          },
+          {
+            "file": "dbe_v06.py",
+            "line": 30,
+            "function": "adj",
+            "calls": 641611,
+            "self_seconds": 1.151072976,
+            "cumulative_seconds": 1.81820504
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<function Random.setstate at 0x7f41e9082e80>",
+            "calls": 119653,
+            "self_seconds": 1.7406691810000001,
+            "cumulative_seconds": 1.7406691810000001
+          },
+          {
+            "file": "technology.py",
+            "line": 125,
+            "function": "defensive_rating",
+            "calls": 115488,
+            "self_seconds": 0.23593480400000003,
+            "cumulative_seconds": 1.7318968240000001
+          },
+          {
+            "file": "__init__.py",
+            "line": 842,
+            "function": "__sub__",
+            "calls": 82056,
+            "self_seconds": 1.115420735,
+            "cumulative_seconds": 1.602691537
+          },
+          {
+            "file": "contract_market.py",
+            "line": 218,
+            "function": "finish_market",
+            "calls": 2,
+            "self_seconds": 0.04853434,
+            "cumulative_seconds": 1.5779947760000002
+          },
+          {
+            "file": "technology.py",
+            "line": 12,
+            "function": "<genexpr>",
+            "calls": 567143,
+            "self_seconds": 0.649310852,
+            "cumulative_seconds": 1.513313388
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<built-in method builtins.max>",
+            "calls": 1230617,
+            "self_seconds": 0.874175181,
+            "cumulative_seconds": 1.439041137
+          }
+        ],
+        "modules": {
+          "~": {
+            "own_seconds": 29.450192530999985,
+            "calls": 34778351
+          },
+          "<frozen abc>": {
+            "own_seconds": 0.22539082000000002,
+            "calls": 218444
+          },
+          "positioning.py": {
+            "own_seconds": 6.468731601,
+            "calls": 2027964
+          },
+          "performance_profile.py": {
+            "own_seconds": 0.19792995200000002,
+            "calls": 5
+          },
+          "browser_bridge.py": {
+            "own_seconds": 0.19626811100000005,
+            "calls": 72
+          },
+          "match.py": {
+            "own_seconds": 12.131999073000001,
+            "calls": 397922
+          },
+          "season_events.py": {
+            "own_seconds": 0.04464204,
+            "calls": 2285
+          },
+          "contract_market.py": {
+            "own_seconds": 0.6105446600000001,
+            "calls": 266921
+          },
+          "technology.py": {
+            "own_seconds": 3.6484290480000006,
+            "calls": 1429734
+          },
+          "emergency.py": {
+            "own_seconds": 0.16666389,
+            "calls": 147648
+          },
+          "latent.py": {
+            "own_seconds": 0.0074768280000000005,
+            "calls": 13209
+          },
+          "training.py": {
+            "own_seconds": 0.004100127,
+            "calls": 347
+          },
+          "revival.py": {
+            "own_seconds": 0.018650588000000003,
+            "calls": 12772
+          },
+          "tactic_events.py": {
+            "own_seconds": 1.3795599850000002,
+            "calls": 1366861
+          },
+          "offseason.py": {
+            "own_seconds": 0.216127543,
+            "calls": 2942
+          },
+          "annual_projects.py": {
+            "own_seconds": 0.019305131,
+            "calls": 2400
+          },
+          "career_info.py": {
+            "own_seconds": 0.009840427,
+            "calls": 1170
+          },
+          "achievements.py": {
+            "own_seconds": 5.937358268999999,
+            "calls": 91688
+          },
+          "needs.py": {
+            "own_seconds": 0.18173444,
+            "calls": 184730
+          },
+          "fractions.py": {
+            "own_seconds": 0.19761074100000003,
+            "calls": 81484
+          },
+          "encoder.py": {
+            "own_seconds": 5.1623300610000005,
+            "calls": 52
+          },
+          "__init__.py": {
+            "own_seconds": 4.329291292,
+            "calls": 1529140
+          },
+          "copy.py": {
+            "own_seconds": 5.424607954000001,
+            "calls": 3011781
+          },
+          "market_clearing.py": {
+            "own_seconds": 0.055315869000000004,
+            "calls": 5345
+          },
+          "dataclasses.py": {
+            "own_seconds": 4.417079783,
+            "calls": 4986985
+          },
+          "league_config.py": {
+            "own_seconds": 0.046429404,
+            "calls": 9540
+          },
+          "integrated.py": {
+            "own_seconds": 5.804058157999998,
+            "calls": 705761
+          },
+          "traits.py": {
+            "own_seconds": 0.258659855,
+            "calls": 26072
+          },
+          "form.py": {
+            "own_seconds": 0.15911708700000002,
+            "calls": 76853
+          },
+          "random.py": {
+            "own_seconds": 3.1605804630000005,
+            "calls": 718149
+          },
+          "statistics.py": {
+            "own_seconds": 0.34247287800000004,
+            "calls": 50673
+          },
+          "player_store.py": {
+            "own_seconds": 0.7810690940000001,
+            "calls": 356809
+          },
+          "assignment.py": {
+            "own_seconds": 2.13076907,
+            "calls": 7648
+          },
+          "roster_policy.py": {
+            "own_seconds": 0.210174409,
+            "calls": 107904
+          },
+          "roster.py": {
+            "own_seconds": 0.00035581800000000004,
+            "calls": 56
+          },
+          "dbe_v06.py": {
+            "own_seconds": 2.739136865,
+            "calls": 1404961
+          },
+          "decisions.py": {
+            "own_seconds": 0.03188536100000001,
+            "calls": 1647
+          },
+          "notifications.py": {
+            "own_seconds": 0.000167572,
+            "calls": 4
+          },
+          "retirement.py": {
+            "own_seconds": 0.012380396000000002,
+            "calls": 5453
+          },
+          "contracts.py": {
+            "own_seconds": 0.123822668,
+            "calls": 60184
+          },
+          "awards.py": {
+            "own_seconds": 0.009578997,
+            "calls": 22831
+          },
+          "daily_checkpoint.py": {
+            "own_seconds": 0.017910795,
+            "calls": 2900
+          },
+          "identity.py": {
+            "own_seconds": 0.0009387270000000001,
+            "calls": 112
+          },
+          "career.py": {
+            "own_seconds": 0.014556769,
+            "calls": 3178
+          },
+          "awakening.py": {
+            "own_seconds": 0.013712686,
+            "calls": 2478
+          },
+          "fielding.py": {
+            "own_seconds": 0.991417467,
+            "calls": 165914
+          },
+          "awakening_policy.py": {
+            "own_seconds": 0.0054444820000000005,
+            "calls": 562
+          },
+          "<string>": {
+            "own_seconds": 1.7187e-05,
+            "calls": 4
+          },
+          "mentoring.py": {
+            "own_seconds": 0.0007619450000000001,
+            "calls": 456
+          },
+          "health.py": {
+            "own_seconds": 0.50683813,
+            "calls": 586963
+          },
+          "world_random.py": {
+            "own_seconds": 0.066038394,
+            "calls": 5359
+          },
+          "numbers.py": {
+            "own_seconds": 0.007065123,
+            "calls": 4908
+          },
+          "checkpoint.py": {
+            "own_seconds": 0.002409647,
+            "calls": 4403
+          },
+          "copyreg.py": {
+            "own_seconds": 9.744e-06,
+            "calls": 4
+          },
+          "decoder.py": {
+            "own_seconds": 3.7448201230000002,
+            "calls": 30
+          }
+        },
+        "next_sha256": "16ccaa359629e2a34917291611544381cb6469c4a6efa7c6e89c7d0b15d0340a",
+        "peak_rss_kib": 234312
+      }
+    },
+    "optimized": {
+      "1": {
+        "bytes": 1575827,
+        "trials": [
+          {
+            "load": 0.026842,
+            "restore": 0.060764,
+            "view": 0.001253,
+            "dump": 0.024233,
+            "gzip": 0.295729,
+            "gunzip": 0.007398,
+            "week": 0.96745,
+            "annual": 16.090538,
+            "gzip_bytes": 292143
+          },
+          {
+            "load": 0.018482,
+            "restore": 0.026312,
+            "view": 0.001305,
+            "dump": 0.017027,
+            "gzip": 0.232755,
+            "gunzip": 0.007181,
+            "week": 1.195801,
+            "annual": 10.065787,
+            "gzip_bytes": 292143
+          }
+        ],
+        "medians": {
+          "load": 0.022662,
+          "restore": 0.043538,
+          "view": 0.001279,
+          "dump": 0.020630000000000003,
+          "gzip": 0.264242,
+          "gunzip": 0.0072895,
+          "week": 1.0816255,
+          "annual": 13.0781625,
+          "gzip_bytes": 292143.0
+        },
+        "profiled_seconds": 20.615850877999986,
+        "functions": [
+          {
+            "file": "performance_profile.py",
+            "line": 24,
+            "function": "season",
+            "calls": 1,
+            "self_seconds": 4.946000000000001e-06,
+            "cumulative_seconds": 20.737212375000002
+          },
+          {
+            "file": "simulation_lab.py",
+            "line": 108,
+            "function": "advance_season",
+            "calls": 1,
+            "self_seconds": 8.0408e-05,
+            "cumulative_seconds": 20.737207429
+          },
+          {
+            "file": "browser_bridge.py",
+            "line": 159,
+            "function": "act",
+            "calls": 4,
+            "self_seconds": 0.015981738000000002,
+            "cumulative_seconds": 20.737106304
+          },
+          {
+            "file": "browser_bridge.py",
+            "line": 168,
+            "function": "_act",
+            "calls": 4,
+            "self_seconds": 0.018048387000000003,
+            "cumulative_seconds": 20.721124566
+          },
+          {
+            "file": "daily_checkpoint.py",
+            "line": 14,
+            "function": "advance_days",
+            "calls": 2,
+            "self_seconds": 0.0009382440000000001,
+            "cumulative_seconds": 19.364657843
+          },
+          {
+            "file": "integrated.py",
+            "line": 31,
+            "function": "run",
+            "calls": 2,
+            "self_seconds": 0.5131324460000001,
+            "cumulative_seconds": 18.388539173
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<built-in method builtins.next>",
+            "calls": 3702,
+            "self_seconds": 0.004603104,
+            "cumulative_seconds": 14.136518035000002
+          },
+          {
+            "file": "match.py",
+            "line": 10,
+            "function": "season_steps",
+            "calls": 267,
+            "self_seconds": 0.281304019,
+            "cumulative_seconds": 14.134166091
+          },
+          {
+            "file": "match.py",
+            "line": 51,
+            "function": "half",
+            "calls": 28583,
+            "self_seconds": 2.73665804,
+            "cumulative_seconds": 9.413352098
+          },
+          {
+            "file": "integrated.py",
+            "line": 62,
+            "function": "daily",
+            "calls": 263,
+            "self_seconds": 0.8140965990000001,
+            "cumulative_seconds": 4.106039499
+          },
+          {
+            "file": "random.py",
+            "line": 126,
+            "function": "__init__",
+            "calls": 127171,
+            "self_seconds": 0.08692169500000001,
+            "cumulative_seconds": 2.383637095
+          },
+          {
+            "file": "random.py",
+            "line": 135,
+            "function": "seed",
+            "calls": 127171,
+            "self_seconds": 0.24895765400000003,
+            "cumulative_seconds": 2.2967154
+          },
+          {
+            "file": "positioning.py",
+            "line": 20,
+            "function": "assign",
+            "calls": 5881,
+            "self_seconds": 0.7144997980000001,
+            "cumulative_seconds": 2.1224930740000003
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<function Random.seed at 0x7f39d1696fc0>",
+            "calls": 127171,
+            "self_seconds": 1.974837874,
+            "cumulative_seconds": 1.974837874
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<built-in method builtins.sum>",
+            "calls": 955876,
+            "self_seconds": 0.586590222,
+            "cumulative_seconds": 1.3913826740000002
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<method 'get' of 'dict' objects>",
+            "calls": 5857824,
+            "self_seconds": 1.051487977,
+            "cumulative_seconds": 1.051487977
+          },
+          {
+            "file": "roster_policy.py",
+            "line": 10,
+            "function": "choose_batter_swap",
+            "calls": 96,
+            "self_seconds": 0.006334437,
+            "cumulative_seconds": 1.024261919
+          },
+          {
+            "file": "roster_policy.py",
+            "line": 6,
+            "function": "coverage",
+            "calls": 2725,
+            "self_seconds": 0.014156871000000001,
+            "cumulative_seconds": 1.014808358
+          },
+          {
+            "file": "player_store.py",
+            "line": 30,
+            "function": "record",
+            "calls": 38239,
+            "self_seconds": 0.20666069,
+            "cumulative_seconds": 1.005567802
+          },
+          {
+            "file": "technology.py",
+            "line": 98,
+            "function": "effective",
+            "calls": 83304,
+            "self_seconds": 0.252886618,
+            "cumulative_seconds": 0.9582162540000001
+          },
+          {
+            "file": "dbe_v06.py",
+            "line": 4,
+            "function": "advance",
+            "calls": 152870,
+            "self_seconds": 0.406454354,
+            "cumulative_seconds": 0.936051198
+          },
+          {
+            "file": "technology.py",
+            "line": 11,
+            "function": "bonus",
+            "calls": 365400,
+            "self_seconds": 0.41150869700000003,
+            "cumulative_seconds": 0.8921331680000001
+          },
+          {
+            "file": "copy.py",
+            "line": 118,
+            "function": "deepcopy",
+            "calls": 455315,
+            "self_seconds": 0.440009984,
+            "cumulative_seconds": 0.8671604420000001
+          },
+          {
+            "file": "copy.py",
+            "line": 217,
+            "function": "_deepcopy_dict",
+            "calls": 24564,
+            "self_seconds": 0.13457180300000002,
+            "cumulative_seconds": 0.86669459
+          },
+          {
+            "file": "random.py",
+            "line": 173,
+            "function": "getstate",
+            "calls": 120512,
+            "self_seconds": 0.109294473,
+            "cumulative_seconds": 0.843523444
+          },
+          {
+            "file": "__init__.py",
+            "line": 595,
+            "function": "__init__",
+            "calls": 421979,
+            "self_seconds": 0.338655337,
+            "cumulative_seconds": 0.745820731
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<function Random.getstate at 0x7f39d1697060>",
+            "calls": 120512,
+            "self_seconds": 0.7342289710000001,
+            "cumulative_seconds": 0.7342289710000001
+          },
+          {
+            "file": "copy.py",
+            "line": 191,
+            "function": "_deepcopy_list",
+            "calls": 15269,
+            "self_seconds": 0.025638706,
+            "cumulative_seconds": 0.7099191610000001
+          },
+          {
+            "file": "offseason.py",
+            "line": 16,
+            "function": "prepare_market",
+            "calls": 1,
+            "self_seconds": 0.000589172,
+            "cumulative_seconds": 0.6726260890000001
+          },
+          {
+            "file": "random.py",
+            "line": 177,
+            "function": "setstate",
+            "calls": 119992,
+            "self_seconds": 0.10692183200000001,
+            "cumulative_seconds": 0.645676687
+          },
+          {
+            "file": "dbe_v06.py",
+            "line": 30,
+            "function": "adj",
+            "calls": 647378,
+            "self_seconds": 0.398200843,
+            "cumulative_seconds": 0.6093542430000001
+          },
+          {
+            "file": "positioning.py",
+            "line": 6,
+            "function": "aptitude",
+            "calls": 808690,
+            "self_seconds": 0.355887757,
+            "cumulative_seconds": 0.6056955900000001
+          },
+          {
+            "file": "__init__.py",
+            "line": 669,
+            "function": "update",
+            "calls": 465508,
+            "self_seconds": 0.275581211,
+            "cumulative_seconds": 0.5971087220000001
+          },
+          {
+            "file": "fielding.py",
+            "line": 2,
+            "function": "opportunity",
+            "calls": 84080,
+            "self_seconds": 0.13191628,
+            "cumulative_seconds": 0.560743192
+          },
+          {
+            "file": "offseason.py",
+            "line": 42,
+            "function": "_plan",
+            "calls": 2,
+            "self_seconds": 0.000323642,
+            "cumulative_seconds": 0.553698785
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<function Random.setstate at 0x7f39d1696e80>",
+            "calls": 119992,
+            "self_seconds": 0.5387548550000001,
+            "cumulative_seconds": 0.5387548550000001
+          },
+          {
+            "file": "__init__.py",
+            "line": 183,
+            "function": "dumps",
+            "calls": 20,
+            "self_seconds": 0.000107521,
+            "cumulative_seconds": 0.499739584
+          },
+          {
+            "file": "encoder.py",
+            "line": 183,
+            "function": "encode",
+            "calls": 20,
+            "self_seconds": 0.00024385200000000002,
+            "cumulative_seconds": 0.49962714300000005
+          },
+          {
+            "file": "encoder.py",
+            "line": 205,
+            "function": "iterencode",
+            "calls": 20,
+            "self_seconds": 0.499323459,
+            "cumulative_seconds": 0.499323459
+          },
+          {
+            "file": "__init__.py",
+            "line": 842,
+            "function": "__sub__",
+            "calls": 82056,
+            "self_seconds": 0.383034376,
+            "cumulative_seconds": 0.49379847200000004
+          },
+          {
+            "file": "contract_market.py",
+            "line": 218,
+            "function": "finish_market",
+            "calls": 2,
+            "self_seconds": 0.011254343,
+            "cumulative_seconds": 0.45937964200000003
+          },
+          {
+            "file": "assignment.py",
+            "line": 2,
+            "function": "linear_sum_assignment",
+            "calls": 5881,
+            "self_seconds": 0.435221126,
+            "cumulative_seconds": 0.43750609100000004
+          },
+          {
+            "file": "technology.py",
+            "line": 125,
+            "function": "defensive_rating",
+            "calls": 115488,
+            "self_seconds": 0.09712116300000001,
+            "cumulative_seconds": 0.432369043
+          },
+          {
+            "file": "__init__.py",
+            "line": 823,
+            "function": "__add__",
+            "calls": 41119,
+            "self_seconds": 0.329058937,
+            "cumulative_seconds": 0.42497871800000003
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<built-in method builtins.max>",
+            "calls": 1181200,
+            "self_seconds": 0.29416461,
+            "cumulative_seconds": 0.422010798
+          },
+          {
+            "file": "offseason.py",
+            "line": 94,
+            "function": "finish",
+            "calls": 1,
+            "self_seconds": 6.691600000000001e-05,
+            "cumulative_seconds": 0.39230120700000004
+          },
+          {
+            "file": "random.py",
+            "line": 454,
+            "function": "choices",
+            "calls": 84586,
+            "self_seconds": 0.271197359,
+            "cumulative_seconds": 0.368245716
+          },
+          {
+            "file": "contract_market.py",
+            "line": 30,
+            "function": "stage",
+            "calls": 1,
+            "self_seconds": 0.010699077000000001,
+            "cumulative_seconds": 0.35587300200000005
+          },
+          {
+            "file": "__init__.py",
+            "line": 299,
+            "function": "loads",
+            "calls": 14,
+            "self_seconds": 0.00011186900000000001,
+            "cumulative_seconds": 0.33308971400000004
+          },
+          {
+            "file": "decoder.py",
+            "line": 333,
+            "function": "decode",
+            "calls": 14,
+            "self_seconds": 0.000271695,
+            "cumulative_seconds": 0.332964027
+          },
+          {
+            "file": "decoder.py",
+            "line": 344,
+            "function": "raw_decode",
+            "calls": 14,
+            "self_seconds": 0.332574555,
+            "cumulative_seconds": 0.332574555
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<built-in method builtins.isinstance>",
+            "calls": 605927,
+            "self_seconds": 0.16093970000000002,
+            "cumulative_seconds": 0.324084658
+          },
+          {
+            "file": "traits.py",
+            "line": 80,
+            "function": "develop",
+            "calls": 1198,
+            "self_seconds": 0.052108903000000005,
+            "cumulative_seconds": 0.311417113
+          },
+          {
+            "file": "offseason.py",
+            "line": 66,
+            "function": "_pending",
+            "calls": 1,
+            "self_seconds": 0.0012762210000000001,
+            "cumulative_seconds": 0.309491379
+          },
+          {
+            "file": "offseason.py",
+            "line": 58,
+            "function": "plan",
+            "calls": 1,
+            "self_seconds": 6.6554e-05,
+            "cumulative_seconds": 0.308127816
+          }
+        ],
+        "modules": {
+          "~": {
+            "own_seconds": 6.892578091999999,
+            "calls": 16280184
+          },
+          "<frozen abc>": {
+            "own_seconds": 0.10983181400000001,
+            "calls": 212573
+          },
+          "copy.py": {
+            "own_seconds": 0.6607999010000001,
+            "calls": 950475
+          },
+          "encoder.py": {
+            "own_seconds": 0.49957223100000003,
+            "calls": 50
+          },
+          "browser_bridge.py": {
+            "own_seconds": 0.03670257000000001,
+            "calls": 76
+          },
+          "market_clearing.py": {
+            "own_seconds": 0.0014905810000000002,
+            "calls": 745
+          },
+          "__init__.py": {
+            "own_seconds": 1.3769902840000001,
+            "calls": 1527189
+          },
+          "traits.py": {
+            "own_seconds": 0.07916383599999999,
+            "calls": 26610
+          },
+          "career.py": {
+            "own_seconds": 0.006342951,
+            "calls": 3172
+          },
+          "identity.py": {
+            "own_seconds": 0.000595808,
+            "calls": 100
+          },
+          "roster.py": {
+            "own_seconds": 0.000257182,
+            "calls": 50
+          },
+          "integrated.py": {
+            "own_seconds": 1.5858293829999996,
+            "calls": 705422
+          },
+          "retirement.py": {
+            "own_seconds": 0.013775774000000003,
+            "calls": 5102
+          },
+          "random.py": {
+            "own_seconds": 0.9162192170000002,
+            "calls": 712710
+          },
+          "statistics.py": {
+            "own_seconds": 0.038986908,
+            "calls": 32821
+          },
+          "assignment.py": {
+            "own_seconds": 0.435221126,
+            "calls": 5881
+          },
+          "offseason.py": {
+            "own_seconds": 0.005281625,
+            "calls": 1994
+          },
+          "tactic_events.py": {
+            "own_seconds": 0.39083354700000006,
+            "calls": 1161172
+          },
+          "career_info.py": {
+            "own_seconds": 0.0030477870000000006,
+            "calls": 1172
+          },
+          "positioning.py": {
+            "own_seconds": 1.0816730680000002,
+            "calls": 855651
+          },
+          "training.py": {
+            "own_seconds": 0.0022819870000000005,
+            "calls": 389
+          },
+          "achievements.py": {
+            "own_seconds": 0.027874380000000004,
+            "calls": 30095
+          },
+          "emergency.py": {
+            "own_seconds": 0.042323797,
+            "calls": 147576
+          },
+          "season_events.py": {
+            "own_seconds": 0.005021597000000002,
+            "calls": 1501
+          },
+          "league_config.py": {
+            "own_seconds": 0.007438878,
+            "calls": 9540
+          },
+          "roster_policy.py": {
+            "own_seconds": 0.04334489800000001,
+            "calls": 65496
+          },
+          "match.py": {
+            "own_seconds": 3.2327174320000003,
+            "calls": 393716
+          },
+          "contract_market.py": {
+            "own_seconds": 0.05088326500000001,
+            "calls": 36516
+          },
+          "daily_checkpoint.py": {
+            "own_seconds": 0.003545721,
+            "calls": 1304
+          },
+          "fractions.py": {
+            "own_seconds": 0.060708039000000005,
+            "calls": 53428
+          },
+          "decisions.py": {
+            "own_seconds": 0.015543790000000002,
+            "calls": 1607
+          },
+          "technology.py": {
+            "own_seconds": 0.8933991950000002,
+            "calls": 985511
+          },
+          "dbe_v06.py": {
+            "own_seconds": 0.889291825,
+            "calls": 1411728
+          },
+          "latent.py": {
+            "own_seconds": 0.003100863,
+            "calls": 15204
+          },
+          "form.py": {
+            "own_seconds": 0.032231627000000006,
+            "calls": 48629
+          },
+          "revival.py": {
+            "own_seconds": 0.004672033,
+            "calls": 12753
+          },
+          "annual_projects.py": {
+            "own_seconds": 0.008274094,
+            "calls": 2216
+          },
+          "awards.py": {
+            "own_seconds": 0.009201819,
+            "calls": 22110
+          },
+          "notifications.py": {
+            "own_seconds": 0.000296493,
+            "calls": 4
+          },
+          "contracts.py": {
+            "own_seconds": 0.029607917999999993,
+            "calls": 32343
+          },
+          "needs.py": {
+            "own_seconds": 0.031044936999999998,
+            "calls": 85811
+          },
+          "simulation_lab.py": {
+            "own_seconds": 8.0408e-05,
+            "calls": 1
+          },
+          "player_store.py": {
+            "own_seconds": 0.264243129,
+            "calls": 352932
+          },
+          "awakening.py": {
+            "own_seconds": 0.014249492,
+            "calls": 3536
+          },
+          "<string>": {
+            "own_seconds": 1.2399000000000001e-05,
+            "calls": 4
+          },
+          "mentoring.py": {
+            "own_seconds": 0.000382484,
+            "calls": 246
+          },
+          "fielding.py": {
+            "own_seconds": 0.268940642,
+            "calls": 168160
+          },
+          "awakening_policy.py": {
+            "own_seconds": 0.002290386,
+            "calls": 1024
+          },
+          "world_random.py": {
+            "own_seconds": 0.0074669770000000005,
+            "calls": 3108
+          },
+          "health.py": {
+            "own_seconds": 0.191763601,
+            "calls": 523719
+          },
+          "numbers.py": {
+            "own_seconds": 0.0039850580000000005,
+            "calls": 3179
+          },
+          "checkpoint.py": {
+            "own_seconds": 0.0015776870000000001,
+            "calls": 4403
+          },
+          "decoder.py": {
+            "own_seconds": 0.33284625,
+            "calls": 28
+          },
+          "copyreg.py": {
+            "own_seconds": 9.146e-06,
+            "calls": 4
+          },
+          "performance_profile.py": {
+            "own_seconds": 4.946000000000001e-06,
+            "calls": 1
+          }
+        },
+        "next_sha256": "603e1516f54228f7bc510a9e87192f280367761ed2185866bec21d370cdc4f2b",
+        "peak_rss_kib": 74160
+      },
+      "10": {
+        "bytes": 6482777,
+        "trials": [
+          {
+            "load": 0.088141,
+            "restore": 0.099971,
+            "view": 0.003673,
+            "dump": 0.081965,
+            "gzip": 1.033541,
+            "gunzip": 0.029781,
+            "week": 1.372544,
+            "annual": 25.591136,
+            "gzip_bytes": 1136141
+          },
+          {
+            "load": 0.441032,
+            "restore": 0.661451,
+            "view": 0.047566,
+            "dump": 0.446706,
+            "gzip": 2.988731,
+            "gunzip": 0.104396,
+            "week": 4.693729,
+            "annual": 46.193067,
+            "gzip_bytes": 1136141
+          }
+        ],
+        "medians": {
+          "load": 0.2645865,
+          "restore": 0.380711,
+          "view": 0.0256195,
+          "dump": 0.2643355,
+          "gzip": 2.011136,
+          "gunzip": 0.0670885,
+          "week": 3.0331365000000003,
+          "annual": 35.892101499999995,
+          "gzip_bytes": 1136141.0
+        },
+        "profiled_seconds": 90.92217969599992,
+        "functions": [
+          {
+            "file": "performance_profile.py",
+            "line": 24,
+            "function": "season",
+            "calls": 1,
+            "self_seconds": 0.000220695,
+            "cumulative_seconds": 91.26453446000001
+          },
+          {
+            "file": "simulation_lab.py",
+            "line": 108,
+            "function": "advance_season",
+            "calls": 1,
+            "self_seconds": 0.000145594,
+            "cumulative_seconds": 91.26431376500001
+          },
+          {
+            "file": "browser_bridge.py",
+            "line": 159,
+            "function": "act",
+            "calls": 4,
+            "self_seconds": 0.23571306800000003,
+            "cumulative_seconds": 91.264139283
+          },
+          {
+            "file": "browser_bridge.py",
+            "line": 168,
+            "function": "_act",
+            "calls": 4,
+            "self_seconds": 0.13830086900000002,
+            "cumulative_seconds": 91.02842621500001
+          },
+          {
+            "file": "daily_checkpoint.py",
+            "line": 14,
+            "function": "advance_days",
+            "calls": 2,
+            "self_seconds": 0.008123430000000001,
+            "cumulative_seconds": 71.557381362
+          },
+          {
+            "file": "integrated.py",
+            "line": 31,
+            "function": "run",
+            "calls": 2,
+            "self_seconds": 2.169614545,
+            "cumulative_seconds": 64.439422992
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<built-in method builtins.next>",
+            "calls": 3729,
+            "self_seconds": 0.027777027000000003,
+            "cumulative_seconds": 49.509069397000005
+          },
+          {
+            "file": "match.py",
+            "line": 10,
+            "function": "season_steps",
+            "calls": 267,
+            "self_seconds": 0.8555096990000001,
+            "cumulative_seconds": 49.48085169
+          },
+          {
+            "file": "match.py",
+            "line": 51,
+            "function": "half",
+            "calls": 28399,
+            "self_seconds": 10.68282559,
+            "cumulative_seconds": 31.637812764000003
+          },
+          {
+            "file": "integrated.py",
+            "line": 62,
+            "function": "daily",
+            "calls": 263,
+            "self_seconds": 3.1312284790000002,
+            "cumulative_seconds": 15.628084698
+          },
+          {
+            "file": "copy.py",
+            "line": 118,
+            "function": "deepcopy",
+            "calls": 1430109,
+            "self_seconds": 6.908885736,
+            "cumulative_seconds": 15.401847429000002
+          },
+          {
+            "file": "copy.py",
+            "line": 217,
+            "function": "_deepcopy_dict",
+            "calls": 77190,
+            "self_seconds": 3.5855351740000003,
+            "cumulative_seconds": 15.401254620000001
+          },
+          {
+            "file": "copy.py",
+            "line": 191,
+            "function": "_deepcopy_list",
+            "calls": 35248,
+            "self_seconds": 0.268009697,
+            "cumulative_seconds": 14.355884886
+          },
+          {
+            "file": "random.py",
+            "line": 126,
+            "function": "__init__",
+            "calls": 128997,
+            "self_seconds": 0.163343335,
+            "cumulative_seconds": 6.4497381460000005
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<built-in method builtins.sum>",
+            "calls": 1077639,
+            "self_seconds": 2.408034493,
+            "cumulative_seconds": 6.348571137
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<method 'get' of 'dict' objects>",
+            "calls": 8946142,
+            "self_seconds": 6.2944457620000005,
+            "cumulative_seconds": 6.2944457620000005
+          },
+          {
+            "file": "random.py",
+            "line": 135,
+            "function": "seed",
+            "calls": 128997,
+            "self_seconds": 0.7725135580000001,
+            "cumulative_seconds": 6.286394811
+          },
+          {
+            "file": "positioning.py",
+            "line": 20,
+            "function": "assign",
+            "calls": 5739,
+            "self_seconds": 2.268793381,
+            "cumulative_seconds": 6.15719959
+          },
+          {
+            "file": "__init__.py",
+            "line": 183,
+            "function": "dumps",
+            "calls": 20,
+            "self_seconds": 0.000241062,
+            "cumulative_seconds": 5.854175131000001
+          },
+          {
+            "file": "encoder.py",
+            "line": 183,
+            "function": "encode",
+            "calls": 20,
+            "self_seconds": 0.000295648,
+            "cumulative_seconds": 5.853910283
+          },
+          {
+            "file": "encoder.py",
+            "line": 205,
+            "function": "iterencode",
+            "calls": 20,
+            "self_seconds": 5.853530614,
+            "cumulative_seconds": 5.853530614
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<function Random.seed at 0x7f39d1696fc0>",
+            "calls": 128997,
+            "self_seconds": 5.308782627,
+            "cumulative_seconds": 5.308782627
+          },
+          {
+            "file": "technology.py",
+            "line": 11,
+            "function": "bonus",
+            "calls": 365400,
+            "self_seconds": 1.4488325960000001,
+            "cumulative_seconds": 4.339739740000001
+          },
+          {
+            "file": "technology.py",
+            "line": 98,
+            "function": "effective",
+            "calls": 83304,
+            "self_seconds": 0.985058669,
+            "cumulative_seconds": 4.0471668990000005
+          },
+          {
+            "file": "offseason.py",
+            "line": 16,
+            "function": "prepare_market",
+            "calls": 1,
+            "self_seconds": 0.077828204,
+            "cumulative_seconds": 3.880067388
+          },
+          {
+            "file": "player_store.py",
+            "line": 30,
+            "function": "record",
+            "calls": 38608,
+            "self_seconds": 0.8444106,
+            "cumulative_seconds": 3.696265656
+          },
+          {
+            "file": "dbe_v06.py",
+            "line": 4,
+            "function": "advance",
+            "calls": 152670,
+            "self_seconds": 1.2036146330000002,
+            "cumulative_seconds": 3.0279031840000004
+          },
+          {
+            "file": "__init__.py",
+            "line": 299,
+            "function": "loads",
+            "calls": 14,
+            "self_seconds": 9.3103e-05,
+            "cumulative_seconds": 2.9918063430000004
+          },
+          {
+            "file": "decoder.py",
+            "line": 333,
+            "function": "decode",
+            "calls": 14,
+            "self_seconds": 0.00027220500000000003,
+            "cumulative_seconds": 2.991690003
+          },
+          {
+            "file": "decoder.py",
+            "line": 344,
+            "function": "raw_decode",
+            "calls": 14,
+            "self_seconds": 2.9911784370000003,
+            "cumulative_seconds": 2.9911784370000003
+          },
+          {
+            "file": "contract_market.py",
+            "line": 30,
+            "function": "stage",
+            "calls": 1,
+            "self_seconds": 0.17281917100000002,
+            "cumulative_seconds": 2.8388702890000004
+          },
+          {
+            "file": "random.py",
+            "line": 173,
+            "function": "getstate",
+            "calls": 120173,
+            "self_seconds": 0.419467772,
+            "cumulative_seconds": 2.730563039
+          },
+          {
+            "file": "roster_policy.py",
+            "line": 10,
+            "function": "choose_batter_swap",
+            "calls": 96,
+            "self_seconds": 0.014674143,
+            "cumulative_seconds": 2.6509788640000003
+          },
+          {
+            "file": "roster_policy.py",
+            "line": 6,
+            "function": "coverage",
+            "calls": 2583,
+            "self_seconds": 0.034050641,
+            "cumulative_seconds": 2.630647832
+          },
+          {
+            "file": "__init__.py",
+            "line": 595,
+            "function": "__init__",
+            "calls": 423824,
+            "self_seconds": 1.029050696,
+            "cumulative_seconds": 2.3531089720000002
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<function Random.getstate at 0x7f39d1697060>",
+            "calls": 120173,
+            "self_seconds": 2.3110952670000002,
+            "cumulative_seconds": 2.3110952670000002
+          },
+          {
+            "file": "offseason.py",
+            "line": 94,
+            "function": "finish",
+            "calls": 1,
+            "self_seconds": 0.000433816,
+            "cumulative_seconds": 2.121083474
+          },
+          {
+            "file": "random.py",
+            "line": 177,
+            "function": "setstate",
+            "calls": 119653,
+            "self_seconds": 0.24752521400000002,
+            "cumulative_seconds": 2.090599167
+          },
+          {
+            "file": "technology.py",
+            "line": 125,
+            "function": "defensive_rating",
+            "calls": 115488,
+            "self_seconds": 0.332672287,
+            "cumulative_seconds": 2.08282005
+          },
+          {
+            "file": "positioning.py",
+            "line": 6,
+            "function": "aptitude",
+            "calls": 902567,
+            "self_seconds": 1.2021312530000001,
+            "cumulative_seconds": 2.015599067
+          },
+          {
+            "file": "dbe_v06.py",
+            "line": 30,
+            "function": "adj",
+            "calls": 641611,
+            "self_seconds": 1.348073996,
+            "cumulative_seconds": 2.008441936
+          },
+          {
+            "file": "offseason.py",
+            "line": 42,
+            "function": "_plan",
+            "calls": 2,
+            "self_seconds": 0.000547263,
+            "cumulative_seconds": 1.8832678710000001
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<function Random.setstate at 0x7f39d1696e80>",
+            "calls": 119653,
+            "self_seconds": 1.8430739530000002,
+            "cumulative_seconds": 1.8430739530000002
+          },
+          {
+            "file": "fielding.py",
+            "line": 2,
+            "function": "opportunity",
+            "calls": 82957,
+            "self_seconds": 0.38379150100000003,
+            "cumulative_seconds": 1.8097825250000001
+          },
+          {
+            "file": "__init__.py",
+            "line": 669,
+            "function": "update",
+            "calls": 469023,
+            "self_seconds": 0.9178781340000001,
+            "cumulative_seconds": 1.7913694880000002
+          },
+          {
+            "file": "contract_market.py",
+            "line": 96,
+            "function": "promise",
+            "calls": 4586,
+            "self_seconds": 0.056049705000000005,
+            "cumulative_seconds": 1.6280704160000001
+          },
+          {
+            "file": "__init__.py",
+            "line": 823,
+            "function": "__add__",
+            "calls": 41488,
+            "self_seconds": 1.245581356,
+            "cumulative_seconds": 1.5930573060000002
+          },
+          {
+            "file": "__init__.py",
+            "line": 842,
+            "function": "__sub__",
+            "calls": 82056,
+            "self_seconds": 1.105735605,
+            "cumulative_seconds": 1.505174797
+          },
+          {
+            "file": "~",
+            "line": 0,
+            "function": "<built-in method builtins.max>",
+            "calls": 1227887,
+            "self_seconds": 0.9377059980000001,
+            "cumulative_seconds": 1.4260072220000002
+          },
+          {
+            "file": "player_store.py",
+            "line": 35,
+            "function": "dumps",
+            "calls": 6,
+            "self_seconds": 0.031384429000000005,
+            "cumulative_seconds": 1.3636164160000002
+          },
+          {
+            "file": "technology.py",
+            "line": 12,
+            "function": "<genexpr>",
+            "calls": 567143,
+            "self_seconds": 0.6921882810000001,
+            "cumulative_seconds": 1.3627986760000002
+          },
+          {
+            "file": "random.py",
+            "line": 454,
+            "function": "choices",
+            "calls": 83539,
+            "self_seconds": 0.8313632070000001,
+            "cumulative_seconds": 1.2225397450000002
+          },
+          {
+            "file": "assignment.py",
+            "line": 2,
+            "function": "linear_sum_assignment",
+            "calls": 5739,
+            "self_seconds": 1.1353707050000001,
+            "cumulative_seconds": 1.1390362230000002
+          },
+          {
+            "file": "contract_market.py",
+            "line": 218,
+            "function": "finish_market",
+            "calls": 2,
+            "self_seconds": 0.020193511,
+            "cumulative_seconds": 1.0397857030000002
+          },
+          {
+            "file": "offseason.py",
+            "line": 66,
+            "function": "_pending",
+            "calls": 1,
+            "self_seconds": 0.010640852000000001,
+            "cumulative_seconds": 0.9497651490000001
+          }
+        ],
+        "modules": {
+          "~": {
+            "own_seconds": 25.856425046000002,
+            "calls": 21122377
+          },
+          "<frozen abc>": {
+            "own_seconds": 0.214929466,
+            "calls": 218444
+          },
+          "copy.py": {
+            "own_seconds": 11.586370331000001,
+            "calls": 2972668
+          },
+          "encoder.py": {
+            "own_seconds": 5.853850048,
+            "calls": 50
+          },
+          "browser_bridge.py": {
+            "own_seconds": 0.4033920350000001,
+            "calls": 76
+          },
+          "market_clearing.py": {
+            "own_seconds": 0.026111679,
+            "calls": 5345
+          },
+          "__init__.py": {
+            "own_seconds": 4.426583356,
+            "calls": 1529138
+          },
+          "traits.py": {
+            "own_seconds": 0.20322551599999997,
+            "calls": 26072
+          },
+          "career.py": {
+            "own_seconds": 0.05775335300000001,
+            "calls": 3178
+          },
+          "identity.py": {
+            "own_seconds": 0.0013535040000000002,
+            "calls": 112
+          },
+          "roster.py": {
+            "own_seconds": 0.0005121020000000001,
+            "calls": 56
+          },
+          "integrated.py": {
+            "own_seconds": 6.073749084,
+            "calls": 705761
+          },
+          "retirement.py": {
+            "own_seconds": 0.02357817,
+            "calls": 5453
+          },
+          "random.py": {
+            "own_seconds": 2.752498769,
+            "calls": 718149
+          },
+          "statistics.py": {
+            "own_seconds": 0.139251401,
+            "calls": 50673
+          },
+          "assignment.py": {
+            "own_seconds": 1.1353707050000001,
+            "calls": 5739
+          },
+          "offseason.py": {
+            "own_seconds": 0.097715115,
+            "calls": 2942
+          },
+          "tactic_events.py": {
+            "own_seconds": 1.242988568,
+            "calls": 1158709
+          },
+          "career_info.py": {
+            "own_seconds": 0.004787107,
+            "calls": 1170
+          },
+          "positioning.py": {
+            "own_seconds": 3.528812449,
+            "calls": 949386
+          },
+          "training.py": {
+            "own_seconds": 0.0034209630000000004,
+            "calls": 347
+          },
+          "achievements.py": {
+            "own_seconds": 0.247600461,
+            "calls": 86245
+          },
+          "emergency.py": {
+            "own_seconds": 0.08099496700000001,
+            "calls": 147648
+          },
+          "season_events.py": {
+            "own_seconds": 0.030801981000000003,
+            "calls": 2285
+          },
+          "league_config.py": {
+            "own_seconds": 0.055789706,
+            "calls": 9540
+          },
+          "roster_policy.py": {
+            "own_seconds": 0.166663974,
+            "calls": 62088
+          },
+          "match.py": {
+            "own_seconds": 12.448458886000001,
+            "calls": 398210
+          },
+          "contract_market.py": {
+            "own_seconds": 0.5003844900000001,
+            "calls": 266921
+          },
+          "daily_checkpoint.py": {
+            "own_seconds": 0.013408673,
+            "calls": 1934
+          },
+          "fractions.py": {
+            "own_seconds": 0.18052440599999997,
+            "calls": 81484
+          },
+          "decisions.py": {
+            "own_seconds": 0.069311521,
+            "calls": 1647
+          },
+          "technology.py": {
+            "own_seconds": 4.3215573670000005,
+            "calls": 1429734
+          },
+          "dbe_v06.py": {
+            "own_seconds": 2.9846457730000004,
+            "calls": 1404961
+          },
+          "latent.py": {
+            "own_seconds": 0.007273618000000001,
+            "calls": 13209
+          },
+          "form.py": {
+            "own_seconds": 0.129674972,
+            "calls": 48626
+          },
+          "revival.py": {
+            "own_seconds": 0.01578281,
+            "calls": 12772
+          },
+          "annual_projects.py": {
+            "own_seconds": 0.010571043000000002,
+            "calls": 2400
+          },
+          "awards.py": {
+            "own_seconds": 0.016410671,
+            "calls": 22831
+          },
+          "notifications.py": {
+            "own_seconds": 0.00027563800000000003,
+            "calls": 4
+          },
+          "contracts.py": {
+            "own_seconds": 0.20676987200000005,
+            "calls": 60184
+          },
+          "needs.py": {
+            "own_seconds": 0.21831545700000002,
+            "calls": 184730
+          },
+          "simulation_lab.py": {
+            "own_seconds": 0.000145594,
+            "calls": 1
+          },
+          "player_store.py": {
+            "own_seconds": 1.080588313,
+            "calls": 356808
+          },
+          "awakening.py": {
+            "own_seconds": 0.047912877000000006,
+            "calls": 2478
+          },
+          "<string>": {
+            "own_seconds": 1.5008000000000001e-05,
+            "calls": 4
+          },
+          "mentoring.py": {
+            "own_seconds": 0.0007606010000000001,
+            "calls": 240
+          },
+          "fielding.py": {
+            "own_seconds": 0.755854066,
+            "calls": 165914
+          },
+          "awakening_policy.py": {
+            "own_seconds": 0.001407017,
+            "calls": 562
+          },
+          "world_random.py": {
+            "own_seconds": 0.034093038000000006,
+            "calls": 5359
+          },
+          "health.py": {
+            "own_seconds": 0.656664161,
+            "calls": 522353
+          },
+          "numbers.py": {
+            "own_seconds": 0.012820067000000001,
+            "calls": 4908
+          },
+          "checkpoint.py": {
+            "own_seconds": 0.002339546,
+            "calls": 4403
+          },
+          "decoder.py": {
+            "own_seconds": 2.991450642,
+            "calls": 28
+          },
+          "copyreg.py": {
+            "own_seconds": 1.3018000000000001e-05,
+            "calls": 4
+          },
+          "performance_profile.py": {
+            "own_seconds": 0.000220695,
+            "calls": 1
+          }
+        },
+        "next_sha256": "16ccaa359629e2a34917291611544381cb6469c4a6efa7c6e89c7d0b15d0340a",
+        "peak_rss_kib": 214608
+      }
+    }
+  },
+  "paired_chromium": {
+    "base": [
+      {
+        "step": {
+          "operation": "advance",
+          "days": 7,
+          "read": 113.1000000089407,
+          "engineRoundTrip": 2692.5,
+          "snapshotRoundTrip": 1849.7999999970198,
+          "write": 702.0999999940395,
+          "total": 5357.5,
+          "render": 4.100000008940697
+        },
+        "main_thread_long_tasks": [
+          54,
+          302,
+          377
+        ],
+        "tabs": [
+          [
+            "PLAYER",
+            3.199999988079071
+          ],
+          [
+            "RECORDS",
+            11.900000005960464
+          ],
+          [
+            "EVENTS",
+            5.4000000059604645
+          ],
+          [
+            "SYSTEM",
+            2.2999999970197678
+          ],
+          [
+            "HOME",
+            5.399999991059303
+          ]
+        ]
+      },
+      {
+        "step": {
+          "operation": "advance",
+          "days": 7,
+          "read": 96.5,
+          "engineRoundTrip": 2695.8999999910593,
+          "snapshotRoundTrip": 1928.2999999970198,
+          "write": 609.7000000029802,
+          "total": 5330.399999991059,
+          "render": 4
+        },
+        "main_thread_long_tasks": [
+          191,
+          390
+        ],
+        "tabs": [
+          [
+            "PLAYER",
+            3.2000000029802322
+          ],
+          [
+            "RECORDS",
+            13.799999997019768
+          ],
+          [
+            "EVENTS",
+            6.200000002980232
+          ],
+          [
+            "SYSTEM",
+            2.5999999940395355
+          ],
+          [
+            "HOME",
+            2.9000000059604645
+          ]
+        ]
+      }
+    ],
+    "new": [
+      {
+        "step": {
+          "operation": "advance",
+          "days": 7,
+          "read": 209.3999999910593,
+          "engineRoundTrip": 2903.1000000089407,
+          "snapshotRoundTrip": 1354.5999999940395,
+          "write": 760.7000000029802,
+          "total": 5227.79999999702,
+          "render": 5.799999997019768
+        },
+        "main_thread_long_tasks": [
+          68,
+          318,
+          382
+        ],
+        "tabs": [
+          [
+            "PLAYER",
+            2.9000000059604645
+          ],
+          [
+            "RECORDS",
+            19.299999997019768
+          ],
+          [
+            "EVENTS",
+            5.700000002980232
+          ],
+          [
+            "SYSTEM",
+            2.3999999910593033
+          ],
+          [
+            "HOME",
+            3.2000000029802322
+          ]
+        ]
+      },
+      {
+        "step": {
+          "operation": "advance",
+          "days": 7,
+          "read": 186.59999999403954,
+          "engineRoundTrip": 2308.7000000029802,
+          "snapshotRoundTrip": 1313,
+          "write": 696.7999999970198,
+          "total": 4505.0999999940395,
+          "render": 4
+        },
+        "main_thread_long_tasks": [
+          101,
+          65,
+          292,
+          391
+        ],
+        "tabs": [
+          [
+            "PLAYER",
+            4.9000000059604645
+          ],
+          [
+            "RECORDS",
+            14.5
+          ],
+          [
+            "EVENTS",
+            5.699999988079071
+          ],
+          [
+            "SYSTEM",
+            3.5
+          ],
+          [
+            "HOME",
+            2.7999999970197678
+          ]
+        ]
+      }
+    ]
+  },
+  "exploratory_chromium": {
+    "base": [
+      {
+        "step": {
+          "operation": "advance",
+          "days": 7,
+          "read": 280.79999999701977,
+          "engineRoundTrip": 10504.70000000298,
+          "snapshotRoundTrip": 4056.2999999970198,
+          "write": 1352.7000000029802,
+          "total": 16194.5,
+          "render": 59.29999999701977
+        },
+        "main_thread_long_tasks": [
+          110,
+          109,
+          90,
+          372,
+          886,
+          59
+        ],
+        "tabs": [
+          [
+            "PLAYER",
+            4.299999997019768
+          ],
+          [
+            "RECORDS",
+            65
+          ],
+          [
+            "EVENTS",
+            12.200000002980232
+          ],
+          [
+            "SYSTEM",
+            13.400000005960464
+          ],
+          [
+            "HOME",
+            8.599999994039536
+          ]
+        ]
+      },
+      {
+        "step": {
+          "operation": "advance",
+          "days": 7,
+          "read": 208.5,
+          "engineRoundTrip": 4788.29999999702,
+          "snapshotRoundTrip": 1710.3999999910593,
+          "write": 777.8000000119209,
+          "total": 7485,
+          "render": 17.900000005960464
+        },
+        "main_thread_long_tasks": [
+          107,
+          152,
+          603,
+          69
+        ],
+        "tabs": [
+          [
+            "PLAYER",
+            5.399999991059303
+          ],
+          [
+            "RECORDS",
+            15.100000008940697
+          ],
+          [
+            "EVENTS",
+            6.5999999940395355
+          ],
+          [
+            "SYSTEM",
+            2.9000000059604645
+          ],
+          [
+            "HOME",
+            5.199999988079071
+          ]
+        ]
+      }
+    ],
+    "new": [
+      {
+        "step": {
+          "operation": "advance",
+          "days": 7,
+          "read": 360.8999999910593,
+          "engineRoundTrip": 8125.4000000059605,
+          "snapshotRoundTrip": 5509.79999999702,
+          "write": 2771.1000000089407,
+          "total": 16767.20000000298,
+          "render": 8.699999988079071
+        },
+        "main_thread_long_tasks": [
+          100,
+          53,
+          133,
+          150,
+          710,
+          1893
+        ],
+        "tabs": [
+          [
+            "PLAYER",
+            8.599999994039536
+          ],
+          [
+            "RECORDS",
+            67
+          ],
+          [
+            "EVENTS",
+            10.5
+          ],
+          [
+            "SYSTEM",
+            6.800000011920929
+          ],
+          [
+            "HOME",
+            7.0999999940395355
+          ]
+        ]
+      },
+      {
+        "step": {
+          "operation": "advance",
+          "days": 7,
+          "read": 656.2999999970198,
+          "engineRoundTrip": 9239.90000000596,
+          "snapshotRoundTrip": 3563.7999999970198,
+          "write": 2611.2000000029802,
+          "total": 16071.20000000298,
+          "render": 26.099999994039536
+        },
+        "main_thread_long_tasks": [
+          181,
+          51,
+          325,
+          202,
+          54,
+          710,
+          1805,
+          72
+        ],
+        "tabs": [
+          [
+            "PLAYER",
+            3.2999999970197678
+          ],
+          [
+            "RECORDS",
+            90.90000000596046
+          ],
+          [
+            "EVENTS",
+            22.099999994039536
+          ],
+          [
+            "SYSTEM",
+            48.79999999701977
+          ],
+          [
+            "HOME",
+            9
+          ]
+        ]
+      }
+    ]
+  },
+  "headless_30_to_31": {
+    "rows": [
+      {
+        "seed": 509,
+        "year": 2057,
+        "seconds": 13.418612936991849,
+        "active": 624,
+        "retired": 1159,
+        "focus_league": "retired",
+        "events": {
+          "contract_fa": 150,
+          "voluntary_retire": 21,
+          "release": 52,
+          "transfer": 112,
+          "contract_signed": 41,
+          "no_offer_retire": 12,
+          "awakening": 28,
+          "velocity_reform": 7,
+          "contract_renewed": 306,
+          "throwing_reform": 6,
+          "coach_encounter": 6,
+          "fielding_breakout": 6,
+          "discipline_reform": 2,
+          "control_reform": 7,
+          "stamina_reform": 7,
+          "strength_reform": 9,
+          "rivalry": 5,
+          "sequencing": 3,
+          "mobility": 10,
+          "launch_angle": 3,
+          "contact_revolution": 5,
+          "form_rebuild": 7,
+          "power_breakout": 4,
+          "motivation_loss": 3,
+          "pitch_form": 3,
+          "pitch_development": 2,
+          "form_collapse": 1,
+          "slump_recovery": 1,
+          "speed_reform": 2,
+          "rookie": 33,
+          "contract_rookie": 33,
+          "coverage_review": 24,
+          "position_specialist": 8,
+          "mentor_succession": 6,
+          "rebuild_conditioning": 7
+        }
+      }
+    ],
+    "next_sha256": "943beb9e7f69e0e554df3ac63decacf4317a2472e7b5feb419b3b04512c9d26b"
   }
 }

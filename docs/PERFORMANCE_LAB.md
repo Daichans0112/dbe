@@ -37,3 +37,9 @@ python tests/browser_performance.py . /tmp/checkpoints/10.json --repeats 2
 Generate reference checkpoints with the baseline engine in `PYTHONPATH`, then profile both versions against those files. The profiler labels a checkpoint by the number of seasons already completed. The profiled transition runs the following season. Compare `next_sha256` before comparing timing. Function cumulative times overlap. For totals by module use the exclusive `modules.*.own_seconds`. Peak RSS is per profiling process and is not a per-function allocation estimate. Browser metrics include observed restore/read, engine round trip, slot transfer, writes, main-thread long tasks and synchronous tab work. Disk attachment and CDN noise affect timings.
 
 Generate the handoff ZIP with `python tests/simulation_lab.py package /tmp/dbe-performance-lab.zip`. It contains the actual engine Python source, these commands and bounded samples. In the unpacked archive set `PYTHONPATH=engine`. The optional L4 script in the Git repository uses the web assets from the checked-out revision.
+
+Extend the same raw baseline checkpoint without replaying completed seasons:
+```sh
+python tests/performance_profile.py /tmp/checkpoints ignored.json --generate --resume /tmp/checkpoints/30.json --years 50
+```
+Generate with the original engine revision when its trajectory is the reference. Use `--skip-profile` for uninstrumented wall/CPU time and slot hash only. Use the same input checkpoint and `--repeats 2` or more for paired measurements.

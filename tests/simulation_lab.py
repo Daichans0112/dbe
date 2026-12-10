@@ -183,7 +183,8 @@ def package(path):
     with ZipFile(path,'w',ZIP_DEFLATED) as bundle:
         for name,module in sorted(source.items()):
             bundle.writestr('engine/'+name,module)
-        for name in ('tests/simulation_lab.py','tests/performance_profile.py','docs/PERFORMANCE_LAB.md',
+        for name in ('tests/simulation_lab.py','tests/performance_profile.py','tests/headless_replay_regression.py',
+                     'tests/contract_market_regression.py','tests/market_choices_regression.py','docs/PERFORMANCE_LAB.md',
                      'docs/audits/performance-foundation.json','docs/audits/performance-sample.json'):
             bundle.write(repo/name,name)
         bundle.writestr('requirements.txt','numpy\nscipy\n')

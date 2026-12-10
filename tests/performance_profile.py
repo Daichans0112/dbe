@@ -43,13 +43,17 @@ def inspect(raw, repeats, profile_enabled=True):
         expand, decoded = timed(lambda: gzip.decompress(blob))
         assert decoded == encoded.encode()
         cpu=process_time()
+        day,_=timed(lambda:operation(bridge,dict(op='advance',days=1)))
+        day_cpu=process_time()-cpu
+        bridge.restore({'auto':raw})
+        cpu=process_time()
         week, _ = timed(lambda: operation(bridge, dict(op='advance', days=7)))
         week_cpu=process_time()-cpu
         bridge.restore({'auto':raw})
         cpu=process_time()
         annual, _ = timed(lambda: season(bridge))
         runs.append(dict(load=load, restore=restore, view=view, dump=write, gzip=compress,
-                         gunzip=expand, week=week, annual=annual, week_cpu=week_cpu,
+                         gunzip=expand, day=day, day_cpu=day_cpu, week=week, annual=annual, week_cpu=week_cpu,
                          annual_cpu=process_time()-cpu,gzip_bytes=len(blob)))
     measurements=dict(bytes=len(raw.encode()),trials=runs,
                       medians={k:median(r[k] for r in runs) for k in runs[0]},
@@ -85,19 +89,28 @@ def main():
     parser.add_argument('--repeats',type=int,default=3)
     parser.add_argument('--generate',action='store_true')
     parser.add_argument('--skip-profile',action='store_true')
+    parser.add_argument('--resume',type=Path,help='Continue generation from a raw checkpoint')
     args=parser.parse_args()
     args.directory.mkdir(parents=True,exist_ok=True)
     measurements={}
     with open(os.devnull,'w') as sink, redirect_stdout(sink):
         if args.generate:
             bridge=Bridge()
-            bridge.act(dict(op='new',seed=509,role='P'))
-            # UUID is save identity only. Pin it so resulting slot hashes compare across runs.
-            bridge.state['career_instance']='performance-seed-509'
-            for y in range(1,max(args.years)+1):
+            if args.resume:
+                bridge.restore({'auto':args.resume.read_text()})
+                if bridge.state.get('offseason') or bridge.state.get('partial'):
+                    raise ValueError('resume requires a completed year-end checkpoint')
+            else:
+                bridge.act(dict(op='new',seed=509,role='P'))
+                # UUID is save identity only. Pin it for reproducible slot hashes.
+                bridge.state['career_instance']='performance-seed-509'
+            for y in range(len(bridge.state['history'])+1,max(args.years)+1):
                 seconds,_=timed(lambda:season(bridge))
                 if y in args.years:
-                    (args.directory/f'{y}.json').write_text(bridge.slots['auto'])
+                    target=args.directory/f'{y}.json'
+                    pending=target.with_suffix('.tmp')
+                    pending.write_text(bridge.slots['auto'])
+                    pending.replace(target)
                 print(y,seconds,file=sys.stderr,flush=True)
         else:
             for y in args.years:
