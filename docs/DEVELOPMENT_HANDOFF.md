@@ -121,3 +121,17 @@ Season offers: 6 legacy + 12 training projects + 13 tactics; annual projects: 4;
 - Integrated Chromium at 390px passed: backup import, same-day aptitude change/awakening/legendary notification order, acknowledgement, restart and museum history. A separate restored 11-season fixture showed the same observed awakening count (1/52) in PLAYER and MUSEUM. That fixture validates displays, not event incidence. Save regression includes later write-abort preservation of the exact compressed record (six Node cases).
 - Comparing the identical standard year-10 envelope in Chromium, raw UTF-8 payload 6,249,946 B → gzip buffer 1,179,243 B. Raw write/read 61.9/19.0 ms versus compressed 403.4/95.3 ms in one concurrent-load sample. Payload size is not physical database allocation. Observed compression saves space with additional codec time.
 - r9 remains a development candidate pending iPhone Safari and broader awakening-rate evidence. The original exposure target is not demonstrated. No production merge or LAB deployment occurred.
+
+### Pause and resume at the standard year-30 checkpoint
+
+The requested scope is closed at a stable checkpoint to preserve the remaining quota. Gameplay and browser integration at `52a7d49` passed Quick (52 s) and Full (129 s) in [48439586940](https://github.com/Daichans0112/dbe/actions/runs/48439586940). Standard 12-club seed 509 year 30 passed Chromium import, restart, exact portable re-export, and byte-identical next seven-day simulation. Its original slot was 14,498,884 B and the IndexedDB gzip buffer 3,105,547 B (−78.6%). Raw / codec write times were 68.1 / 777.2 ms and reloads 6.572 / 6.808 s. The sample was under concurrent Cloud load. CPython measured last full season 17.655 s and gzip payload round-trip equality. These are distinct measurements, not Safari results.
+
+A1, A2, A3, B1, B2 and C1 have implementation/evaluation evidence in the three cycle sections above. A2 keeps the current coefficient. C2 verified standard years 10 and 30; standard year 50 remains to finish (a two-club 50-year check exists). C3 integration passed on the development candidate. LAB r9 remains gated by iPhone Safari and the exposure target; no publication or main merge.
+
+Resume from `seed509-season30.json.gz` (workspace `/workspace/scratch/dbe-r9/`, keep a copy for a different chat). SHA-256 `70b50c6d279cdfb83b1b2fad46d75d44a90a001adc2f3814903358cf0c0cf947`. Extract the branch engine and continue from the completed checkpoint. Preserve the saved legacy RNG, retention, and selection policies.
+```sh
+gzip -dc seed509-season30.json.gz >/tmp/dbe-year30.json
+PYTHONPATH=extracted python tests/save_profile.py --resume-backup /tmp/dbe-year30.json --years 50 --export /tmp/dbe-standard
+python tests/browser_save_compression.py /tmp/dbe-standard/season-50.json
+```
+If the portable checkpoint is unavailable, reproduce the seed-509 balanced batter legacy continuation from the earlier 10-year backup as described above. Do not generate a new v3 world and label it the same sample.
