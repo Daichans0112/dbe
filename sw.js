@@ -1,9 +1,9 @@
 const SCOPE=self.registration.scope;
-const CACHE='dbe-237-r9:'+SCOPE;
+const CACHE='dbe-237-r10-dev:'+SCOPE;
 const PRIOR_CACHE='dbe-237:'+SCOPE;
 const LOCAL=['./','./index.html','./persistence.js','./engine_worker.js','./engine_bundle.json','./manifest.webmanifest','./sw.js'];
 const BASE='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(LOCAL))));
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(LOCAL.map(url=>new Request(url,{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET')return;
