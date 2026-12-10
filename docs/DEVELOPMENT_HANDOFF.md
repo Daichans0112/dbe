@@ -159,3 +159,6 @@ If the portable checkpoint is unavailable, reproduce the seed-509 balanced batte
 - LAB main sw.js verified r8 cache; dev r9 distinct. Before publication verify six assets and source commit, preserve LAB rollback revision 55dbbaeb4c0597c1267681ddfe33a615458e5585. Explicit approval required. Actual iPhone smoke remains open; exposure targets remain unproven, bounded C+D is provisional per user direction. No deployment.
 
 - Final asset candidate f802037: Career regression 48445660367 and browser walkthrough 48445660356 both completed successfully. Automated closeout passed; release approval and actual Safari hardware smoke remain open. No LAB/main deployment. Later documentation-only commits do not alter candidate assets.
+
+## LAB r9 staged publication — user approved
+- User explicitly approved LAB publication on 2026-12-10. LAB main advanced atomically from 55dbbaeb4c0597c1267681ddfe33a615458e5585 to 0781c006c42c3abc2ff1fcb7f29d8b544a6f6360 after staging six assets on release/r9 and verifying each blob SHA against tested source f8020378f5cd6c5e6dd6e51ce7152188798a71be. DBE main untouched. Pages deployment and actual iPhone smoke not yet verified. Preserve rollback revision and export saves before device tests.
