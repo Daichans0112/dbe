@@ -1,0 +1,41 @@
+from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+from threading import Thread
+from playwright.sync_api import sync_playwright,expect
+import json
+
+def run(browser,url,role):
+    context=browser.new_context(viewport={'width':390,'height':844})
+    page=context.new_page()
+    errors=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    page.goto(url)
+    page.wait_for_function('window.startupPerformance != null',timeout=120000)
+    page.locator('#role').select_option(role)
+    page.locator('#start').click()
+    expect(page.locator('[data-tab=HOME]')).to_be_visible(timeout=120000)
+    for tab in ('PLAYER','RECORDS','WORLD','MUSEUM','EVENTS','SYSTEM','HOME'):
+        page.locator('[data-tab='+tab+']').click()
+        expect(page.locator('#content section').first).to_be_visible(timeout=120000)
+    page.get_by_role('button',name='動作解析・技術研究',exact=True).click()
+    page.wait_for_function("state.season_training==='analysis'",timeout=120000)
+    page.get_by_role('button',name='1週間',exact=True).click()
+    page.wait_for_function('state.day>=7',timeout=120000)
+    page.wait_for_function("window.lastPerformance != null",timeout=120000)
+    page.locator('[data-tab=SYSTEM]').click()
+    before=page.evaluate("async()=>await readSlots()")
+    assert json.loads(before['auto'])['awakening_policy']==2
+    page.reload()
+    page.wait_for_function('window.startupPerformance != null',timeout=120000)
+    assert page.evaluate("async()=>await readSlots()")==before
+    assert not errors,errors
+    print('BROWSER WT PASS',role,flush=True)
+    context.close()
+
+with ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler) as server:
+    thread=Thread(target=server.serve_forever,daemon=True);thread.start()
+    try:
+        with sync_playwright() as p:
+            browser=p.chromium.launch(args=['--no-sandbox'])
+            for role in ('B','P'):run(browser,f'http://127.0.0.1:{server.server_port}/',role)
+            browser.close()
+    finally:server.shutdown();thread.join()
