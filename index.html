@@ -142,7 +142,7 @@ document.addEventListener('toggle',async e=>{
 },true);
 function achievementPanel(){let a=state.achievements||[];return '<section><small>CAREER LEGACY</small><h2>獲得した称号 · '+a.length+'</h2>'+(a.length?a.map(x=>'<p style="color:#e8c36b">◆ '+esc(x.name)+'</p><p class="muted">'+esc(x.evidence)+(x.year?' · '+esc(x.year)+'年獲得':'')+'</p>').join(''):'<p>まだ称号はありません。あなただけの野球人生を刻みましょう。</p>')+'</section>'}
 function mentorPanel(){const history=state.player?.ability?.mentor_history||[];return '<section><h3>合同練習</h3><p>同じ球団の選手から技術を学びます。</p>'+ (state.mentor_options||[]).map(q=>btn(q.name+(q.technologies?.length?' ／ 習得候補：'+q.technologies.join('・'):''),{op:'mentor',partner:q.id},state.season_training==='mentor'&&state.mentor_partner===q.id)).join('')+history.slice(-5).reverse().map(e=>'<p>'+esc(e.partner_name)+'：'+esc(({great:'大成功',success:'成功',failure:'失敗'})[e.outcome])+' / 能力 +'+Number(e.gain).toFixed(2)+'</p>').join('')+'</section>'}
-const trainingLabels={balanced:'バランス',contact:'コンタクト',power:'長打力',discipline:'選球眼',strikeout:'奪三振',suppression:'打球抑制',control:'与四球抑制',analysis:'動作解析・技術研究',adaptation:'適応力トレーニング',sprint:'走力強化',fielding:'守備練習',throwing:'送球練習',catching:'捕球練習',endurance:'持久力強化',quickness:'クイック練習',mentor:'合同練習'};
+const trainingLabels={balanced:'バランス',contact:'コンタクト',power:'長打力',discipline:'選球眼',strikeout:'奪三振',suppression:'打球抑制',control:'与四球抑制',analysis:'動作解析・技術研究',adaptation:'適応力トレーニング',sprint:'走力強化',fielding:'守備練習',throwing:'送球練習',catching:'捕球練習',endurance:'持久力強化',quickness:'クイック練習',mentor:'合同練習',rest:'休養重視'};
 function tacticalProjectPanel(){
  const tactic=state.player?.ability?.event_tactic;
  if(!tactic||state.offseason||state.player.league==='retired')return '';
