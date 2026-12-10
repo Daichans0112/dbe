@@ -59,6 +59,18 @@ def run(browser,url,role):
     page.wait_for_function('window.startupPerformance != null',timeout=120000)
     assert page.evaluate("async()=>await readSlots()")==before
     assert len(page.evaluate('async()=>await readExhibits()'))==1
+    exhibits=page.evaluate('async()=>await readExhibits()')
+    page.evaluate("""async()=>{const slots=await readSlots();await importBackup(new File([JSON.stringify({format:'DBE-slots-2',slots,exhibits:[]})],'test.json'));}""")
+    assert page.evaluate('async()=>await readExhibits()')==[]
+    page.evaluate("""async exhibits=>{const slots=await readSlots();await importBackup(new File([JSON.stringify({format:'DBE-slots-2',slots,exhibits})],'test.json'));}""",exhibits)
+    assert page.evaluate('async()=>await readExhibits()')==exhibits
+    page.evaluate("""async()=>{const slots=await readSlots();await importBackup(new File([JSON.stringify({format:'DBE-slots-1',slots})],'legacy.json'));}""")
+    assert page.evaluate('async()=>await readExhibits()')==exhibits
+    page.evaluate("async()=>await durableAction({op:'save',slot:'1'})")
+    manual=page.evaluate("async()=>(await readSlots())['1']")
+    page.evaluate("async()=>await durableAction({op:'new',seed:123456,role:'P',confirm:true})")
+    assert page.evaluate("async()=>(await readSlots())['1']")==manual
+    assert page.evaluate('async()=>await readExhibits()')==exhibits
     assert not errors,errors
     print('BROWSER WT PASS',role,flush=True)
     context.close()
