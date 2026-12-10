@@ -128,6 +128,8 @@ jobs:
         run: node --test tests/persistence_save_regression.cjs
       - name: Versioned midseason choice selection
         run: PYTHONPATH=. python tests/event_selection_regression.py
+      - name: Documented career rarity outcomes
+        run: PYTHONPATH=. python tests/career_outcomes_regression.py
   full:
     name: Full integration and audits
     runs-on: ubuntu-latest
