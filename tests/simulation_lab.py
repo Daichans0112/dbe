@@ -174,6 +174,13 @@ def run_world(seed,args):
                 record['active']=sum(p['league']!='retired' for p in roster)
                 record['retired']=len(roster)-record['active']
                 record['focus_league']=next(p['league'] for p in roster if p['id']==state['focus'])
+            if 'ratings' in args.stats:
+                from technology import effective
+                active=[p for p in roster if p['league']!='retired']
+                record['ratings']=dict(
+                    raw_over_100=[p['id'] for p in active if max(p['ability']['skill'])>100],
+                    effective_over_100=[p['id'] for p in active if max(effective(p['ability']))>100],
+                    talent_over_100=[p['id'] for p in active if max(p['ability']['talent'])>100])
             if 'events' in args.stats:
                 record['events']=dict(Counter(e['event'] for e in state['events'][event_start:] if 'event' in e))
             if 'market' in args.stats:record['market']=market_stats
@@ -214,7 +221,10 @@ def package(path):
                      'docs/audits/performance-phase-b.json',
                      'docs/audits/performance-foundation.json','docs/audits/performance-sample.json',
                      'docs/audits/update6-foundation.json','docs/UPDATE6_FOUNDATION_AUDIT.md',
-                     'tests/foundation_distribution_audit.py','tests/foundation_regression.py'):
+                     'tests/foundation_distribution_audit.py','tests/foundation_regression.py',
+                     'tests/market_attribution.py','tests/training_returns_audit.py',
+                     'tests/exceptional_career_audit.py','docs/audits/update6-market-workload.json',
+                     'docs/UPDATE6_MARKET_WORKLOAD.md'):
             bundle.write(repo/name,name)
         if (repo/'docs/audits/economy-phase-c.json').is_file():
             bundle.write(repo/'docs/audits/economy-phase-c.json','docs/audits/economy-phase-c.json')
@@ -259,7 +269,7 @@ def main():
     simulation.add_argument('--workers',type=int,default=1)
     simulation.add_argument('--checkpoints',type=Path)
     simulation.add_argument('--checkpoint-every',type=int,default=0)
-    simulation.add_argument('--stats',choices=('roster','events','market'),nargs='*',default=['roster','events'])
+    simulation.add_argument('--stats',choices=('roster','events','market','ratings'),nargs='*',default=['roster','events'])
     simulation.add_argument('--resume',type=Path)
     simulation.add_argument('--inject',type=Path)
     simulation.add_argument('--output',type=Path)

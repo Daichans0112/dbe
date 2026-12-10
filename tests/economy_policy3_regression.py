@@ -71,6 +71,32 @@ def run():
     assert renewal_floor(100)==75 and renewal_floor(200)==120
     assert salary(30)>salary(15)>salary(5)
     assert len(packages([(12,1,0)]*7,5,False))==7
+    fresh=Bridge()
+    fresh.step(dict(op='new',seed=509,teams=2,games=(36,30),economy_policy=3))
+    assert fresh.state['market_evidence']==1
+    p=Player(1,'B',dict(age=26,skill=[70.]*3),0,'first')
+    key=(2027,p.id)
+    regular={'G':100,'OUT':300,'1B':90,'HR':10}
+    cameo={'G':100,'OUT':75,'1B':22,'HR':3}
+    def forecast(row, workload):
+        p.records={'2027:first':row}
+        return projected(p,2027,143,{key:2},100,509,0,1,1,workload_evidence=workload)[0]
+    assert forecast(regular,False)==forecast(cameo,False)
+    assert forecast(cameo,True)>forecast(regular,True)
+    assert forecast({'G':1,'HR':1},True)<forecast(cameo,True)
+    assert 'market_exit' not in next(row['ability'] for row in locked.state['players']
+                                     if row['id']==state['focus'])
+    state['market_evidence']=1
+    with patch('career.exit_probabilities',side_effect=lambda player,*args,**kw:
+               (int(player.id==state['focus']),0)):
+        retiring=advance_days(state,36,True)
+    revised=Bridge()
+    revised.restore({'auto':json.dumps(retiring)})
+    revised.act(dict(op='market_decision',decision='auto'))
+    revised.act(dict(op='finish'))
+    assert guaranteed in revised.state['economy']['dead']
+    assert next(row['ability']['market_exit'] for row in revised.state['players']
+                if row['id']==state['focus'])==dict(year=2027,outcome='voluntary_retire',willingness='retire')
     print('Policy 3 registration, split replay, seven-year ladder, budget and price floor passed')
 
 
