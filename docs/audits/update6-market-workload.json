@@ -2,7 +2,9 @@
   "baseline": "5acb507",
   "source_checkpoints": {
     "seed-509-season-5.json": "9ae8c0c45250894614f0527141d731c30d3413cf0b18664e1e527edfc1a53d4a",
-    "seed-510-season-5.json": "ce74aa356100f56ffd579eba584e464efb71debccae658989e841b4c15eec37c"
+    "seed-510-season-5.json": "ce74aa356100f56ffd579eba584e464efb71debccae658989e841b4c15eec37c",
+    "seed-510-season-10.json": "cd395d1f0dafb46f71e9623cbe3aa12a8cdbeb91f1804ab7e06a0e8a24c8788b",
+    "seed-509-season-10.json": "54a8feebc61747b4a9aa99187f7f4e6f816c49c7159104f0f47d568ee04b8bb9"
   },
   "market": [
     {
@@ -2749,6 +2751,1264 @@
       "awakened": 8820,
       "raw_over_100": 2,
       "effective_over_100": 2
+    }
+  },
+  "market_after_ten_seasons": [
+    {
+      "seed": 509,
+      "year": 2037,
+      "scenarios": {
+        "promotion0-exit0-recency0": {
+          "unsigned": [
+            5,
+            48,
+            70,
+            107,
+            117,
+            155,
+            167,
+            257,
+            275,
+            307,
+            330,
+            354,
+            357,
+            444,
+            508,
+            514,
+            534,
+            545,
+            797,
+            821,
+            852,
+            855,
+            888
+          ],
+          "reasons": {
+            "released/no_quote": 14,
+            "fa/no_quote": 4,
+            "released/quote": 4,
+            "fa/quote": 1
+          },
+          "established": [
+            {
+              "id": 545,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 11,
+              "rights": "released",
+              "quote": true
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 127,
+              "median_salary": 37,
+              "mean_war": 1.562
+            },
+            "SP": {
+              "n": 60,
+              "median_salary": 38.0,
+              "mean_war": 1.547
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 21,
+              "mean_war": 0.685
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion0-exit1-recency0": {
+          "unsigned": [
+            5,
+            48,
+            70,
+            73,
+            107,
+            111,
+            117,
+            155,
+            167,
+            257,
+            275,
+            307,
+            330,
+            354,
+            357,
+            444,
+            508,
+            514,
+            797,
+            821,
+            852,
+            855,
+            907
+          ],
+          "reasons": {
+            "released/no_quote": 15,
+            "fa/no_quote": 4,
+            "released/quote": 2,
+            "fa/quote": 2
+          },
+          "established": [],
+          "regulars": {
+            "BAT": {
+              "n": 127,
+              "median_salary": 37,
+              "mean_war": 1.562
+            },
+            "SP": {
+              "n": 60,
+              "median_salary": 36.5,
+              "mean_war": 1.547
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 22,
+              "mean_war": 0.685
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion0-exit0-recency1": {
+          "unsigned": [
+            5,
+            45,
+            48,
+            70,
+            107,
+            111,
+            117,
+            155,
+            167,
+            257,
+            275,
+            307,
+            330,
+            354,
+            357,
+            444,
+            508,
+            514,
+            545,
+            604,
+            782,
+            797,
+            821,
+            852,
+            855,
+            888
+          ],
+          "reasons": {
+            "released/no_quote": 15,
+            "fa/no_quote": 6,
+            "released/quote": 4,
+            "fa/quote": 1
+          },
+          "established": [
+            {
+              "id": 545,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 11,
+              "rights": "released",
+              "quote": false
+            },
+            {
+              "id": 604,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 127,
+              "median_salary": 39,
+              "mean_war": 1.562
+            },
+            "SP": {
+              "n": 60,
+              "median_salary": 37.0,
+              "mean_war": 1.547
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 20,
+              "mean_war": 0.685
+            }
+          },
+          "salary_median": 9
+        },
+        "promotion0-exit1-recency1": {
+          "unsigned": [
+            5,
+            48,
+            70,
+            73,
+            107,
+            111,
+            117,
+            155,
+            167,
+            257,
+            275,
+            307,
+            330,
+            354,
+            357,
+            444,
+            514,
+            604,
+            797,
+            821,
+            852,
+            855,
+            907
+          ],
+          "reasons": {
+            "released/no_quote": 15,
+            "fa/no_quote": 6,
+            "released/quote": 2
+          },
+          "established": [
+            {
+              "id": 604,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 127,
+              "median_salary": 39,
+              "mean_war": 1.562
+            },
+            "SP": {
+              "n": 60,
+              "median_salary": 37.0,
+              "mean_war": 1.547
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 21,
+              "mean_war": 0.685
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion1-exit0-recency0": {
+          "unsigned": [
+            5,
+            48,
+            70,
+            73,
+            107,
+            117,
+            155,
+            167,
+            176,
+            257,
+            275,
+            307,
+            330,
+            354,
+            357,
+            386,
+            444,
+            508,
+            514,
+            792,
+            797,
+            852,
+            855
+          ],
+          "reasons": {
+            "released/no_quote": 14,
+            "fa/no_quote": 5,
+            "fa/quote": 1,
+            "released/quote": 3
+          },
+          "established": [
+            {
+              "id": 386,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": true
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 128,
+              "median_salary": 32.0,
+              "mean_war": 1.59
+            },
+            "SP": {
+              "n": 57,
+              "median_salary": 41,
+              "mean_war": 1.603
+            },
+            "RP": {
+              "n": 85,
+              "median_salary": 19,
+              "mean_war": 0.713
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion1-exit1-recency1": {
+          "unsigned": [
+            5,
+            44,
+            48,
+            70,
+            107,
+            111,
+            117,
+            155,
+            167,
+            176,
+            257,
+            275,
+            307,
+            330,
+            354,
+            357,
+            444,
+            508,
+            514,
+            604,
+            797,
+            821,
+            852,
+            855,
+            907
+          ],
+          "reasons": {
+            "released/no_quote": 16,
+            "fa/no_quote": 7,
+            "released/quote": 1,
+            "fa/quote": 1
+          },
+          "established": [
+            {
+              "id": 604,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 128,
+              "median_salary": 34.0,
+              "mean_war": 1.59
+            },
+            "SP": {
+              "n": 57,
+              "median_salary": 40,
+              "mean_war": 1.603
+            },
+            "RP": {
+              "n": 85,
+              "median_salary": 20,
+              "mean_war": 0.713
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion1-exit1-recency1-workload1": {
+          "unsigned": [
+            5,
+            44,
+            48,
+            70,
+            73,
+            107,
+            111,
+            117,
+            155,
+            167,
+            176,
+            257,
+            275,
+            307,
+            330,
+            354,
+            357,
+            386,
+            444,
+            508,
+            514,
+            604,
+            797,
+            821,
+            852,
+            855,
+            907
+          ],
+          "reasons": {
+            "released/no_quote": 16,
+            "fa/no_quote": 7,
+            "released/quote": 3,
+            "fa/quote": 1
+          },
+          "established": [
+            {
+              "id": 386,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": true
+            },
+            {
+              "id": 604,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 128,
+              "median_salary": 36.5,
+              "mean_war": 1.59
+            },
+            "SP": {
+              "n": 57,
+              "median_salary": 39,
+              "mean_war": 1.603
+            },
+            "RP": {
+              "n": 85,
+              "median_salary": 21,
+              "mean_war": 0.713
+            }
+          },
+          "salary_median": 9.0
+        }
+      }
+    },
+    {
+      "seed": 510,
+      "year": 2037,
+      "scenarios": {
+        "promotion0-exit0-recency0": {
+          "unsigned": [
+            36,
+            41,
+            84,
+            95,
+            99,
+            107,
+            115,
+            117,
+            128,
+            216,
+            230,
+            251,
+            265,
+            282,
+            293,
+            303,
+            305,
+            350,
+            380,
+            392,
+            487,
+            497,
+            541,
+            542,
+            595,
+            598,
+            619,
+            870,
+            921,
+            939
+          ],
+          "reasons": {
+            "released/no_quote": 19,
+            "fa/no_quote": 7,
+            "released/quote": 4
+          },
+          "established": [
+            {
+              "id": 41,
+              "role": "P",
+              "war": -0.39430868050701773,
+              "prior_salary": 6,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 216,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            },
+            {
+              "id": 392,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 541,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            },
+            {
+              "id": 619,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "SP": {
+              "n": 59,
+              "median_salary": 38,
+              "mean_war": 1.5
+            },
+            "BAT": {
+              "n": 123,
+              "median_salary": 39,
+              "mean_war": 1.605
+            },
+            "RP": {
+              "n": 86,
+              "median_salary": 19.5,
+              "mean_war": 0.732
+            }
+          },
+          "salary_median": 9
+        },
+        "promotion0-exit1-recency0": {
+          "unsigned": [
+            36,
+            41,
+            84,
+            95,
+            99,
+            107,
+            115,
+            117,
+            128,
+            216,
+            230,
+            251,
+            265,
+            282,
+            293,
+            305,
+            350,
+            380,
+            392,
+            487,
+            490,
+            497,
+            541,
+            542,
+            595,
+            598,
+            619,
+            870,
+            921
+          ],
+          "reasons": {
+            "released/no_quote": 18,
+            "fa/no_quote": 7,
+            "released/quote": 4
+          },
+          "established": [
+            {
+              "id": 41,
+              "role": "P",
+              "war": -0.39430868050701773,
+              "prior_salary": 6,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 216,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            },
+            {
+              "id": 392,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 541,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            },
+            {
+              "id": 619,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "SP": {
+              "n": 59,
+              "median_salary": 38,
+              "mean_war": 1.5
+            },
+            "BAT": {
+              "n": 123,
+              "median_salary": 39,
+              "mean_war": 1.605
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 20,
+              "mean_war": 0.707
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion0-exit0-recency1": {
+          "unsigned": [
+            36,
+            41,
+            84,
+            95,
+            99,
+            107,
+            115,
+            117,
+            128,
+            191,
+            230,
+            239,
+            251,
+            265,
+            282,
+            293,
+            305,
+            319,
+            350,
+            380,
+            392,
+            415,
+            487,
+            497,
+            541,
+            542,
+            595,
+            606,
+            619,
+            870,
+            921,
+            939
+          ],
+          "reasons": {
+            "released/no_quote": 18,
+            "fa/no_quote": 7,
+            "released/quote": 4,
+            "fa/quote": 3
+          },
+          "established": [
+            {
+              "id": 41,
+              "role": "P",
+              "war": -0.39430868050701773,
+              "prior_salary": 6,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 191,
+              "role": "B",
+              "war": -0.39027657182709996,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": true
+            },
+            {
+              "id": 239,
+              "role": "B",
+              "war": -1.257579494193391,
+              "prior_salary": 8,
+              "rights": "released",
+              "quote": true
+            },
+            {
+              "id": 392,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 541,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": true
+            },
+            {
+              "id": 619,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "SP": {
+              "n": 59,
+              "median_salary": 33,
+              "mean_war": 1.5
+            },
+            "BAT": {
+              "n": 123,
+              "median_salary": 40,
+              "mean_war": 1.605
+            },
+            "RP": {
+              "n": 86,
+              "median_salary": 19.5,
+              "mean_war": 0.732
+            }
+          },
+          "salary_median": 9
+        },
+        "promotion0-exit1-recency1": {
+          "unsigned": [
+            36,
+            41,
+            84,
+            95,
+            99,
+            107,
+            115,
+            117,
+            128,
+            191,
+            230,
+            239,
+            251,
+            265,
+            282,
+            293,
+            305,
+            319,
+            350,
+            380,
+            392,
+            415,
+            487,
+            497,
+            542,
+            595,
+            598,
+            606,
+            619,
+            870,
+            921
+          ],
+          "reasons": {
+            "released/no_quote": 17,
+            "fa/no_quote": 7,
+            "released/quote": 4,
+            "fa/quote": 3
+          },
+          "established": [
+            {
+              "id": 41,
+              "role": "P",
+              "war": -0.39430868050701773,
+              "prior_salary": 6,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 191,
+              "role": "B",
+              "war": -0.39027657182709996,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": true
+            },
+            {
+              "id": 239,
+              "role": "B",
+              "war": -1.257579494193391,
+              "prior_salary": 8,
+              "rights": "released",
+              "quote": true
+            },
+            {
+              "id": 392,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 619,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "SP": {
+              "n": 59,
+              "median_salary": 33,
+              "mean_war": 1.5
+            },
+            "BAT": {
+              "n": 123,
+              "median_salary": 40,
+              "mean_war": 1.605
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 20,
+              "mean_war": 0.707
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion1-exit0-recency0": {
+          "unsigned": [
+            8,
+            84,
+            95,
+            99,
+            107,
+            115,
+            117,
+            128,
+            216,
+            230,
+            265,
+            282,
+            293,
+            305,
+            350,
+            380,
+            392,
+            454,
+            472,
+            487,
+            496,
+            497,
+            515,
+            541,
+            542,
+            595,
+            619,
+            870,
+            921,
+            939
+          ],
+          "reasons": {
+            "released/quote": 3,
+            "released/no_quote": 20,
+            "fa/no_quote": 4,
+            "fa/quote": 3
+          },
+          "established": [
+            {
+              "id": 8,
+              "role": "B",
+              "war": -1.1103176237105632,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": true
+            },
+            {
+              "id": 216,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            },
+            {
+              "id": 392,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 496,
+              "role": "B",
+              "war": -0.6912967969622451,
+              "prior_salary": 16,
+              "rights": "fa",
+              "quote": true
+            },
+            {
+              "id": 515,
+              "role": "P",
+              "war": -0.04919973980748738,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": true
+            },
+            {
+              "id": 541,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            },
+            {
+              "id": 619,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "SP": {
+              "n": 60,
+              "median_salary": 35.0,
+              "mean_war": 1.563
+            },
+            "BAT": {
+              "n": 121,
+              "median_salary": 39,
+              "mean_war": 1.62
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 19,
+              "mean_war": 0.659
+            }
+          },
+          "salary_median": 10
+        },
+        "promotion1-exit1-recency1": {
+          "unsigned": [
+            8,
+            84,
+            95,
+            99,
+            107,
+            115,
+            117,
+            128,
+            191,
+            230,
+            251,
+            265,
+            282,
+            293,
+            303,
+            305,
+            350,
+            380,
+            392,
+            425,
+            454,
+            458,
+            487,
+            496,
+            497,
+            515,
+            522,
+            542,
+            595,
+            619,
+            870,
+            921,
+            939
+          ],
+          "reasons": {
+            "released/quote": 3,
+            "released/no_quote": 19,
+            "fa/no_quote": 8,
+            "fa/quote": 3
+          },
+          "established": [
+            {
+              "id": 8,
+              "role": "B",
+              "war": -1.1103176237105632,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 191,
+              "role": "B",
+              "war": -0.37936197963543666,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": true
+            },
+            {
+              "id": 392,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 425,
+              "role": "B",
+              "war": -1.9208298069797434,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 496,
+              "role": "B",
+              "war": -0.6912967969622451,
+              "prior_salary": 16,
+              "rights": "fa",
+              "quote": true
+            },
+            {
+              "id": 515,
+              "role": "P",
+              "war": -0.04919973980748738,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": true
+            },
+            {
+              "id": 522,
+              "role": "B",
+              "war": -0.8215296386270566,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 619,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "SP": {
+              "n": 60,
+              "median_salary": 34.0,
+              "mean_war": 1.563
+            },
+            "BAT": {
+              "n": 120,
+              "median_salary": 43.0,
+              "mean_war": 1.65
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 22,
+              "mean_war": 0.659
+            }
+          },
+          "salary_median": 10.0
+        },
+        "promotion1-exit1-recency1-workload1": {
+          "unsigned": [
+            8,
+            36,
+            84,
+            95,
+            99,
+            107,
+            115,
+            117,
+            128,
+            184,
+            230,
+            265,
+            282,
+            293,
+            305,
+            350,
+            380,
+            392,
+            425,
+            454,
+            458,
+            472,
+            487,
+            496,
+            497,
+            522,
+            542,
+            595,
+            619,
+            870,
+            921,
+            939
+          ],
+          "reasons": {
+            "released/no_quote": 19,
+            "fa/no_quote": 8,
+            "released/quote": 3,
+            "fa/quote": 2
+          },
+          "established": [
+            {
+              "id": 8,
+              "role": "B",
+              "war": -1.1103176237105632,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 392,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 425,
+              "role": "B",
+              "war": -1.9208298069797434,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 496,
+              "role": "B",
+              "war": -0.6912967969622451,
+              "prior_salary": 16,
+              "rights": "fa",
+              "quote": true
+            },
+            {
+              "id": 522,
+              "role": "B",
+              "war": -0.8215296386270566,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 619,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "SP": {
+              "n": 61,
+              "median_salary": 32,
+              "mean_war": 1.536
+            },
+            "BAT": {
+              "n": 120,
+              "median_salary": 41.0,
+              "mean_war": 1.65
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 20,
+              "mean_war": 0.659
+            }
+          },
+          "salary_median": 9
+        }
+      }
+    }
+  ],
+  "experimental_match_tail": {
+    "talent": {
+      "players": 100000,
+      "single_over_100": 10,
+      "multi_over_100": 0,
+      "axes_over_110": 0,
+      "axes_over_120": 0
+    },
+    "batting": {
+      "100": {
+        "pa": 17186,
+        "avg": 0.2963762137462715,
+        "hr_per_pa": 0.02118003025718608,
+        "bb_per_pa": 0.0786104969160945
+      },
+      "115": {
+        "pa": 17392,
+        "avg": 0.30590227686131843,
+        "hr_per_pa": 0.02219411223551058,
+        "bb_per_pa": 0.07917433302667894
+      },
+      "power": {
+        "pa": 17791,
+        "avg": 0.3360805860805861,
+        "hr_per_pa": 0.0730144455061548,
+        "bb_per_pa": 0.07571243887358776
+      },
+      "discipline": {
+        "pa": 17724,
+        "avg": 0.2949089270772994,
+        "hr_per_pa": 0.020311442112389978,
+        "bb_per_pa": 0.11961182577296321
+      },
+      "ordinary": {
+        "pa": 16224,
+        "avg": 0.24003216511425315,
+        "hr_per_pa": 0.020710059171597635,
+        "bb_per_pa": 0.07716962524654833
+      }
     }
   }
 }
