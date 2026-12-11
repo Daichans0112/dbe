@@ -1,0 +1,23 @@
+name: Research batting marginal value
+on:
+  push:
+    branches: [research/update6]
+    paths:
+      - 'research/update6/batting-marginal-value-v1.py'
+      - '.github/workflows/research-batting-marginal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: fe566ca39653195270de9eee6ff151878c744bd2
+          path: pinned
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/update6/batting-marginal-value-v1.py
