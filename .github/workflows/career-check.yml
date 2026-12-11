@@ -110,6 +110,12 @@ jobs:
         run: PYTHONPATH=. python tests/growth_experiment_regression.py
       - name: Bounded WORLD data and career graph
         run: PYTHONPATH=. python tests/world_view_regression.py
+      - name: Team and career evidence from committed matches
+        run: |
+          PYTHONPATH=. python tests/team_competition_regression.py
+          PYTHONPATH=. python tests/match_evidence_regression.py
+      - name: Versioned practice and pre-market development
+        run: PYTHONPATH=. python tests/development_depth_regression.py
       - name: Day-zero starts and durable objectives
         run: PYTHONPATH=. python tests/day_zero_regression.py
       - name: Update 6 G development and match integration

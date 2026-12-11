@@ -176,16 +176,114 @@ def check_chart(page,url,pictures):
     section=page.locator('#playerGrowth')
     expect(section.locator('path[stroke-dasharray]')).to_have_count(2)
     expect(section).to_contain_text('期間内の推定最高点')
+    expect(section.locator('[data-growth-tick]').last).to_have_text('100')
+    expect(section.locator('figcaption')).to_contain_text('平均能力')
+    scale=section.get_by_role('button',name='拡大表示')
+    scale.click()
+    expect(scale).to_have_attribute('aria-pressed','true')
+    expect(section.locator('[data-growth-tick]').last).not_to_have_text('100')
+    section.locator('[data-growth-point]').last.click()
+    expect(section.locator('[data-growth-reading]')).to_contain_text('推定 · 平均')
+    section.get_by_label('確認する年度').select_option('0')
+    expect(section.locator('[data-growth-reading]')).to_contain_text('2027年')
+    expect(section.locator('[data-growth-reading]')).to_contain_text('実績 · 平均')
+    scale.click()
+    expect(section.locator('[data-growth-tick]').last).to_have_text('100')
+    section.locator('summary').click()
     for width in (320,390):
         page.set_viewport_size(dict(width=width,height=844))
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    section.locator('summary').click()
     capture(section,pictures,'growth-forecast-390')
+    messages=page.evaluate("""()=>{
+        const prior=state;
+        try{
+            const draw=(league)=>{state={...prior,player:{...prior.player,league},
+                career_info:{...prior.career_info,growth_chart:{...prior.career_info.growth_chart,history:[],forecast:[]}}};
+                return growthChart(false);};
+            return [draw('unsigned'),draw('farm')];
+        }finally{state=prior;}
+    }""")
+    assert '無所属期間は成長予測の対象外' in messages[0]
+    assert '連続する年次観測が不足' in messages[1]
     goto_tab(page,'WORLD')
     page.locator('#worldYear').select_option('2027')
     expect(page.locator('#content')).to_contain_text('確定',timeout=120000)
     page.locator('#worldTier').select_option('farm')
     expect(page.locator('#content')).to_contain_text('二軍 · 確定',timeout=120000)
-    print('Chromium: three settled seasons, two forecast lines and historical farm standings')
+    print('Chromium: growth chart scales, forecast point interaction, distinct missing states, 320/390px fits and historical farm standings')
+
+
+
+def check_practice_depth(page,url,pictures):
+    page.goto(url+'?experiments=1')
+    page.wait_for_function('window.startupPerformance!=null',timeout=120000)
+    page.evaluate("localStorage.setItem('dbe-draft-v1:B',JSON.stringify({role:'B',seed:873,remaining:2}))")
+    page.locator('#role').select_option('B')
+    page.locator('#start').click()
+    expect(page.locator('#practiceDepth')).to_be_disabled(timeout=120000)
+    page.locator('#update6Model').check(timeout=120000)
+    page.locator('#practiceDepth').check(timeout=120000)
+    page.locator('#experienceFocus').check(timeout=120000)
+    page.locator('[data-pick]').first.click()
+    page.wait_for_function('!busy && state.practice_depth===1 && state.experience_focus===1',timeout=120000)
+    expect(page.locator('#notificationDialog')).to_contain_text('入団おめでとうございます')
+    expect(page.locator('#notificationDialog')).to_contain_text('入団時の武器')
+    capture(page.locator('#notificationDialog'),pictures,'draft-390')
+    acknowledge(page)
+    goto_tab(page,'TRAINING')
+    page.locator('#homePreparation > summary').click()
+    page.locator('button.training-card').filter(has_text='コンタクト').click()
+    page.wait_for_function("!busy && state.season_training==='contact'",timeout=120000)
+    intensity=page.locator('#practiceIntensity')
+    intensity.get_by_role('button',name='高強度').click()
+    page.wait_for_function("!busy && state.practice_intensity==='high'",timeout=120000)
+    for width in (320,390):
+        page.set_viewport_size(dict(width=width,height=844))
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    capture(intensity,pictures,'practice-depth-390')
+    goto_tab(page,'HOME')
+    page.locator('#stopOnStatus').uncheck()
+    page.get_by_role('button',name='1週間',exact=True).click()
+    page.wait_for_function('!busy && state.day===7',timeout=120000)
+    page.reload()
+    page.wait_for_function("!busy && state.practice_intensity==='high' && state.day===7",timeout=120000)
+    assert page.evaluate('state.career_info.growth.practice.contact.gains.skill0')>0
+    print('Practice depth Chromium: draft ceremony, workload, actual growth and reload, 320/390px')
+
+
+def check_team_competition(page,url,pictures):
+    from daily_checkpoint import advance_days
+
+    with redirect_stdout(StringIO()):
+        b=Bridge()
+        b.step(dict(op='new',seed=859,teams=4,games=(36,30),role='P'))
+        b.state=advance_days(b.state,19,True)
+        rankings=b.world_read(dict(kind='leaders',metric='K'))['rows']
+        active={p['id'] for p in current_players(b.state) if p['league']=='first'}
+        lead=next(p for p in rankings if p['id'] in active)
+        assert lead['rank']<=3
+        b.state['focus']=lead['id']
+        b.state.pop('career_goal',None)
+    restore(page,url,b.state)
+    acknowledge(page)
+    goto_tab(page,'HOME')
+    panel=page.locator('#homeTeam')
+    expect(panel.locator('summary')).to_contain_text('次戦')
+    panel.locator('summary').click()
+    expect(panel).to_contain_text('今季の球団内成績')
+    expect(panel.locator('.recent-team-games li')).to_have_count(5)
+    expect(panel).to_contain_text('タイトル争い')
+    for width in (320,390):
+        page.set_viewport_size(dict(width=width,height=844))
+        assert page.evaluate('document.documentElement.scrollWidth === innerWidth')
+        capture(panel,pictures,f'home-team-{width}')
+    panel.locator('[data-home-world="K"]').click()
+    expect(page.locator('#worldMetric')).to_have_value('K',timeout=120000)
+    expect(page.locator('#worldTier')).to_have_value('first')
+    page.locator(f'[data-world-id="{lead["id"]}"]').click()
+    expect(page.get_by_role('heading',name='一軍の奪三振の推移')).to_be_visible(timeout=120000)
+    print('Team competition Chromium: dates, five actual results, title race, WORLD career trend and 320/390px')
 
 
 if __name__=='__main__':
@@ -207,6 +305,10 @@ if __name__=='__main__':
         check_update6(candidate,f'http://127.0.0.1:{server.server_port}/',args.pictures)
         charts=browser.new_page(viewport={'width':390,'height':844},ignore_https_errors=bool(proxy))
         check_chart(charts,f'http://127.0.0.1:{server.server_port}/',args.pictures)
+        depth=browser.new_page(viewport={'width':390,'height':844},ignore_https_errors=bool(proxy))
+        check_practice_depth(depth,f'http://127.0.0.1:{server.server_port}/',args.pictures)
+        team=browser.new_page(viewport={'width':390,'height':844},ignore_https_errors=bool(proxy))
+        check_team_competition(team,f'http://127.0.0.1:{server.server_port}/',args.pictures)
         if args.before_root and args.before_save:
             with serve(args.before_root) as old:
                 page=browser.new_page(viewport={'width':390,'height':1100},ignore_https_errors=bool(proxy))

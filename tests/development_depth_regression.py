@@ -7,14 +7,14 @@ from unittest.mock import patch
 
 from browser_bridge import Bridge
 from career_reentry_regression import finish, player, restore, until_market
-from development_depth import ANNUAL_LIMIT, LEVELS, practice
+from development_depth import ANNUAL_LIMIT, LEVELS, observe_week, practice
 from player_store import Player
 
 
-def new(role='B', *, depth=1):
+def new(role='B', *, depth=1, experience=0):
     b = Bridge()
     b.step(dict(op='new', seed=854, role=role, teams=2, games=(36,30),
-                update6_model=1, development_depth=depth))
+                update6_model=1, development_depth=depth, experience_focus=experience))
     return b
 
 
@@ -62,6 +62,8 @@ def run_unsigned():
     finish(b)
     assert player(b)['league']=='unsigned'
     p=player(b)
+    assert b.view()['unsigned_spell']['unsigned_since']==2028
+    assert 'sprint' in b.view()['independent_plans']
     p['ability']['peak']=p['ability']['age']-4
     p['ability']['talent'][0]=max(95,p['ability']['skill'][0]+15)
     b.step(dict(op='independent_plan',plan='contact'))
@@ -106,8 +108,34 @@ def run_unsigned():
         raise AssertionError('corrupt practice intensity accepted')
 
 
+def run_experience():
+    for role,plan,axis in (('B','contact',0),('P','control',2)):
+        b=new(role,experience=1)
+        q=Player(**deepcopy(player(b)))
+        q.ability['talent'][axis]=max(90.,q.ability['skill'][axis]+15)
+        q.ability['peak']=q.ability['age']+2
+        comparative=deepcopy(q)
+        observe_week(q,dict(K=5,OUT=9,BB=1),7)
+        assert q.ability['experience_week']['calls']==15
+        assert 0<q.ability['experience_week']['weight']<=.20
+        practice(q,axis,'normal',8,143)
+        practice(comparative,axis,'normal',8,143)
+        assert q.ability['skill']==comparative.ability['skill']
+        assert q.ability['growth_g']['focus_exposure'][axis]>comparative.ability['growth_g']['focus_exposure'][axis]
+        observe_week(q,{},14)
+        assert 'experience_week' not in q.ability
+        b.step(dict(op='season_training',plan=plan))
+        split=restore(b)
+        for _ in range(3):
+            b.step(dict(op='advance',days=7))
+        for _ in range(21):
+            split.step(dict(op='advance',days=1))
+        assert b.state==split.state and b.view()['experience_focus']==1
+
+
 if __name__=='__main__':
     with redirect_stdout(StringIO()):
         run_intensity()
         run_unsigned()
+        run_experience()
     print('Depth: four workloads, both roles, injury, calendar split, re-entry evaluation and exact resume passed')

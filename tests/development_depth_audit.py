@@ -17,11 +17,11 @@ def run(task):
     b = Bridge()
     axis = 0 if role == 'B' else 2
     plan = 'contact' if role == 'B' else 'control'
-    depth = policy == 'depth'
+    depth = policy in ('depth','experience')
     rows = []
     with open(os.devnull, 'w') as sink, redirect_stdout(sink):
         b.step(dict(op='new', seed=seed, role=role, update6_model=int(policy != 'legacy'),
-                    match_model=2, development_depth=int(depth), economy_policy=3, valuation_policy=1))
+                    match_model=2, development_depth=int(depth), experience_focus=int(policy=='experience'), economy_policy=3, valuation_policy=1))
         pid = b.state['focus']
 
         def focus():
@@ -85,13 +85,20 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--years', type=int, default=3)
     parser.add_argument('--workers', type=int, default=4)
+    parser.add_argument('--experience-pair',action='store_true',help='compare matched normal practice with and without experience')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    tasks = [(seed, role, policy, level, args.years)
-             for seed, role in ((873,'B'), (874,'P'))
-             for policy,level in [('legacy',''),('g',''),*(('depth',name) for name in ('light','normal','high','limit'))]]
+    if args.experience_pair:
+        cohorts=((875,'B'),(876,'P'))
+        configs=[('depth','normal'),('experience','normal')]
+    else:
+        cohorts=((873,'B'),(874,'P'))
+        configs=[('legacy',''),('g',''),*(('depth',name) for name in ('light','normal','high','limit'))]
+    tasks=[(seed,role,policy,level,args.years)
+           for seed,role in cohorts for policy,level in configs]
     with ProcessPoolExecutor(args.workers) as workers:
         rows = list(workers.map(run, tasks))
-    for offset in range(0,len(rows),6):
-        assert all(row['initial']==rows[offset]['initial'] for row in rows[offset:offset+6])
+    width=len(configs)
+    for offset in range(0,len(rows),width):
+        assert all(row['initial']==rows[offset]['initial'] for row in rows[offset:offset+width])
     args.output.write_text(json.dumps(rows, ensure_ascii=False, separators=(',',':'))+'\n')

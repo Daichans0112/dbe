@@ -21,7 +21,19 @@ def without_team_games(state):
     return result
 
 
+def test_pennant():
+    from team_competition import pennant_state
+    leader=dict(club=0,W=87,L=51)
+    second=dict(club=1,W=76,L=62)
+    assert pennant_state(leader,[leader,second],5)=='locked'
+    assert pennant_state(second,[leader,second],5)=='eliminated'
+    tied=dict(club=1,W=82,L=56)
+    assert pennant_state(leader,[leader,tied],5)=='open'
+    assert pennant_state(leader,[leader,tied],0) is None
+
+
 def run():
+    test_pennant()
     b=Bridge()
     b.step(dict(op='new',seed=859,teams=4,games=(17,12),role='P'))
     state=b.state
@@ -72,6 +84,8 @@ def run():
                     rankings=b.world_read(dict(kind='leaders',metric=race['metric'],tier=tier))['rows']
                     entry=next(r for r in rankings if r['id']==player['id'])
                     assert (race['rank'],race['value'])==(entry['rank'],entry['value'])
+                    detail=b.world_read(dict(kind='player',metric=race['metric'],tier=tier,id=player['id']))
+                    assert detail['trend']==[dict(year=2027,value=entry['value'],qualified=True,final=False)]
             for unavailable in ('retired','unsigned'):
                 assert summary(week,dict(player,league=unavailable),live_players) is None
     assert json.dumps(week,sort_keys=True)==saved
@@ -95,6 +109,7 @@ def run():
     final=b.state['offseason']
     assert final['result']['team_games']['first'][-1][0]==17
     assert final['result']['team_games']['farm'][-1][0]==12
+    assert b.world_read(dict(kind='summary'))['titles']==final['market_awards']['titles']
     for metric in ('AVG','OBP','HR','RBI','H','SB','ERA','W','SV','K','HP'):
         rank_rows=b.world_read(dict(kind='leaders',metric=metric,tier='first'))['rows']
         award=final['market_awards']['titles'].get(metric)

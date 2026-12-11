@@ -18,7 +18,7 @@ def boot(page, url):
 
 def run(browser, candidate, legacy, legacy_build):
     modern = legacy_build != "r9"
-    model_g = legacy_build.startswith("r12j-")
+    model_g = legacy_build.startswith(("r12j-","r12l-"))
     served = {'directory': str(legacy)}
     build = re.search(r"const build='([^']+)'", (candidate/'engine_worker.js').read_text())[1]
 
@@ -111,6 +111,7 @@ if __name__ == '__main__':
         ('f8020378f5cd6c5e6dd6e51ce7152188798a71be', 'r9'),
         ('af126a2', 'r12c-model-g-dev'),
         ('14b8b94', 'r12j-update6-g-candidate'),
+        ('a3d7bef', 'r12l-world-dev.1'),
     )
     with sync_playwright() as p:
         browser = p.chromium.launch(args=['--no-sandbox'], executable_path=shutil.which('chromium') if '--system-chromium' in sys.argv else None)
