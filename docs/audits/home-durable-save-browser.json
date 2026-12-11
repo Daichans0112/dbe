@@ -1,0 +1,722 @@
+{
+  "base": "fc71e7b",
+  "candidate": "c6e1547",
+  "seed": 509,
+  "teams": 12,
+  "games": [
+    143,
+    120
+  ],
+  "unit": "milliseconds",
+  "repeats": 2,
+  "action": "advance seven days with optional interruption disabled",
+  "checkpoints": [
+    {
+      "years": 10,
+      "checkpoint_bytes": 6482777,
+      "base": [
+        {
+          "step": {
+            "operation": "advance",
+            "days": 7,
+            "read": 94.09999999962747,
+            "engineRoundTrip": 2141.7000000011176,
+            "snapshotBundled": true,
+            "write": 488,
+            "total": 2723.800000000745,
+            "render": 3.099999999627471
+          },
+          "main_thread_long_tasks": [
+            94,
+            366
+          ],
+          "tabs": [
+            [
+              "PLAYER",
+              3.5
+            ],
+            [
+              "RECORDS",
+              13.600000001490116
+            ],
+            [
+              "EVENTS",
+              6.899999998509884
+            ],
+            [
+              "SYSTEM",
+              2.900000000372529
+            ],
+            [
+              "HOME",
+              2.5
+            ]
+          ],
+          "restore": {
+            "operation": "restore",
+            "days": null,
+            "read": 1.400000000372529,
+            "engineRoundTrip": 950.9000000003725,
+            "snapshotBundled": true,
+            "write": 296.3999999985099,
+            "total": 1248.699999999255
+          },
+          "state_sha256": "de4658b88f3e8da35b766c3521465d3d944fb1592a83ca937c386f0c8468ca0f"
+        },
+        {
+          "step": {
+            "operation": "advance",
+            "days": 7,
+            "read": 87.40000000037253,
+            "engineRoundTrip": 2317.300000000745,
+            "snapshotBundled": true,
+            "write": 479.59999999962747,
+            "total": 2884.300000000745,
+            "render": 43
+          },
+          "main_thread_long_tasks": [
+            87,
+            368
+          ],
+          "tabs": [
+            [
+              "PLAYER",
+              3
+            ],
+            [
+              "RECORDS",
+              10.900000000372529
+            ],
+            [
+              "EVENTS",
+              6.699999999254942
+            ],
+            [
+              "SYSTEM",
+              2.400000000372529
+            ],
+            [
+              "HOME",
+              2.700000001117587
+            ]
+          ],
+          "restore": {
+            "operation": "restore",
+            "days": null,
+            "read": 2.700000001117587,
+            "engineRoundTrip": 1236.3999999985099,
+            "snapshotBundled": true,
+            "write": 310,
+            "total": 1549.0999999996275
+          },
+          "state_sha256": "de4658b88f3e8da35b766c3521465d3d944fb1592a83ca937c386f0c8468ca0f"
+        }
+      ],
+      "new": [
+        {
+          "step": {
+            "operation": "advance",
+            "days": 7,
+            "read": 14,
+            "readVerification": 12.099999999627471,
+            "cachedValidation": true,
+            "snapshotBundled": true,
+            "slotEncoding": 74.5,
+            "compression": 391.5,
+            "persist": 10.099999999627471,
+            "workerEngine": 1666.4000000003725,
+            "workerViewDecode": 5.599999999627471,
+            "workerSnapshot": 832.8000000007451,
+            "engineRoundTrip": 2621.199999999255,
+            "write": 476.2000000011176,
+            "total": 3123.5,
+            "render": 3.099999999627471
+          },
+          "main_thread_long_tasks": [
+            84,
+            368
+          ],
+          "tabs": [
+            [
+              "PLAYER",
+              3.199999999254942
+            ],
+            [
+              "RECORDS",
+              14.900000000372529
+            ],
+            [
+              "EVENTS",
+              8.099999999627471
+            ],
+            [
+              "SYSTEM",
+              2.5
+            ],
+            [
+              "HOME",
+              2.600000001490116
+            ]
+          ],
+          "restore": {
+            "operation": "restore",
+            "days": null,
+            "read": 7.599999999627471,
+            "readVerification": 0,
+            "cachedValidation": false,
+            "snapshotBundled": true,
+            "slotEncoding": 68.80000000074506,
+            "compression": 237.39999999850988,
+            "persist": 7.099999999627471,
+            "workerEngine": 361.5,
+            "workerViewDecode": 4.400000000372529,
+            "workerSnapshot": 318.2999999988824,
+            "engineRoundTrip": 1107,
+            "write": 313.80000000074506,
+            "total": 1428.4000000003725
+          },
+          "state_sha256": "de4658b88f3e8da35b766c3521465d3d944fb1592a83ca937c386f0c8468ca0f"
+        },
+        {
+          "step": {
+            "operation": "advance",
+            "days": 7,
+            "read": 14,
+            "readVerification": 13.299999998882413,
+            "cachedValidation": true,
+            "snapshotBundled": true,
+            "slotEncoding": 78.19999999925494,
+            "compression": 383.5,
+            "persist": 10.099999999627471,
+            "workerEngine": 1637.5,
+            "workerViewDecode": 4.699999999254942,
+            "workerSnapshot": 886.3000000007451,
+            "engineRoundTrip": 2607.300000000745,
+            "write": 472,
+            "total": 3106.5999999996275,
+            "render": 4.5
+          },
+          "main_thread_long_tasks": [
+            90,
+            362
+          ],
+          "tabs": [
+            [
+              "PLAYER",
+              2.599999999627471
+            ],
+            [
+              "RECORDS",
+              10.400000000372529
+            ],
+            [
+              "EVENTS",
+              5.199999999254942
+            ],
+            [
+              "SYSTEM",
+              2.099999999627471
+            ],
+            [
+              "HOME",
+              2.900000000372529
+            ]
+          ],
+          "restore": {
+            "operation": "restore",
+            "days": null,
+            "read": 1.300000000745058,
+            "readVerification": 0,
+            "cachedValidation": false,
+            "snapshotBundled": true,
+            "slotEncoding": 68.79999999888241,
+            "compression": 216.5,
+            "persist": 12.700000001117587,
+            "workerEngine": 360.90000000037253,
+            "workerViewDecode": 4.799999998882413,
+            "workerSnapshot": 372.8999999985099,
+            "engineRoundTrip": 1428.0999999996275,
+            "write": 298.40000000037253,
+            "total": 1727.800000000745
+          },
+          "state_sha256": "de4658b88f3e8da35b766c3521465d3d944fb1592a83ca937c386f0c8468ca0f"
+        }
+      ]
+    },
+    {
+      "years": 30,
+      "checkpoint_bytes": 17483933,
+      "base": [
+        {
+          "step": {
+            "operation": "advance",
+            "days": 7,
+            "read": 276.59999999962747,
+            "engineRoundTrip": 5802.300000000745,
+            "snapshotBundled": true,
+            "write": 1239.9000000003725,
+            "total": 7318.800000000745,
+            "render": 4.199999999254942
+          },
+          "main_thread_long_tasks": [
+            163,
+            86,
+            258,
+            964
+          ],
+          "tabs": [
+            [
+              "PLAYER",
+              4.5
+            ],
+            [
+              "RECORDS",
+              21.700000001117587
+            ],
+            [
+              "EVENTS",
+              10.5
+            ],
+            [
+              "SYSTEM",
+              2.799999998882413
+            ],
+            [
+              "HOME",
+              3.200000001117587
+            ]
+          ],
+          "restore": {
+            "operation": "restore",
+            "days": null,
+            "read": 1.799999998882413,
+            "engineRoundTrip": 3209.0999999996275,
+            "snapshotBundled": true,
+            "write": 798.4000000003725,
+            "total": 4009.2999999988824
+          },
+          "state_sha256": "e4d071f1f9ae0e4a53ed91d81ccea5a80b48607665cc35a309fff93708bbf1cd"
+        },
+        {
+          "step": {
+            "operation": "advance",
+            "days": 7,
+            "read": 331.80000000074506,
+            "engineRoundTrip": 5936.699999999255,
+            "snapshotBundled": true,
+            "write": 1305,
+            "total": 7573.5,
+            "render": 5.299999998882413
+          },
+          "main_thread_long_tasks": [
+            181,
+            118,
+            262,
+            985
+          ],
+          "tabs": [
+            [
+              "PLAYER",
+              4.399999998509884
+            ],
+            [
+              "RECORDS",
+              15.600000001490116
+            ],
+            [
+              "EVENTS",
+              9.299999998882413
+            ],
+            [
+              "SYSTEM",
+              3.300000000745058
+            ],
+            [
+              "HOME",
+              2.599999999627471
+            ]
+          ],
+          "restore": {
+            "operation": "restore",
+            "days": null,
+            "read": 2.300000000745058,
+            "engineRoundTrip": 3243.5999999996275,
+            "snapshotBundled": true,
+            "write": 839.3000000007451,
+            "total": 4085.2000000011176
+          },
+          "state_sha256": "e4d071f1f9ae0e4a53ed91d81ccea5a80b48607665cc35a309fff93708bbf1cd"
+        }
+      ],
+      "new": [
+        {
+          "step": {
+            "operation": "advance",
+            "days": 7,
+            "read": 19.699999999254942,
+            "readVerification": 34.80000000074506,
+            "cachedValidation": true,
+            "snapshotBundled": true,
+            "slotEncoding": 345.40000000037253,
+            "compression": 1012.0999999996275,
+            "persist": 26.90000000037253,
+            "workerEngine": 3462.699999999255,
+            "workerViewDecode": 19,
+            "workerSnapshot": 3085.5,
+            "engineRoundTrip": 6786.5,
+            "write": 1384.699999999255,
+            "total": 8225.699999999255,
+            "render": 6.700000001117587
+          },
+          "main_thread_long_tasks": [
+            371,
+            981
+          ],
+          "tabs": [
+            [
+              "PLAYER",
+              4.200000001117587
+            ],
+            [
+              "RECORDS",
+              20.299999998882413
+            ],
+            [
+              "EVENTS",
+              11.900000000372529
+            ],
+            [
+              "SYSTEM",
+              2.400000000372529
+            ],
+            [
+              "HOME",
+              2.400000000372529
+            ]
+          ],
+          "restore": {
+            "operation": "restore",
+            "days": null,
+            "read": 1.900000000372529,
+            "readVerification": 0,
+            "cachedValidation": false,
+            "snapshotBundled": true,
+            "slotEncoding": 218.69999999925494,
+            "compression": 600.7999999988824,
+            "persist": 17,
+            "workerEngine": 1025.2000000011176,
+            "workerViewDecode": 16.40000000037253,
+            "workerSnapshot": 1684.5999999996275,
+            "engineRoundTrip": 4119.799999998882,
+            "write": 837,
+            "total": 4958.699999999255
+          },
+          "state_sha256": "e4d071f1f9ae0e4a53ed91d81ccea5a80b48607665cc35a309fff93708bbf1cd"
+        },
+        {
+          "step": {
+            "operation": "advance",
+            "days": 7,
+            "read": 17.59999999962747,
+            "readVerification": 32.90000000037253,
+            "cachedValidation": true,
+            "snapshotBundled": true,
+            "slotEncoding": 244.5,
+            "compression": 1032.7000000011176,
+            "persist": 24.5,
+            "workerEngine": 3234.5,
+            "workerViewDecode": 35.40000000037253,
+            "workerSnapshot": 2555.2999999988824,
+            "engineRoundTrip": 6055.0999999996275,
+            "write": 1301.9000000003725,
+            "total": 7407.5,
+            "render": 4.099999999627471
+          },
+          "main_thread_long_tasks": [
+            271,
+            996
+          ],
+          "tabs": [
+            [
+              "PLAYER",
+              3.800000000745058
+            ],
+            [
+              "RECORDS",
+              13.699999999254942
+            ],
+            [
+              "EVENTS",
+              10.300000000745058
+            ],
+            [
+              "SYSTEM",
+              2.399999998509884
+            ],
+            [
+              "HOME",
+              3.200000001117587
+            ]
+          ],
+          "restore": {
+            "operation": "restore",
+            "days": null,
+            "read": 1.900000000372529,
+            "readVerification": 0,
+            "cachedValidation": false,
+            "snapshotBundled": true,
+            "slotEncoding": 190.69999999925494,
+            "compression": 580.3999999985099,
+            "persist": 14.400000000372529,
+            "workerEngine": 787.7999999988824,
+            "workerViewDecode": 17.59999999962747,
+            "workerSnapshot": 1188.199999999255,
+            "engineRoundTrip": 3578.5,
+            "write": 786,
+            "total": 4366.4000000003725
+          },
+          "state_sha256": "e4d071f1f9ae0e4a53ed91d81ccea5a80b48607665cc35a309fff93708bbf1cd"
+        }
+      ]
+    },
+    {
+      "years": 50,
+      "checkpoint_bytes": 28478858,
+      "base": [
+        {
+          "step": {
+            "operation": "advance",
+            "days": 7,
+            "read": 548.4000000003725,
+            "engineRoundTrip": 9316.89999999851,
+            "snapshotBundled": true,
+            "write": 2083.300000000745,
+            "total": 11948.599999999627,
+            "render": 4.300000000745058
+          },
+          "main_thread_long_tasks": [
+            101,
+            300,
+            209,
+            482,
+            1530
+          ],
+          "tabs": [
+            [
+              "PLAYER",
+              5.200000001117587
+            ],
+            [
+              "RECORDS",
+              28.699999999254942
+            ],
+            [
+              "EVENTS",
+              57
+            ],
+            [
+              "SYSTEM",
+              4.199999999254942
+            ],
+            [
+              "HOME",
+              4.800000000745058
+            ]
+          ],
+          "restore": {
+            "operation": "restore",
+            "days": null,
+            "read": 2.800000000745058,
+            "engineRoundTrip": 5728,
+            "snapshotBundled": true,
+            "write": 1452.199999999255,
+            "total": 7183
+          },
+          "state_sha256": "95bce785f13e9bd69c68bb159f8a73f998242765e4c78bde62c48e11a7cc0ce1"
+        },
+        {
+          "step": {
+            "operation": "advance",
+            "days": 7,
+            "read": 368.19999999925494,
+            "engineRoundTrip": 9533.199999999255,
+            "snapshotBundled": true,
+            "write": 2196.5,
+            "total": 12097.89999999851,
+            "render": 5.100000001490116
+          },
+          "main_thread_long_tasks": [
+            191,
+            144,
+            424,
+            1682
+          ],
+          "tabs": [
+            [
+              "PLAYER",
+              4.099999999627471
+            ],
+            [
+              "RECORDS",
+              13.700000001117587
+            ],
+            [
+              "EVENTS",
+              11.099999999627471
+            ],
+            [
+              "SYSTEM",
+              2.400000000372529
+            ],
+            [
+              "HOME",
+              2.799999998882413
+            ]
+          ],
+          "restore": {
+            "operation": "restore",
+            "days": null,
+            "read": 2.099999999627471,
+            "engineRoundTrip": 5111.0999999996275,
+            "snapshotBundled": true,
+            "write": 1305.0999999996275,
+            "total": 6418.299999998882
+          },
+          "state_sha256": "95bce785f13e9bd69c68bb159f8a73f998242765e4c78bde62c48e11a7cc0ce1"
+        }
+      ],
+      "new": [
+        {
+          "step": {
+            "operation": "advance",
+            "days": 7,
+            "read": 22.199999999254942,
+            "readVerification": 71,
+            "cachedValidation": true,
+            "snapshotBundled": true,
+            "slotEncoding": 421.1000000014901,
+            "compression": 1629.699999999255,
+            "persist": 59.80000000074506,
+            "workerEngine": 4993.5,
+            "workerViewDecode": 43.59999999962747,
+            "workerSnapshot": 4561.5,
+            "engineRoundTrip": 9984,
+            "write": 2110.800000000745,
+            "total": 12188,
+            "render": 4.199999999254942
+          },
+          "main_thread_long_tasks": [
+            80,
+            481,
+            1554
+          ],
+          "tabs": [
+            [
+              "PLAYER",
+              4.5
+            ],
+            [
+              "RECORDS",
+              20.299999998882413
+            ],
+            [
+              "EVENTS",
+              10.599999999627471
+            ],
+            [
+              "SYSTEM",
+              2.5
+            ],
+            [
+              "HOME",
+              3.100000001490116
+            ]
+          ],
+          "restore": {
+            "operation": "restore",
+            "days": null,
+            "read": 2.099999999627471,
+            "readVerification": 0,
+            "cachedValidation": false,
+            "snapshotBundled": true,
+            "slotEncoding": 311,
+            "compression": 939.6999999992549,
+            "persist": 22.90000000037253,
+            "workerEngine": 1270.5,
+            "workerViewDecode": 25.5,
+            "workerSnapshot": 2106.5999999996275,
+            "engineRoundTrip": 4681.199999999255,
+            "write": 1273.9000000003725,
+            "total": 5957.199999999255
+          },
+          "state_sha256": "95bce785f13e9bd69c68bb159f8a73f998242765e4c78bde62c48e11a7cc0ce1"
+        },
+        {
+          "step": {
+            "operation": "advance",
+            "days": 7,
+            "read": 25.199999999254942,
+            "readVerification": 55.20000000111759,
+            "cachedValidation": true,
+            "snapshotBundled": true,
+            "slotEncoding": 384.59999999962747,
+            "compression": 1674.9000000003725,
+            "persist": 53.59999999962747,
+            "workerEngine": 5105.800000000745,
+            "workerViewDecode": 42.29999999888241,
+            "workerSnapshot": 4049.9000000003725,
+            "engineRoundTrip": 9550,
+            "write": 2113.2999999988824,
+            "total": 11743.699999999255,
+            "render": 20.300000000745058
+          },
+          "main_thread_long_tasks": [
+            66,
+            428,
+            1606
+          ],
+          "tabs": [
+            [
+              "PLAYER",
+              3.700000001117587
+            ],
+            [
+              "RECORDS",
+              17.90000000037253
+            ],
+            [
+              "EVENTS",
+              13.5
+            ],
+            [
+              "SYSTEM",
+              2.799999998882413
+            ],
+            [
+              "HOME",
+              3.200000001117587
+            ]
+          ],
+          "restore": {
+            "operation": "restore",
+            "days": null,
+            "read": 1.8999999985098839,
+            "readVerification": 0,
+            "cachedValidation": false,
+            "snapshotBundled": true,
+            "slotEncoding": 365.30000000074506,
+            "compression": 1013.6999999992549,
+            "persist": 21.700000001117587,
+            "workerEngine": 1247,
+            "workerViewDecode": 25,
+            "workerSnapshot": 2531.5999999996275,
+            "engineRoundTrip": 6116.700000001118,
+            "write": 1400.9000000003725,
+            "total": 7519.5
+          },
+          "state_sha256": "95bce785f13e9bd69c68bb159f8a73f998242765e4c78bde62c48e11a7cc0ce1"
+        }
+      ]
+    }
+  ]
+}
