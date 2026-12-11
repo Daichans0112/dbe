@@ -90,6 +90,18 @@ def run(policy):
     assert min(room(bridge.state['economy'],2029).values())>=0
     assert any(e.get('id')==focus and e['event']=='market_return' for e in bridge.state['events'])
 
+    # A signed contract alone does not constitute a return to competitive play.
+    comeback = lambda c: [e for e in c.state['events'] if e['event']=='match_competitive_return']
+    assert not comeback(bridge)
+    bridge.step(dict(op='advance',days=7))
+    returned.step(dict(op='advance',days=7))
+    assert bridge.state==returned.state
+    played=comeback(bridge)
+    assert len(played)==1 and played[0]['id']==focus and played[0]['signed_year']==2028
+    assert 1<=played[0]['day']<=7 and played[0]['year']==2029
+    assert any(m['event']==played[0] for m in bridge.archive()[0]['moments'])
+    return bridge
+
 
 if __name__=='__main__':
     with redirect_stdout(io.StringIO()):
