@@ -60,12 +60,12 @@ nav button{min-height:44px}
 .home-summary{padding:10px 12px}
 .home-summary p{margin:.35em 0}
 .home-summary strong{color:#ebce8a}
-</style><main><header>DAI BASEBALL ENGINE <span style="float:right"><span id="environment">CAREER</span> / 0.237 r12l-world-dev</span></header><p id="status" role="status"></p><div id="subnav" aria-label="画面内メニュー"></div><div id="content"></div></main><nav id="nav"></nav><script src="persistence.js"></script><script>
+</style><main><header>DAI BASEBALL ENGINE <span style="float:right"><span id="environment">CAREER</span> / 0.237 r12l-world-dev.1</span></header><p id="status" role="status"></p><div id="subnav" aria-label="画面内メニュー"></div><div id="content"></div></main><nav id="nav"></nav><script src="persistence.js"></script><script>
 document.getElementById('environment').textContent=location.pathname.startsWith('/dbe-lab/')?'LAB':'LIVE';
 let worker;let seq=0;
 let workerStartupTiming;const pending=new Map();
 function stopWorker(error){if(worker)worker.terminate();worker=null;for(const p of pending.values()){clearTimeout(p.timer);p.reject(error)}pending.clear()}
-function startWorker(){if(worker)return;worker=new Worker('./engine_worker.js?build=r12l-world-dev');worker.onmessage=e=>{if(e.data.type==='startup-timing'){workerStartupTiming={...workerStartupTiming,...e.data.timing};return}const p=pending.get(e.data.id);if(!p)return;pending.delete(e.data.id);clearTimeout(p.timer);e.data.error?p.reject(Error(e.data.error)):p.resolve(e.data.value)};worker.onerror=e=>stopWorker(Error(e.message||'Worker failed'));worker.onmessageerror=()=>stopWorker(Error('Worker message failed'))}
+function startWorker(){if(worker)return;worker=new Worker('./engine_worker.js?build=r12l-world-dev.1');worker.onmessage=e=>{if(e.data.type==='startup-timing'){workerStartupTiming={...workerStartupTiming,...e.data.timing};return}const p=pending.get(e.data.id);if(!p)return;pending.delete(e.data.id);clearTimeout(p.timer);e.data.error?p.reject(Error(e.data.error)):p.resolve(e.data.value)};worker.onerror=e=>stopWorker(Error(e.message||'Worker failed'));worker.onmessageerror=()=>stopWorker(Error('Worker message failed'))}
 function request(d,captureSlots=false){return new Promise((resolve,reject)=>{startWorker();const id=++seq;const timer=setTimeout(()=>stopWorker(Error('処理時間超過。保存済みデータから再起動します。')),180000);pending.set(id,{resolve,reject,timer});try{worker.postMessage({id,d,captureSlots})}catch(e){stopWorker(e)}})}
 function deadline(p,ms){let t;return Promise.race([p,new Promise((_,reject)=>{t=setTimeout(()=>reject(Error('起動時間超過。通信環境を確認してください。')),ms)})]).finally(()=>clearTimeout(t))}
 let state,tab='HOME',busy=false;

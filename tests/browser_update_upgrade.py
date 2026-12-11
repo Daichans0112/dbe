@@ -44,8 +44,6 @@ def run(browser, candidate, legacy, legacy_build):
             boot(old, url)
             if modern:
                 old.evaluate("async model=>await durableAction({op:'new',seed:42,role:'B',update6_model:model})", int(model_g))
-                if model_g:
-                    assert old.evaluate('state.career_info.model_g')
             else:
                 old.locator('#seed').fill('42')
                 old.locator('#start').click()
@@ -54,6 +52,8 @@ def run(browser, candidate, legacy, legacy_build):
             old.evaluate("async()=>await durableAction({op:'save',slot:'1'})")
             slots = old.evaluate('async()=>await readSlots()')
             assert slots['auto'] and slots['1']
+            if model_g:
+                assert old.evaluate("async()=>JSON.parse((await readSlots()).auto).update6_model") == 1
             prefix=f'dbe-237-{legacy_build}:'
             assert old.evaluate("async prefix=> (await caches.keys()).some(x=>x.startsWith(prefix))",prefix)
 
@@ -91,8 +91,6 @@ def run(browser, candidate, legacy, legacy_build):
             page.reload()
             page.wait_for_function('window.startupPerformance != null', timeout=120000)
             assert page.evaluate('async()=>await readSlots()') == advanced
-            # The active worker must control a completed online boot before
-            # network access is removed so the runtime can enter its cache.
             page.wait_for_function('!!navigator.serviceWorker.controller')
             context.set_offline(True)
             page.reload()
