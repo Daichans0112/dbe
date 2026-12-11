@@ -12,6 +12,7 @@ from threading import Thread
 from playwright.sync_api import expect, sync_playwright
 from browser_bridge import current_players
 from career_feedback_regression import fixture
+from browser_release_walkthrough import acknowledge
 from career_turning_points import ENCOUNTER
 from season_events import variants
 
@@ -92,6 +93,38 @@ def check(page,url,pictures):
     assert page.evaluate("state.season_training==='contact' && state.events.some(e=>e.decision==='short_mentor')")
     print('Career feedback Chromium: 320/390 px, growth details, three choices, reload, short project completion')
 
+def check_update6(page,url,pictures):
+    page.goto(url+'?experiments=1')
+    page.wait_for_function('window.startupPerformance!=null',timeout=120000)
+    page.evaluate("localStorage.setItem('dbe-draft-v1:P',JSON.stringify({role:'P',seed:919,remaining:2}))")
+    page.locator('#role').select_option('P')
+    page.locator('#start').click()
+    page.locator('#pitchExperiment').check(timeout=120000)
+    page.locator('#update6Model').check(timeout=120000)
+    expect(page.locator('#update6Model')).to_be_checked(timeout=120000)
+    expect(page.locator('#pitchExperiment')).to_be_checked()
+    page.locator('[data-pick]').first.click()
+    page.wait_for_function("!busy && state.career_info?.model_g===true",timeout=120000)
+    acknowledge(page)
+    page.locator('#homePreparation > summary').click()
+    page.locator('button.training-card').filter(has_text='与四球抑制').click()
+    page.wait_for_function("!busy && state.season_training==='control'",timeout=120000)
+    page.locator('#stopOnStatus').uncheck()
+    page.get_by_role('button',name='1週間',exact=True).click()
+    page.wait_for_function("!busy && state.day===8",timeout=120000)
+    acknowledge(page)
+    page.goto(url)
+    page.wait_for_function("window.startupPerformance!=null && state.career_info?.model_g",timeout=120000)
+    page.locator('[data-tab="PLAYER"]').click()
+    expect(page.locator('#careerGrowth')).to_contain_text('与四球抑制')
+    expect(page.locator('#careerGrowth')).to_contain_text('統合候補')
+    expect(page.get_by_role('heading',name='球速・球種（実験版）')).to_be_visible()
+    for width in (320,390):
+        page.set_viewport_size(dict(width=width,height=844))
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    capture(page.locator('#careerGrowth'),pictures,'update6-g-career-390')
+    print('Update 6 G Chromium: opt-in draft, pitch, actual control practice and saved resume')
+
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
@@ -108,6 +141,8 @@ if __name__=='__main__':
           args=['--no-sandbox','--ignore-certificate-errors'] if proxy else ['--no-sandbox'],**transport)
         page=browser.new_page(viewport={'width':390,'height':844},ignore_https_errors=bool(proxy))
         check(page,f'http://127.0.0.1:{server.server_port}/',args.pictures)
+        candidate=browser.new_page(viewport={'width':390,'height':844},ignore_https_errors=bool(proxy))
+        check_update6(candidate,f'http://127.0.0.1:{server.server_port}/',args.pictures)
         if args.before_root and args.before_save:
             with serve(args.before_root) as old:
                 page=browser.new_page(viewport={'width':390,'height':1100},ignore_https_errors=bool(proxy))

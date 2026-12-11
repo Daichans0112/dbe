@@ -43,12 +43,12 @@ nav button{min-height:44px}
  .ability-grade--ss{background-image:var(--ability-spectrum);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 }
 .bar .ability-fill--ss{background-image:var(--ability-spectrum)}
-</style><main><header>DAI BASEBALL ENGINE <span style="float:right"><span id="environment">CAREER</span> / 0.237 r12i-career-feedback-dev</span></header><p id="status" role="status"></p><div id="content"></div></main><nav id="nav"></nav><script src="persistence.js"></script><script>
+</style><main><header>DAI BASEBALL ENGINE <span style="float:right"><span id="environment">CAREER</span> / 0.237 r12j-update6-g-candidate</span></header><p id="status" role="status"></p><div id="content"></div></main><nav id="nav"></nav><script src="persistence.js"></script><script>
 document.getElementById('environment').textContent=location.pathname.startsWith('/dbe-lab/')?'LAB':'LIVE';
 let worker;let seq=0;
 let workerStartupTiming;const pending=new Map();
 function stopWorker(error){if(worker)worker.terminate();worker=null;for(const p of pending.values()){clearTimeout(p.timer);p.reject(error)}pending.clear()}
-function startWorker(){if(worker)return;worker=new Worker('./engine_worker.js?build=r12i-career-feedback-dev');worker.onmessage=e=>{if(e.data.type==='startup-timing'){workerStartupTiming={...workerStartupTiming,...e.data.timing};return}const p=pending.get(e.data.id);if(!p)return;pending.delete(e.data.id);clearTimeout(p.timer);e.data.error?p.reject(Error(e.data.error)):p.resolve(e.data.value)};worker.onerror=e=>stopWorker(Error(e.message||'Worker failed'));worker.onmessageerror=()=>stopWorker(Error('Worker message failed'))}
+function startWorker(){if(worker)return;worker=new Worker('./engine_worker.js?build=r12j-update6-g-candidate');worker.onmessage=e=>{if(e.data.type==='startup-timing'){workerStartupTiming={...workerStartupTiming,...e.data.timing};return}const p=pending.get(e.data.id);if(!p)return;pending.delete(e.data.id);clearTimeout(p.timer);e.data.error?p.reject(Error(e.data.error)):p.resolve(e.data.value)};worker.onerror=e=>stopWorker(Error(e.message||'Worker failed'));worker.onmessageerror=()=>stopWorker(Error('Worker message failed'))}
 function request(d,captureSlots=false){return new Promise((resolve,reject)=>{startWorker();const id=++seq;const timer=setTimeout(()=>stopWorker(Error('処理時間超過。保存済みデータから再起動します。')),180000);pending.set(id,{resolve,reject,timer});try{worker.postMessage({id,d,captureSlots})}catch(e){stopWorker(e)}})}
 function deadline(p,ms){let t;return Promise.race([p,new Promise((_,reject)=>{t=setTimeout(()=>reject(Error('起動時間超過。通信環境を確認してください。')),ms)})]).finally(()=>clearTimeout(t))}
 let worldError='',state,tab='HOME',busy=false,world=null,worldFilter='',worldClub='',worldLeague='',worldSort='name',worldPage=0,worldSelected=null;const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const btn=(label,action,primary=false)=>`<button ${primary?'class="primary"':''} data-action="${esc(JSON.stringify(action))}">${esc(label)}</button>`;const metric=(l,v)=>`<div class="metric"><small>${l}</small><strong>${esc(v)}</strong></div>`;function stats(s,role){let h=['1B','2B','3B','HR'].reduce((a,k)=>a+(s[k]||0),0),ab=h+['K','OUT','DP','ROE'].reduce((a,k)=>a+(s[k]||0),0);return role==='B'?[['AVG',ab?(h/ab).toFixed(3):'—'],['HR',s.HR||0],['H',h]]:[['RA9',s.O?(27*(s.R||0)/s.O).toFixed(2):'—'],['K',s.K||0],['IP',Math.floor((s.O||0)/3)+'.'+(s.O||0)%3]]}
@@ -241,19 +241,22 @@ function growthPanel(){
  const oldAnnual=state.events.filter(e=>e.event==='training_focus'&&Array.isArray(e.before)&&Array.isArray(e.after)).at(-1);
  const applied=amounts(annual?.applied_maintenance);
  const focus=Object.keys(growth.pending_maintenance||{}).map(key=>labels[key]).join('、');
+ const modelG=state.career_info?.model_g;
+ const budget=annual?.growth_budget;
  const agePhase=state.career_info?.stage;
  const stageMessage=agePhase==='mature'||agePhase==='maintenance'
-  ?'現在の主要3能力の重点練習は、年次の能力維持を中心とします。走力などの個別練習や技術獲得は別に扱われます。'
+  ?(modelG?'現在の重点練習は、余地があれば能力を少し伸ばし、年次の衰退を抑える効果も蓄積します。':
+    '現在の主要3能力の重点練習は、年次の能力維持を中心とします。走力などの個別練習や技術獲得は別に扱われます。')
   :'重点練習の直接上昇は、現在の能力や練習時の疲労に応じて変わります。';
  const evidenced=sources(growth.sources);
- return `<section id="careerGrowth"><h2>能力推移</h2>${history}
+ return `<section id="careerGrowth"><h2>能力推移</h2>${modelG?'<p class="muted">Update 6統合候補の育成ルール</p>':''}${history}
   <p class="muted">基礎能力の比較です。— は比較記録なし、0.00 は表示精度で変化なし。${growth.season_baseline>0?` 今季は第${growth.season_baseline}日の記録が起点です。`:''}</p>
   <h3>練習効果</h3><p>${stageMessage}</p>${practice?`<ul>${practice}</ul>`:'<p>今季の練習記録はまだありません。</p>'}
   ${focus?`<p id="maintenancePending">維持効果を蓄積中 · ${esc(focus)}。年次更新時の低下を抑える効果で、現在の能力値には加算されていません。</p>`:''}
   ${evidenced?`<details><summary>今季の変化の内訳</summary><ul>${evidenced}</ul></details>`:''}
   ${growth.evidence_start>0?`<p class="muted">変化の内訳は第${growth.evidence_start+1}日から記録しています。</p>`:''}
   ${annual?`<details id="annualGrowth"><summary>直近のオフシーズン育成（${annual.year}年）</summary><p>純増減 · ${amounts(annual.net,true)}</p><ul>${sources(annual.sources)}</ul>
-   ${applied?`<p>適用済みの衰退抑制 · ${applied}。上の純増減に含まれます。</p>`:''}</details>`
+   ${applied?`<p>適用済みの衰退抑制 · ${applied}。上の純増減に含まれます。</p>`:''}${budget?`<p>重点練習で反映済み ${budget.daily.toFixed(2)}点 · 年次の追加配分 ${budget.annual_used.toFixed(2)} / ${budget.annual_available.toFixed(2)}点。自然成長とオフシーズン重点育成は別の内訳です。</p>`:''}</details>`
    :`<p class="muted">オフシーズンの発生源別内訳は記録開始後に表示します。${oldAnnual?' 旧記録の重点育成 '+oldAnnual.year+'年 · '+amounts(Object.fromEntries(oldAnnual.after.map((v,i)=>['skill'+i,v-oldAnnual.before[i]])),true):''}</p>`}
   <h3>技術研究・習得</h3>${technique?`<ul>${technique}</ul>`:'<p>今季の研究・習得記録はまだありません。</p>'}</section>`;
 }
@@ -908,15 +911,27 @@ async function openDraft(role){
  try{draft=JSON.parse(localStorage.getItem('dbe-draft-v1:'+role)||'null')}catch{}
  if(!draft||draft.role!==role)draft={role,seed:crypto.getRandomValues(new Uint32Array(1))[0],remaining:2};
  const persist=()=>localStorage.setItem('dbe-draft-v1:'+role,JSON.stringify(draft));
+ const experiments=new URLSearchParams(location.search).get('experiments')==='1';
+ const rules={economy:2,pitch:0,model:0};
  const draw=async()=>{
   busy=true;dialog.innerHTML='<h2>運命のドラフト</h2><p>候補選手を探索中…</p>';
   try{
-   persist();const rows=await request({op:'draft_preview',seed:draft.seed,role:draft.role});
+   persist();const rows=await request({op:'draft_preview',seed:draft.seed,role:draft.role,update6_model:rules.model});
    const names=draft.role==='B'?['コンタクト','長打力','選球眼']:['奪三振','打球抑制','制球'];
-   dialog.innerHTML='<h2>運命のドラフト</h2><p>候補から一人を選択してください。</p>'+rows.map(p=>'<section><h3>'+esc(p.name)+'</h3><p>'+esc(p.age)+'歳 / '+esc(p.route)+'</p><p>'+esc(names[p.skill.indexOf(Math.max(...p.skill))])+'が武器</p><button data-pick="'+p.id+'">この選手を選ぶ</button></section>').join('')+'<p><label><input id="institutionalEconomy" type="checkbox"> NPB参照の契約制度を試す（実験版）</label></p>'+(new URLSearchParams(location.search).get('experiments')==='1'?'<p><label><input id="pitchExperiment" type="checkbox"> 球速・球種を試す（実験版）</label></p>':'')+'<button id="redraw" '+(draft.remaining===0?'disabled':'')+'>引き直す（残り'+draft.remaining+'回）</button><button id="draftCancel">キャンセル</button>';
+   dialog.innerHTML='<h2>運命のドラフト</h2><p>候補から一人を選択してください。</p>'+rows.map(p=>'<section><h3>'+esc(p.name)+'</h3><p>'+esc(p.age)+'歳 / '+esc(p.route)+'</p><p>'+esc(names[p.skill.indexOf(Math.max(...p.skill))])+'が武器</p><button data-pick="'+p.id+'">この選手を選ぶ</button></section>').join('')+'<p><label><input id="institutionalEconomy" type="checkbox"> NPB参照の契約制度を試す（実験版）</label></p>'+(experiments?'<p><label><input id="pitchExperiment" type="checkbox"> 球速・球種を試す（実験版）</label></p><p><label><input id="update6Model" type="checkbox"> 成長G・競技係数の統合候補で始める</label></p>':'')+'<button id="redraw" '+(draft.remaining===0?'disabled':'')+'>引き直す（残り'+draft.remaining+'回）</button><button id="draftCancel">キャンセル</button>';
+   const economy=dialog.querySelector('#institutionalEconomy');
+   economy.checked=rules.economy===3;
+   economy.onchange=()=>{rules.economy=economy.checked?3:2};
+   if(experiments){
+    const pitch=dialog.querySelector('#pitchExperiment'),model=dialog.querySelector('#update6Model');
+    pitch.checked=rules.pitch===1;
+    model.checked=rules.model===1;
+    pitch.onchange=()=>{rules.pitch=pitch.checked?1:0};
+    model.onchange=()=>{rules.model=model.checked?1:0;draw()};
+   }
    dialog.querySelector('#draftCancel').onclick=()=>dialog.close();
    dialog.querySelector('#redraw').onclick=()=>{if(busy||draft.remaining<=0)return;draft.remaining--;draft.seed=crypto.getRandomValues(new Uint32Array(1))[0];draw()};
-   for(const b of dialog.querySelectorAll('[data-pick]'))b.onclick=async()=>{if(busy)return;if(state.ready&&!confirm('現在のオートセーブを置き換えますか？'))return;dialog.close();tab='HOME';await act({op:'new',seed:draft.seed,role:draft.role,candidate:Number(b.dataset.pick),confirm:true,economy_policy:dialog.querySelector('#institutionalEconomy').checked?3:2,pitch_experiment:dialog.querySelector('#pitchExperiment')?.checked?1:0});if(state.ready&&state.player.id===Number(b.dataset.pick))localStorage.removeItem('dbe-draft-v1:'+role)};
+   for(const b of dialog.querySelectorAll('[data-pick]'))b.onclick=async()=>{if(busy)return;if(state.ready&&!confirm('現在のオートセーブを置き換えますか？'))return;dialog.close();tab='HOME';await act({op:'new',seed:draft.seed,role:draft.role,candidate:Number(b.dataset.pick),confirm:true,economy_policy:rules.economy,pitch_experiment:rules.pitch,update6_model:rules.model});if(state.ready&&state.player.id===Number(b.dataset.pick))localStorage.removeItem('dbe-draft-v1:'+role)};
   }catch(e){dialog.textContent='候補取得失敗：'+e.message;const b=document.createElement('button');b.textContent='閉じる';b.onclick=()=>dialog.close();dialog.append(b)}finally{busy=false}
  };
  document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();await draw();
