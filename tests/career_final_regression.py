@@ -15,6 +15,7 @@ def pitching_fixture(mode):
     b=Bridge()
     with redirect_stdout(StringIO()):
         b.step(dict(op='new',seed=509,role='P',teams=4,games=(84,70)))
+        b.step(dict(op='advance',days=1))
     row=player(b.state,b.state['focus'])
     assert row['league']=='farm'
     row['ability']['skill']=[x+5 for x in row['ability']['skill']]

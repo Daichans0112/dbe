@@ -68,7 +68,7 @@ def run():
          patch('match.injury_probability',return_value=0), \
          patch('browser_bridge.trigger_day',return_value=500):
         view=a.act(dict(op='auto_progress',years=1))
-        for _ in range(14):manual.step(dict(op='advance',days=1))
+        for _ in range(15):manual.step(dict(op='advance',days=1))
         full.step(dict(op='advance',days=30))
     assert view['auto_progress']['reason']=='roster'
     assert a.state['partial']['day']==15 and player(a)['league']=='first'

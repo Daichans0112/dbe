@@ -16,6 +16,7 @@ def prepared():
     b = Bridge()
     with redirect_stdout(StringIO()):
         b.step(dict(op='new', seed=509, teams=4, games=(84, 70)))
+        b.step(dict(op='advance',days=1))
     row = next(p for p in current_players(b.state) if p['id'] == b.state['focus'])
     assert row['league'] == 'farm'
     return b, row

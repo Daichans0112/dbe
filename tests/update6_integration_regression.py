@@ -122,7 +122,7 @@ def saved_career():
               update6_model=1,economy_policy=3)
     b=Bridge()
     b.step(path)
-    assert b.state['engine']=='2.22-update6-g1-pitch-exp1-choices1'
+    assert b.state['engine']=='2.22-update6-g1-pitch-exp1-choices1-day0'
     assert b.view()['pitch_profile'] is not None and 'growth_g' not in b.view()['player']['ability']
     assert b.view()['career_info']['model_g']
     b.step(dict(op='season_training',plan='control'))
@@ -160,8 +160,8 @@ def saved_career():
     ordinary=Bridge()
     ordinary.step(dict(path,pitch_experiment=0,update6_model=0,match_model=2))
     assert not ordinary.view()['career_info']['model_g']
-    assert ordinary.state['engine']=='2.22-choices1'
-    assert b.state['history'][-1]['leagues'] != advance_days(ordinary.state,51,True)['offseason']['result']['leagues']
+    assert ordinary.state['engine']=='2.22-choices1-day0'
+    assert b.state['history'][-1]['leagues'] != advance_days(ordinary.state,52,True)['offseason']['result']['leagues']
 
 
 if __name__=='__main__':

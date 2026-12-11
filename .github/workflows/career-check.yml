@@ -108,6 +108,8 @@ jobs:
         run: PYTHONPATH=. python tests/career_final_regression.py
       - name: Experimental growth replay
         run: PYTHONPATH=. python tests/growth_experiment_regression.py
+      - name: Day-zero starts and durable objectives
+        run: PYTHONPATH=. python tests/day_zero_regression.py
       - name: Update 6 G development and match integration
         run: PYTHONPATH=. python tests/update6_integration_regression.py
       - name: Product career evidence and decision alternatives

@@ -21,6 +21,7 @@ from traits import develop
 def fixture(age=34, peak=28, cap=82):
     b=Bridge()
     b.step(dict(op='new',seed=823,teams=2,games=(56,48),role='B'))
+    b.step(dict(op='advance',days=1))
     state=b.state
     player=next(p for p in current_players(state) if p['id']==state['focus'])
     player['ability'].update(age=age,peak=peak,skill=[65.,62.,60.],talent=[cap,82,82])
