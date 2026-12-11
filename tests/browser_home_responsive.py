@@ -11,6 +11,7 @@ from playwright.sync_api import expect, sync_playwright
 from browser_bridge import Bridge
 from browser_release_walkthrough import acknowledge
 from career_turning_points_regression import prepared, trial_offer
+from career_final_regression import pitching_fixture
 
 WIDTHS=(320,375,390,430,768,1280,1920)
 TABS=('HOME','PLAYER','RECORDS','WORLD','MUSEUM','EVENTS','SYSTEM')
@@ -86,6 +87,7 @@ def trial_walkthrough(page, url):
     page.locator('#stopOnStatus').uncheck()
     page.get_by_role('button',name='1週間',exact=True).click()
     expect(page.locator('#careerOpportunity')).to_contain_text('7 / 10試合',timeout=120000)
+    acknowledge(page)
     page.reload()
     expect(page.locator('#careerOpportunity')).to_contain_text('7 / 10試合',timeout=120000)
     page.locator('#stopOnStatus').uncheck()
@@ -96,6 +98,34 @@ def trial_walkthrough(page, url):
     expect(page.get_by_text('節目 · 一軍初出場',exact=True)).to_be_visible()
     fit(page)
     print('320px career trial: choice, seven recorded starts, reload, completion, real debut')
+
+
+def pitching_walkthrough(page, url):
+    b,_ = pitching_fixture('mixed')
+    b.state['notifications'] = []
+    page.set_viewport_size(dict(width=390,height=844))
+    page.goto(url)
+    page.wait_for_function("window.startupPerformance!=null",timeout=120000)
+    page.once('dialog',lambda dialog:dialog.accept())
+    backup={'format':'DBE-slots-1','slots':{'auto':json.dumps(b.state)}}
+    page.locator('#restorefile').set_input_files({
+        'name':'pitch-trial.json','mimeType':'application/json','buffer':json.dumps(backup).encode()})
+    dialog=page.locator('#seasonOfferDialog')
+    expect(dialog).to_contain_text('先発2試合／救援4試合',timeout=120000)
+    fit(page)
+    dialog.get_by_role('button',name='一軍の起用トライアルを受ける').click()
+    panel=page.locator('#careerOpportunity')
+    expect(panel).to_contain_text('混合型',timeout=120000)
+    page.locator('#stopOnStatus').uncheck()
+    page.get_by_role('button',name='1週間',exact=True).click()
+    expect(panel).to_contain_text('先発 1 / 2',timeout=120000)
+    acknowledge(page)
+    page.reload()
+    expect(panel).to_contain_text('先発 1 / 2',timeout=120000)
+    page.locator('#nav').get_by_role('button',name='RECORDS',exact=True).click()
+    expect(page.get_by_text('節目 · 一軍初登板',exact=True)).to_be_visible()
+    fit(page)
+    print('390px mixed-role pitcher: proposal, first-team start, checkpoint, first appearance')
 
 
 if __name__=='__main__':
@@ -110,6 +140,7 @@ if __name__=='__main__':
             url=f'http://127.0.0.1:{server.server_port}/'
             run(browser.new_page(),url,slots)
             trial_walkthrough(browser.new_page(),url)
+            pitching_walkthrough(browser.new_page(),url)
         finally:
             browser.close()
             server.shutdown()

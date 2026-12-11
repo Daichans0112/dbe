@@ -104,6 +104,8 @@ jobs:
         run: PYTHONPATH=. python tests/product_career_flow_regression.py
       - name: Career turning points and actual lineup replay
         run: PYTHONPATH=. python tests/career_turning_points_regression.py
+      - name: Pitching trials and career turning point effects
+        run: PYTHONPATH=. python tests/career_final_regression.py
       - name: Playable unsigned career and contract re-entry
         run: PYTHONPATH=. python tests/career_reentry_regression.py
       - name: Experimental valuation conservation, prices and replay
