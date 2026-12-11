@@ -2,7 +2,7 @@ name: Performance Lab package
 on:
   push:
     branches: ['dev/v237']
-    paths: ['engine_bundle.json','tests/simulation_lab.py','docs/audits/economy-phase-c.json','docs/audits/update6-market-workload.json','docs/audits/update6-fa-trace.json','.github/workflows/performance-lab-artifact.yml']
+    paths: ['engine_bundle.json','tests/simulation_lab.py','docs/audits/economy-phase-c.json','docs/audits/update6-market-workload.json','docs/audits/update6-fa-trace.json','docs/audits/update6-model-g-package.json','.github/workflows/performance-lab-artifact.yml']
   workflow_dispatch:
 permissions:
   contents: read

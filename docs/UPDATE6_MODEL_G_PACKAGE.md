@@ -24,3 +24,19 @@ Natural 4-seed × 12-season shortened Policy 3 careers include seed 510 entering
 ## D — performance and correctness
 
 Bundle the next view and snapshot in a single worker response. Persist in the existing IndexedDB transaction and keep restoration of the exact prior slots on failure. Keep explicit snapshot/export requests separately available. Remove the redundant production serialization assertion at completed season; the store still serializes at the persisted return boundary and serialization/replay are covered by CI. Worker-side computation and result transfer remain together in the action measurement, while restore, write and render are separate. Bootstrap and profiling use the existing Chromium harness. Actual iPhone performance and human gameplay remain open.
+
+## Completed performance and additional controlled checks
+
+Chromium at 390×844, one fresh session for each checkpoint/revision, same weekly action. For 30/50-year saves the audit selects the same first rostered player because the original focus is already retired. Import and normal autosave were exercised. Times in seconds:
+
+| Checkpoint | Full advance old→new | Worker action + snapshot transport old→new | IndexedDB/write old→new | Import/restore old→new | UI render old→new |
+| --- | --- | --- | --- | --- | --- |
+| 10 years | 5.57→3.80 | 4.42→2.86 | .65→.85 | 4.48→1.39 | .005→.004 |
+| 30 years | 8.07→11.49 | 6.03→9.25 | 1.70→1.94 | 3.96→4.85 | .017→.005 |
+| 50 years | 13.23→11.57 | 10.66→9.08 | 2.02→2.04 | 8.18→5.86 | .004→.004 |
+
+The original separate snapshot replies took .85/2.88/4.05 s, including their wait and transport. The new column includes that work inside one reply. The comparison is not a direct measurement of transport alone and cannot establish a uniform speedup. Host work overlapped parts of the runs. On all three checkpoints, normalized weekly browser state hashes were identical, as were all Python replay hashes (three repetitions at each age). Python median seconds were 0.77→1.44, 1.47→2.92 and 4.13→2.26 under uneven host load. These timings cannot attribute a Python speed change; use serial repeated annual profiling in the next batch. At 50 years the Worker/response path still dominates time, with compressed writes another roughly two seconds. Subsequent work should separately measure worker compute, snapshot conversion/transfer, and cross-device memory. Reproduce with `tests/browser_performance.py SITE CHECKPOINT` or `tests/archive_progress_benchmark.py` on the extracted bundles.
+
+Controlled three-seed production-match specialists under calibrated G: contact 100→115 raised AVG .330→.349 with other ratings fixed; raising power lifted HR/PA from 2.11% to 8.75%; raising eye instead lifted BB/PA from 7.09% to 16.01%. The many strong players in this controlled case are not a natural-frequency claim. Reproduce via `tests/foundation_distribution_audit.py --match-model 2`.
+
+An additional natural seed-509, 12-club, post-decade continuation generated three surviving guarantees for 2040. Selecting a naturally released player as the observation focus and advancing one more season confirmed the ledger's ¥128m payment. The audit changes the observation focus, not the player's skill, contract or exit draws. Reproduce via `tests/career_g_lifecycle_audit.py --guarantee seed-509-season-10.json` from the Policy 3 historical checkpoint.

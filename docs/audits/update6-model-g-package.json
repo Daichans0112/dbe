@@ -4430,5 +4430,450 @@
         }
       ]
     }
-  ]
+  ],
+  "specialist_fixture": {
+    "talent": {
+      "players": 100000,
+      "single_over_100": 24,
+      "multi_over_100": 2,
+      "axes_over_110": 4,
+      "axes_over_120": 0
+    },
+    "batting": {
+      "100": {
+        "pa": 17508,
+        "avg": 0.3303058387395737,
+        "hr_per_pa": 0.02107607950651131,
+        "bb_per_pa": 0.07088188256796893
+      },
+      "115": {
+        "pa": 17985,
+        "avg": 0.3494982272699958,
+        "hr_per_pa": 0.020795107033639144,
+        "bb_per_pa": 0.07050319710870169
+      },
+      "power": {
+        "pa": 18705,
+        "avg": 0.382990999307639,
+        "hr_per_pa": 0.08751670676289762,
+        "bb_per_pa": 0.06950013365410318
+      },
+      "discipline": {
+        "pa": 19336,
+        "avg": 0.3369908871117724,
+        "hr_per_pa": 0.017635498551923874,
+        "bb_per_pa": 0.16006412908564335
+      },
+      "ordinary": {
+        "pa": 16123,
+        "avg": 0.24239797279274472,
+        "hr_per_pa": 0.019599330149475905,
+        "bb_per_pa": 0.06704707560627675
+      }
+    }
+  },
+  "league_guarantee_observation": {
+    "seed": 509,
+    "original_focus": 236,
+    "year": 2040,
+    "obligations": [
+      {
+        "player": 68,
+        "club": 2,
+        "start": 2034,
+        "end": 2040,
+        "salary": 128,
+        "rights": "reserve"
+      },
+      {
+        "player": 69,
+        "club": 5,
+        "start": 2039,
+        "end": 2040,
+        "salary": 62,
+        "rights": "fa"
+      },
+      {
+        "player": 368,
+        "club": 3,
+        "start": 2039,
+        "end": 2040,
+        "salary": 50,
+        "rights": "fa"
+      }
+    ],
+    "payee": 68,
+    "earned": {
+      "salary": 0,
+      "guarantee": 128
+    }
+  },
+  "browser": {
+    "baseline": {
+      "10": {
+        "step": {
+          "operation": "advance",
+          "days": 7,
+          "read": 502.59999999962747,
+          "engineRoundTrip": 3569.4000000003725,
+          "snapshotRoundTrip": 846.7000000001863,
+          "write": 646.8999999994412,
+          "total": 5565.5999999996275,
+          "render": 4.7999999998137355
+        },
+        "main_thread_long_tasks": [
+          65,
+          288,
+          163,
+          91,
+          522
+        ],
+        "tabs": [
+          [
+            "PLAYER",
+            4.800000000745058
+          ],
+          [
+            "RECORDS",
+            19.299999999813735
+          ],
+          [
+            "EVENTS",
+            28.700000000186265
+          ],
+          [
+            "SYSTEM",
+            4
+          ],
+          [
+            "HOME",
+            7.599999999627471
+          ]
+        ],
+        "restore": {
+          "operation": "restore",
+          "days": null,
+          "read": 1.7000000001862645,
+          "engineRoundTrip": 2755.9000000003725,
+          "snapshotRoundTrip": 796,
+          "write": 925.7000000001863,
+          "total": 4479.300000000745
+        },
+        "state_sha256": "de4658b88f3e8da35b766c3521465d3d944fb1592a83ca937c386f0c8468ca0f"
+      },
+      "30": {
+        "step": {
+          "operation": "advance",
+          "days": 7,
+          "read": 334.8999999994412,
+          "engineRoundTrip": 3147.600000000559,
+          "snapshotRoundTrip": 2883.899999999441,
+          "write": 1700.2000000001863,
+          "total": 8066.5999999996275,
+          "render": 17.299999999813735
+        },
+        "main_thread_long_tasks": [
+          63,
+          170,
+          119,
+          379,
+          1237
+        ],
+        "tabs": [
+          [
+            "PLAYER",
+            5.5
+          ],
+          [
+            "RECORDS",
+            37
+          ],
+          [
+            "EVENTS",
+            12.099999999627471
+          ],
+          [
+            "SYSTEM",
+            4.1000000005587935
+          ],
+          [
+            "HOME",
+            4
+          ]
+        ],
+        "restore": {
+          "operation": "restore",
+          "days": null,
+          "read": 2.7999999998137355,
+          "engineRoundTrip": 1482.7000000001863,
+          "snapshotRoundTrip": 1473.2000000001863,
+          "write": 1003.3999999994412,
+          "total": 3962.0999999996275
+        },
+        "state_sha256": "e4d071f1f9ae0e4a53ed91d81ccea5a80b48607665cc35a309fff93708bbf1cd"
+      },
+      "50": {
+        "step": {
+          "operation": "advance",
+          "days": 7,
+          "read": 544.4000000003725,
+          "engineRoundTrip": 6611,
+          "snapshotRoundTrip": 4050,
+          "write": 2022.5,
+          "total": 13227.900000000373,
+          "render": 4.2999999998137355
+        },
+        "main_thread_long_tasks": [
+          59,
+          312,
+          178,
+          444,
+          1507
+        ],
+        "tabs": [
+          [
+            "PLAYER",
+            6
+          ],
+          [
+            "RECORDS",
+            31.09999999962747
+          ],
+          [
+            "EVENTS",
+            13.299999999813735
+          ],
+          [
+            "SYSTEM",
+            3.900000000372529
+          ],
+          [
+            "HOME",
+            4
+          ]
+        ],
+        "restore": {
+          "operation": "restore",
+          "days": null,
+          "read": 3.7000000001862645,
+          "engineRoundTrip": 3164.5,
+          "snapshotRoundTrip": 3224.100000000559,
+          "write": 1789.199999999255,
+          "total": 8181.5
+        },
+        "state_sha256": "95bce785f13e9bd69c68bb159f8a73f998242765e4c78bde62c48e11a7cc0ce1"
+      }
+    },
+    "candidate": {
+      "10": {
+        "step": {
+          "operation": "advance",
+          "days": 7,
+          "read": 87.90000000037253,
+          "engineRoundTrip": 2859.2999999998137,
+          "snapshotBundled": true,
+          "write": 849.5999999996275,
+          "total": 3796.7999999998137,
+          "render": 3.900000000372529
+        },
+        "main_thread_long_tasks": [
+          273,
+          448
+        ],
+        "tabs": [
+          [
+            "PLAYER",
+            4
+          ],
+          [
+            "RECORDS",
+            14.200000000186265
+          ],
+          [
+            "EVENTS",
+            5.2999999998137355
+          ],
+          [
+            "SYSTEM",
+            2.8999999994412065
+          ],
+          [
+            "HOME",
+            2.3999999994412065
+          ]
+        ],
+        "restore": {
+          "operation": "restore",
+          "days": null,
+          "read": 1.2000000001862645,
+          "engineRoundTrip": 1020.9000000003725,
+          "snapshotBundled": true,
+          "write": 365,
+          "total": 1387.1000000005588
+        },
+        "state_sha256": "de4658b88f3e8da35b766c3521465d3d944fb1592a83ca937c386f0c8468ca0f"
+      },
+      "30": {
+        "step": {
+          "operation": "advance",
+          "days": 7,
+          "read": 304.29999999981374,
+          "engineRoundTrip": 9246.799999999814,
+          "snapshotBundled": true,
+          "write": 1937.4000000003725,
+          "total": 11488.5,
+          "render": 4.7999999998137355
+        },
+        "main_thread_long_tasks": [
+          147,
+          121,
+          381,
+          1509
+        ],
+        "tabs": [
+          [
+            "PLAYER",
+            3.900000000372529
+          ],
+          [
+            "RECORDS",
+            17.799999999813735
+          ],
+          [
+            "EVENTS",
+            9.600000000558794
+          ],
+          [
+            "SYSTEM",
+            2.699999999254942
+          ],
+          [
+            "HOME",
+            2.900000000372529
+          ]
+        ],
+        "restore": {
+          "operation": "restore",
+          "days": null,
+          "read": 1.5,
+          "engineRoundTrip": 3596.0999999996275,
+          "snapshotBundled": true,
+          "write": 1250.1000000005588,
+          "total": 4847.700000000186
+        },
+        "state_sha256": "e4d071f1f9ae0e4a53ed91d81ccea5a80b48607665cc35a309fff93708bbf1cd"
+      },
+      "50": {
+        "step": {
+          "operation": "advance",
+          "days": 7,
+          "read": 449.3999999994412,
+          "engineRoundTrip": 9078.100000000559,
+          "snapshotBundled": true,
+          "write": 2039.3999999994412,
+          "total": 11566.899999999441,
+          "render": 4.2999999998137355
+        },
+        "main_thread_long_tasks": [
+          53,
+          211,
+          201,
+          403,
+          1542
+        ],
+        "tabs": [
+          [
+            "PLAYER",
+            5.1000000005587935
+          ],
+          [
+            "RECORDS",
+            33.69999999925494
+          ],
+          [
+            "EVENTS",
+            8
+          ],
+          [
+            "SYSTEM",
+            3
+          ],
+          [
+            "HOME",
+            3.2000000001862645
+          ]
+        ],
+        "restore": {
+          "operation": "restore",
+          "days": null,
+          "read": 1.7000000001862645,
+          "engineRoundTrip": 4468.5999999996275,
+          "snapshotBundled": true,
+          "write": 1386.7000000001863,
+          "total": 5857
+        },
+        "state_sha256": "95bce785f13e9bd69c68bb159f8a73f998242765e4c78bde62c48e11a7cc0ce1"
+      }
+    }
+  },
+  "python_week": {
+    "product-batch": {
+      "10": {
+        "seconds": [
+          0.628405,
+          0.816005,
+          0.76573
+        ],
+        "sha256": "efa34b30c2273bee6ebd4bd5e674c604b80e8011e7e4389e9f4aa938b01835b5",
+        "median_seconds": 0.76573
+      },
+      "30": {
+        "seconds": [
+          1.395037,
+          1.467674,
+          2.072842
+        ],
+        "sha256": "1e73b7e3da9ce1c2f7ca56fcd0da368944f2762c71481edd3f83069428416beb",
+        "median_seconds": 1.467674
+      },
+      "50": {
+        "seconds": [
+          2.763178,
+          4.134034,
+          5.013941
+        ],
+        "sha256": "fa449e194ddd3e692109eb2a54c448e8cbcc8e8637a6af096cdfa6e4fdf5aed9",
+        "median_seconds": 4.134034
+      }
+    },
+    "g": {
+      "10": {
+        "seconds": [
+          1.440828,
+          1.509329,
+          1.414356
+        ],
+        "sha256": "efa34b30c2273bee6ebd4bd5e674c604b80e8011e7e4389e9f4aa938b01835b5",
+        "median_seconds": 1.440828
+      },
+      "30": {
+        "seconds": [
+          4.88592,
+          2.922656,
+          1.684452
+        ],
+        "sha256": "1e73b7e3da9ce1c2f7ca56fcd0da368944f2762c71481edd3f83069428416beb",
+        "median_seconds": 2.922656
+      },
+      "50": {
+        "seconds": [
+          1.89598,
+          2.263337,
+          3.045966
+        ],
+        "sha256": "fa449e194ddd3e692109eb2a54c448e8cbcc8e8637a6af096cdfa6e4fdf5aed9",
+        "median_seconds": 2.263337
+      }
+    }
+  }
 }

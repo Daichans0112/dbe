@@ -31,7 +31,42 @@ def audit(seed, years=12):
     return dict(seed=seed,seasons=career)
 
 
+def guaranteed_path(path):
+    from simulation_lab import advance_season
+    state=json.loads(path.read_text())
+    active=state['economy']['active']
+    player=max((p for p in state['players'] if p['league'] in ('farm','first')
+                and active[str(p['id'])]['end']>=state['next_year']+2),
+               key=lambda p:p['ability']['age'])
+    state['focus']=player['id']
+    state.pop('season_training',None)
+    state['economy']['earnings']={}
+    b=Bridge()
+    b.restore({'auto':json.dumps(state)},present=False)
+    for _ in range(3):
+        advance_season(b,b.step)
+    year=b.state['next_year']
+    obligations=b.state['economy']['dead']
+    data=dict(seed=state['seed'],original_focus=player['id'],year=year,obligations=obligations)
+    if obligations:
+        # Observe an actual league-generated debt without changing its terms.
+        b.state['focus']=obligations[0]['player']
+        b.state['economy']['earnings']={}
+        expected=sum(c['salary'] for c in obligations if c['player']==b.state['focus']
+                     and c['start']<=year<=c['end'])
+        advance_season(b,b.step)
+        earned=b.state['economy']['earnings'][str(year)]
+        assert earned['guarantee']==expected
+        data.update(payee=b.state['focus'],earned=earned)
+    return data
+
+
 if __name__=='__main__':
+    import argparse
+    from pathlib import Path
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--guarantee',type=Path)
+    args=parser.parse_args()
     with redirect_stdout(io.StringIO()):
-        rows=[audit(seed) for seed in (42,509,510,511)]
+        rows=guaranteed_path(args.guarantee) if args.guarantee else [audit(seed) for seed in (42,509,510,511)]
     print(json.dumps(rows,indent=2))
