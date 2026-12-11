@@ -1,0 +1,119 @@
+"""Walk through a saved training plan and three-option event at phone widths."""
+import argparse
+from contextlib import redirect_stdout
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from io import StringIO
+import json
+import os
+from pathlib import Path
+from threading import Thread
+
+from playwright.sync_api import expect, sync_playwright
+from browser_bridge import current_players
+from career_feedback_regression import fixture
+from career_turning_points import ENCOUNTER
+from season_events import variants
+
+
+def serve(root):
+    server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(root)))
+    Thread(target=server.serve_forever,daemon=True).start()
+    return server
+
+
+def restore(page, url, payload):
+    page.goto(url)
+    page.wait_for_function('window.startupPerformance!=null',timeout=120000)
+    page.once('dialog',lambda dialog:dialog.accept())
+    backup=dict(format='DBE-slots-1',slots={'auto':json.dumps(payload)})
+    page.locator('#restorefile').set_input_files(dict(name='career.json',mimeType='application/json',
+        buffer=json.dumps(backup).encode()))
+    expect(page.locator('[data-tab="PLAYER"]')).to_be_visible(timeout=120000)
+
+
+def capture(section, target, name):
+    if target:
+        target.mkdir(parents=True,exist_ok=True)
+        section.screenshot(path=target/f'{name}.png')
+
+
+def sample():
+    with redirect_stdout(StringIO()):
+        b,_=fixture()
+        for _ in range(6):
+            b.step(dict(op='advance',days=7))
+    return b.state
+
+
+def check(page,url,pictures):
+    state=sample()
+    restore(page,url,state)
+    page.locator('[data-tab="PLAYER"]').click()
+    panel=page.locator('#careerGrowth')
+    expect(panel.locator('#maintenancePending')).to_contain_text('能力値には加算されていません')
+    expect(panel).to_contain_text('0.00')
+    expect(panel).to_contain_text('前年同日比')
+    expect(page.get_by_text('成長タイプ',exact=True)).to_be_visible()
+    for width in (320,390):
+        page.set_viewport_size(dict(width=width,height=844))
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    if pictures:
+        page.set_viewport_size(dict(width=390,height=1100))
+        capture(panel,pictures,'growth-after-390')
+        page.set_viewport_size(dict(width=390,height=844))
+
+    b,player=fixture(21)
+    b.state['offer_year']=2027
+    p=next(p for p in current_players(b.state)
+           if p['league']=='first' and p['role']==player['role'] and p['club']==player['club'])
+    p['ability']['skill']=[98,89,80]
+    b.state['season_offer']=variants(dict(key='browser-mentor',event='season_coach_offer',
+        kind=ENCOUNTER,plan='mentor',day=1,duration=14,
+        details=dict(partner=p['id'],name=p['ability']['profile']['name'],known=False,techniques=[],intensive=True)))
+    page.locator('[data-tab="SYSTEM"]').click()
+    page.once('dialog',lambda dialog:dialog.accept())
+    backup=dict(format='DBE-slots-1',slots={'auto':json.dumps(b.state)})
+    page.locator('#restorefile').set_input_files(dict(name='offer.json',mimeType='application/json',
+        buffer=json.dumps(backup).encode()))
+    modal=page.locator('#seasonOfferDialog')
+    expect(modal).to_contain_text('一週間だけ教わる',timeout=120000)
+    assert modal.locator('button').count()==3
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    capture(modal,pictures,'mentor-choices-390')
+    modal.get_by_role('button',name='一週間だけ教わる').click()
+    page.wait_for_function("!busy && state.career_project?.days===7",timeout=120000)
+    page.reload()
+    page.wait_for_function("window.startupPerformance!=null && state.career_project?.days===7",timeout=120000)
+    page.locator('#stopOnStatus').uncheck()
+    page.get_by_role('button',name='1週間',exact=True).click()
+    page.wait_for_function("!busy && state.day===8 && state.career_project===null",timeout=120000)
+    assert page.evaluate("state.season_training==='contact' && state.events.some(e=>e.decision==='short_mentor')")
+    print('Career feedback Chromium: 320/390 px, growth details, three choices, reload, short project completion')
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--system',action='store_true')
+    parser.add_argument('--pictures',type=Path)
+    parser.add_argument('--before-root',type=Path)
+    parser.add_argument('--before-save',type=Path)
+    args=parser.parse_args()
+    proxy=os.environ.get('HTTPS_PROXY') if args.system else None
+    transport={'proxy':{'server':proxy,'bypass':'localhost,127.0.0.1'}} if proxy else {}
+    root=Path(__file__).resolve().parents[1]
+    with serve(root) as server,sync_playwright() as p:
+        browser=p.chromium.launch(executable_path='/usr/bin/chromium' if args.system else None,
+          args=['--no-sandbox','--ignore-certificate-errors'] if proxy else ['--no-sandbox'],**transport)
+        page=browser.new_page(viewport={'width':390,'height':844},ignore_https_errors=bool(proxy))
+        check(page,f'http://127.0.0.1:{server.server_port}/',args.pictures)
+        if args.before_root and args.before_save:
+            with serve(args.before_root) as old:
+                page=browser.new_page(viewport={'width':390,'height':1100},ignore_https_errors=bool(proxy))
+                restore(page,f'http://127.0.0.1:{old.server_port}/',json.loads(args.before_save.read_text()))
+                page.locator('[data-tab="PLAYER"]').click()
+                capture(page.locator('section').filter(has=page.get_by_role('heading',name='能力推移',exact=True)),
+                        args.pictures,'growth-before-390')
+                old.shutdown()
+        browser.close()
+        server.shutdown()

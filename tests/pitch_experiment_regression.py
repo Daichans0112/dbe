@@ -36,7 +36,7 @@ def run():
         advance_season(zero,zero.step)
     advance_season(baseline,baseline.step)
     assert comparable(zero.state)==comparable(baseline.state)
-    assert candidate.state['engine']=='2.22-pitch-exp1'
+    assert candidate.state['engine']=='2.22-pitch-exp1-choices1'
     assert candidate.view()['pitch_profile']['pitches'][0]=='フォーシーム'
     assert baseline.view()['pitch_profile'] is None
 
@@ -49,9 +49,9 @@ def run():
     advance_season(restored,restored.step)
     assert candidate.state==restored.state
     assert candidate.state['history'][0]['leagues']!=baseline.state['history'][0]['leagues']
-    assert build(1,7).state['engine']=='2.22-growth-exp1-pitch-exp1'
+    assert build(1,7).state['engine']=='2.22-growth-exp1-pitch-exp1-choices1'
 
-    for pitch,engine in ((0,'2.22-pitch-exp1'),(1,'2.22'),(2,'2.22-pitch-exp1')):
+    for pitch,engine in ((0,'2.22-pitch-exp1-choices1'),(1,'2.22-choices1'),(2,'2.22-pitch-exp1-choices1')):
         bad=json.loads(checkpoint)
         bad.update(pitch_experiment=pitch,engine=engine)
         try:

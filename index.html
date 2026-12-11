@@ -14,6 +14,11 @@ input[type=file]{display:block;width:100%;min-width:0;margin-top:6px;padding:8px
 input[type=file]::file-selector-button{font:inherit;max-width:100%}
 dialog,.notice-dialog{box-sizing:border-box;width:min(calc(100% - 24px),560px);max-width:100%;max-height:85dvh;overflow:auto}
 table{display:block;max-width:100%;overflow-x:auto}
+#growthRatings{font-size:.83rem}
+#growthRatings th,#growthRatings td{padding:.3rem .35rem;white-space:nowrap}
+.trait-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.4rem 1rem}
+.trait-grid dt{color:#bcc8d1;font-size:.82rem}
+.trait-grid dd{margin:0}
 nav{justify-content:center}
 nav button{min-height:44px}
 #homePreparation>summary{cursor:pointer;padding:6px 0}
@@ -38,12 +43,12 @@ nav button{min-height:44px}
  .ability-grade--ss{background-image:var(--ability-spectrum);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 }
 .bar .ability-fill--ss{background-image:var(--ability-spectrum)}
-</style><main><header>DAI BASEBALL ENGINE <span style="float:right"><span id="environment">CAREER</span> / 0.237 r12h-pitch-research-dev</span></header><p id="status" role="status"></p><div id="content"></div></main><nav id="nav"></nav><script src="persistence.js"></script><script>
+</style><main><header>DAI BASEBALL ENGINE <span style="float:right"><span id="environment">CAREER</span> / 0.237 r12i-career-feedback-dev</span></header><p id="status" role="status"></p><div id="content"></div></main><nav id="nav"></nav><script src="persistence.js"></script><script>
 document.getElementById('environment').textContent=location.pathname.startsWith('/dbe-lab/')?'LAB':'LIVE';
 let worker;let seq=0;
 let workerStartupTiming;const pending=new Map();
 function stopWorker(error){if(worker)worker.terminate();worker=null;for(const p of pending.values()){clearTimeout(p.timer);p.reject(error)}pending.clear()}
-function startWorker(){if(worker)return;worker=new Worker('./engine_worker.js?build=r12h-pitch-research-dev');worker.onmessage=e=>{if(e.data.type==='startup-timing'){workerStartupTiming={...workerStartupTiming,...e.data.timing};return}const p=pending.get(e.data.id);if(!p)return;pending.delete(e.data.id);clearTimeout(p.timer);e.data.error?p.reject(Error(e.data.error)):p.resolve(e.data.value)};worker.onerror=e=>stopWorker(Error(e.message||'Worker failed'));worker.onmessageerror=()=>stopWorker(Error('Worker message failed'))}
+function startWorker(){if(worker)return;worker=new Worker('./engine_worker.js?build=r12i-career-feedback-dev');worker.onmessage=e=>{if(e.data.type==='startup-timing'){workerStartupTiming={...workerStartupTiming,...e.data.timing};return}const p=pending.get(e.data.id);if(!p)return;pending.delete(e.data.id);clearTimeout(p.timer);e.data.error?p.reject(Error(e.data.error)):p.resolve(e.data.value)};worker.onerror=e=>stopWorker(Error(e.message||'Worker failed'));worker.onmessageerror=()=>stopWorker(Error('Worker message failed'))}
 function request(d,captureSlots=false){return new Promise((resolve,reject)=>{startWorker();const id=++seq;const timer=setTimeout(()=>stopWorker(Error('処理時間超過。保存済みデータから再起動します。')),180000);pending.set(id,{resolve,reject,timer});try{worker.postMessage({id,d,captureSlots})}catch(e){stopWorker(e)}})}
 function deadline(p,ms){let t;return Promise.race([p,new Promise((_,reject)=>{t=setTimeout(()=>reject(Error('起動時間超過。通信環境を確認してください。')),ms)})]).finally(()=>clearTimeout(t))}
 let worldError='',state,tab='HOME',busy=false,world=null,worldFilter='',worldClub='',worldLeague='',worldSort='name',worldPage=0,worldSelected=null;const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const btn=(label,action,primary=false)=>`<button ${primary?'class="primary"':''} data-action="${esc(JSON.stringify(action))}">${esc(label)}</button>`;const metric=(l,v)=>`<div class="metric"><small>${l}</small><strong>${esc(v)}</strong></div>`;function stats(s,role){let h=['1B','2B','3B','HR'].reduce((a,k)=>a+(s[k]||0),0),ab=h+['K','OUT','DP','ROE'].reduce((a,k)=>a+(s[k]||0),0);return role==='B'?[['AVG',ab?(h/ab).toFixed(3):'—'],['HR',s.HR||0],['H',h]]:[['RA9',s.O?(27*(s.R||0)/s.O).toFixed(2):'—'],['K',s.K||0],['IP',Math.floor((s.O||0)/3)+'.'+(s.O||0)%3]]}
@@ -72,7 +77,7 @@ function conditionPanel(showRest=true){
   ${risk}${rest||cancel?`<p class="muted">自主休養中は試合・通常練習・合同練習を休みます。</p>${rest}${cancel}`:''}
  </section>`;
 }
-function seasonChoice(e){return '<h3>'+esc(e.title||'コーチからの提案')+'</h3><p>'+esc(e.description||'練習方針の変更を提案された。')+'</p>'+(e.options||[]).map(o=>'<p>'+btn(o.label,{op:'choose',key:e.key,decision:o.decision},o.decision==='accept')+'<br><small>'+esc(o.benefit)+' ／ '+esc(o.cost)+'</small></p>').join('')}
+function seasonChoice(e){return '<h3>'+esc(e.title||'コーチからの提案')+'</h3><p>'+esc(e.description||'練習方針の変更を提案された。')+'</p>'+(e.options||[]).map(o=>'<p>'+btn(o.label,{op:'choose',key:e.key,decision:o.decision},e.options.length===2&&o.decision==='accept')+'<br><small>'+esc(o.benefit)+' ／ '+esc(o.cost)+'</small></p>').join('')}
 function showSeasonOffer(){const e=(state.choices||[]).find(x=>x.event==='season_coach_offer'&&x.options);if(!e||document.getElementById('seasonOfferDialog'))return;const d=document.createElement('dialog');d.id='seasonOfferDialog';d.style.cssText='max-width:85vw;background:#1b2832;color:#f3efe6;border:1px solid #c7ad78;border-radius:16px;padding:20px';d.innerHTML=seasonChoice(e);d.addEventListener('cancel',ev=>ev.preventDefault());document.body.append(d);d.showModal()}
 function turningPointPanel(){
  if(state.contracts?.pending)return tab==='EVENTS'?marketPanel():'';
@@ -208,29 +213,48 @@ function trainingCards(choices,selected,inSeason){
  return groups.map(([title,keys])=>{const cards=keys.filter(k=>available.includes(k)).map(k=>{const action={op:inSeason?'season_training':'training',plan:k};const detail=trainingDescriptions[k]||trainingLabels[k]||k;const cost=inSeason&&!['balanced','rest'].includes(k)?'追加疲労あり':!inSeason&&k!=='balanced'?'他の重点能力とのトレードオフ':'';return '<button class="training-card '+(selected===k?'primary':'')+'" aria-pressed="'+(selected===k)+'" data-action="'+esc(JSON.stringify(action))+'"><strong>'+esc(trainingLabels[k]||k)+'</strong><small>'+esc(detail)+'</small>'+(cost?'<small>'+esc(cost)+'</small>':'')+'</button>'}).join('');return cards?'<h4>'+title+'</h4><div class="training-grid">'+cards+'</div>':''}).join('');
 }
 function trainingPanel(inSeason=false){const labels=trainingLabels;const project=inSeason?state.career_project:null;const choices=inSeason?state.season_options:state.training_options;const selected=inSeason?state.season_training:state.training;return '<section><h3>'+ (inSeason?'日常の育成方針':'オフシーズン育成方針')+'</h3><p>'+ (inSeason?'変更するまで同じ方針で進行します。重点練習は能力、動作解析は技術研究、適応力練習は環境への対応を重視します。疲労や怪我で練習できない日は休養を優先してください。継続した育成は、将来の覚醒にもつながることがあります。':'重点能力を伸ばす代わりに、他の能力の練習時間が減ります。')+'</p>'+(project?`<p>実施中の育成：${esc(project.mentor?'合同練習 · '+project.mentor:labels[project.plan])} · 残り ${project.days} 日。方針を変更すると終了します。</p>`:'')+(inSeason?tacticalProjectPanel():'')+(selected==='revival'?'<p>育成方針：失われた技術の復活研究</p>':'')+ trainingCards(choices,selected,inSeason)+'</section>'}
+const growthSources={practice:'日常・重点練習',mentor:'合同練習',mentor_breakthrough:'特別練習の成果',offseason_focus:'オフシーズン重点育成',natural:'自然成長・年次変動',aging:'加齢・年次変動',injury_event:'故障・療養イベント',annual_event:'育成イベント',awakening:'覚醒',independent:'無所属での維持',other:'その他・内訳の記録なし'};
 function growthPanel(){
  const growth=state.career_info?.growth;
  if(!growth)return '';
  const skills=state.player.role==='B'?['コンタクト','長打力','選球眼']:['奪三振','打球抑制','制球'];
- const labels={skill0:skills[0],skill1:skills[1],skill2:skills[2],speed:'走力',field:'守備範囲',catching:'捕球力',arm:'肩力',stamina:'スタミナ',quick:'クイック',recovery:'疲労回復力'};
- const change=value=>Number.isFinite(value)?(value>0?'+':'')+value.toFixed(2):'—';
- const measurements=Object.keys({...growth.month,...growth.year});
- const history=measurements.length
-  ?`<table><thead><tr><th scope="col">能力</th><th scope="col">30日前比</th><th scope="col">前年同日比</th></tr></thead>
-    <tbody>${measurements.map(key=>`<tr><th scope="row">${labels[key]}</th><td>${change(growth.month?.[key])}</td><td>${change(growth.year?.[key])}</td></tr>`).join('')}</tbody></table>`
-  :'<p>同じシーズンの30日前、または前年の同じ日程に記録があれば変化を表示します。</p>';
- const practice=Object.entries(growth.practice||{}).map(([key,value])=>{
-  const gain=Object.entries(value.gains).filter(([,amount])=>Math.abs(amount)>=0.005)
-   .map(([stat,amount])=>`${labels[stat]} ${change(amount)}`).join(' ／ ');
-  return `<li>${esc(trainingLabels[key]||key)} ${esc(value.sessions)}日${gain?' · '+gain:''}</li>`;
+ const labels={skill0:skills[0],skill1:skills[1],skill2:skills[2],speed:'走力',field:'守備範囲',catching:'捕球力',arm:'肩力',stamina:'スタミナ',quick:'クイック',recovery:'疲労回復力',dur:'耐久性'};
+ const change=value=>Number.isFinite(value)?(Math.abs(value)<.005?'0.00':(value>0?'+':'')+value.toFixed(2)):'—';
+ const amounts=(values,showZero=false)=>Object.entries(values||{}).filter(([,v])=>showZero||Math.abs(v)>=.005)
+  .map(([key,v])=>esc(labels[key])+' '+change(v)).join(' ／ ');
+ const sources=values=>Object.entries(values||{}).map(([key,row])=>{
+  const value=amounts(row);
+  return value?`<li>${esc(growthSources[key])} ${value}</li>`:'';
  }).join('');
+ const measurements=Object.keys(growth.current||{});
+ const history=`<table id="growthRatings"><thead><tr><th scope="col">能力</th><th scope="col">現在</th><th scope="col">30日前比</th><th scope="col">今季</th><th scope="col">前年同日比</th></tr></thead>
+    <tbody>${measurements.map(key=>`<tr><th scope="row">${esc(labels[key])}</th><td>${growth.current[key].toFixed(2)}</td><td>${change(growth.month?.[key])}</td><td>${change(growth.season?.[key])}</td><td>${change(growth.year?.[key])}</td></tr>`).join('')}</tbody></table>`;
+ const practice=Object.entries(growth.practice||{}).map(([key,value])=>{
+  const gain=amounts(value.gains);
+  const text=gain||(['analysis','adaptation'].includes(key)?'研究・適応の練習':'記録された直接上昇 0.00');
+  return '<li>'+esc(trainingLabels[key]||key)+' '+value.sessions+'日 · '+text+(value.maintenance_days?' · 維持 '+value.maintenance_days+'日':'')+(value.no_gain_days?' · 上昇なし '+value.no_gain_days+'日':'')+'</li>';
+ }).join('');
+ const techniqueNames={research:'技術研究',joint:'合同練習での継承判定',revival:'復活研究',independent:'無所属での獲得'};
  const technique=Object.entries(growth.technique||{}).map(([key,value])=>
-  `<li>${key==='research'?'技術研究':'習得候補があった合同練習'} ${esc(value.sessions)}回 · 技術獲得 ${esc(value.acquisitions)}件</li>`).join('');
- const annual=state.events.filter(e=>e.event==='training_focus'&&Array.isArray(e.before)&&Array.isArray(e.after)).at(-1);
- const annualGains=annual?.after.map((value,i)=>`${skills[i]} ${change(value-annual.before[i])}`).join(' ／ ');
- return `<section><h2>能力推移</h2>${history}
-  <h3>練習効果</h3>${practice?`<ul>${practice}</ul>`:'<p>今季の練習記録はまだありません。</p>'}
-  ${annualGains?`<p>直近のオフシーズン育成（${esc(annual.year)}年） · ${annualGains}</p>`:''}
+  `<li>${esc(techniqueNames[key])} ${value.sessions}回 · 技術獲得 ${value.acquisitions}件</li>`).join('');
+ const annual=growth.previous_offseason;
+ const oldAnnual=state.events.filter(e=>e.event==='training_focus'&&Array.isArray(e.before)&&Array.isArray(e.after)).at(-1);
+ const applied=amounts(annual?.applied_maintenance);
+ const focus=Object.keys(growth.pending_maintenance||{}).map(key=>labels[key]).join('、');
+ const agePhase=state.career_info?.stage;
+ const stageMessage=agePhase==='mature'||agePhase==='maintenance'
+  ?'現在の主要3能力の重点練習は、年次の能力維持を中心とします。走力などの個別練習や技術獲得は別に扱われます。'
+  :'重点練習の直接上昇は、現在の能力や練習時の疲労に応じて変わります。';
+ const evidenced=sources(growth.sources);
+ return `<section id="careerGrowth"><h2>能力推移</h2>${history}
+  <p class="muted">基礎能力の比較です。— は比較記録なし、0.00 は表示精度で変化なし。${growth.season_baseline>0?` 今季は第${growth.season_baseline}日の記録が起点です。`:''}</p>
+  <h3>練習効果</h3><p>${stageMessage}</p>${practice?`<ul>${practice}</ul>`:'<p>今季の練習記録はまだありません。</p>'}
+  ${focus?`<p id="maintenancePending">維持効果を蓄積中 · ${esc(focus)}。年次更新時の低下を抑える効果で、現在の能力値には加算されていません。</p>`:''}
+  ${evidenced?`<details><summary>今季の変化の内訳</summary><ul>${evidenced}</ul></details>`:''}
+  ${growth.evidence_start>0?`<p class="muted">変化の内訳は第${growth.evidence_start+1}日から記録しています。</p>`:''}
+  ${annual?`<details id="annualGrowth"><summary>直近のオフシーズン育成（${annual.year}年）</summary><p>純増減 · ${amounts(annual.net,true)}</p><ul>${sources(annual.sources)}</ul>
+   ${applied?`<p>適用済みの衰退抑制 · ${applied}。上の純増減に含まれます。</p>`:''}</details>`
+   :`<p class="muted">オフシーズンの発生源別内訳は記録開始後に表示します。${oldAnnual?' 旧記録の重点育成 '+oldAnnual.year+'年 · '+amounts(Object.fromEntries(oldAnnual.after.map((v,i)=>['skill'+i,v-oldAnnual.before[i]])),true):''}</p>`}
   <h3>技術研究・習得</h3>${technique?`<ul>${technique}</ul>`:'<p>今季の研究・習得記録はまだありません。</p>'}</section>`;
 }
 function competitionPanel(){
@@ -353,14 +377,6 @@ function earningsPanel(earnings,brief=false){
  return '<section><h3>受取済み年俸</h3><p>通算 '+esc(yen(sum))+'</p>'+
   (brief?'':'<details><summary>年度別の内訳</summary>'+rows.map(([year,row])=>'<p>'+esc(year)+'年 · 年俸 '+esc(yen(row.salary))+' · 保証支払 '+esc(yen(row.guarantee))+'</p>').join('')+'</details>')+'</section>';
 }
-function appearanceGoal(player){
- const league=player.league;
- if(league!=='first'&&league!=='farm')return null;
- const appearances=careerTotals(player)[league]?.G||0;
- const target=[1,10,25,50,100].find(n=>n>appearances);
- if(!target)return null;
- return {label:leagueName(league)+(player.role==='B'?'出場':'登板'),current:appearances,target,remaining:target-appearances};
-}
 function unsignedPanel(){
  if(state.player.league!=='unsigned')return '';
  const plan=state.independent_plan;
@@ -410,9 +426,8 @@ function careerMentorPanel(){
 function nextMilestonePanel(){
  if(!['first','farm'].includes(state.player.league))return '';
  const entry=state.career_info?.competition;
- const goals=(state.career_info?.goals||[]).filter(g=>g.target>0&&g.remaining>0).sort((a,b)=>b.current/b.target-a.current/a.target);
- const goal=appearanceGoal(state.player)||goals[0],ref=entry?.reference;
- const fresh=(state.milestones||[]).filter(m=>m.year===state.year);
+ const goal=state.career_info?.near_goals?.[0],ref=entry?.reference;
+ const fresh=(state.milestones||[]).filter(m=>m.year===state.year).slice(-3);
  const level=state.player.league, usage=state.player.records||{};
  const current=usage[state.year+':'+level]?.G||0,previous=usage[(state.year-1)+':'+level]?.G;
  const gameLabel=state.player.role==='B'?'出場':'登板';
@@ -426,10 +441,15 @@ function nextMilestonePanel(){
  '<p class="muted">編成順位は目安です。昇格・出場を保証するものではありません。</p></section>';
 }
 function goalsPanel(){
- const goals=state.career_info?.goals;
- if(!goals)return '';
- return `<section><h2>キャリア目標</h2>${goals.length?'<ul>'+goals.map(goal=>
-  `<li>${esc(goal.label)} ${esc(goal.current)} / ${esc(goal.target)} · あと ${esc(goal.remaining)}</li>`).join('')+'</ul>':'<p>表示対象の一軍通算目標を達成しました。</p>'}</section>`;
+ const info=state.career_info;
+ if(!info)return '';
+ const list=rows=>'<ul>'+rows.map(goal=>
+  `<li>${esc(goal.label)} ${goal.current} / ${goal.target} · あと ${goal.remaining}</li>`).join('')+'</ul>';
+ const near=info.near_goals||[],long=info.goals||[];
+ const short=near.filter(g=>g.horizon==='short'),medium=near.filter(g=>g.horizon==='medium');
+ return `<section id="careerGoals"><h2>キャリア目標</h2>
+  ${near.length?(short.length?'<h3>短期</h3>'+list(short.slice(0,3)):'')+(medium.length?'<h3>中期</h3>'+list(medium.slice(0,3)):''):'<p>現在の出場状況で提示できる近い目標はありません。</p>'}
+  ${long.length?`<details><summary>長期の通算記録</summary>${list(long)}</details>`:''}</section>`;
 }
 function performancePanel(){
  const startup=window.startupPerformance;
@@ -443,7 +463,23 @@ function performancePanel(){
 }
 function rating(v){if(v>100)return ['SS',null];v=Math.round(v);return v>=90?['S','#e8c36b']:v>=80?['A','#b7a0ed']:v>=70?['B','#77b5e9']:v>=60?['C','#75b6a4']:v>=50?['D','#b8c3ce']:v>=40?['E','#a0a8b2']:['F','#88929e']}
 const traitLabels={ultra_early:'超早熟',early:'早熟',late:'晩成',ultra_late:'超晩成',late_bloomer:'遅咲き',learner:'吸収が早い',mimic:'模倣の天才',stagnant:'伸び悩み',genius:'天才',exceptional:'規格外の才能',limited:'才能の限界',short_peak:'短い全盛期',long_peak:'長い全盛期',ageless:'衰え知らず',iron:'鉄人',golden:'黄金の身体',glass:'ガラスの身体',recovery:'驚異の回復力',alchemist:'技術の錬金術師',reinventor:'自己改革者',versatile:'万能適応',explorer:'探究者',competitor:'勝負師',mentor:'生きた教科書'};
-function traitPanel(a){const rare=['ultra_early','ultra_late','exceptional','ageless','golden'];return '<h3>特性</h3>'+ (Object.values(a.traits||{}).filter(k=>k!=='normal').map(k=>'<span style="display:inline-block;margin:4px;padding:6px 9px;border:1px solid currentColor;border-radius:8px;color:'+(rare.includes(k)?'#e8c36b':'#b7a0ed')+'">'+esc(traitLabels[k]||'未知の特性')+'</span>').join('')||'<p>標準的な特性</p>')}
+function traitPanel(a){
+ const traits=a.traits;
+ if(!traits)return '<h3>選手特性</h3><p>特性の記録がありません。</p>';
+ const stages={development:'成長期',mature:'成熟期',maintenance:'維持・調整期',retired:'引退後'};
+ const axes=[['timing','成長タイプ','普通型'],['learning','学習特性','標準'],
+  ['body','身体特性','標準'],['technique','技術特性','標準'],['mind','精神特性','標準']];
+ const rows=axes.map(([key,label,base])=>[label,traits[key]==='normal'?base:traitLabels[traits[key]]||'記録なし']);
+ rows.splice(1,0,['キャリア段階',stages[state.career_info?.stage]||'記録なし']);
+ if(['first','farm'].includes(state.player.league)){
+  const plan=state.offseason?state.training:state.career_project?.plan||state.season_training;
+  rows.push(['現在の育成方針',trainingLabels[plan]||plan||'記録なし']);
+ }
+ rows.push(['潜在能力','詳細は未公開'],['選手寿命','将来の評価は未確定']);
+ if(traits.potential==='genius'&&(a.secret_awakenings||[]).some(event=>event.kind==='genius_awakening'))rows[rows.length-2][1]='才能が開花';
+ return '<h3>選手特性</h3><dl class="trait-grid">'+rows.map(([label,value])=>
+  `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')+'</dl>';
+}
 const eventLabels={independent_season:'無所属期間の復帰準備',market_continue:'無所属で現役続行',market_return:'契約を獲得し球界復帰',form_rebuild:'打撃フォーム改造',power_breakout:'長打力の開花',discipline_reform:'選球眼の改善',contact_revolution:'打撃技術の革新',launch_angle:'打球角度の改善',pitch_development:'変化球の開発',velocity_reform:'球威の向上',control_reform:'制球力の改善',pitch_form:'投球フォーム改造',sequencing:'配球術の習得',speed_reform:'走力の向上',strength_reform:'筋力強化',mobility:'柔軟性の改善',stamina_reform:'持久力の向上',fielding_breakout:'守備技術の開花',throwing_reform:'送球技術の改善',catcher_training:'捕手技術の習得',rehab:'リハビリ',slump_recovery:'不振からの復調',coach_encounter:'指導者との出会い',rivalry:'ライバルとの競争',yips:'イップス',form_collapse:'フォームの崩れ',chronic_injury:'慢性的な故障',motivation_loss:'意欲の低下',training_focus:'重点育成',conversion_training:'コンバート練習',transfer:'移籍',release:'戦力外通告',rookie:'プロ入り',voluntary_retire:'現役引退',no_offer_retire:'契約先がなく引退'};
 function eventText(e){
  if(e.event==='first_team_trial_end')return '一軍起用トライアル終了 · '+trialUsage(e)+
@@ -457,6 +493,8 @@ function eventText(e){
   return '第'+e.day+'日 · '+(e.league==='first'?'一軍昇格':'二軍降格')+(e.reason==='emergency'?'（緊急編成）':'');
  }
  if(e.title&&(e.event==='season_coach_offer'||e.deltas)){
+  const short={short_mentor:'一週間だけ合同練習',short_rest:'1日休養'}[e.decision];
+  if(short)return `${e.title}・${short}`;
   const decision=e.declined?'辞退':e.effect?.days?`受諾（${e.effect.days}日間）`:'受諾';
   return `${e.title}・${decision}`;
  }
