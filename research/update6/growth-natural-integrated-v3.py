@@ -34,7 +34,7 @@ def run():
   from player_store import Player
   rows=[]
   for seed in (int(os.getenv('RESEARCH_SEED','519')),):
-   for model in ('current','G','G_daily'):
+   for model in (('current','G','G_daily') if os.getenv('RESEARCH_COMPETITION')!='1' else ('G_daily',)):
     rg.MODE=model
     s=new(seed,teams=12,games=(143,120),foundation_policy=1);s['match_model']=2
     with contextlib.redirect_stdout(io.StringIO()):
@@ -51,7 +51,12 @@ def run():
      previous={i:dict(age=v['age'],skill=v['skill'],talent=v['talent'],league='farm') for i,v in initial.items()}
      for y in range(15):
       old_event_n=len(s['events'])
-      # Actual existing daily practice for the focal player, identical policy across arms.\n      s=advance_days(s,143,share_archive=True)
+      # Explicit focal practice if a focus exists; CPU remains existing policy.
+      if s.get('focus') is not None:
+       focal=next((p for p in (s.get('partial',{}).get('players',[]) if s.get('partial') else s['players']) if p['id']==s['focus']),None)
+       if focal and focal['league'] in ('first','farm'):
+        s['season_training']=dict(id=focal['id'],plan='contact' if focal['role']=='B' else 'control')
+      s=advance_days(s,143,share_archive=True)
       h=s['history'][-1];yr=h['year']; war=h['awards']['war']
       reasons={e['id']:e['event'] for e in s['events'][old_event_n:] if 'id' in e and e.get('event') in ('no_offer_retire','voluntary_retire','release','market_continue')}
       for p in s['players']:
@@ -80,7 +85,7 @@ def run():
      ids=[p['id'] for p in eligible];assert len(ids)==24
      low=set(sorted(ids,key=lambda i:(entrants[i][0],i))[:len(ids)//4]);top=set(sorted(ids,key=lambda i:(peaks[i],i))[-len(ids)//4:])
      rows.append(dict(seed=seed,model=model,n=len(ids),mobility=len(low&top)/len(low),promotion=len(low&first)/len(low),war_low=st.mean(wars[i] for i in low),war_all=st.mean(wars[i] for i in ids),retired=sum(p['league']=='retired' for p in eligible),peak=st.mean(peaks[i] for i in ids),annual=annual,entrants=[dict(id=i,initial=initial[i],low=i in low,peak=peaks[i],axispeak=axispeak[i],war=wars[i],farm_games=farm_games[i],first_games=first_games[i],active_years=active_years[i],exit=exits.get(i)) for i in sorted(ids)]))
-  print(json.dumps(dict(test='PASS',rows=rows),indent=2))
+  print(json.dumps(dict(test='PASS',competition=os.getenv('RESEARCH_COMPETITION','0'),rows=rows),indent=2))
 HELPER="""import math,random
 def mature_daily(p,j,eff,season_days):
  a=p.ability
