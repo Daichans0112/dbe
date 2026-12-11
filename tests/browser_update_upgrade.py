@@ -1,4 +1,5 @@
 """Upgrade a real LAB r9 browser save and service worker on the same origin."""
+import re
 import shutil
 import subprocess
 import sys
@@ -17,6 +18,7 @@ def boot(page, url):
 
 def run(browser, candidate, legacy, r12c=False):
     served = {'directory': str(legacy)}
+    build = re.search(r"const build='([^']+)'", (candidate/'engine_worker.js').read_text())[1]
 
     class Handler(SimpleHTTPRequestHandler):
         def __init__(self, *args):
@@ -65,13 +67,14 @@ def run(browser, candidate, legacy, r12c=False):
             expect(page.locator('#nextMilestone')).to_be_visible(timeout=120000)
             assert page.evaluate('async()=>await readSlots()') == slots
             assert (page.evaluate('state.contracts') is not None)==r12c
-            assert page.evaluate("""async()=>{
+            assert page.evaluate("""async build=>{
               const keys=await caches.keys();
-              const key=keys.find(x=>x.startsWith('dbe-237-r12f-save-guard-dev:'));
+              const key=keys.find(x=>x.startsWith('dbe-237-'+build+':'));
+              if(!key)return false;
               const c=await caches.open(key);
-              return !!(await c.match('./engine_worker.js?build=r12f-save-guard-dev')) &&
-                !!(await c.match('./engine_bundle.json?build=r12f-save-guard-dev'));
-            }""")
+              return !!(await c.match('./engine_worker.js?build='+build)) &&
+                !!(await c.match('./engine_bundle.json?build='+build));
+            }""",build)
             if page.locator('#notificationDialog').count():
                 page.locator('#notificationDialog').get_by_role('button',name='確認して閉じる').click()
                 page.wait_for_function('!busy', timeout=120000)
