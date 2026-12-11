@@ -1,0 +1,24 @@
+name: Research awakening capacity
+on:
+  push:
+    branches: [research/update6]
+    paths:
+      - 'research/update6/awakening-capacity-prototype.py'
+      - '.github/workflows/research-awakening-capacity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prototype:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/update6/awakening-capacity-prototype.py > capacity-results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capacity-results
+          path: capacity-results.json
