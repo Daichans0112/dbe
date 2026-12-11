@@ -840,7 +840,7 @@ function museumMoments(player){
   moments.map(entry=>{
    const e=entry.event;
    const notice=contractLabels[e.event]?{title:contractLabels[e.event],details:[contractTerms(e.contract)]}:noticeDetails(entry,player.role);
-   return '<h4'+(notice.rare?' class="rare-notice"':'')+'>'+esc(notice.title)+'</h4>'+
+   return '<h4'+(notice.rare?' class="rare-notice"':'')+'>'+esc(e.event==='rookie'?'プロ入り':notice.title)+'</h4>'+
     notice.details.map(detail=>'<p class="muted">'+esc(detail)+'</p>').join('');
   }).join('')+'</details>';
 }
@@ -1138,7 +1138,7 @@ function noticeDetails(notice,role=state.player.role){
   const skills=e.entry_skill;
   const weapon=Array.isArray(skills)&&skills.length===3?labels[skills.indexOf(Math.max(...skills))]:null;
   return {title:'入団おめでとうございます',level:'major',details:[
-   [state.player.ability.profile?.name,`球団 ${e.club+1}`,leagueName(e.league)].filter(Boolean).join(' · '),
+   [e.entry_name,`球団 ${e.club+1}`,leagueName(e.league)].filter(Boolean).join(' · '),
    [`${e.year}年`,e.route,e.age==null?'':`${e.age}歳`].filter(Boolean).join(' · '),
    ...(weapon?[`入団時の武器：${weapon}`]:[]),
    ...tags.map(key=>`入団時の特性：${traitLabels[key]}`),...evidence

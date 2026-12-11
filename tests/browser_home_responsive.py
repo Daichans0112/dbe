@@ -129,7 +129,9 @@ def pitching_walkthrough(page, url):
     page.reload()
     expect(panel).to_contain_text('先発 1 / 2',timeout=120000)
     goto_tab(page,'RECORDS')
-    expect(page.get_by_text('節目 · 一軍初登板',exact=True)).to_be_visible()
+    debut=page.evaluate("state.events.find(e=>e.event==='match_first_team_debut')")
+    assert debut['league']=='first' and 1<=debut['day']<=page.evaluate('state.day')
+    expect(page.get_by_text(f"一軍初登板 · 一軍 第{debut['day']}日",exact=True)).to_be_visible()
     fit(page)
     print('390px mixed-role pitcher: proposal, first-team start, checkpoint, first appearance')
 

@@ -229,6 +229,7 @@ def check_practice_depth(page,url,pictures):
     page.wait_for_function('!busy && state.practice_depth===1 && state.experience_focus===1',timeout=120000)
     expect(page.locator('#notificationDialog')).to_contain_text('入団おめでとうございます')
     expect(page.locator('#notificationDialog')).to_contain_text('入団時の武器')
+    expect(page.locator('#notificationDialog')).to_contain_text(page.evaluate("state.events.find(e=>e.event==='rookie').entry_name"))
     capture(page.locator('#notificationDialog'),pictures,'draft-390')
     acknowledge(page)
     goto_tab(page,'TRAINING')
