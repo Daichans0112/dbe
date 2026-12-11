@@ -6,6 +6,7 @@ import json
 
 from browser_bridge import Bridge,current_players
 from growth_chart import chart
+from daily_checkpoint import advance_days
 from player_store import Player
 from simulation_lab import advance_season
 
@@ -31,6 +32,8 @@ def run():
         standings=latest['standings']['rows']
         assert sum(r['W'] for r in standings)==sum(r['L'] for r in standings)
         assert all(r['W']+r['L']+r['T']==7 for r in standings)
+    ended_farm=Bridge();ended_farm.state=advance_days(b.state,37,True)
+    assert ended_farm.world_read(dict(kind='summary',tier='farm'))['standings']['status']=='final'
     outcomes=b.world_read(dict(kind='leaders',metric='ERA',qualified=False))
     assert outcomes['rows']
     with_era=next(p for p in current_players(b.state) if p['id']==outcomes['rows'][0]['id'])

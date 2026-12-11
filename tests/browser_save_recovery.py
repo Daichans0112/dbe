@@ -66,13 +66,13 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,direct
     notice=pitch.locator('#notificationDialog')
     notice.get_by_role('button',name='確認して閉じる').click(timeout=120000)
     pitch.wait_for_function('!busy',timeout=120000)
-    pitch.locator('[data-tab="PLAYER"]').click(timeout=120000)
+    pitch.locator('#nav [data-tab="PLAYER"]').click(timeout=120000)
     panel=pitch.locator('section',has=pitch.get_by_role('heading',name='球速・球種（実験版）'))
     expect(panel).to_contain_text('km/h')
     expect(panel).to_contain_text('フォーシーム')
     previously=panel.inner_text()
     boot(pitch,url)
-    pitch.locator('[data-tab="PLAYER"]').click()
+    pitch.locator('#nav [data-tab="PLAYER"]').click()
     assert panel.inner_text()==previously
     assert pitch.evaluate('document.documentElement.scrollWidth')==390
     browser.close()
