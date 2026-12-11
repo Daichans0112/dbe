@@ -10,6 +10,7 @@ from playwright.sync_api import expect, sync_playwright
 
 from market_choices_regression import fixture
 from browser_bridge import Bridge
+from browser_release_walkthrough import acknowledge
 from career_reentry_regression import until_market
 from unittest.mock import patch
 
@@ -55,12 +56,12 @@ def walk_unsigned(page):
         'name':'unsigned.json','mimeType':'application/json','buffer':json.dumps(backup).encode(),
     })
     panel=page.locator('#marketDecision')
+    expect(panel).to_be_visible(timeout=120000)
+    acknowledge(page)
     panel.get_by_role('button',name='無所属で現役続行',exact=True).click(timeout=120000)
     page.get_by_role('button',name='翌年へ',exact=True).click(timeout=120000)
     page.wait_for_function("state.player.league==='unsigned' && !busy",timeout=120000)
-    while page.locator("#notificationDialog button").count():
-        page.locator("#notificationDialog button").first.click()
-        page.wait_for_function('!busy')
+    acknowledge(page)
     page.get_by_role('button',name='HOME',exact=True).click()
     expect(page.locator('#unsignedCareer')).to_be_visible()
     page.reload()

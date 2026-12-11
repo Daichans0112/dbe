@@ -14,3 +14,6 @@ Use L1 production-function probes, L2 integration, L3 headless world replay and 
 「現実を起点とし、現実を超えるドラマを生み出す」。第7弾以降を含む全機能で、制度・統計・事例の一次資料を確認し、制度の目的、再現範囲、簡略化の理由、係数の根拠を記録する。内部整合性と実データとの外部妥当性を分けて確かめ、最後に遊び心地を評価する。単一seedへの適合や根拠のない上限で分布を強制しない。
 
 For every design review record five separate findings: external validity, internal consistency, distribution (including tails), play experience and falsifiability. Use fixed fixtures to isolate causality and natural worlds to challenge population claims. Historical CI results do not substitute for a fresh baseline or human play evidence.
+
+## Product and model integration
+ChatGPT owns research and calibration of match conversion, ratings, development, WAR and salary models. Codex owns product flows, lifecycle and persistence, UI, performance and integration. Preserve versioned candidates and their evidence. Keep forecasts/quote terms separate from club budgets, rights, negotiation and settlement so externally calibrated models can be integrated without changing saved career decisions.
