@@ -1,0 +1,37 @@
+name: Research adaptive career audit
+on:
+  push:
+    branches: [research/update6]
+    paths:
+      - 'research/update6/adaptive-career-audit.py'
+      - '.github/workflows/research-adaptive-career.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  adaptive:
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [513, 514, 515, 516]
+        role: [B, P]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch pinned product
+        run: |
+          git fetch --depth=1 origin c6e15475f06b5f65204da021aad1e6b7dd3152a4
+          mkdir -p /tmp/dbe-lab
+          git show FETCH_HEAD:engine_bundle.json > /tmp/dbe-lab/engine_bundle.json
+          git show FETCH_HEAD:tests/simulation_lab.py > /tmp/dbe-lab/simulation_lab.py
+      - name: Compare fixed and adaptive policies
+        run: python research/update6/adaptive-career-audit.py --bundle /tmp/dbe-lab/engine_bundle.json --lab /tmp/dbe-lab/simulation_lab.py --role ${{ matrix.role }} --seeds ${{ matrix.seed }} --teams 12 --games 143 120 --years 8 --output results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adaptive-${{ matrix.seed }}-${{ matrix.role }}
+          path: results.json
