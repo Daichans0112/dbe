@@ -44,7 +44,7 @@ Hの発生機会の別試験は、自然世界4シード×2季の4,992選手年�
 - 標準12球団・30日目、Python21回のHOME球団応答生成中央値9.99ms、対象応答1,184B、両階層の直近試合データ計1,255B。初期G計測時点の値。長期WEB全体の性能をこの値で代表させない。320px・390pxのChromiumで表示・操作を確認。
 - 同じ31年経過の旧セーブから7日進める試験を前後各3回。状態・乱数を含むハッシュが6回とも一致。保存サイズは24,794,500Bで同じ。順位JSONのサイズは1,841→1,951B、生成中央値0.58→0.55ms。HOMEの球団情報が加わり全体ビューは11.04→24.27ms、7日進行は1.51→1.57秒。先後を固定した小標本のため進行速度の改善・悪化は確定しない。[31年経過の測定データ](audits/career-depth/legacy-year31-performance.json)
 - 実機では最初に普通のキャリアを保存してから、新規の実験キャリアで軽度／通常と高強度を試す。下位能力帯で1年以上続けたい理由が生まれるかを確認する。iPhone Safariの現行LABから候補への更新・再開は未実施。現在の公開版で見つかった弱いキャリアの継続意欲は引き続き受入課題。
-- 候補製品 `3b2048c` の [Quick・Full](https://github.com/Daichans0112/dbe/actions/runs/48897750282) と [Chromium WT](https://github.com/Daichans0112/dbe/actions/runs/48897750251)。前回WTは年度のみの旧表示を固定参照して止まった。野手・投手の試合日時を照合する検証へ更新し、博物館の入団者名は表示中のキャリアから流用せず、入団記録から取得するようにした。
+- 候補製品 `3b2048c` の [Quick・Full](https://github.com/Daichans0112/dbe/actions/runs/48897750282) と [Chromium WT](https://github.com/Daichans0112/dbe/actions/runs/48897750251) は合格。r9・r12c・r12j・現行r12lの4版を、スロット保持とオフライン再開まで検証。前回WTは年度のみの旧表示を固定参照して止まった。野手・投手の試合日時を照合する検証へ更新し、博物館の入団者名は表示中のキャリアから流用せず、入団記録から取得するようにした。ローカルChromiumの博物館試験では初年度契約を件数に含めて確認し、同日発生の覚醒と伝説技術の通知・保存再開を再検証した。
 
 [入団](audits/career-depth/draft-390.png) · [練習強度](audits/career-depth/practice-depth-390.png) · [成長グラフ](audits/career-depth/growth-forecast-390.png) · [球団HOME](audits/career-depth/home-team-390.png) · [公式戦復帰](audits/career-depth/competitive-return-390.png)
 

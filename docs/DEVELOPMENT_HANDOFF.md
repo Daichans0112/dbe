@@ -299,3 +299,5 @@ Use the isolated integration/update6-research branch with research handoff 7aa5c
 `integration/update6-research` の [育成・再起と試合体験の統合](CAREER_DEPTH.md) を起点にする。候補は `r12m-career-depth-dev`。練習強度・無所属の再育成と市場精算を実験選択にし、現役・無所属の生涯を試合の事実と接続。球団の次戦、直近5試合、規定付き順位、短期の成長グラフ、入団・復帰通知を追加した。
 
 標準36世界年では野手の通常強度で季中の伸びが増え、高強度以上で出場が減る例を得た。低能力の投手は特定軸の伸びしろが早期に尽き、全方式で一軍0登板だった。経験配分の別8世界年でも最終重点値の改善を確認できず、標準採用は保留。次回は低能力帯の潜在上限、複数能力への適応、起用・契約と自然再起を優先する。実機の継続意欲とSafari保存復旧は別の受入条件。LAB・mainの更新にはオーナー承認が必要。
+
+製品コミット `3b2048c` は [Quick・Full](https://github.com/Daichans0112/dbe/actions/runs/48897750282) と [Chromium WT](https://github.com/Daichans0112/dbe/actions/runs/48897750251) が合格。旧4版からの同一オリジン移行・オフライン再開も確認した。

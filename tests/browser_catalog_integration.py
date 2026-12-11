@@ -49,7 +49,8 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(Path(__file
   expect(reveals).to_have_count(0,timeout=65000)
   page.reload()
   goto_tab(page,'MUSEUM')
-  page.get_by_text('キャリアの記録（3件）',exact=True).click(timeout=65000)
+  page.get_by_text('キャリアの記録（4件）',exact=True).click(timeout=65000)
+  expect(page.locator('#content')).to_contain_text('初年度契約')
   assert page.locator('#content h4').all_text_contents()==['プロ入り','✦ SECRET 限界突破','✦ LEGENDARY 無音捕球']
   assert not errors,errors
   browser.close()
