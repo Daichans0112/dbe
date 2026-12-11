@@ -61,9 +61,10 @@ function browser(stored, options = {}) {
     Response,
     CompressionStream: options.withoutStreams ? undefined : options.codec ?? CompressionStream,
     DecompressionStream: options.withoutStreams ? undefined : DecompressionStream,
-    async request(message) {
+    async request(message, captureSlots) {
       if (message.op === 'restore') restored.push(message.slots);
       if (message.op === 'snapshot') return options.nextSnapshot ?? snapshot;
+      if (captureSlots) return {view: {}, slots: options.nextSnapshot ?? snapshot};
       return {};
     },
     stopWorker() { throw Error('unexpected stop'); }

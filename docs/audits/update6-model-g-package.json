@@ -1,0 +1,4434 @@
+{
+  "baseline_commit": "3e5b423",
+  "research_commit": "6af3f426",
+  "reference": [
+    {
+      "seed": 509,
+      "year": 2027,
+      "seconds": 14.095852024999658,
+      "active": 624,
+      "retired": 28,
+      "unsigned": 0,
+      "focus_league": "farm",
+      "match": {
+        "avg": 0.23681592039800994,
+        "era": 3.2448278840754976,
+        "ops": 0.6634950199851868,
+        "runs": 3.4358974358974357,
+        "pa": 64660,
+        "rates": {
+          "BB": 0.08014228270955769,
+          "K": 0.2044849984534488,
+          "HR": 0.023863284874729353
+        },
+        "leaders": {
+          "AVG": 0.3137755102040816,
+          "HR": 36.0,
+          "ERA": 1.7851239669421488
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 566,
+        "speed_reform": 7,
+        "awakening": 41,
+        "release": 58,
+        "no_offer_retire": 28,
+        "transfer": 30,
+        "contract_signed": 30,
+        "stamina_reform": 8,
+        "coach_encounter": 7,
+        "throwing_reform": 8,
+        "discipline_reform": 3,
+        "form_rebuild": 4,
+        "power_breakout": 5,
+        "pitch_development": 9,
+        "velocity_reform": 7,
+        "control_reform": 7,
+        "contact_revolution": 4,
+        "fielding_breakout": 4,
+        "strength_reform": 10,
+        "form_collapse": 5,
+        "sequencing": 7,
+        "rivalry": 6,
+        "rehab": 2,
+        "launch_angle": 2,
+        "slump_recovery": 2,
+        "mobility": 3,
+        "yips": 1,
+        "pitch_form": 2,
+        "motivation_loss": 1,
+        "catcher_training": 1,
+        "rookie": 28,
+        "contract_rookie": 28,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "rebuild_conditioning": 4,
+        "pickoff_specialization": 15
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 18,
+        "exiting_without_reserved_slot": 28
+      }
+    },
+    {
+      "seed": 509,
+      "year": 2028,
+      "seconds": 14.480691034000301,
+      "active": 624,
+      "retired": 54,
+      "unsigned": 0,
+      "focus_league": "first",
+      "match": {
+        "avg": 0.24068184495263095,
+        "era": 3.3807639924768145,
+        "ops": 0.6723351472809472,
+        "runs": 3.587995337995338,
+        "pa": 65006,
+        "rates": {
+          "BB": 0.08310002153647356,
+          "K": 0.1975202289019475,
+          "HR": 0.023751653693505216
+        },
+        "leaders": {
+          "AVG": 0.2909441233140655,
+          "HR": 33.0,
+          "ERA": 1.894736842105263
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "roster_move": 3,
+        "contract_renewed": 501,
+        "contact_revolution": 3,
+        "launch_angle": 6,
+        "control_reform": 3,
+        "pitch_development": 6,
+        "voluntary_retire": 2,
+        "rehab": 3,
+        "awakening": 49,
+        "fielding_breakout": 3,
+        "release": 51,
+        "no_offer_retire": 24,
+        "transfer": 27,
+        "contract_signed": 27,
+        "stamina_reform": 5,
+        "coach_encounter": 6,
+        "velocity_reform": 3,
+        "mobility": 9,
+        "rivalry": 7,
+        "pitch_form": 5,
+        "slump_recovery": 2,
+        "throwing_reform": 5,
+        "speed_reform": 8,
+        "power_breakout": 4,
+        "form_collapse": 2,
+        "form_rebuild": 3,
+        "yips": 2,
+        "discipline_reform": 4,
+        "sequencing": 3,
+        "strength_reform": 2,
+        "motivation_loss": 2,
+        "rookie": 26,
+        "contract_rookie": 26,
+        "coverage_review": 24,
+        "pickoff_specialization": 16,
+        "rebuild_conditioning": 3,
+        "position_specialist": 10
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 13,
+        "exiting_without_reserved_slot": 26
+      }
+    },
+    {
+      "seed": 509,
+      "year": 2029,
+      "seconds": 27.43282219499997,
+      "active": 624,
+      "retired": 80,
+      "unsigned": 0,
+      "focus_league": "first",
+      "match": {
+        "avg": 0.23860830147829912,
+        "era": 3.3333549811663854,
+        "ops": 0.6691671052306686,
+        "runs": 3.527972027972028,
+        "pa": 64669,
+        "rates": {
+          "BB": 0.08319287448391037,
+          "K": 0.2020597194946574,
+          "HR": 0.02444757147937961
+        },
+        "leaders": {
+          "AVG": 0.32021466905187834,
+          "HR": 38.0,
+          "ERA": 2.046774193548387
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 530,
+        "speed_reform": 7,
+        "release": 52,
+        "transfer": 32,
+        "contract_signed": 32,
+        "awakening": 49,
+        "discipline_reform": 4,
+        "contact_revolution": 3,
+        "rivalry": 11,
+        "sequencing": 4,
+        "rehab": 5,
+        "control_reform": 10,
+        "form_rebuild": 8,
+        "fielding_breakout": 3,
+        "strength_reform": 9,
+        "stamina_reform": 11,
+        "motivation_loss": 2,
+        "mobility": 7,
+        "pitch_form": 2,
+        "no_offer_retire": 20,
+        "coach_encounter": 7,
+        "pitch_development": 7,
+        "voluntary_retire": 6,
+        "velocity_reform": 2,
+        "throwing_reform": 2,
+        "power_breakout": 3,
+        "launch_angle": 2,
+        "yips": 1,
+        "form_collapse": 4,
+        "catcher_training": 1,
+        "rookie": 26,
+        "contract_rookie": 26,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "pickoff_specialization": 10,
+        "rebuild_conditioning": 5,
+        "position_specialist": 8,
+        "mentor_succession": 1
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 16,
+        "exiting_without_reserved_slot": 26
+      }
+    },
+    {
+      "seed": 509,
+      "year": 2030,
+      "seconds": 25.481439935000708,
+      "active": 624,
+      "retired": 122,
+      "unsigned": 0,
+      "focus_league": "first",
+      "match": {
+        "avg": 0.24019004936565969,
+        "era": 3.3746345266714313,
+        "ops": 0.6734139551630032,
+        "runs": 3.5757575757575757,
+        "pa": 64731,
+        "rates": {
+          "BB": 0.08059507809241322,
+          "K": 0.20024408706801997,
+          "HR": 0.02460953793391111
+        },
+        "leaders": {
+          "AVG": 0.3123644251626898,
+          "HR": 40.0,
+          "ERA": 1.9158415841584158
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 469,
+        "mobility": 13,
+        "strength_reform": 7,
+        "awakening": 42,
+        "stamina_reform": 8,
+        "voluntary_retire": 14,
+        "velocity_reform": 3,
+        "speed_reform": 7,
+        "throwing_reform": 5,
+        "sequencing": 5,
+        "launch_angle": 6,
+        "release": 69,
+        "transfer": 41,
+        "contract_signed": 41,
+        "rivalry": 9,
+        "rehab": 2,
+        "pitch_form": 4,
+        "no_offer_retire": 28,
+        "form_collapse": 1,
+        "motivation_loss": 3,
+        "contact_revolution": 3,
+        "chronic_injury": 2,
+        "fielding_breakout": 3,
+        "form_rebuild": 6,
+        "discipline_reform": 5,
+        "pitch_development": 4,
+        "power_breakout": 1,
+        "control_reform": 2,
+        "coach_encounter": 6,
+        "catcher_training": 1,
+        "rookie": 42,
+        "contract_rookie": 42,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "rebuild_conditioning": 4,
+        "position_specialist": 5,
+        "pickoff_specialization": 8,
+        "mentor_succession": 1
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 20,
+        "exiting_without_reserved_slot": 42
+      }
+    },
+    {
+      "seed": 509,
+      "year": 2031,
+      "seconds": 16.05554030500025,
+      "active": 624,
+      "retired": 148,
+      "unsigned": 0,
+      "focus_league": "first",
+      "match": {
+        "avg": 0.24189195984110756,
+        "era": 3.3895876556016598,
+        "ops": 0.6758025797856722,
+        "runs": 3.6037296037296036,
+        "pa": 65123,
+        "rates": {
+          "BB": 0.08087772369209036,
+          "K": 0.2020023647559234,
+          "HR": 0.024323203783609477
+        },
+        "leaders": {
+          "AVG": 0.3088512241054614,
+          "HR": 35.0,
+          "ERA": 2.246100519930676
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 507,
+        "awakening": 39,
+        "voluntary_retire": 7,
+        "discipline_reform": 6,
+        "release": 56,
+        "transfer": 37,
+        "contract_signed": 37,
+        "control_reform": 6,
+        "pitch_form": 4,
+        "rehab": 8,
+        "strength_reform": 11,
+        "sequencing": 3,
+        "mobility": 11,
+        "no_offer_retire": 19,
+        "contact_revolution": 3,
+        "speed_reform": 5,
+        "stamina_reform": 7,
+        "throwing_reform": 6,
+        "coach_encounter": 9,
+        "rivalry": 6,
+        "velocity_reform": 6,
+        "fielding_breakout": 7,
+        "form_rebuild": 5,
+        "power_breakout": 6,
+        "launch_angle": 3,
+        "yips": 2,
+        "pitch_development": 2,
+        "motivation_loss": 3,
+        "slump_recovery": 1,
+        "rookie": 26,
+        "contract_rookie": 26,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "pickoff_specialization": 9,
+        "position_specialist": 6,
+        "rebuild_conditioning": 3,
+        "mentor_succession": 3
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 17,
+        "exiting_without_reserved_slot": 26
+      }
+    },
+    {
+      "seed": 510,
+      "year": 2027,
+      "seconds": 30.932318248999763,
+      "active": 624,
+      "retired": 30,
+      "unsigned": 0,
+      "focus_league": "farm",
+      "match": {
+        "avg": 0.246980494496303,
+        "era": 3.482043182899918,
+        "ops": 0.6855216854413619,
+        "runs": 3.684149184149184,
+        "pa": 65431,
+        "rates": {
+          "BB": 0.083553667221959,
+          "K": 0.2020449022634531,
+          "HR": 0.02385719307361954
+        },
+        "leaders": {
+          "AVG": 0.3226381461675579,
+          "HR": 40.0,
+          "ERA": 1.783599088838269
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 559,
+        "release": 62,
+        "transfer": 35,
+        "contract_signed": 35,
+        "awakening": 44,
+        "velocity_reform": 3,
+        "pitch_development": 7,
+        "contact_revolution": 2,
+        "fielding_breakout": 3,
+        "speed_reform": 5,
+        "form_rebuild": 4,
+        "sequencing": 6,
+        "control_reform": 9,
+        "stamina_reform": 12,
+        "strength_reform": 12,
+        "coach_encounter": 11,
+        "catcher_training": 1,
+        "rivalry": 9,
+        "no_offer_retire": 27,
+        "throwing_reform": 6,
+        "mobility": 8,
+        "power_breakout": 4,
+        "chronic_injury": 1,
+        "discipline_reform": 5,
+        "launch_angle": 4,
+        "rehab": 3,
+        "slump_recovery": 1,
+        "voluntary_retire": 3,
+        "pitch_form": 3,
+        "form_collapse": 4,
+        "yips": 1,
+        "motivation_loss": 1,
+        "rookie": 30,
+        "contract_rookie": 30,
+        "coverage_review": 24,
+        "rebuild_conditioning": 9,
+        "pickoff_specialization": 13
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 16,
+        "exiting_without_reserved_slot": 30
+      }
+    },
+    {
+      "seed": 510,
+      "year": 2028,
+      "seconds": 24.484595838000132,
+      "active": 624,
+      "retired": 60,
+      "unsigned": 0,
+      "focus_league": "retired",
+      "match": {
+        "avg": 0.2428162602714508,
+        "era": 3.457487693237758,
+        "ops": 0.6800910891863425,
+        "runs": 3.678904428904429,
+        "pa": 65256,
+        "rates": {
+          "BB": 0.08177025867353194,
+          "K": 0.20853254873115115,
+          "HR": 0.025285031261493195
+        },
+        "leaders": {
+          "AVG": 0.3486725663716814,
+          "HR": 39.0,
+          "ERA": 1.860125260960334
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 495,
+        "rivalry": 8,
+        "release": 54,
+        "no_offer_retire": 25,
+        "mobility": 11,
+        "throwing_reform": 5,
+        "pitch_development": 5,
+        "launch_angle": 6,
+        "awakening": 53,
+        "coach_encounter": 11,
+        "transfer": 29,
+        "contract_signed": 29,
+        "pitch_form": 4,
+        "velocity_reform": 7,
+        "discipline_reform": 4,
+        "yips": 1,
+        "strength_reform": 5,
+        "form_rebuild": 3,
+        "sequencing": 3,
+        "rehab": 3,
+        "fielding_breakout": 7,
+        "speed_reform": 7,
+        "control_reform": 5,
+        "motivation_loss": 2,
+        "contact_revolution": 5,
+        "power_breakout": 3,
+        "voluntary_retire": 5,
+        "stamina_reform": 6,
+        "slump_recovery": 1,
+        "form_collapse": 1,
+        "rookie": 30,
+        "contract_rookie": 30,
+        "coverage_review": 24,
+        "pickoff_specialization": 14,
+        "rebuild_conditioning": 3,
+        "position_specialist": 12
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 14,
+        "exiting_without_reserved_slot": 30
+      }
+    },
+    {
+      "seed": 510,
+      "year": 2029,
+      "seconds": 22.754685117000008,
+      "active": 624,
+      "retired": 80,
+      "unsigned": 0,
+      "focus_league": "retired",
+      "match": {
+        "avg": 0.24712327854656874,
+        "era": 3.527567894305082,
+        "ops": 0.690600864086014,
+        "runs": 3.766899766899767,
+        "pa": 65687,
+        "rates": {
+          "BB": 0.08293878545222037,
+          "K": 0.20520042017446374,
+          "HR": 0.02530181009941084
+        },
+        "leaders": {
+          "AVG": 0.30265848670756645,
+          "HR": 30.0,
+          "ERA": 1.9285714285714286
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 532,
+        "release": 50,
+        "transfer": 34,
+        "contract_signed": 34,
+        "speed_reform": 6,
+        "no_offer_retire": 16,
+        "voluntary_retire": 4,
+        "form_rebuild": 10,
+        "motivation_loss": 1,
+        "awakening": 61,
+        "launch_angle": 4,
+        "rivalry": 9,
+        "control_reform": 9,
+        "throwing_reform": 4,
+        "power_breakout": 5,
+        "sequencing": 4,
+        "velocity_reform": 7,
+        "pitch_form": 4,
+        "strength_reform": 6,
+        "stamina_reform": 3,
+        "contact_revolution": 4,
+        "pitch_development": 8,
+        "coach_encounter": 11,
+        "discipline_reform": 5,
+        "slump_recovery": 2,
+        "mobility": 4,
+        "form_collapse": 3,
+        "fielding_breakout": 4,
+        "rehab": 5,
+        "yips": 2,
+        "rookie": 20,
+        "contract_rookie": 20,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "position_specialist": 10,
+        "pickoff_specialization": 11,
+        "rebuild_conditioning": 6
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 13,
+        "exiting_without_reserved_slot": 20
+      }
+    },
+    {
+      "seed": 510,
+      "year": 2030,
+      "seconds": 14.295608516000357,
+      "active": 624,
+      "retired": 115,
+      "unsigned": 0,
+      "focus_league": "retired",
+      "match": {
+        "avg": 0.2452947086403215,
+        "era": 3.438265725788995,
+        "ops": 0.6845146764794844,
+        "runs": 3.6433566433566433,
+        "pa": 65221,
+        "rates": {
+          "BB": 0.08184480458747949,
+          "K": 0.20746385366676376,
+          "HR": 0.024593305837077015
+        },
+        "leaders": {
+          "AVG": 0.3117117117117117,
+          "HR": 34.0,
+          "ERA": 1.7365145228215768
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 473,
+        "throwing_reform": 8,
+        "release": 66,
+        "no_offer_retire": 23,
+        "fielding_breakout": 9,
+        "stamina_reform": 8,
+        "awakening": 48,
+        "control_reform": 4,
+        "transfer": 43,
+        "contract_signed": 43,
+        "contact_revolution": 5,
+        "form_rebuild": 7,
+        "mobility": 12,
+        "discipline_reform": 5,
+        "pitch_development": 5,
+        "coach_encounter": 18,
+        "velocity_reform": 6,
+        "voluntary_retire": 12,
+        "speed_reform": 5,
+        "strength_reform": 8,
+        "launch_angle": 4,
+        "pitch_form": 4,
+        "slump_recovery": 1,
+        "sequencing": 3,
+        "power_breakout": 4,
+        "rivalry": 7,
+        "yips": 2,
+        "motivation_loss": 1,
+        "catcher_training": 1,
+        "rookie": 35,
+        "contract_rookie": 35,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "pickoff_specialization": 6,
+        "mentor_succession": 3,
+        "rebuild_conditioning": 5,
+        "position_specialist": 8
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 24,
+        "exiting_without_reserved_slot": 35
+      }
+    },
+    {
+      "seed": 510,
+      "year": 2031,
+      "seconds": 11.608796225999868,
+      "active": 624,
+      "retired": 139,
+      "unsigned": 0,
+      "focus_league": "retired",
+      "match": {
+        "avg": 0.24338394067725683,
+        "era": 3.4038611039129307,
+        "ops": 0.681260446357819,
+        "runs": 3.614219114219114,
+        "pa": 65365,
+        "rates": {
+          "BB": 0.08317907136846936,
+          "K": 0.2081542109691731,
+          "HR": 0.02478390575996328
+        },
+        "leaders": {
+          "AVG": 0.3227722772277228,
+          "HR": 34.0,
+          "ERA": 1.3980582524271845
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 493,
+        "fielding_breakout": 4,
+        "awakening": 37,
+        "coach_encounter": 14,
+        "pitch_development": 8,
+        "stamina_reform": 4,
+        "throwing_reform": 6,
+        "speed_reform": 6,
+        "release": 69,
+        "transfer": 49,
+        "contract_signed": 49,
+        "rivalry": 8,
+        "no_offer_retire": 20,
+        "control_reform": 4,
+        "voluntary_retire": 4,
+        "contact_revolution": 2,
+        "power_breakout": 4,
+        "mobility": 10,
+        "sequencing": 11,
+        "form_collapse": 3,
+        "strength_reform": 9,
+        "pitch_form": 4,
+        "form_rebuild": 9,
+        "rehab": 1,
+        "chronic_injury": 1,
+        "catcher_training": 1,
+        "slump_recovery": 1,
+        "motivation_loss": 1,
+        "discipline_reform": 1,
+        "rookie": 24,
+        "contract_rookie": 24,
+        "coverage_review": 24,
+        "pickoff_specialization": 5,
+        "mentor_succession": 3,
+        "position_specialist": 6,
+        "rebuild_conditioning": 3
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 22,
+        "exiting_without_reserved_slot": 24
+      }
+    },
+    {
+      "seed": 511,
+      "year": 2027,
+      "seconds": 9.658389356000043,
+      "active": 624,
+      "retired": 29,
+      "unsigned": 0,
+      "focus_league": "first",
+      "match": {
+        "avg": 0.25018709151685486,
+        "era": 3.5023584905660377,
+        "ops": 0.6858262547491852,
+        "runs": 3.7284382284382285,
+        "pa": 65719,
+        "rates": {
+          "BB": 0.08221366728039076,
+          "K": 0.19320135729393326,
+          "HR": 0.022520123556353567
+        },
+        "leaders": {
+          "AVG": 0.3175355450236967,
+          "HR": 31.0,
+          "ERA": 1.9910071942446044
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "roster_move": 1,
+        "contract_renewed": 562,
+        "chronic_injury": 2,
+        "release": 62,
+        "transfer": 33,
+        "contract_signed": 33,
+        "speed_reform": 7,
+        "awakening": 57,
+        "pitch_form": 6,
+        "rehab": 3,
+        "no_offer_retire": 29,
+        "strength_reform": 7,
+        "pitch_development": 7,
+        "stamina_reform": 5,
+        "throwing_reform": 6,
+        "mobility": 4,
+        "form_rebuild": 7,
+        "coach_encounter": 17,
+        "control_reform": 4,
+        "form_collapse": 2,
+        "contact_revolution": 5,
+        "fielding_breakout": 5,
+        "motivation_loss": 3,
+        "power_breakout": 2,
+        "discipline_reform": 3,
+        "velocity_reform": 9,
+        "rivalry": 8,
+        "launch_angle": 5,
+        "sequencing": 3,
+        "slump_recovery": 1,
+        "rookie": 29,
+        "contract_rookie": 29,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "rebuild_conditioning": 9,
+        "pickoff_specialization": 7
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 14,
+        "exiting_without_reserved_slot": 29
+      }
+    },
+    {
+      "seed": 511,
+      "year": 2028,
+      "seconds": 5.609831705999568,
+      "active": 624,
+      "retired": 53,
+      "unsigned": 0,
+      "focus_league": "first",
+      "match": {
+        "avg": 0.24663848765226654,
+        "era": 3.4597902097902096,
+        "ops": 0.6840659489171298,
+        "runs": 3.695804195804196,
+        "pa": 65717,
+        "rates": {
+          "BB": 0.0831139583365035,
+          "K": 0.19615928907284264,
+          "HR": 0.023844667285481687
+        },
+        "leaders": {
+          "AVG": 0.31620553359683795,
+          "HR": 32.0,
+          "ERA": 1.5238095238095237
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 503,
+        "fielding_breakout": 10,
+        "release": 56,
+        "no_offer_retire": 23,
+        "mobility": 15,
+        "motivation_loss": 4,
+        "control_reform": 8,
+        "pitch_development": 4,
+        "transfer": 33,
+        "contract_signed": 33,
+        "discipline_reform": 8,
+        "throwing_reform": 5,
+        "awakening": 41,
+        "speed_reform": 3,
+        "sequencing": 3,
+        "strength_reform": 17,
+        "coach_encounter": 7,
+        "power_breakout": 10,
+        "form_rebuild": 3,
+        "pitch_form": 3,
+        "launch_angle": 3,
+        "contact_revolution": 3,
+        "velocity_reform": 4,
+        "yips": 1,
+        "rivalry": 6,
+        "stamina_reform": 3,
+        "voluntary_retire": 1,
+        "rehab": 2,
+        "rookie": 24,
+        "contract_rookie": 24,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "pickoff_specialization": 17,
+        "position_specialist": 13,
+        "rebuild_conditioning": 4
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 19,
+        "exiting_without_reserved_slot": 24
+      }
+    },
+    {
+      "seed": 511,
+      "year": 2029,
+      "seconds": 5.514392695999959,
+      "active": 624,
+      "retired": 73,
+      "unsigned": 0,
+      "focus_league": "first",
+      "match": {
+        "avg": 0.24666766511906546,
+        "era": 3.4169919137466307,
+        "ops": 0.6855425211136326,
+        "runs": 3.6497668997668997,
+        "pa": 65672,
+        "rates": {
+          "BB": 0.08253136801071995,
+          "K": 0.19472530149835546,
+          "HR": 0.024058959678401753
+        },
+        "leaders": {
+          "AVG": 0.3382084095063985,
+          "HR": 36.0,
+          "ERA": 2.080402010050251
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 517,
+        "fielding_breakout": 9,
+        "yips": 2,
+        "release": 57,
+        "transfer": 42,
+        "contract_signed": 42,
+        "awakening": 47,
+        "velocity_reform": 7,
+        "rivalry": 10,
+        "strength_reform": 6,
+        "power_breakout": 8,
+        "pitch_form": 6,
+        "sequencing": 6,
+        "coach_encounter": 9,
+        "no_offer_retire": 15,
+        "launch_angle": 5,
+        "form_rebuild": 7,
+        "mobility": 5,
+        "control_reform": 6,
+        "voluntary_retire": 5,
+        "rehab": 3,
+        "pitch_development": 6,
+        "motivation_loss": 2,
+        "chronic_injury": 2,
+        "stamina_reform": 6,
+        "throwing_reform": 4,
+        "speed_reform": 5,
+        "discipline_reform": 6,
+        "slump_recovery": 2,
+        "form_collapse": 1,
+        "rookie": 20,
+        "contract_rookie": 20,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "position_specialist": 10,
+        "rebuild_conditioning": 6,
+        "pickoff_specialization": 6
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 22,
+        "exiting_without_reserved_slot": 20
+      }
+    },
+    {
+      "seed": 511,
+      "year": 2030,
+      "seconds": 5.719319236000047,
+      "active": 624,
+      "retired": 102,
+      "unsigned": 0,
+      "focus_league": "first",
+      "match": {
+        "avg": 0.24734162423837744,
+        "era": 3.4707104818807637,
+        "ops": 0.6857397065565468,
+        "runs": 3.7132867132867133,
+        "pa": 65515,
+        "rates": {
+          "BB": 0.08306494695871175,
+          "K": 0.19557353277875295,
+          "HR": 0.02361291307334198
+        },
+        "leaders": {
+          "AVG": 0.3191489361702128,
+          "HR": 38.0,
+          "ERA": 2.123076923076923
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 478,
+        "form_collapse": 2,
+        "voluntary_retire": 11,
+        "release": 63,
+        "no_offer_retire": 18,
+        "contact_revolution": 2,
+        "yips": 1,
+        "awakening": 44,
+        "transfer": 45,
+        "contract_signed": 45,
+        "speed_reform": 5,
+        "rivalry": 6,
+        "sequencing": 6,
+        "form_rebuild": 5,
+        "pitch_form": 2,
+        "velocity_reform": 4,
+        "mobility": 9,
+        "power_breakout": 2,
+        "rehab": 4,
+        "motivation_loss": 2,
+        "discipline_reform": 6,
+        "catcher_training": 2,
+        "strength_reform": 6,
+        "pitch_development": 4,
+        "stamina_reform": 6,
+        "control_reform": 6,
+        "launch_angle": 1,
+        "slump_recovery": 1,
+        "coach_encounter": 7,
+        "fielding_breakout": 3,
+        "throwing_reform": 2,
+        "rookie": 29,
+        "contract_rookie": 29,
+        "coverage_review": 24,
+        "conversion_training": 2,
+        "pickoff_specialization": 7,
+        "rebuild_conditioning": 2,
+        "mentor_succession": 3,
+        "position_specialist": 4
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 23,
+        "exiting_without_reserved_slot": 29
+      }
+    },
+    {
+      "seed": 511,
+      "year": 2031,
+      "seconds": 6.2650100259998,
+      "active": 624,
+      "retired": 133,
+      "unsigned": 0,
+      "focus_league": "first",
+      "match": {
+        "avg": 0.25045837917125047,
+        "era": 3.564578768089215,
+        "ops": 0.6953816651883231,
+        "runs": 3.7977855477855478,
+        "pa": 65721,
+        "rates": {
+          "BB": 0.08414357663456125,
+          "K": 0.1955691483696231,
+          "HR": 0.023660625979519484
+        },
+        "leaders": {
+          "AVG": 0.3381294964028777,
+          "HR": 34.0,
+          "ERA": 1.9197247706422018
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 499,
+        "coach_encounter": 6,
+        "launch_angle": 3,
+        "awakening": 40,
+        "slump_recovery": 3,
+        "stamina_reform": 6,
+        "mobility": 12,
+        "contact_revolution": 2,
+        "release": 54,
+        "transfer": 36,
+        "contract_signed": 36,
+        "speed_reform": 6,
+        "pitch_development": 7,
+        "strength_reform": 9,
+        "no_offer_retire": 18,
+        "voluntary_retire": 13,
+        "form_rebuild": 4,
+        "discipline_reform": 5,
+        "rehab": 4,
+        "rivalry": 4,
+        "pitch_form": 4,
+        "motivation_loss": 3,
+        "throwing_reform": 1,
+        "sequencing": 1,
+        "power_breakout": 2,
+        "control_reform": 2,
+        "fielding_breakout": 2,
+        "form_collapse": 2,
+        "velocity_reform": 1,
+        "rookie": 31,
+        "contract_rookie": 31,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "position_specialist": 8,
+        "rebuild_conditioning": 3,
+        "pickoff_specialization": 5
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 20,
+        "exiting_without_reserved_slot": 31
+      }
+    }
+  ],
+  "reference_extra": [
+    {
+      "seed": 512,
+      "year": 2027,
+      "seconds": 8.09532879499966,
+      "active": 624,
+      "retired": 24,
+      "unsigned": 0,
+      "focus_league": "farm",
+      "match": {
+        "avg": 0.24563686722060935,
+        "era": 3.326580803831467,
+        "ops": 0.6745618131903095,
+        "runs": 3.5635198135198136,
+        "pa": 65526,
+        "rates": {
+          "BB": 0.0825168635350853,
+          "K": 0.20068369807404696,
+          "HR": 0.0213960870494155
+        },
+        "leaders": {
+          "AVG": 0.3387096774193548,
+          "HR": 30.0,
+          "ERA": 1.3170731707317074
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 552,
+        "speed_reform": 9,
+        "rehab": 5,
+        "release": 71,
+        "transfer": 48,
+        "contract_signed": 48,
+        "throwing_reform": 4,
+        "power_breakout": 3,
+        "form_rebuild": 6,
+        "awakening": 46,
+        "pitch_form": 5,
+        "pitch_development": 7,
+        "mobility": 12,
+        "sequencing": 5,
+        "no_offer_retire": 23,
+        "strength_reform": 9,
+        "coach_encounter": 11,
+        "catcher_training": 1,
+        "fielding_breakout": 4,
+        "form_collapse": 1,
+        "control_reform": 9,
+        "stamina_reform": 6,
+        "motivation_loss": 1,
+        "rivalry": 7,
+        "discipline_reform": 3,
+        "slump_recovery": 3,
+        "launch_angle": 2,
+        "yips": 2,
+        "voluntary_retire": 1,
+        "velocity_reform": 2,
+        "rookie": 24,
+        "contract_rookie": 24,
+        "coverage_review": 24,
+        "conversion_training": 2,
+        "rebuild_conditioning": 9,
+        "pickoff_specialization": 10
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 24,
+        "exiting_without_reserved_slot": 24
+      }
+    },
+    {
+      "seed": 512,
+      "year": 2028,
+      "seconds": 8.218706628000291,
+      "active": 624,
+      "retired": 47,
+      "unsigned": 0,
+      "focus_league": "farm",
+      "match": {
+        "avg": 0.24094948510759823,
+        "era": 3.26536614905489,
+        "ops": 0.6640152768953176,
+        "runs": 3.502913752913753,
+        "pa": 65032,
+        "rates": {
+          "BB": 0.08192889654324025,
+          "K": 0.2046684709066306,
+          "HR": 0.021374092754336327
+        },
+        "leaders": {
+          "AVG": 0.3511627906976744,
+          "HR": 37.0,
+          "ERA": 1.7877758913412565
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 502,
+        "throwing_reform": 7,
+        "discipline_reform": 7,
+        "coach_encounter": 9,
+        "pitch_development": 5,
+        "release": 61,
+        "transfer": 42,
+        "contract_signed": 42,
+        "rivalry": 7,
+        "awakening": 43,
+        "velocity_reform": 6,
+        "form_rebuild": 4,
+        "speed_reform": 2,
+        "no_offer_retire": 19,
+        "control_reform": 5,
+        "pitch_form": 4,
+        "launch_angle": 6,
+        "fielding_breakout": 6,
+        "power_breakout": 10,
+        "voluntary_retire": 4,
+        "mobility": 8,
+        "sequencing": 4,
+        "rehab": 3,
+        "chronic_injury": 3,
+        "stamina_reform": 9,
+        "contact_revolution": 1,
+        "strength_reform": 9,
+        "form_collapse": 1,
+        "yips": 2,
+        "motivation_loss": 1,
+        "rookie": 23,
+        "contract_rookie": 23,
+        "coverage_review": 24,
+        "pickoff_specialization": 13,
+        "position_specialist": 11,
+        "rebuild_conditioning": 3
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 22,
+        "exiting_without_reserved_slot": 23
+      }
+    },
+    {
+      "seed": 512,
+      "year": 2029,
+      "seconds": 8.902311533000102,
+      "active": 624,
+      "retired": 64,
+      "unsigned": 0,
+      "focus_league": "farm",
+      "match": {
+        "avg": 0.23774060687568294,
+        "era": 3.084118192202418,
+        "ops": 0.6564856819258027,
+        "runs": 3.358974358974359,
+        "pa": 65053,
+        "rates": {
+          "BB": 0.08288626197100825,
+          "K": 0.2040797503574009,
+          "HR": 0.021090495442177917
+        },
+        "leaders": {
+          "AVG": 0.31365313653136534,
+          "HR": 31.0,
+          "ERA": 1.6637323943661972
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 525,
+        "awakening": 44,
+        "release": 43,
+        "transfer": 34,
+        "contract_signed": 34,
+        "voluntary_retire": 8,
+        "no_offer_retire": 9,
+        "rivalry": 9,
+        "pitch_form": 3,
+        "throwing_reform": 4,
+        "launch_angle": 3,
+        "form_rebuild": 7,
+        "speed_reform": 12,
+        "pitch_development": 6,
+        "sequencing": 11,
+        "control_reform": 7,
+        "strength_reform": 10,
+        "motivation_loss": 2,
+        "coach_encounter": 10,
+        "stamina_reform": 5,
+        "mobility": 14,
+        "contact_revolution": 4,
+        "fielding_breakout": 6,
+        "form_collapse": 1,
+        "velocity_reform": 3,
+        "slump_recovery": 1,
+        "power_breakout": 5,
+        "discipline_reform": 1,
+        "yips": 1,
+        "rookie": 17,
+        "contract_rookie": 17,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "pickoff_specialization": 6,
+        "mentor_succession": 1,
+        "position_specialist": 9,
+        "rebuild_conditioning": 3
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 16,
+        "exiting_without_reserved_slot": 17
+      }
+    },
+    {
+      "seed": 512,
+      "year": 2030,
+      "seconds": 9.13051774899941,
+      "active": 624,
+      "retired": 86,
+      "unsigned": 0,
+      "focus_league": "farm",
+      "match": {
+        "avg": 0.23900621955536078,
+        "era": 3.274956217162872,
+        "ops": 0.662667443396507,
+        "runs": 3.484265734265734,
+        "pa": 64847,
+        "rates": {
+          "BB": 0.08245562632041575,
+          "K": 0.20115040017271424,
+          "HR": 0.022560796952827426
+        },
+        "leaders": {
+          "AVG": 0.32222222222222224,
+          "HR": 33.0,
+          "ERA": 1.9006211180124224
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "throwing_reform": 12,
+        "contract_renewed": 492,
+        "awakening": 36,
+        "discipline_reform": 7,
+        "fielding_breakout": 7,
+        "strength_reform": 8,
+        "release": 59,
+        "transfer": 44,
+        "contract_signed": 44,
+        "rivalry": 13,
+        "pitch_development": 7,
+        "no_offer_retire": 15,
+        "stamina_reform": 4,
+        "mobility": 9,
+        "launch_angle": 4,
+        "control_reform": 1,
+        "voluntary_retire": 7,
+        "sequencing": 2,
+        "speed_reform": 4,
+        "pitch_form": 7,
+        "motivation_loss": 3,
+        "yips": 1,
+        "power_breakout": 1,
+        "rehab": 3,
+        "slump_recovery": 2,
+        "form_rebuild": 3,
+        "velocity_reform": 7,
+        "coach_encounter": 9,
+        "chronic_injury": 1,
+        "form_collapse": 1,
+        "rookie": 22,
+        "contract_rookie": 22,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "position_specialist": 9,
+        "pickoff_specialization": 3,
+        "rebuild_conditioning": 8,
+        "mentor_succession": 5
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 22,
+        "exiting_without_reserved_slot": 22
+      }
+    },
+    {
+      "seed": 512,
+      "year": 2031,
+      "seconds": 11.400406632999875,
+      "active": 624,
+      "retired": 115,
+      "unsigned": 0,
+      "focus_league": "farm",
+      "match": {
+        "avg": 0.236401212922024,
+        "era": 3.133151644928947,
+        "ops": 0.6551854965841666,
+        "runs": 3.336829836829837,
+        "pa": 64470,
+        "rates": {
+          "BB": 0.08171242438343415,
+          "K": 0.2017837753994106,
+          "HR": 0.021994726229253917
+        },
+        "leaders": {
+          "AVG": 0.30660377358490565,
+          "HR": 38.0,
+          "ERA": 1.25
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 483,
+        "catcher_training": 2,
+        "power_breakout": 2,
+        "chronic_injury": 1,
+        "strength_reform": 11,
+        "release": 62,
+        "no_offer_retire": 17,
+        "control_reform": 6,
+        "yips": 4,
+        "coach_encounter": 13,
+        "fielding_breakout": 9,
+        "rehab": 2,
+        "transfer": 45,
+        "contract_signed": 45,
+        "awakening": 46,
+        "stamina_reform": 6,
+        "motivation_loss": 2,
+        "voluntary_retire": 12,
+        "rivalry": 7,
+        "mobility": 6,
+        "pitch_form": 13,
+        "discipline_reform": 4,
+        "speed_reform": 5,
+        "pitch_development": 3,
+        "form_rebuild": 4,
+        "contact_revolution": 3,
+        "form_collapse": 3,
+        "launch_angle": 4,
+        "throwing_reform": 2,
+        "velocity_reform": 3,
+        "sequencing": 2,
+        "slump_recovery": 1,
+        "rookie": 29,
+        "contract_rookie": 29,
+        "coverage_review": 24,
+        "mentor_succession": 3,
+        "rebuild_conditioning": 3,
+        "position_specialist": 7,
+        "pickoff_specialization": 6
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 21,
+        "exiting_without_reserved_slot": 29
+      }
+    }
+  ],
+  "g_raw": [
+    {
+      "seed": 509,
+      "year": 2027,
+      "seconds": 30.35092464199988,
+      "active": 624,
+      "retired": 26,
+      "unsigned": 0,
+      "focus_league": "farm",
+      "match": {
+        "avg": 0.2397998589610128,
+        "era": 3.450865558522091,
+        "ops": 0.6794538897554128,
+        "runs": 3.6754079254079253,
+        "pa": 65549,
+        "rates": {
+          "BB": 0.08875802834520741,
+          "K": 0.2023066713451006,
+          "HR": 0.025431356694991532
+        },
+        "leaders": {
+          "AVG": 0.3259668508287293,
+          "HR": 47.0,
+          "ERA": 1.9918032786885247
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 572,
+        "awakening": 42,
+        "release": 52,
+        "no_offer_retire": 26,
+        "transfer": 26,
+        "contract_signed": 26,
+        "coach_encounter": 9,
+        "form_rebuild": 9,
+        "strength_reform": 14,
+        "rivalry": 10,
+        "pitch_development": 8,
+        "sequencing": 7,
+        "control_reform": 5,
+        "launch_angle": 10,
+        "discipline_reform": 4,
+        "yips": 4,
+        "contact_revolution": 3,
+        "speed_reform": 8,
+        "motivation_loss": 1,
+        "rehab": 1,
+        "slump_recovery": 2,
+        "mobility": 12,
+        "throwing_reform": 3,
+        "stamina_reform": 3,
+        "fielding_breakout": 5,
+        "power_breakout": 3,
+        "pitch_form": 3,
+        "chronic_injury": 1,
+        "form_collapse": 1,
+        "rookie": 26,
+        "contract_rookie": 26,
+        "coverage_review": 24,
+        "conversion_training": 3,
+        "pickoff_specialization": 11,
+        "rebuild_conditioning": 11
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 14,
+        "exiting_without_reserved_slot": 26
+      }
+    },
+    {
+      "seed": 509,
+      "year": 2028,
+      "seconds": 19.495042126000044,
+      "active": 624,
+      "retired": 49,
+      "unsigned": 0,
+      "focus_league": "farm",
+      "match": {
+        "avg": 0.24012958088681918,
+        "era": 3.4315006272440196,
+        "ops": 0.6813082264022676,
+        "runs": 3.6363636363636362,
+        "pa": 65123,
+        "rates": {
+          "BB": 0.08721956912304409,
+          "K": 0.20000614222317767,
+          "HR": 0.026319426316355206
+        },
+        "leaders": {
+          "AVG": 0.321656050955414,
+          "HR": 34.0,
+          "ERA": 1.8501070663811563
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "roster_move": 2,
+        "contract_renewed": 496,
+        "rivalry": 12,
+        "discipline_reform": 6,
+        "mobility": 13,
+        "voluntary_retire": 2,
+        "velocity_reform": 5,
+        "rehab": 3,
+        "sequencing": 7,
+        "pitch_form": 5,
+        "awakening": 49,
+        "fielding_breakout": 6,
+        "release": 48,
+        "no_offer_retire": 21,
+        "transfer": 27,
+        "contract_signed": 27,
+        "coach_encounter": 17,
+        "stamina_reform": 7,
+        "form_collapse": 2,
+        "contact_revolution": 2,
+        "strength_reform": 10,
+        "speed_reform": 7,
+        "launch_angle": 5,
+        "throwing_reform": 4,
+        "power_breakout": 4,
+        "form_rebuild": 6,
+        "motivation_loss": 5,
+        "pitch_development": 8,
+        "chronic_injury": 3,
+        "yips": 2,
+        "control_reform": 1,
+        "rookie": 23,
+        "contract_rookie": 23,
+        "coverage_review": 24,
+        "rebuild_conditioning": 3,
+        "pickoff_specialization": 13,
+        "position_specialist": 10
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 13,
+        "exiting_without_reserved_slot": 23
+      }
+    },
+    {
+      "seed": 509,
+      "year": 2029,
+      "seconds": 21.234402533999855,
+      "active": 624,
+      "retired": 75,
+      "unsigned": 0,
+      "focus_league": "first",
+      "match": {
+        "avg": 0.23673097064090004,
+        "era": 3.3413476065092587,
+        "ops": 0.6739529665368067,
+        "runs": 3.55011655011655,
+        "pa": 64986,
+        "rates": {
+          "BB": 0.08658788046656203,
+          "K": 0.206459852891392,
+          "HR": 0.026282583941156557
+        },
+        "leaders": {
+          "AVG": 0.32661290322580644,
+          "HR": 45.0,
+          "ERA": 1.7729831144465291
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "roster_move": 1,
+        "contract_renewed": 531,
+        "yips": 3,
+        "discipline_reform": 10,
+        "release": 55,
+        "transfer": 34,
+        "contract_signed": 34,
+        "pitch_form": 2,
+        "awakening": 49,
+        "rivalry": 12,
+        "catcher_training": 2,
+        "fielding_breakout": 5,
+        "form_rebuild": 10,
+        "sequencing": 9,
+        "contact_revolution": 2,
+        "mobility": 9,
+        "throwing_reform": 3,
+        "motivation_loss": 1,
+        "coach_encounter": 14,
+        "control_reform": 3,
+        "rehab": 3,
+        "velocity_reform": 3,
+        "launch_angle": 3,
+        "no_offer_retire": 21,
+        "voluntary_retire": 5,
+        "stamina_reform": 5,
+        "pitch_development": 2,
+        "strength_reform": 7,
+        "form_collapse": 3,
+        "speed_reform": 5,
+        "power_breakout": 2,
+        "chronic_injury": 1,
+        "rookie": 26,
+        "contract_rookie": 26,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "pickoff_specialization": 9,
+        "rebuild_conditioning": 6,
+        "position_specialist": 9,
+        "mentor_succession": 2
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 17,
+        "exiting_without_reserved_slot": 26
+      }
+    },
+    {
+      "seed": 509,
+      "year": 2030,
+      "seconds": 15.02482015699934,
+      "active": 624,
+      "retired": 110,
+      "unsigned": 0,
+      "focus_league": "first",
+      "match": {
+        "avg": 0.23932260795935648,
+        "era": 3.3933527646060817,
+        "ops": 0.6753866083085298,
+        "runs": 3.5763403263403264,
+        "pa": 64718,
+        "rates": {
+          "BB": 0.08516950462004388,
+          "K": 0.2039772551685775,
+          "HR": 0.025124385796841682
+        },
+        "leaders": {
+          "AVG": 0.315,
+          "HR": 35.0,
+          "ERA": 2.0
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 471,
+        "power_breakout": 4,
+        "release": 65,
+        "transfer": 44,
+        "contract_signed": 44,
+        "awakening": 42,
+        "form_collapse": 2,
+        "mobility": 8,
+        "sequencing": 7,
+        "voluntary_retire": 14,
+        "throwing_reform": 5,
+        "fielding_breakout": 3,
+        "slump_recovery": 3,
+        "pitch_development": 10,
+        "stamina_reform": 5,
+        "rivalry": 6,
+        "yips": 1,
+        "control_reform": 7,
+        "strength_reform": 12,
+        "velocity_reform": 4,
+        "discipline_reform": 8,
+        "no_offer_retire": 21,
+        "coach_encounter": 6,
+        "pitch_form": 4,
+        "speed_reform": 5,
+        "rehab": 4,
+        "form_rebuild": 7,
+        "launch_angle": 1,
+        "contact_revolution": 1,
+        "rookie": 35,
+        "contract_rookie": 35,
+        "coverage_review": 24,
+        "rebuild_conditioning": 2,
+        "position_specialist": 7,
+        "pickoff_specialization": 4
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 18,
+        "exiting_without_reserved_slot": 35
+      }
+    },
+    {
+      "seed": 509,
+      "year": 2031,
+      "seconds": 8.707256255000175,
+      "active": 624,
+      "retired": 141,
+      "unsigned": 0,
+      "focus_league": "first",
+      "match": {
+        "avg": 0.24116123389511218,
+        "era": 3.477046945003571,
+        "ops": 0.6838058871011687,
+        "runs": 3.68997668997669,
+        "pa": 65159,
+        "rates": {
+          "BB": 0.08442425451587655,
+          "K": 0.20021792845194064,
+          "HR": 0.026596479381205972
+        },
+        "leaders": {
+          "AVG": 0.30756578947368424,
+          "HR": 47.0,
+          "ERA": 1.9244060475161988
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 505,
+        "awakening": 41,
+        "voluntary_retire": 10,
+        "release": 61,
+        "transfer": 40,
+        "contract_signed": 40,
+        "stamina_reform": 6,
+        "form_rebuild": 6,
+        "mobility": 14,
+        "no_offer_retire": 21,
+        "pitch_development": 5,
+        "sequencing": 4,
+        "power_breakout": 7,
+        "strength_reform": 8,
+        "launch_angle": 8,
+        "speed_reform": 4,
+        "coach_encounter": 11,
+        "chronic_injury": 1,
+        "discipline_reform": 5,
+        "fielding_breakout": 3,
+        "rivalry": 10,
+        "pitch_form": 2,
+        "throwing_reform": 1,
+        "velocity_reform": 4,
+        "contact_revolution": 1,
+        "control_reform": 3,
+        "catcher_training": 1,
+        "slump_recovery": 1,
+        "motivation_loss": 1,
+        "rehab": 1,
+        "rookie": 31,
+        "contract_rookie": 31,
+        "coverage_review": 24,
+        "rebuild_conditioning": 1,
+        "position_specialist": 5,
+        "mentor_succession": 3,
+        "pickoff_specialization": 8
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 22,
+        "exiting_without_reserved_slot": 31
+      }
+    },
+    {
+      "seed": 510,
+      "year": 2027,
+      "seconds": 7.82218599800035,
+      "active": 624,
+      "retired": 27,
+      "unsigned": 0,
+      "focus_league": "farm",
+      "match": {
+        "avg": 0.24603787522664697,
+        "era": 3.59230234880389,
+        "ops": 0.6963322773988119,
+        "runs": 3.7855477855477857,
+        "pa": 65637,
+        "rates": {
+          "BB": 0.09002544296661943,
+          "K": 0.20064902417843594,
+          "HR": 0.02564102564102564
+        },
+        "leaders": {
+          "AVG": 0.34363636363636363,
+          "HR": 49.0,
+          "ERA": 1.9285714285714286
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 554,
+        "release": 67,
+        "transfer": 43,
+        "contract_signed": 43,
+        "awakening": 44,
+        "velocity_reform": 8,
+        "pitch_development": 9,
+        "fielding_breakout": 4,
+        "power_breakout": 3,
+        "speed_reform": 5,
+        "coach_encounter": 7,
+        "stamina_reform": 6,
+        "throwing_reform": 4,
+        "launch_angle": 4,
+        "rivalry": 8,
+        "sequencing": 7,
+        "pitch_form": 4,
+        "strength_reform": 8,
+        "form_collapse": 2,
+        "form_rebuild": 5,
+        "rehab": 4,
+        "no_offer_retire": 24,
+        "catcher_training": 1,
+        "contact_revolution": 3,
+        "mobility": 12,
+        "control_reform": 6,
+        "slump_recovery": 2,
+        "discipline_reform": 6,
+        "voluntary_retire": 3,
+        "motivation_loss": 1,
+        "yips": 1,
+        "rookie": 27,
+        "contract_rookie": 27,
+        "coverage_review": 24,
+        "rebuild_conditioning": 10,
+        "pickoff_specialization": 9
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 21,
+        "exiting_without_reserved_slot": 27
+      }
+    },
+    {
+      "seed": 510,
+      "year": 2028,
+      "seconds": 7.711857053999665,
+      "active": 624,
+      "retired": 54,
+      "unsigned": 0,
+      "focus_league": "retired",
+      "match": {
+        "avg": 0.24322640397406753,
+        "era": 3.521458668172538,
+        "ops": 0.6892983442911018,
+        "runs": 3.7214452214452214,
+        "pa": 65192,
+        "rates": {
+          "BB": 0.08703521904528164,
+          "K": 0.20743342741440668,
+          "HR": 0.026629034237329735
+        },
+        "leaders": {
+          "AVG": 0.3204903677758319,
+          "HR": 41.0,
+          "ERA": 1.7222222222222223
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 483,
+        "speed_reform": 6,
+        "coach_encounter": 12,
+        "strength_reform": 11,
+        "form_rebuild": 5,
+        "release": 57,
+        "no_offer_retire": 21,
+        "chronic_injury": 1,
+        "stamina_reform": 11,
+        "power_breakout": 1,
+        "awakening": 55,
+        "mobility": 11,
+        "transfer": 36,
+        "contract_signed": 36,
+        "sequencing": 2,
+        "velocity_reform": 2,
+        "discipline_reform": 2,
+        "yips": 2,
+        "fielding_breakout": 5,
+        "rehab": 3,
+        "slump_recovery": 1,
+        "rivalry": 9,
+        "throwing_reform": 4,
+        "control_reform": 5,
+        "launch_angle": 5,
+        "contact_revolution": 3,
+        "voluntary_retire": 6,
+        "pitch_form": 9,
+        "motivation_loss": 2,
+        "pitch_development": 3,
+        "rookie": 27,
+        "contract_rookie": 27,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "pickoff_specialization": 10,
+        "rebuild_conditioning": 4,
+        "position_specialist": 12
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 17,
+        "exiting_without_reserved_slot": 27
+      }
+    },
+    {
+      "seed": 510,
+      "year": 2029,
+      "seconds": 7.771228340000562,
+      "active": 624,
+      "retired": 74,
+      "unsigned": 0,
+      "focus_league": "retired",
+      "match": {
+        "avg": 0.24311949770229097,
+        "era": 3.5720733427362483,
+        "ops": 0.6867403820875573,
+        "runs": 3.769230769230769,
+        "pa": 65263,
+        "rates": {
+          "BB": 0.08689456506749613,
+          "K": 0.20205935982103182,
+          "HR": 0.025527481114873664
+        },
+        "leaders": {
+          "AVG": 0.350109409190372,
+          "HR": 36.0,
+          "ERA": 1.6153846153846154
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 533,
+        "release": 54,
+        "transfer": 37,
+        "contract_signed": 37,
+        "speed_reform": 8,
+        "mobility": 10,
+        "no_offer_retire": 17,
+        "awakening": 58,
+        "throwing_reform": 5,
+        "coach_encounter": 16,
+        "control_reform": 3,
+        "form_rebuild": 5,
+        "discipline_reform": 8,
+        "strength_reform": 8,
+        "rivalry": 12,
+        "pitch_development": 4,
+        "velocity_reform": 6,
+        "power_breakout": 5,
+        "voluntary_retire": 3,
+        "slump_recovery": 2,
+        "pitch_form": 5,
+        "contact_revolution": 4,
+        "fielding_breakout": 3,
+        "form_collapse": 1,
+        "launch_angle": 2,
+        "sequencing": 3,
+        "motivation_loss": 1,
+        "yips": 1,
+        "stamina_reform": 1,
+        "rookie": 20,
+        "contract_rookie": 20,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "position_specialist": 9,
+        "pickoff_specialization": 9,
+        "rebuild_conditioning": 4,
+        "mentor_succession": 1
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 14,
+        "exiting_without_reserved_slot": 20
+      }
+    },
+    {
+      "seed": 510,
+      "year": 2030,
+      "seconds": 8.537822968,
+      "active": 624,
+      "retired": 109,
+      "unsigned": 0,
+      "focus_league": "retired",
+      "match": {
+        "avg": 0.2450141971471295,
+        "era": 3.5951118835542037,
+        "ops": 0.6902447897838807,
+        "runs": 3.805944055944056,
+        "pa": 65349,
+        "rates": {
+          "BB": 0.08650476671410427,
+          "K": 0.20555785092350304,
+          "HR": 0.025447979311083568
+        },
+        "leaders": {
+          "AVG": 0.32056451612903225,
+          "HR": 36.0,
+          "ERA": 1.5625
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 469,
+        "rehab": 2,
+        "coach_encounter": 13,
+        "release": 69,
+        "transfer": 46,
+        "contract_signed": 46,
+        "awakening": 48,
+        "velocity_reform": 7,
+        "mobility": 8,
+        "control_reform": 7,
+        "power_breakout": 6,
+        "pitch_form": 5,
+        "pitch_development": 5,
+        "no_offer_retire": 23,
+        "rivalry": 13,
+        "voluntary_retire": 12,
+        "strength_reform": 7,
+        "speed_reform": 8,
+        "slump_recovery": 2,
+        "chronic_injury": 1,
+        "form_rebuild": 8,
+        "form_collapse": 2,
+        "fielding_breakout": 4,
+        "discipline_reform": 2,
+        "stamina_reform": 4,
+        "launch_angle": 3,
+        "throwing_reform": 2,
+        "motivation_loss": 1,
+        "catcher_training": 1,
+        "sequencing": 3,
+        "yips": 1,
+        "contact_revolution": 1,
+        "rookie": 35,
+        "contract_rookie": 35,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "pickoff_specialization": 9,
+        "position_specialist": 10,
+        "rebuild_conditioning": 5,
+        "mentor_succession": 1
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 28,
+        "exiting_without_reserved_slot": 35
+      }
+    },
+    {
+      "seed": 510,
+      "year": 2031,
+      "seconds": 8.818115723000119,
+      "active": 624,
+      "retired": 135,
+      "unsigned": 0,
+      "focus_league": "retired",
+      "match": {
+        "avg": 0.24183248184995967,
+        "era": 3.4581223217763926,
+        "ops": 0.6862101748638417,
+        "runs": 3.6783216783216783,
+        "pa": 65280,
+        "rates": {
+          "BB": 0.08561580882352941,
+          "K": 0.20709252450980392,
+          "HR": 0.026501225490196078
+        },
+        "leaders": {
+          "AVG": 0.34552102376599636,
+          "HR": 42.0,
+          "ERA": 1.99054820415879
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 498,
+        "form_rebuild": 5,
+        "awakening": 37,
+        "voluntary_retire": 6,
+        "velocity_reform": 7,
+        "pitch_form": 3,
+        "yips": 2,
+        "release": 66,
+        "transfer": 46,
+        "contract_signed": 46,
+        "sequencing": 4,
+        "mobility": 11,
+        "contact_revolution": 3,
+        "stamina_reform": 4,
+        "fielding_breakout": 6,
+        "no_offer_retire": 20,
+        "strength_reform": 6,
+        "discipline_reform": 1,
+        "throwing_reform": 5,
+        "rivalry": 6,
+        "speed_reform": 6,
+        "form_collapse": 2,
+        "power_breakout": 3,
+        "rehab": 2,
+        "launch_angle": 2,
+        "slump_recovery": 1,
+        "coach_encounter": 5,
+        "motivation_loss": 2,
+        "control_reform": 5,
+        "pitch_development": 5,
+        "chronic_injury": 4,
+        "catcher_training": 2,
+        "rookie": 26,
+        "contract_rookie": 26,
+        "coverage_review": 24,
+        "pickoff_specialization": 2,
+        "mentor_succession": 3,
+        "position_specialist": 10,
+        "rebuild_conditioning": 4
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 21,
+        "exiting_without_reserved_slot": 26
+      }
+    },
+    {
+      "seed": 511,
+      "year": 2027,
+      "seconds": 7.837645939999675,
+      "active": 624,
+      "retired": 29,
+      "unsigned": 0,
+      "focus_league": "first",
+      "match": {
+        "avg": 0.24721435632780953,
+        "era": 3.5035665503111244,
+        "ops": 0.6886136860953609,
+        "runs": 3.7243589743589745,
+        "pa": 65841,
+        "rates": {
+          "BB": 0.09082486596497623,
+          "K": 0.19208395984265123,
+          "HR": 0.022842909433331813
+        },
+        "leaders": {
+          "AVG": 0.32934131736526945,
+          "HR": 41.0,
+          "ERA": 1.5825932504440496
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "roster_move": 1,
+        "contract_renewed": 558,
+        "contact_revolution": 2,
+        "release": 66,
+        "transfer": 37,
+        "contract_signed": 37,
+        "form_rebuild": 8,
+        "awakening": 57,
+        "chronic_injury": 2,
+        "launch_angle": 6,
+        "no_offer_retire": 29,
+        "mobility": 8,
+        "coach_encounter": 4,
+        "strength_reform": 7,
+        "pitch_form": 7,
+        "rivalry": 14,
+        "speed_reform": 7,
+        "fielding_breakout": 3,
+        "control_reform": 3,
+        "throwing_reform": 3,
+        "velocity_reform": 3,
+        "form_collapse": 2,
+        "discipline_reform": 3,
+        "stamina_reform": 7,
+        "rehab": 3,
+        "pitch_development": 5,
+        "power_breakout": 2,
+        "yips": 1,
+        "sequencing": 3,
+        "catcher_training": 1,
+        "slump_recovery": 1,
+        "rookie": 29,
+        "contract_rookie": 29,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "pickoff_specialization": 14,
+        "rebuild_conditioning": 5
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 16,
+        "exiting_without_reserved_slot": 29
+      }
+    },
+    {
+      "seed": 511,
+      "year": 2028,
+      "seconds": 7.961315660000764,
+      "active": 624,
+      "retired": 55,
+      "unsigned": 0,
+      "focus_league": "first",
+      "match": {
+        "avg": 0.24779481386733998,
+        "era": 3.600814532290387,
+        "ops": 0.6938951971762017,
+        "runs": 3.8426573426573425,
+        "pa": 66376,
+        "rates": {
+          "BB": 0.09049957816078101,
+          "K": 0.1960949740870194,
+          "HR": 0.024210558033023983
+        },
+        "leaders": {
+          "AVG": 0.3374125874125874,
+          "HR": 40.0,
+          "ERA": 1.7608695652173914
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 488,
+        "release": 61,
+        "no_offer_retire": 24,
+        "motivation_loss": 3,
+        "strength_reform": 8,
+        "power_breakout": 5,
+        "pitch_development": 5,
+        "form_collapse": 3,
+        "sequencing": 5,
+        "rehab": 3,
+        "stamina_reform": 4,
+        "coach_encounter": 18,
+        "transfer": 37,
+        "contract_signed": 37,
+        "pitch_form": 6,
+        "awakening": 41,
+        "rivalry": 11,
+        "fielding_breakout": 9,
+        "velocity_reform": 5,
+        "throwing_reform": 3,
+        "contact_revolution": 4,
+        "speed_reform": 2,
+        "mobility": 14,
+        "control_reform": 6,
+        "slump_recovery": 3,
+        "catcher_training": 1,
+        "discipline_reform": 3,
+        "voluntary_retire": 2,
+        "form_rebuild": 1,
+        "launch_angle": 8,
+        "yips": 1,
+        "rookie": 26,
+        "contract_rookie": 26,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "pickoff_specialization": 7,
+        "position_specialist": 13
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 14,
+        "exiting_without_reserved_slot": 26
+      }
+    },
+    {
+      "seed": 511,
+      "year": 2029,
+      "seconds": 7.9056278509997355,
+      "active": 624,
+      "retired": 80,
+      "unsigned": 0,
+      "focus_league": "first",
+      "match": {
+        "avg": 0.24839647223892564,
+        "era": 3.507168342523516,
+        "ops": 0.6936454242248977,
+        "runs": 3.743006993006993,
+        "pa": 66067,
+        "rates": {
+          "BB": 0.09074121724915615,
+          "K": 0.19306158899299197,
+          "HR": 0.02329453433635552
+        },
+        "leaders": {
+          "AVG": 0.3151183970856102,
+          "HR": 48.0,
+          "ERA": 1.1134020618556701
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 521,
+        "power_breakout": 4,
+        "coach_encounter": 9,
+        "release": 59,
+        "transfer": 40,
+        "contract_signed": 40,
+        "yips": 1,
+        "awakening": 47,
+        "control_reform": 6,
+        "fielding_breakout": 2,
+        "strength_reform": 11,
+        "no_offer_retire": 19,
+        "launch_angle": 5,
+        "slump_recovery": 1,
+        "voluntary_retire": 6,
+        "speed_reform": 4,
+        "throwing_reform": 6,
+        "pitch_development": 3,
+        "stamina_reform": 8,
+        "form_rebuild": 10,
+        "sequencing": 7,
+        "chronic_injury": 3,
+        "discipline_reform": 3,
+        "pitch_form": 5,
+        "mobility": 4,
+        "catcher_training": 1,
+        "rivalry": 4,
+        "velocity_reform": 5,
+        "rehab": 1,
+        "contact_revolution": 1,
+        "form_collapse": 2,
+        "motivation_loss": 1,
+        "rookie": 25,
+        "contract_rookie": 25,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "pickoff_specialization": 9,
+        "position_specialist": 6,
+        "rebuild_conditioning": 3
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 18,
+        "exiting_without_reserved_slot": 25
+      }
+    },
+    {
+      "seed": 511,
+      "year": 2030,
+      "seconds": 8.664481571000579,
+      "active": 624,
+      "retired": 111,
+      "unsigned": 0,
+      "focus_league": "first",
+      "match": {
+        "avg": 0.24588243170862345,
+        "era": 3.4900385464940014,
+        "ops": 0.6858403312704733,
+        "runs": 3.6818181818181817,
+        "pa": 65875,
+        "rates": {
+          "BB": 0.0903529411764706,
+          "K": 0.19394307400379507,
+          "HR": 0.02266413662239089
+        },
+        "leaders": {
+          "AVG": 0.345,
+          "HR": 34.0,
+          "ERA": 1.681132075471698
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 485,
+        "launch_angle": 7,
+        "stamina_reform": 7,
+        "voluntary_retire": 12,
+        "release": 57,
+        "no_offer_retire": 19,
+        "pitch_form": 7,
+        "awakening": 45,
+        "strength_reform": 5,
+        "rehab": 4,
+        "form_rebuild": 6,
+        "rivalry": 4,
+        "transfer": 38,
+        "contract_signed": 38,
+        "throwing_reform": 6,
+        "power_breakout": 3,
+        "discipline_reform": 4,
+        "coach_encounter": 7,
+        "velocity_reform": 3,
+        "form_collapse": 2,
+        "control_reform": 4,
+        "speed_reform": 7,
+        "mobility": 10,
+        "pitch_development": 9,
+        "contact_revolution": 4,
+        "motivation_loss": 4,
+        "fielding_breakout": 6,
+        "sequencing": 4,
+        "slump_recovery": 1,
+        "rookie": 31,
+        "contract_rookie": 31,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "pickoff_specialization": 5,
+        "rebuild_conditioning": 5,
+        "position_specialist": 8,
+        "mentor_succession": 1
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 17,
+        "exiting_without_reserved_slot": 31
+      }
+    },
+    {
+      "seed": 511,
+      "year": 2031,
+      "seconds": 8.961281803999555,
+      "active": 624,
+      "retired": 144,
+      "unsigned": 0,
+      "focus_league": "first",
+      "match": {
+        "avg": 0.24541829999664957,
+        "era": 3.5630841121495327,
+        "ops": 0.6915288154726673,
+        "runs": 3.7983682983682985,
+        "pa": 66113,
+        "rates": {
+          "BB": 0.09417209928455826,
+          "K": 0.19315414517568405,
+          "HR": 0.02332370335637469
+        },
+        "leaders": {
+          "AVG": 0.32538330494037476,
+          "HR": 39.0,
+          "ERA": 1.8032490974729243
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 497,
+        "form_rebuild": 3,
+        "coach_encounter": 15,
+        "fielding_breakout": 4,
+        "awakening": 38,
+        "contact_revolution": 6,
+        "mobility": 7,
+        "sequencing": 6,
+        "rehab": 2,
+        "release": 58,
+        "transfer": 35,
+        "contract_signed": 35,
+        "stamina_reform": 6,
+        "rivalry": 6,
+        "form_collapse": 5,
+        "strength_reform": 7,
+        "no_offer_retire": 23,
+        "launch_angle": 8,
+        "voluntary_retire": 10,
+        "pitch_form": 4,
+        "discipline_reform": 4,
+        "pitch_development": 3,
+        "velocity_reform": 2,
+        "yips": 4,
+        "power_breakout": 1,
+        "slump_recovery": 1,
+        "throwing_reform": 2,
+        "speed_reform": 3,
+        "motivation_loss": 1,
+        "catcher_training": 1,
+        "control_reform": 1,
+        "rookie": 33,
+        "contract_rookie": 33,
+        "coverage_review": 24,
+        "conversion_training": 2,
+        "position_specialist": 13,
+        "rebuild_conditioning": 5,
+        "pickoff_specialization": 10,
+        "mentor_succession": 1
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 15,
+        "exiting_without_reserved_slot": 33
+      }
+    }
+  ],
+  "g_calibrated": [
+    {
+      "seed": 511,
+      "year": 2027,
+      "seconds": 33.301169363000554,
+      "active": 624,
+      "retired": 32,
+      "unsigned": 0,
+      "focus_league": "first",
+      "match": {
+        "avg": 0.2502159181504119,
+        "era": 3.4403414001728607,
+        "ops": 0.6812817611874158,
+        "runs": 3.6386946386946386,
+        "pa": 65583,
+        "rates": {
+          "BB": 0.07901437872619428,
+          "K": 0.19448637604257202,
+          "HR": 0.02154521751063538
+        },
+        "leaders": {
+          "AVG": 0.33390705679862304,
+          "HR": 33.0,
+          "ERA": 2.349911190053286
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "roster_move": 1,
+        "contract_renewed": 556,
+        "contact_revolution": 4,
+        "release": 68,
+        "transfer": 36,
+        "contract_signed": 36,
+        "form_rebuild": 5,
+        "awakening": 56,
+        "speed_reform": 7,
+        "no_offer_retire": 32,
+        "control_reform": 4,
+        "strength_reform": 10,
+        "discipline_reform": 2,
+        "form_collapse": 5,
+        "mobility": 11,
+        "launch_angle": 6,
+        "velocity_reform": 5,
+        "pitch_development": 5,
+        "slump_recovery": 2,
+        "rivalry": 7,
+        "chronic_injury": 1,
+        "pitch_form": 4,
+        "yips": 2,
+        "coach_encounter": 11,
+        "fielding_breakout": 5,
+        "stamina_reform": 3,
+        "throwing_reform": 3,
+        "sequencing": 4,
+        "power_breakout": 2,
+        "motivation_loss": 1,
+        "rookie": 32,
+        "contract_rookie": 32,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "pickoff_specialization": 15,
+        "rebuild_conditioning": 6
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 20,
+        "exiting_without_reserved_slot": 32
+      }
+    },
+    {
+      "seed": 511,
+      "year": 2028,
+      "seconds": 16.398362601000372,
+      "active": 624,
+      "retired": 56,
+      "unsigned": 0,
+      "focus_league": "first",
+      "match": {
+        "avg": 0.24865546776442468,
+        "era": 3.3978956920019012,
+        "ops": 0.6792294431597624,
+        "runs": 3.6083916083916083,
+        "pa": 65555,
+        "rates": {
+          "BB": 0.07811761116619632,
+          "K": 0.200533902829685,
+          "HR": 0.02201205094958432
+        },
+        "leaders": {
+          "AVG": 0.34,
+          "HR": 40.0,
+          "ERA": 1.9585492227979275
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 488,
+        "release": 57,
+        "no_offer_retire": 23,
+        "transfer": 34,
+        "contract_signed": 34,
+        "form_collapse": 6,
+        "strength_reform": 10,
+        "contact_revolution": 3,
+        "awakening": 41,
+        "speed_reform": 1,
+        "mobility": 11,
+        "pitch_form": 6,
+        "sequencing": 6,
+        "rehab": 2,
+        "stamina_reform": 9,
+        "fielding_breakout": 3,
+        "form_rebuild": 6,
+        "rivalry": 8,
+        "pitch_development": 3,
+        "launch_angle": 9,
+        "power_breakout": 6,
+        "velocity_reform": 1,
+        "control_reform": 4,
+        "coach_encounter": 18,
+        "throwing_reform": 3,
+        "yips": 1,
+        "voluntary_retire": 1,
+        "discipline_reform": 2,
+        "slump_recovery": 1,
+        "rookie": 24,
+        "contract_rookie": 24,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "position_specialist": 11,
+        "pickoff_specialization": 8,
+        "mentor_succession": 1
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 17,
+        "exiting_without_reserved_slot": 24
+      }
+    },
+    {
+      "seed": 511,
+      "year": 2029,
+      "seconds": 11.903000806999444,
+      "active": 624,
+      "retired": 83,
+      "unsigned": 0,
+      "focus_league": "first",
+      "match": {
+        "avg": 0.24757653486125453,
+        "era": 3.4393975408950452,
+        "ops": 0.6796534023575578,
+        "runs": 3.6614219114219115,
+        "pa": 65352,
+        "rates": {
+          "BB": 0.07834496266372873,
+          "K": 0.19668870118741585,
+          "HR": 0.02250887501530175
+        },
+        "leaders": {
+          "AVG": 0.328042328042328,
+          "HR": 43.0,
+          "ERA": 1.7307692307692308
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 519,
+        "throwing_reform": 5,
+        "release": 60,
+        "transfer": 40,
+        "contract_signed": 40,
+        "sequencing": 3,
+        "awakening": 47,
+        "strength_reform": 10,
+        "launch_angle": 2,
+        "discipline_reform": 7,
+        "no_offer_retire": 20,
+        "power_breakout": 5,
+        "mobility": 10,
+        "control_reform": 3,
+        "voluntary_retire": 7,
+        "fielding_breakout": 3,
+        "form_rebuild": 7,
+        "pitch_development": 8,
+        "coach_encounter": 10,
+        "rivalry": 5,
+        "velocity_reform": 6,
+        "speed_reform": 4,
+        "contact_revolution": 3,
+        "rehab": 2,
+        "stamina_reform": 5,
+        "pitch_form": 2,
+        "form_collapse": 3,
+        "slump_recovery": 1,
+        "catcher_training": 2,
+        "rookie": 27,
+        "contract_rookie": 27,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "pickoff_specialization": 9,
+        "position_specialist": 7,
+        "mentor_succession": 2,
+        "rebuild_conditioning": 4
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 20,
+        "exiting_without_reserved_slot": 27
+      }
+    },
+    {
+      "seed": 511,
+      "year": 2030,
+      "seconds": 11.57034577900049,
+      "active": 624,
+      "retired": 116,
+      "unsigned": 0,
+      "focus_league": "first",
+      "match": {
+        "avg": 0.251543312313309,
+        "era": 3.4264225973071687,
+        "ops": 0.6848894152111789,
+        "runs": 3.6783216783216783,
+        "pa": 65469,
+        "rates": {
+          "BB": 0.07689135315951061,
+          "K": 0.19445844598206785,
+          "HR": 0.021643831431669952
+        },
+        "leaders": {
+          "AVG": 0.3441295546558704,
+          "HR": 36.0,
+          "ERA": 1.5993031358885017
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 480,
+        "rehab": 3,
+        "strength_reform": 9,
+        "contact_revolution": 4,
+        "voluntary_retire": 11,
+        "release": 60,
+        "no_offer_retire": 22,
+        "pitch_development": 9,
+        "awakening": 45,
+        "discipline_reform": 7,
+        "transfer": 38,
+        "contract_signed": 38,
+        "speed_reform": 4,
+        "mobility": 6,
+        "fielding_breakout": 4,
+        "coach_encounter": 7,
+        "form_rebuild": 3,
+        "throwing_reform": 3,
+        "rivalry": 6,
+        "yips": 3,
+        "motivation_loss": 2,
+        "power_breakout": 4,
+        "stamina_reform": 4,
+        "sequencing": 3,
+        "pitch_form": 9,
+        "catcher_training": 1,
+        "control_reform": 3,
+        "form_collapse": 1,
+        "velocity_reform": 4,
+        "launch_angle": 1,
+        "rookie": 33,
+        "contract_rookie": 33,
+        "coverage_review": 24,
+        "conversion_training": 2,
+        "rebuild_conditioning": 4,
+        "pickoff_specialization": 11,
+        "position_specialist": 4,
+        "mentor_succession": 2
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 17,
+        "exiting_without_reserved_slot": 33
+      }
+    },
+    {
+      "seed": 511,
+      "year": 2031,
+      "seconds": 10.496830392999982,
+      "active": 624,
+      "retired": 147,
+      "unsigned": 0,
+      "focus_league": "first",
+      "match": {
+        "avg": 0.24999167693178415,
+        "era": 3.4595921368482516,
+        "ops": 0.6883197014921643,
+        "runs": 3.7127039627039626,
+        "pa": 65632,
+        "rates": {
+          "BB": 0.08188078985860556,
+          "K": 0.1970380302291565,
+          "HR": 0.023068015602145296
+        },
+        "leaders": {
+          "AVG": 0.3326612903225806,
+          "HR": 44.0,
+          "ERA": 1.1780104712041886
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 498,
+        "mobility": 9,
+        "awakening": 38,
+        "control_reform": 5,
+        "velocity_reform": 4,
+        "release": 52,
+        "transfer": 34,
+        "contract_signed": 34,
+        "rehab": 7,
+        "throwing_reform": 5,
+        "rivalry": 9,
+        "form_rebuild": 8,
+        "chronic_injury": 2,
+        "pitch_development": 4,
+        "stamina_reform": 4,
+        "coach_encounter": 10,
+        "sequencing": 2,
+        "no_offer_retire": 18,
+        "voluntary_retire": 13,
+        "form_collapse": 2,
+        "pitch_form": 2,
+        "discipline_reform": 2,
+        "fielding_breakout": 5,
+        "launch_angle": 2,
+        "yips": 1,
+        "power_breakout": 5,
+        "strength_reform": 7,
+        "contact_revolution": 1,
+        "motivation_loss": 1,
+        "speed_reform": 1,
+        "rookie": 31,
+        "contract_rookie": 31,
+        "coverage_review": 24,
+        "position_specialist": 11,
+        "rebuild_conditioning": 6,
+        "pickoff_specialization": 7
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 21,
+        "exiting_without_reserved_slot": 31
+      }
+    },
+    {
+      "seed": 512,
+      "year": 2027,
+      "seconds": 18.446843646999696,
+      "active": 624,
+      "retired": 26,
+      "unsigned": 0,
+      "focus_league": "farm",
+      "match": {
+        "avg": 0.24390284645195778,
+        "era": 3.311716022242338,
+        "ops": 0.6672832809247109,
+        "runs": 3.5722610722610724,
+        "pa": 65246,
+        "rates": {
+          "BB": 0.07977500536431352,
+          "K": 0.19910799129448548,
+          "HR": 0.02122735493363578
+        },
+        "leaders": {
+          "AVG": 0.37735849056603776,
+          "HR": 36.0,
+          "ERA": 1.5742049469964665
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [
+          395
+        ],
+        "effective_over_100": [
+          395
+        ],
+        "talent_over_100": [
+          395
+        ]
+      },
+      "events": {
+        "contract_renewed": 546,
+        "rehab": 5,
+        "release": 77,
+        "transfer": 52,
+        "contract_signed": 52,
+        "coach_encounter": 3,
+        "throwing_reform": 6,
+        "power_breakout": 6,
+        "form_rebuild": 8,
+        "awakening": 45,
+        "no_offer_retire": 25,
+        "pitch_form": 8,
+        "pitch_development": 7,
+        "control_reform": 3,
+        "launch_angle": 7,
+        "stamina_reform": 11,
+        "discipline_reform": 9,
+        "strength_reform": 8,
+        "sequencing": 4,
+        "mobility": 8,
+        "rivalry": 4,
+        "speed_reform": 7,
+        "velocity_reform": 6,
+        "catcher_training": 1,
+        "voluntary_retire": 1,
+        "form_collapse": 4,
+        "fielding_breakout": 4,
+        "contact_revolution": 2,
+        "slump_recovery": 1,
+        "motivation_loss": 2,
+        "rookie": 26,
+        "contract_rookie": 26,
+        "coverage_review": 24,
+        "conversion_training": 3,
+        "mentor_succession": 1,
+        "rebuild_conditioning": 8,
+        "pickoff_specialization": 6
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 24,
+        "exiting_without_reserved_slot": 26
+      }
+    },
+    {
+      "seed": 512,
+      "year": 2028,
+      "seconds": 18.4876795199998,
+      "active": 624,
+      "retired": 49,
+      "unsigned": 0,
+      "focus_league": "farm",
+      "match": {
+        "avg": 0.24263223656809663,
+        "era": 3.2648006530331672,
+        "ops": 0.6676460305325844,
+        "runs": 3.5256410256410255,
+        "pa": 65561,
+        "rates": {
+          "BB": 0.08160339226064275,
+          "K": 0.2028797608334223,
+          "HR": 0.02150668842757127
+        },
+        "leaders": {
+          "AVG": 0.3435448577680525,
+          "HR": 33.0,
+          "ERA": 1.3556485355648535
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [
+          395
+        ],
+        "effective_over_100": [
+          395
+        ],
+        "talent_over_100": [
+          395
+        ]
+      },
+      "events": {
+        "contract_renewed": 494,
+        "throwing_reform": 7,
+        "launch_angle": 4,
+        "rehab": 4,
+        "velocity_reform": 6,
+        "awakening": 43,
+        "control_reform": 7,
+        "release": 61,
+        "transfer": 42,
+        "contract_signed": 42,
+        "chronic_injury": 1,
+        "mobility": 11,
+        "fielding_breakout": 6,
+        "no_offer_retire": 19,
+        "strength_reform": 9,
+        "coach_encounter": 10,
+        "voluntary_retire": 4,
+        "speed_reform": 5,
+        "sequencing": 4,
+        "pitch_form": 7,
+        "discipline_reform": 5,
+        "rivalry": 3,
+        "power_breakout": 3,
+        "form_rebuild": 3,
+        "stamina_reform": 5,
+        "pitch_development": 3,
+        "slump_recovery": 1,
+        "form_collapse": 2,
+        "contact_revolution": 2,
+        "rookie": 23,
+        "contract_rookie": 23,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "pickoff_specialization": 9,
+        "position_specialist": 7,
+        "rebuild_conditioning": 2
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 22,
+        "exiting_without_reserved_slot": 23
+      }
+    },
+    {
+      "seed": 512,
+      "year": 2029,
+      "seconds": 19.9540781780006,
+      "active": 624,
+      "retired": 66,
+      "unsigned": 0,
+      "focus_league": "farm",
+      "match": {
+        "avg": 0.24260751562264404,
+        "era": 3.211022057076195,
+        "ops": 0.6649002186868559,
+        "runs": 3.4358974358974357,
+        "pa": 64974,
+        "rates": {
+          "BB": 0.07812355711515376,
+          "K": 0.20505125126973867,
+          "HR": 0.02147012651214332
+        },
+        "leaders": {
+          "AVG": 0.3382899628252788,
+          "HR": 29.0,
+          "ERA": 2.0588235294117645
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [
+          395
+        ],
+        "effective_over_100": [
+          395
+        ],
+        "talent_over_100": [
+          395
+        ]
+      },
+      "events": {
+        "contract_renewed": 535,
+        "awakening": 43,
+        "release": 43,
+        "transfer": 33,
+        "contract_signed": 33,
+        "no_offer_retire": 10,
+        "speed_reform": 6,
+        "stamina_reform": 8,
+        "coach_encounter": 14,
+        "rivalry": 10,
+        "yips": 3,
+        "throwing_reform": 4,
+        "pitch_form": 8,
+        "power_breakout": 4,
+        "motivation_loss": 5,
+        "form_rebuild": 9,
+        "control_reform": 8,
+        "pitch_development": 6,
+        "sequencing": 5,
+        "contact_revolution": 4,
+        "launch_angle": 2,
+        "discipline_reform": 4,
+        "voluntary_retire": 7,
+        "velocity_reform": 3,
+        "mobility": 12,
+        "fielding_breakout": 4,
+        "catcher_training": 2,
+        "slump_recovery": 1,
+        "strength_reform": 9,
+        "rookie": 17,
+        "contract_rookie": 17,
+        "coverage_review": 24,
+        "position_specialist": 15,
+        "pickoff_specialization": 12,
+        "rebuild_conditioning": 3
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 11,
+        "exiting_without_reserved_slot": 17
+      }
+    },
+    {
+      "seed": 512,
+      "year": 2030,
+      "seconds": 17.45233010800075,
+      "active": 624,
+      "retired": 97,
+      "unsigned": 0,
+      "focus_league": "farm",
+      "match": {
+        "avg": 0.24446378655239945,
+        "era": 3.3175615768873126,
+        "ops": 0.6711227753547231,
+        "runs": 3.537878787878788,
+        "pa": 65035,
+        "rates": {
+          "BB": 0.07892673175982164,
+          "K": 0.20362881525332513,
+          "HR": 0.022280310601983547
+        },
+        "leaders": {
+          "AVG": 0.3770491803278688,
+          "HR": 40.0,
+          "ERA": 1.653061224489796
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [
+          395
+        ],
+        "effective_over_100": [
+          395
+        ],
+        "talent_over_100": [
+          395
+        ]
+      },
+      "events": {
+        "contract_renewed": 488,
+        "mobility": 7,
+        "strength_reform": 14,
+        "awakening": 35,
+        "launch_angle": 9,
+        "rivalry": 6,
+        "voluntary_retire": 9,
+        "form_rebuild": 6,
+        "release": 60,
+        "transfer": 38,
+        "contract_signed": 38,
+        "sequencing": 2,
+        "no_offer_retire": 22,
+        "coach_encounter": 9,
+        "fielding_breakout": 3,
+        "discipline_reform": 4,
+        "speed_reform": 8,
+        "throwing_reform": 4,
+        "rehab": 5,
+        "pitch_development": 3,
+        "pitch_form": 3,
+        "stamina_reform": 3,
+        "control_reform": 3,
+        "power_breakout": 3,
+        "contact_revolution": 4,
+        "velocity_reform": 6,
+        "form_collapse": 2,
+        "catcher_training": 1,
+        "rookie": 31,
+        "contract_rookie": 31,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "position_specialist": 9,
+        "pickoff_specialization": 6,
+        "rebuild_conditioning": 4,
+        "mentor_succession": 2
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 20,
+        "exiting_without_reserved_slot": 31
+      }
+    },
+    {
+      "seed": 512,
+      "year": 2031,
+      "seconds": 15.048050881000563,
+      "active": 624,
+      "retired": 123,
+      "unsigned": 0,
+      "focus_league": "farm",
+      "match": {
+        "avg": 0.2380182546899734,
+        "era": 3.1316650874321645,
+        "ops": 0.6573493536015864,
+        "runs": 3.3496503496503496,
+        "pa": 64813,
+        "rates": {
+          "BB": 0.08100226806350577,
+          "K": 0.2043880085785259,
+          "HR": 0.02189375588230756
+        },
+        "leaders": {
+          "AVG": 0.36538461538461536,
+          "HR": 36.0,
+          "ERA": 1.6875
+        },
+        "qualified_400": 0,
+        "hitters_60hr": 0
+      },
+      "ratings": {
+        "raw_over_100": [
+          395
+        ],
+        "effective_over_100": [
+          395
+        ],
+        "talent_over_100": [
+          395
+        ]
+      },
+      "events": {
+        "contract_renewed": 482,
+        "discipline_reform": 7,
+        "stamina_reform": 7,
+        "velocity_reform": 5,
+        "coach_encounter": 16,
+        "contact_revolution": 4,
+        "release": 61,
+        "transfer": 47,
+        "contract_signed": 47,
+        "rehab": 1,
+        "form_collapse": 4,
+        "awakening": 49,
+        "voluntary_retire": 12,
+        "fielding_breakout": 7,
+        "pitch_development": 8,
+        "sequencing": 2,
+        "mobility": 14,
+        "strength_reform": 9,
+        "power_breakout": 4,
+        "launch_angle": 4,
+        "pitch_form": 4,
+        "slump_recovery": 3,
+        "yips": 3,
+        "no_offer_retire": 14,
+        "chronic_injury": 2,
+        "control_reform": 2,
+        "speed_reform": 1,
+        "form_rebuild": 7,
+        "throwing_reform": 3,
+        "rivalry": 5,
+        "motivation_loss": 2,
+        "rookie": 26,
+        "contract_rookie": 26,
+        "conversion_training": 2,
+        "coverage_review": 24,
+        "pickoff_specialization": 6,
+        "mentor_succession": 6,
+        "position_specialist": 5,
+        "rebuild_conditioning": 2
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 22,
+        "exiting_without_reserved_slot": 26
+      }
+    }
+  ],
+  "calibration": {
+    "seeds": [
+      509,
+      510
+    ],
+    "rates": {
+      "0": [
+        [
+          0.0804672090729783,
+          0.216258336964172,
+          0.03014817507323227,
+          0.2836261822350581
+        ],
+        [
+          0.08048577761359438,
+          0.22248447412912836,
+          0.02921546675852566,
+          0.29138852542636
+        ]
+      ],
+      "1": [
+        [
+          0.09307737056428156,
+          0.21405421829107726,
+          0.031592964068641136,
+          0.2790640940341539
+        ],
+        [
+          0.0916240419028309,
+          0.22503297372247963,
+          0.030656775038184595,
+          0.2838491840180079
+        ]
+      ]
+    },
+    "log_odds_offsets": [
+      -0.15062576502987612,
+      -0.0010052223142238415,
+      -0.048960693836914704,
+      0.029726500245236487
+    ]
+  },
+  "talents": {
+    "0": {
+      "abilities_over_110": 0,
+      "one_axis": 7
+    },
+    "2": {
+      "abilities_over_110": 9,
+      "one_axis": 36,
+      "many_axes": 1
+    }
+  },
+  "lifecycle": [
+    {
+      "seed": 42,
+      "seasons": [
+        {
+          "year": 2027,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2028,
+            "end": 2028,
+            "salary": 6,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 5,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2028,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2029,
+            "end": 2029,
+            "salary": 6,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 6,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2029,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2030,
+            "end": 2030,
+            "salary": 6,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 6,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2030,
+          "level": "first",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2031,
+            "end": 2031,
+            "salary": 30,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 6,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2031,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2032,
+            "end": 2032,
+            "salary": 23,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 30,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2032,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2033,
+            "end": 2033,
+            "salary": 18,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 23,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2033,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2034,
+            "end": 2034,
+            "salary": 14,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 18,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2034,
+          "level": "first",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2035,
+            "end": 2035,
+            "salary": 16,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 14,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2035,
+          "level": "first",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2036,
+            "end": 2036,
+            "salary": 26,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 16,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2036,
+          "level": "first",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2037,
+            "end": 2037,
+            "salary": 22,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 26,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2037,
+          "level": "first",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2038,
+            "end": 2038,
+            "salary": 30,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 22,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2038,
+          "level": "first",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2039,
+            "end": 2039,
+            "salary": 32,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 30,
+            "guarantee": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 509,
+      "seasons": [
+        {
+          "year": 2027,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2028,
+            "end": 2028,
+            "salary": 5,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 5,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2028,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2029,
+            "end": 2029,
+            "salary": 5,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 5,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2029,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2030,
+            "end": 2030,
+            "salary": 5,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 5,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2030,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2031,
+            "end": 2031,
+            "salary": 6,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 5,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2031,
+          "level": "first",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2032,
+            "end": 2032,
+            "salary": 16,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 6,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2032,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2033,
+            "end": 2033,
+            "salary": 12,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 16,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2033,
+          "level": "first",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2034,
+            "end": 2034,
+            "salary": 19,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 12,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2034,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2035,
+            "end": 2035,
+            "salary": 15,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 19,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2035,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2036,
+            "end": 2036,
+            "salary": 12,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 15,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2036,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2037,
+            "end": 2037,
+            "salary": 9,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 12,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2037,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2038,
+            "end": 2038,
+            "salary": 7,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 9,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2038,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2039,
+            "end": 2039,
+            "salary": 6,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 7,
+            "guarantee": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 510,
+      "seasons": [
+        {
+          "year": 2027,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2028,
+            "end": 2028,
+            "salary": 6,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 6,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2028,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2029,
+            "end": 2029,
+            "salary": 7,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 6,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2029,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2030,
+            "end": 2030,
+            "salary": 7,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 7,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2030,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2031,
+            "end": 2031,
+            "salary": 7,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 7,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2031,
+          "level": "first",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2032,
+            "end": 2032,
+            "salary": 12,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 7,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2032,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2033,
+            "end": 2033,
+            "salary": 9,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 12,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2033,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2034,
+            "end": 2034,
+            "salary": 7,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 9,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2034,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2035,
+            "end": 2035,
+            "salary": 7,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 7,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2035,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2036,
+            "end": 2036,
+            "salary": 6,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 7,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2036,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2037,
+            "end": 2037,
+            "salary": 5,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 6,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2037,
+          "level": "unsigned",
+          "decision": "continue",
+          "contract": null,
+          "earnings": {
+            "salary": 5,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2038,
+          "level": "farm",
+          "decision": "auto",
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2039,
+            "end": 2039,
+            "salary": 5,
+            "rights": "released"
+          },
+          "earnings": null
+        }
+      ]
+    },
+    {
+      "seed": 511,
+      "seasons": [
+        {
+          "year": 2027,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2028,
+            "end": 2028,
+            "salary": 5,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 5,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2028,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2029,
+            "end": 2029,
+            "salary": 5,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 5,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2029,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2030,
+            "end": 2030,
+            "salary": 5,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 5,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2030,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2031,
+            "end": 2031,
+            "salary": 5,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 5,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2031,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2032,
+            "end": 2032,
+            "salary": 5,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 5,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2032,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2033,
+            "end": 2033,
+            "salary": 5,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 5,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2033,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2034,
+            "end": 2034,
+            "salary": 5,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 5,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2034,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2035,
+            "end": 2035,
+            "salary": 5,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 5,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2035,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2036,
+            "end": 2036,
+            "salary": 5,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 5,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2036,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2037,
+            "end": 2037,
+            "salary": 5,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 5,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2037,
+          "level": "farm",
+          "decision": null,
+          "contract": {
+            "player": 53,
+            "club": 0,
+            "start": 2038,
+            "end": 2038,
+            "salary": 5,
+            "rights": "reserve"
+          },
+          "earnings": {
+            "salary": 5,
+            "guarantee": 0
+          }
+        },
+        {
+          "year": 2038,
+          "level": "farm",
+          "decision": "auto",
+          "contract": {
+            "player": 53,
+            "club": 1,
+            "start": 2039,
+            "end": 2039,
+            "salary": 5,
+            "rights": "released"
+          },
+          "earnings": {
+            "salary": 5,
+            "guarantee": 0
+          }
+        }
+      ]
+    }
+  ]
+}

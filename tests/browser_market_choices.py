@@ -64,9 +64,12 @@ def walk_unsigned(page):
     acknowledge(page)
     page.get_by_role('button',name='HOME',exact=True).click()
     expect(page.locator('#unsignedCareer')).to_be_visible()
+    page.locator('#unsignedCareer').get_by_role('button',name='技術研究',exact=True).click()
+    expect(page.locator('#unsignedCareer')).to_contain_text('技術研究（選択中）')
     page.reload()
     page.wait_for_function("state?.player?.league==='unsigned'",timeout=120000)
     expect(page.get_by_role('button',name='シーズン終了',exact=True)).to_be_visible()
+    assert page.evaluate('state.independent_plan')=='research'
     page.locator('#autoProgress').get_by_role('button',name='最大1季進める',exact=True).click()
     expect(page.locator('#marketDecision')).to_be_visible(timeout=120000)
     assert page.evaluate("state.auto_progress.reason")=='market'

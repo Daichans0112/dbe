@@ -1,5 +1,6 @@
 """Measure a fixed checkpoint through actual Chromium Worker, IndexedDB and UI."""
 import argparse
+from hashlib import sha256
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -18,11 +19,17 @@ def run(browser,url,raw):
     page.wait_for_function('window.startupPerformance != null',timeout=120000)
     state=json.loads(raw)
     state['notifications']=[]
+    roster=(state.get('partial') or state)['players']
+    focus=next(p for p in roster if p['id']==state['focus'])
+    if focus['league']=='retired':
+        state['focus']=next(p['id'] for p in roster if p['league']=='first')
+        state.pop('season_training',None)
     backup={'format':'DBE-slots-1','slots':{'auto':json.dumps(state,ensure_ascii=False)}}
     page.once('dialog',lambda dialog:dialog.accept())
     page.locator('#restorefile').set_input_files({'name':'perf.json','mimeType':'application/json',
                                                   'buffer':json.dumps(backup).encode()})
     expect(page.locator('#status')).to_have_text('復元完了',timeout=120000)
+    restore=page.evaluate('window.lastPerformance')
     page.evaluate("""()=>{
       window.longTasks=[];
       const observer=new PerformanceObserver(list=>longTasks.push(...list.getEntries().map(e=>e.duration)));
@@ -41,6 +48,9 @@ def run(browser,url,raw):
     page.wait_for_function('state.day>=7 && !busy',timeout=120000)
     data=page.evaluate("""()=>({step:window.lastPerformance,main_thread_long_tasks:longTasks})""")
     data['tabs']=tabs
+    data['restore']=restore
+    raw_slot=page.evaluate("async()=> (await request({op:'snapshot'})).auto")
+    data['state_sha256']=sha256(json.dumps(json.loads(raw_slot),sort_keys=True).encode()).hexdigest()
     assert not errors,errors
     page.close()
     return data

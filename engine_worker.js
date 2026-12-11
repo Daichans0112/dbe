@@ -1,7 +1,7 @@
 // Pinned runtime. Initial download required; offline cache is a later gate.
 const boot=(async()=>{
  const timing={};
- const build='r12c-career-flow-dev';
+ const build='r12c-model-g-dev';
  const expected=new URL(self.location.href).searchParams.get('build');
  if(expected!==build)throw Error('Worker version mismatch');
  const start=performance.now();
@@ -23,8 +23,13 @@ const boot=(async()=>{
  self.postMessage({type:'startup-timing',timing,build});
  return py;
 })();
+function slotSnapshot(py){
+ const slots=py.runPython('bridge.slots');
+ try{return slots.toJs({dict_converter:Object.fromEntries})}
+ finally{slots.destroy()}
+}
 let queue=Promise.resolve();
-self.onmessage=({data:{id,d}})=>{
+self.onmessage=({data:{id,d,captureSlots}})=>{
  queue=queue.then(async()=>{
   try{
    const py=await boot;
@@ -32,15 +37,13 @@ self.onmessage=({data:{id,d}})=>{
    let value;
    if(d.op==='snapshot'){
     // Slot values are already serialized JSON strings. Convert just the map.
-    const slots=py.runPython('bridge.slots');
-    try{value=slots.toJs({dict_converter:Object.fromEntries})}
-    finally{slots.destroy()}
+    value=slotSnapshot(py);
    }else{
     py.globals.set('_request',JSON.stringify(d));
     value=JSON.parse(await py.runPythonAsync('dispatch(_request)'));
    }
    if(d.op==='restore')self.postMessage({type:'startup-timing',timing:{workerRestore:performance.now()-started}});
-   self.postMessage({id,value});
+   self.postMessage({id,value:captureSlots?{view:value,slots:slotSnapshot(py)}:value});
   }catch(e){self.postMessage({id,error:String(e)})}
  });
 };
