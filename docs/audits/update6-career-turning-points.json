@@ -1,0 +1,418 @@
+[
+  {
+    "seed": 509,
+    "years": [
+      2027,
+      2028,
+      2029,
+      2030
+    ],
+    "offers": [
+      [
+        "first_team_mentor",
+        false,
+        5
+      ],
+      [
+        "first_team_mentor",
+        true,
+        6
+      ]
+    ],
+    "completions": [
+      {
+        "id": 440,
+        "event": "first_team_mentor_end",
+        "year": 2027,
+        "day": 80,
+        "partner": 128,
+        "name": "渡辺 達也",
+        "gain": 0,
+        "techniques": [],
+        "player_name": "山田 伊織",
+        "season_first_games": 0
+      },
+      {
+        "id": 366,
+        "event": "first_team_mentor_end",
+        "year": 2028,
+        "day": 68,
+        "partner": 374,
+        "name": "佐藤 和也",
+        "gain": 1.0,
+        "techniques": [
+          {
+            "id": "509:33:42",
+            "name": "低負荷見極め技術"
+          }
+        ],
+        "player_name": "竹内 祐樹",
+        "season_first_games": 0
+      },
+      {
+        "id": 510,
+        "event": "first_team_mentor_end",
+        "year": 2028,
+        "day": 73,
+        "partner": 515,
+        "name": "片桐 健太",
+        "gain": 0,
+        "techniques": [],
+        "player_name": "田中 和也",
+        "season_first_games": 0
+      },
+      {
+        "id": 370,
+        "event": "first_team_mentor_end",
+        "year": 2030,
+        "day": 57,
+        "partner": 374,
+        "name": "佐藤 和也",
+        "gain": 0.0,
+        "techniques": [
+          {
+            "id": "509:33:42",
+            "name": "低負荷見極め技術"
+          }
+        ],
+        "player_name": "木村 朔太郎",
+        "season_first_games": 0
+      },
+      {
+        "id": 394,
+        "event": "first_team_mentor_end",
+        "year": 2030,
+        "day": 58,
+        "partner": 89,
+        "name": "佐々木 悠介",
+        "gain": 0.0,
+        "techniques": [],
+        "player_name": "石川 晴人",
+        "season_first_games": 0
+      },
+      {
+        "id": 313,
+        "event": "first_team_mentor_end",
+        "year": 2030,
+        "day": 79,
+        "partner": 625,
+        "name": "渡辺 律",
+        "gain": 0,
+        "techniques": [],
+        "player_name": "片桐 朝陽",
+        "season_first_games": 0
+      }
+    ],
+    "legendary": {
+      "research_checks": 3924,
+      "innovation_below_75": 3800,
+      "adaptation_below_60": 3086,
+      "both_latent_requirements": 8,
+      "any_rating_requirements": 0,
+      "latent_and_ratings": 0,
+      "inventions": 0
+    },
+    "focus": {
+      "id": 313,
+      "role": "B",
+      "name": "片桐 朝陽",
+      "choices": [
+        "first_team_mentor"
+      ],
+      "games": {
+        "2027:farm": 9,
+        "2028:farm": 92,
+        "2029:farm": 77,
+        "2030:farm": 88
+      },
+      "league": "farm"
+    }
+  },
+  {
+    "seed": 510,
+    "years": [
+      2027,
+      2028,
+      2029,
+      2030
+    ],
+    "offers": [
+      [
+        "first_team_mentor",
+        false,
+        3
+      ],
+      [
+        "first_team_mentor",
+        true,
+        5
+      ],
+      [
+        "first_team_trial",
+        false,
+        1
+      ],
+      [
+        "first_team_trial",
+        true,
+        1
+      ]
+    ],
+    "completions": [
+      {
+        "id": 327,
+        "event": "first_team_mentor_end",
+        "year": 2027,
+        "day": 62,
+        "partner": 16,
+        "name": "高橋 健介",
+        "gain": 0,
+        "techniques": [],
+        "player_name": "田中 亮太",
+        "season_first_games": 15
+      },
+      {
+        "id": 375,
+        "event": "first_team_mentor_end",
+        "year": 2027,
+        "day": 70,
+        "partner": 62,
+        "name": "望月 翔",
+        "gain": 0.0,
+        "techniques": [],
+        "player_name": "石川 朝陽",
+        "season_first_games": 0
+      },
+      {
+        "id": 13,
+        "event": "first_team_trial_end",
+        "year": 2028,
+        "day": 62,
+        "played": 7,
+        "target": 10,
+        "reason": "window",
+        "player_name": "近藤 亮太",
+        "season_first_games": 7
+      },
+      {
+        "id": 403,
+        "event": "first_team_mentor_end",
+        "year": 2029,
+        "day": 71,
+        "partner": 90,
+        "name": "木村 奏太",
+        "gain": 0.0,
+        "techniques": [
+          {
+            "id": "510:395:56",
+            "name": "精密捕球技術"
+          }
+        ],
+        "player_name": "新堂 陸",
+        "season_first_games": 0
+      },
+      {
+        "id": 123,
+        "event": "first_team_mentor_end",
+        "year": 2029,
+        "day": 78,
+        "partner": 122,
+        "name": "田中 祐樹",
+        "gain": 0.5,
+        "techniques": [],
+        "player_name": "三浦 涼介",
+        "season_first_games": 0
+      },
+      {
+        "id": 697,
+        "event": "first_team_mentor_end",
+        "year": 2030,
+        "day": 82,
+        "partner": 225,
+        "name": "田中 亮太",
+        "gain": 0,
+        "techniques": [],
+        "player_name": "石井 大河",
+        "season_first_games": 0
+      }
+    ],
+    "legendary": {
+      "research_checks": 3911,
+      "innovation_below_75": 3806,
+      "adaptation_below_60": 3162,
+      "both_latent_requirements": 22,
+      "any_rating_requirements": 0,
+      "latent_and_ratings": 0,
+      "inventions": 0
+    },
+    "focus": {
+      "id": 326,
+      "role": "P",
+      "name": "片桐 健介",
+      "choices": [],
+      "games": {
+        "2027:farm": 24,
+        "2028:farm": 13
+      },
+      "league": "retired"
+    }
+  },
+  {
+    "seed": 511,
+    "years": [
+      2027,
+      2028,
+      2029,
+      2030
+    ],
+    "offers": [
+      [
+        "first_team_mentor",
+        false,
+        7
+      ],
+      [
+        "first_team_mentor",
+        true,
+        8
+      ],
+      [
+        "first_team_trial",
+        false,
+        1
+      ]
+    ],
+    "completions": [
+      {
+        "id": 534,
+        "event": "first_team_mentor_end",
+        "year": 2027,
+        "day": 47,
+        "partner": 234,
+        "name": "黒瀬 蓮",
+        "gain": 0.0,
+        "techniques": [],
+        "player_name": "青木 リアム",
+        "season_first_games": 0
+      },
+      {
+        "id": 313,
+        "event": "first_team_mentor_end",
+        "year": 2027,
+        "day": 58,
+        "partner": 5,
+        "name": "水城 蒼",
+        "gain": 0.5,
+        "techniques": [],
+        "player_name": "榊原 大河",
+        "season_first_games": 0
+      },
+      {
+        "id": 502,
+        "event": "first_team_mentor_end",
+        "year": 2027,
+        "day": 58,
+        "partner": 193,
+        "name": "前田 健太",
+        "gain": 0.5,
+        "techniques": [],
+        "player_name": "勅使河原 颯太",
+        "season_first_games": 0
+      },
+      {
+        "id": 422,
+        "event": "first_team_mentor_end",
+        "year": 2027,
+        "day": 62,
+        "partner": 116,
+        "name": "石川 大樹",
+        "gain": 0.0,
+        "techniques": [],
+        "player_name": "岡田 樹",
+        "season_first_games": 101
+      },
+      {
+        "id": 394,
+        "event": "first_team_mentor_end",
+        "year": 2029,
+        "day": 60,
+        "partner": 88,
+        "name": "青木 颯太",
+        "gain": 0,
+        "techniques": [
+          {
+            "id": "512:396:414",
+            "name": "残像アッパースイング"
+          }
+        ],
+        "player_name": "山本 優斗",
+        "season_first_games": 0
+      },
+      {
+        "id": 634,
+        "event": "first_team_mentor_end",
+        "year": 2029,
+        "day": 61,
+        "partner": 500,
+        "name": "風間 涼介",
+        "gain": 0,
+        "techniques": [
+          {
+            "id": "511:500:49",
+            "name": "精密打球予測"
+          }
+        ],
+        "player_name": "村上 優斗",
+        "season_first_games": 0
+      },
+      {
+        "id": 546,
+        "event": "first_team_mentor_end",
+        "year": 2029,
+        "day": 68,
+        "partner": 226,
+        "name": "橘 拓也",
+        "gain": 1.0,
+        "techniques": [],
+        "player_name": "榊原 晴人",
+        "season_first_games": 0
+      },
+      {
+        "id": 664,
+        "event": "first_team_mentor_end",
+        "year": 2030,
+        "day": 51,
+        "partner": 153,
+        "name": "阿部 大樹",
+        "gain": 1.5,
+        "techniques": [],
+        "player_name": "高橋 翔太",
+        "season_first_games": 0
+      }
+    ],
+    "legendary": {
+      "research_checks": 3932,
+      "innovation_below_75": 3827,
+      "adaptation_below_60": 3149,
+      "both_latent_requirements": 31,
+      "any_rating_requirements": 0,
+      "latent_and_ratings": 0,
+      "inventions": 0
+    },
+    "focus": {
+      "id": 313,
+      "role": "B",
+      "name": "榊原 大河",
+      "choices": [
+        "first_team_mentor"
+      ],
+      "games": {
+        "2027:farm": 109,
+        "2028:farm": 111,
+        "2029:farm": 120,
+        "2030:farm": 120
+      },
+      "league": "farm"
+    }
+  }
+]

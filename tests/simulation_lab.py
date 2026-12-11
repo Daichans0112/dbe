@@ -256,6 +256,8 @@ def package(path):
                      'docs/UPDATE6_PRODUCT_PROGRESS.md','docs/audits/product-career-archive-performance.json',
                      'tests/career_exposure_audit.py','tests/career_lifetime_audit.py',
                      'docs/UPDATE6_RESEARCH_INTEGRATION.md','docs/audits/update6-career-lifetime.json.gz',
+                     'tests/career_turning_points_audit.py','tests/career_turning_points_regression.py',
+                     'docs/UPDATE6_CAREER_TURNING_POINTS.md','docs/audits/update6-career-turning-points.json',
                      'docs/audits/update6-valuation-candidates.json',
                      'docs/audits/update6-fa-trace.json','docs/audits/npb-2025-run-environment.json',
                      'docs/UPDATE6_MARKET_WORKLOAD.md'):
