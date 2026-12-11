@@ -55,6 +55,7 @@ def check(page,url,pictures):
     expect(panel).to_contain_text('0.00')
     expect(panel).to_contain_text('前年同日比')
     expect(page.get_by_text('成長タイプ',exact=True)).to_be_visible()
+    capture(page.locator('.trait-grid'),pictures,'player-traits-390')
     for width in (320,390):
         page.set_viewport_size(dict(width=width,height=844))
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')

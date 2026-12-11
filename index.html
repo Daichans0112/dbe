@@ -475,8 +475,12 @@ function traitPanel(a){
   const plan=state.offseason?state.training:state.career_project?.plan||state.season_training;
   rows.push(['現在の育成方針',trainingLabels[plan]||plan||'記録なし']);
  }
- rows.push(['潜在能力','詳細は未公開'],['選手寿命','将来の評価は未確定']);
- if(traits.potential==='genius'&&(a.secret_awakenings||[]).some(event=>event.kind==='genius_awakening'))rows[rows.length-2][1]='才能が開花';
+ const entry=state.events.find(e=>e.event==='rookie'&&e.traits)?.traits;
+ const knownPotential=entry?.potential==='normal'?undefined:traitLabels[entry?.potential];
+ const knownLongevity=entry?.longevity==='normal'?undefined:traitLabels[entry?.longevity];
+ const awakened=(a.secret_awakenings||[]).some(event=>event.kind==='genius_awakening');
+ rows.push(['潜在能力',awakened?'才能が開花':knownPotential||'詳細は未公開'],
+  ['選手寿命',knownLongevity||'将来の評価は未確定']);
  return '<h3>選手特性</h3><dl class="trait-grid">'+rows.map(([label,value])=>
   `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')+'</dl>';
 }
