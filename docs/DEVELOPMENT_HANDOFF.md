@@ -279,3 +279,5 @@ Use the isolated integration/update6-research branch with research handoff 7aa5c
 再開ブランチは `integration/update6-research`。研究 `6e89397` まで確認し、[独立統合の証拠・コマンド](UPDATE6_EXPERIMENTAL_INTEGRATION.md#未見シードの標準15年比較) に記録。セーブ保全は `74d2154`（閉じた接続の再取得）と `6703aa6`（博物館の読み出しが失敗した場合のセーブ退避）。球速・球種の実験は `38ebdaf`。標準60世界年と標準の球速8世界年のデータは `9b5748e`。成長7は逆転改善を確認できず、通常設定への採用を見送る。戦力外で離脱した若手の競技価値と二軍機会を、同一市場状態で切り分ける課題を継続する。
 
 次はiPhone Safari実機で再開不能を切り分け、球速・球種実験を同一対戦の比較で校正。球種習得・投球術、野手詳細能力、実戦経験と復帰イベント、UIは未統合の優先順を維持する。通常キャリア、LAB、本番、リリース候補は変更対象外。公開にはオーナーの承認が必要。
+
+検証済み製品コミットは `bfad186`。Quick・Full、Chromium WTとも合格。旧r9・r12cから同じオリジン上でセーブとキャッシュを移行し、読み込み後の進行とChromiumオフライン再開を確認した。390pxの投手ドラフトから実験を選び、通常URLで読み直して同じ球速・持ち球が表示された。iPhone Safari実機は別の受入条件。初回WTで試験が旧ビルド名を固定参照していたため候補のWorkerから取得するよう修正し、新規キャリアの通知は既存の確認ボタンを押してからPLAYERを開くよう実操作を反映した。[Quick・Full](https://github.com/Daichans0112/dbe/actions/runs/48782672458) · [Chromium WT](https://github.com/Daichans0112/dbe/actions/runs/48782672472)
