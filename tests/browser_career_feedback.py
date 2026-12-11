@@ -96,7 +96,7 @@ def check(page,url,pictures):
 def check_update6(page,url,pictures):
     page.goto(url+'?experiments=1')
     page.wait_for_function('window.startupPerformance!=null',timeout=120000)
-    page.evaluate("localStorage.setItem('dbe-draft-v1:P',JSON.stringify({role:'P',seed:919,remaining:2}))")
+    page.evaluate("localStorage.setItem('dbe-draft-v1:P',JSON.stringify({role:'P',seed:861,remaining:2}))")
     page.locator('#role').select_option('P')
     page.locator('#start').click()
     page.locator('#pitchExperiment').check(timeout=120000)
@@ -117,6 +117,7 @@ def check_update6(page,url,pictures):
     page.wait_for_function("window.startupPerformance!=null && state.career_info?.model_g",timeout=120000)
     page.locator('[data-tab="PLAYER"]').click()
     expect(page.locator('#careerGrowth')).to_contain_text('与四球抑制')
+    assert page.evaluate('state.career_info.growth.practice.control.gains.skill2>0')
     expect(page.locator('#careerGrowth')).to_contain_text('統合候補')
     expect(page.get_by_role('heading',name='球速・球種（実験版）')).to_be_visible()
     for width in (320,390):
