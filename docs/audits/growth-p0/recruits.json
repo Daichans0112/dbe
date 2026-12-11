@@ -1,0 +1,78 @@
+[
+  {
+    "g": 0,
+    "role": "B",
+    "n": 384,
+    "low": 96,
+    "skill_cut": 24.66576648234548,
+    "talent_q75": 50.80972509207664,
+    "weapon_q75": 60.71482343286797,
+    "r": 0.6237710362065381,
+    "low_high_mean": 11,
+    "low_high_weapon": 13,
+    "low_big_gap": 72,
+    "timing": {
+      "normal": 83,
+      "ultra_late": 1,
+      "late": 8,
+      "early": 4
+    }
+  },
+  {
+    "g": 0,
+    "role": "P",
+    "n": 384,
+    "low": 96,
+    "skill_cut": 24.052138824112344,
+    "talent_q75": 49.99380217429213,
+    "weapon_q75": 60.16099944122422,
+    "r": 0.6451793220861468,
+    "low_high_mean": 4,
+    "low_high_weapon": 5,
+    "low_big_gap": 79,
+    "timing": {
+      "normal": 82,
+      "late": 11,
+      "ultra_late": 2,
+      "early": 1
+    }
+  },
+  {
+    "g": 1,
+    "role": "B",
+    "n": 384,
+    "low": 96,
+    "skill_cut": 24.66576648234548,
+    "talent_q75": 58.918623376289275,
+    "weapon_q75": 67.21198947249462,
+    "r": 0.30359639957711376,
+    "low_high_mean": 15,
+    "low_high_weapon": 16,
+    "low_big_gap": 87,
+    "timing": {
+      "normal": 83,
+      "ultra_late": 1,
+      "late": 8,
+      "early": 4
+    }
+  },
+  {
+    "g": 1,
+    "role": "P",
+    "n": 384,
+    "low": 96,
+    "skill_cut": 24.052138824112344,
+    "talent_q75": 58.67158394633161,
+    "weapon_q75": 68.54634663904045,
+    "r": 0.2514581012908312,
+    "low_high_mean": 20,
+    "low_high_weapon": 19,
+    "low_big_gap": 89,
+    "timing": {
+      "normal": 82,
+      "late": 11,
+      "ultra_late": 2,
+      "early": 1
+    }
+  }
+]
