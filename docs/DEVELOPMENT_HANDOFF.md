@@ -269,3 +269,6 @@ Start from 50cb3f1 for the candidate assets; read [UPDATE6_LAB_RC.md](UPDATE6_LA
 
 ## Update 6 LAB publication
 User approved publishing r12e. Product fe566ca has the shared SS spectrum meter. LAB main at 4d2716f contains the six matching assets, with Pages serving r12e-career-rc.1. Prepublication LAB f72f489 is on backup/r12c-before-r12e-20261211. [Verification and rollback notes](UPDATE6_LAB_RC.md). Next are owner iPhone Safari and L5 checks, then fixes only if needed.
+
+## Update 6 research integration and iOS save triage
+Use the isolated integration/update6-research branch with research handoff 7aa5cf2. [Experimental integration report](UPDATE6_EXPERIMENTAL_INTEGRATION.md) holds the save-recovery results, audit data, checked boundaries and remaining integration order. The Chromium save test used real IndexedDB with two tabs and exported the exact existing slots even when Worker startup was blocked. The owner's Safari incident is unverified. The first shared growth experiment is opt-in, rejects silent use by older engines, and is not approved as the default. The unshipped Update 7 dashboard prototype is retained in /workspace/scratch/dbe-update7-dashboard-draft.patch relative to 7ad7acb. Keep the current LAB and production intact.
