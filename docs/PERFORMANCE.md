@@ -71,3 +71,7 @@ The measured 50-year raw checkpoint was 28,478,858 bytes and compressed to 4,935
 The next major work should prioritize reducing historical serialization/copying from the ordinary day step and evaluating compression off the main thread with atomic-write and raw-fallback parity. Another target is the remaining per-appearance object/lookup cost. No native-code migration, vectorized RNG consumption or loss of historical records was used. [Raw Phase B data](audits/performance-phase-b.json)
 
 Serial Chromium, two runs per version on the 10-year policy-2 slot at mobile viewport size, gave seven-day totals 5.33→4.71 s and worker action 2.70→2.21 s. Snapshot round trips were 1.61→1.62 s. Read took 0.16→0.21 s and write 0.87→0.67 s in this small sample. Phase B did not change the codec or transaction. Maximum observed long task was 567→418 ms, with synchronous measured tabs at most 14.6→24.6 ms. These timings are observations, not statistical claims about codec or render improvement. Separate heavily contended runs remain in the raw report. iPhone Safari remains unmeasured.
+
+## Update 7 WORLD
+
+WORLDの既存全量経路は互換用に保全。新UIは現在の順位と必要なページだけを取得し、状態が変わればキャッシュを破棄する。標準30年セーブの季中で、従来応答8,327,751 Bから順位1,649 B、名鑑25件2,437 Bへ。Chromiumの3回中央値は旧応答2,703.5 ms、新順位の取得と描画18.4 ms。セーブ保存時間やiPhone Safariの性能を表す値ではない。[条件と生データ](UPDATE7_WORLD.md)

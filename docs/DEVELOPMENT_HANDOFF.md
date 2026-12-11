@@ -287,3 +287,9 @@ Use the isolated integration/update6-research branch with research handoff 7aa5c
 再開は `integration/update6-research`、製品変更は `ef7b74d`、`377fab5`、`1f027bc`。実機の重点練習の課題、能力変化の観測、PLAYERの特性、段階目標、合同練習と休養の三択は[検証報告](UPDATE6_CAREER_FEEDBACK.md)を参照。画面と生データも保存した。現行の成長・衰退・加齢の係数に変更はない。研究は最新製品への差分として統合し、日次成長、年次成長、維持の重複を検証する。追加の研究成果、フォーム改革、段階目標の季中の見せ方、5タブ移行、iPhone Safariの移行と再開不能の実機調査は引き続き対象。LAB・本番反映にはオーナー承認が必要。
 
 最終製品 `1f027bc` の [Quick・Full 48794506302](https://github.com/Daichans0112/dbe/actions/runs/48794506302) と [Chromium WT 48794506367](https://github.com/Daichans0112/dbe/actions/runs/48794506367) が合格。旧r9・r12cの移行と古いキャリアの決定論を維持。実機報告の真壁選手の保存データは未検証。
+
+## 大型アップデート6・7 一括統合
+
+`integration/update6-research` の [Update 6候補](UPDATE6_CANDIDATE.md) と [Update 7 THE WORLD](UPDATE7_WORLD.md) を参照。製品 `5f8fb59` は第0日・ドラフト・練習排他・目標・ERA、`6cf81de` は5タブ・成長グラフ・WORLD取得の分割。Phase Cは、二軍の確定タイミング、目標の博物館記録、HOMEの年俸表示、過去年の球団リンク、グラフ描画、無所属のTRAINING導線、休養操作の重複、契約更改時の自主引退導線を修正した。`e4bd53f` の製品回帰を確認後、`a3d7bef`（`r12l-world-dev.1`）で現行LABからのオフライン再開を修正した。[Quick・Full](https://github.com/Daichans0112/dbe/actions/runs/48830261034) と [Chromium WT](https://github.com/Daichans0112/dbe/actions/runs/48830261072) が合格。現行r12jの候補Gから、自動・手動セーブ保持、1週間進行、オンラインとオフラインの再起動をローカルChromiumで確認した。LAB・本番への反映はオーナー承認後。
+
+2シード×6季×2条件の実際の主人公育成と、1・10・30年のWORLD実測を保存。候補Gで能力差は広がったが、一軍定着は確認できず、Gの既定化は保留。H、練習強度、起用、新しい復帰とキャリア報酬は未採用。次回はiPhone SafariでLAB旧セーブの移行・再開、練習ロック、グラフ、WORLDと5タブを実操作し、二軍キャリアの面白さを確認する。承認前にLABを更新しない。
