@@ -293,3 +293,9 @@ Use the isolated integration/update6-research branch with research handoff 7aa5c
 `integration/update6-research` の [Update 6候補](UPDATE6_CANDIDATE.md) と [Update 7 THE WORLD](UPDATE7_WORLD.md) を参照。製品 `5f8fb59` は第0日・ドラフト・練習排他・目標・ERA、`6cf81de` は5タブ・成長グラフ・WORLD取得の分割。Phase Cは、二軍の確定タイミング、目標の博物館記録、HOMEの年俸表示、過去年の球団リンク、グラフ描画、無所属のTRAINING導線、休養操作の重複、契約更改時の自主引退導線を修正した。`e4bd53f` の製品回帰を確認後、`a3d7bef`（`r12l-world-dev.1`）で現行LABからのオフライン再開を修正した。[Quick・Full](https://github.com/Daichans0112/dbe/actions/runs/48830261034) と [Chromium WT](https://github.com/Daichans0112/dbe/actions/runs/48830261072) が合格。現行r12jの候補Gから、自動・手動セーブ保持、1週間進行、オンラインとオフラインの再起動をローカルChromiumで確認した。LAB・本番への反映はオーナー承認後。
 
 2シード×6季×2条件の実際の主人公育成と、1・10・30年のWORLD実測を保存。候補Gで能力差は広がったが、一軍定着は確認できず、Gの既定化は保留。H、練習強度、起用、新しい復帰とキャリア報酬は未採用。次回はiPhone SafariでLAB旧セーブの移行・再開、練習ロック、グラフ、WORLDと5タブを実操作し、二軍キャリアの面白さを確認する。承認前にLABを更新しない。
+
+## U6・U7深化、U8・U9の先行統合
+
+`integration/update6-research` の [育成・再起と試合体験の統合](CAREER_DEPTH.md) を起点にする。候補は `r12m-career-depth-dev`。練習強度・無所属の再育成と市場精算を実験選択にし、現役・無所属の生涯を試合の事実と接続。球団の次戦、直近5試合、規定付き順位、短期の成長グラフ、入団・復帰通知を追加した。
+
+標準36世界年では野手の通常強度で季中の伸びが増え、高強度以上で出場が減る例を得た。低能力の投手は特定軸の伸びしろが早期に尽き、全方式で一軍0登板だった。経験配分の別8世界年でも最終重点値の改善を確認できず、標準採用は保留。次回は低能力帯の潜在上限、複数能力への適応、起用・契約と自然再起を優先する。実機の継続意欲とSafari保存復旧は別の受入条件。LAB・mainの更新にはオーナー承認が必要。

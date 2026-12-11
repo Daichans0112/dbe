@@ -1,0 +1,91 @@
+{
+  "input": {
+    "seed": 509,
+    "start_year": 2058,
+    "completed_seasons": 31,
+    "games": [
+      143,
+      120
+    ],
+    "focus": 811,
+    "engine": "2.22",
+    "environment": "desktop Python"
+  },
+  "metrics": "millisecond, bytes, KiB",
+  "before": {
+    "revision": "e8815fa",
+    "runs": [
+      {
+        "restore": 340.84674599580467,
+        "week": 1806.4071539993165,
+        "view": 8.408000998315401,
+        "world": 0.634613010333851,
+        "world_bytes": 1841,
+        "save_bytes": 24794500,
+        "team_bytes": 0,
+        "sha256": "ea3870947d1162a63be0b35277d674771759c0a3fa67879f528adff7b005f2d1",
+        "rssKiB": 262908
+      },
+      {
+        "restore": 233.89775199757423,
+        "week": 1431.2376770103583,
+        "view": 11.03569999395404,
+        "world": 0.5808830028399825,
+        "world_bytes": 1841,
+        "save_bytes": 24794500,
+        "team_bytes": 0,
+        "sha256": "ea3870947d1162a63be0b35277d674771759c0a3fa67879f528adff7b005f2d1",
+        "rssKiB": 269172
+      },
+      {
+        "restore": 284.0925119962776,
+        "week": 1513.3350719988812,
+        "view": 14.258484996389598,
+        "world": 0.5113080114824697,
+        "world_bytes": 1841,
+        "save_bytes": 24794500,
+        "team_bytes": 0,
+        "sha256": "ea3870947d1162a63be0b35277d674771759c0a3fa67879f528adff7b005f2d1",
+        "rssKiB": 272996
+      }
+    ]
+  },
+  "after": {
+    "revision": "3b2048c",
+    "runs": [
+      {
+        "restore": 248.67461499525234,
+        "week": 1646.9626489997609,
+        "view": 23.833314000512473,
+        "world": 0.5009019951103255,
+        "world_bytes": 1951,
+        "save_bytes": 24794500,
+        "team_bytes": 815,
+        "sha256": "ea3870947d1162a63be0b35277d674771759c0a3fa67879f528adff7b005f2d1",
+        "rssKiB": 262896
+      },
+      {
+        "restore": 234.67969200282823,
+        "week": 1428.6211889993865,
+        "view": 24.266356995212846,
+        "world": 0.6087910005589947,
+        "world_bytes": 1951,
+        "save_bytes": 24794500,
+        "team_bytes": 815,
+        "sha256": "ea3870947d1162a63be0b35277d674771759c0a3fa67879f528adff7b005f2d1",
+        "rssKiB": 269356
+      },
+      {
+        "restore": 338.239454998984,
+        "week": 1570.9730759990634,
+        "view": 25.838007000857033,
+        "world": 0.553703008336015,
+        "world_bytes": 1951,
+        "save_bytes": 24794500,
+        "team_bytes": 815,
+        "sha256": "ea3870947d1162a63be0b35277d674771759c0a3fa67879f528adff7b005f2d1",
+        "rssKiB": 273072
+      }
+    ]
+  }
+}

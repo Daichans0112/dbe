@@ -1,0 +1,784 @@
+{
+  "revision": "9628b1634083abc4fe1ee95407091671ef26cfdb",
+  "teams": 12,
+  "games": [
+    143,
+    120
+  ],
+  "world_years": 8,
+  "player_seasons": 4992,
+  "model": "baseline; alternatives reported read-only and affect no state",
+  "worlds": [
+    {
+      "seed": 1103,
+      "years": [
+        {
+          "year": 2027,
+          "first_record": {
+            "avg": 0.2439471691764112,
+            "era": 3.3271805537501624,
+            "ops": 0.6772270794556341,
+            "runs": 3.5326340326340326
+          },
+          "career_events": {
+            "season_coach_offer": 1,
+            "first_team_mentor_end": 2,
+            "match_first_appearance": 1,
+            "match_first_hit": 1,
+            "match_first_home_run": 1,
+            "release": 69,
+            "transfer": 37,
+            "contract_signed": 37,
+            "contract_renewed": 555,
+            "awakening": 58,
+            "throwing_reform": 5,
+            "no_offer_retire": 32,
+            "speed_reform": 7,
+            "mobility": 10,
+            "coach_encounter": 16,
+            "velocity_reform": 4,
+            "stamina_reform": 11,
+            "contact_revolution": 4,
+            "fielding_breakout": 7,
+            "rehab": 3,
+            "rivalry": 6,
+            "launch_angle": 3,
+            "sequencing": 6,
+            "pitch_development": 5,
+            "motivation_loss": 2,
+            "form_rebuild": 8,
+            "discipline_reform": 3,
+            "power_breakout": 3,
+            "control_reform": 6,
+            "strength_reform": 5,
+            "form_collapse": 1,
+            "pitch_form": 6,
+            "yips": 2,
+            "slump_recovery": 2,
+            "rookie": 32,
+            "contract_rookie": 32,
+            "coverage_review": 24,
+            "pickoff_specialization": 11,
+            "rebuild_conditioning": 5,
+            "mentor_succession": 1
+          },
+          "active_after": 624
+        },
+        {
+          "year": 2028,
+          "first_record": {
+            "avg": 0.24298688871354945,
+            "era": 3.3388351192533703,
+            "ops": 0.6733009382535678,
+            "runs": 3.532051282051282
+          },
+          "career_events": {
+            "first_team_debut_insight": 5,
+            "season_coach_offer": 1,
+            "first_team_trial_end": 1,
+            "first_team_mentor_end": 2,
+            "contract_renewed": 514,
+            "launch_angle": 9,
+            "coach_encounter": 16,
+            "speed_reform": 9,
+            "release": 58,
+            "transfer": 37,
+            "contract_signed": 37,
+            "awakening": 48,
+            "form_rebuild": 9,
+            "strength_reform": 10,
+            "velocity_reform": 5,
+            "pitch_form": 6,
+            "pitch_development": 6,
+            "power_breakout": 4,
+            "rivalry": 8,
+            "no_offer_retire": 21,
+            "discipline_reform": 5,
+            "motivation_loss": 2,
+            "contact_revolution": 3,
+            "mobility": 11,
+            "control_reform": 6,
+            "throwing_reform": 1,
+            "voluntary_retire": 2,
+            "sequencing": 3,
+            "stamina_reform": 7,
+            "slump_recovery": 2,
+            "form_collapse": 2,
+            "chronic_injury": 1,
+            "fielding_breakout": 3,
+            "rehab": 1,
+            "rookie": 23,
+            "contract_rookie": 23,
+            "coverage_review": 24,
+            "pickoff_specialization": 11,
+            "position_specialist": 13,
+            "rebuild_conditioning": 3,
+            "mentor_succession": 1
+          },
+          "active_after": 624
+        }
+      ]
+    },
+    {
+      "seed": 1106,
+      "years": [
+        {
+          "year": 2027,
+          "first_record": {
+            "avg": 0.24432417941457366,
+            "era": 3.3031356627650843,
+            "ops": 0.6704635583383274,
+            "runs": 3.5221445221445222
+          },
+          "career_events": {
+            "match_first_appearance": 1,
+            "match_first_strikeout": 1,
+            "first_team_mentor_end": 6,
+            "match_first_win": 1,
+            "season_coach_offer": 1,
+            "first_team_debut_insight": 1,
+            "contract_renewed": 559,
+            "awakening": 48,
+            "release": 63,
+            "no_offer_retire": 27,
+            "pitch_development": 3,
+            "mobility": 11,
+            "throwing_reform": 4,
+            "power_breakout": 3,
+            "transfer": 36,
+            "contract_signed": 36,
+            "strength_reform": 10,
+            "speed_reform": 6,
+            "fielding_breakout": 7,
+            "sequencing": 3,
+            "form_rebuild": 6,
+            "contact_revolution": 3,
+            "control_reform": 8,
+            "rehab": 4,
+            "launch_angle": 4,
+            "coach_encounter": 10,
+            "rivalry": 4,
+            "motivation_loss": 3,
+            "slump_recovery": 3,
+            "velocity_reform": 3,
+            "pitch_form": 3,
+            "form_collapse": 3,
+            "yips": 3,
+            "stamina_reform": 3,
+            "voluntary_retire": 2,
+            "rookie": 29,
+            "contract_rookie": 29,
+            "coverage_review": 24,
+            "conversion_training": 1,
+            "pickoff_specialization": 8,
+            "rebuild_conditioning": 5
+          },
+          "active_after": 624
+        },
+        {
+          "year": 2028,
+          "first_record": {
+            "avg": 0.24404023470243086,
+            "era": 3.3668082524271843,
+            "ops": 0.6758383914349508,
+            "runs": 3.5745920745920747
+          },
+          "career_events": {
+            "first_team_debut_insight": 2,
+            "season_coach_offer": 1,
+            "first_team_mentor_end": 3,
+            "contract_renewed": 508,
+            "discipline_reform": 3,
+            "power_breakout": 6,
+            "awakening": 45,
+            "rivalry": 13,
+            "pitch_development": 13,
+            "release": 68,
+            "no_offer_retire": 23,
+            "throwing_reform": 2,
+            "transfer": 45,
+            "contract_signed": 45,
+            "strength_reform": 14,
+            "sequencing": 11,
+            "contact_revolution": 2,
+            "rehab": 6,
+            "slump_recovery": 3,
+            "stamina_reform": 7,
+            "coach_encounter": 12,
+            "voluntary_retire": 5,
+            "fielding_breakout": 5,
+            "mobility": 7,
+            "pitch_form": 4,
+            "motivation_loss": 2,
+            "control_reform": 2,
+            "form_rebuild": 4,
+            "launch_angle": 5,
+            "velocity_reform": 4,
+            "form_collapse": 1,
+            "speed_reform": 1,
+            "rookie": 28,
+            "contract_rookie": 28,
+            "coverage_review": 24,
+            "conversion_training": 1,
+            "position_specialist": 13,
+            "pickoff_specialization": 8,
+            "rebuild_conditioning": 7
+          },
+          "active_after": 624
+        }
+      ]
+    },
+    {
+      "seed": 1117,
+      "years": [
+        {
+          "year": 2027,
+          "first_record": {
+            "avg": 0.2500581956037378,
+            "era": 3.5676760700179146,
+            "ops": 0.6902088082036679,
+            "runs": 3.7948717948717947
+          },
+          "career_events": {
+            "match_first_appearance": 1,
+            "match_first_hit": 1,
+            "season_coach_offer": 1,
+            "first_team_mentor_end": 3,
+            "contract_renewed": 571,
+            "release": 52,
+            "no_offer_retire": 18,
+            "power_breakout": 4,
+            "discipline_reform": 5,
+            "awakening": 55,
+            "rivalry": 12,
+            "transfer": 34,
+            "contract_signed": 34,
+            "coach_encounter": 6,
+            "control_reform": 8,
+            "contact_revolution": 3,
+            "pitch_form": 8,
+            "sequencing": 4,
+            "velocity_reform": 6,
+            "form_rebuild": 8,
+            "strength_reform": 11,
+            "slump_recovery": 3,
+            "pitch_development": 9,
+            "launch_angle": 4,
+            "fielding_breakout": 4,
+            "voluntary_retire": 1,
+            "form_collapse": 4,
+            "mobility": 10,
+            "stamina_reform": 4,
+            "speed_reform": 6,
+            "throwing_reform": 4,
+            "rehab": 1,
+            "chronic_injury": 2,
+            "rookie": 19,
+            "contract_rookie": 19,
+            "coverage_review": 24,
+            "rebuild_conditioning": 6,
+            "pickoff_specialization": 14
+          },
+          "active_after": 624
+        },
+        {
+          "year": 2028,
+          "first_record": {
+            "avg": 0.24627128596594244,
+            "era": 3.4119525547445257,
+            "ops": 0.6798126727882743,
+            "runs": 3.6025641025641026
+          },
+          "career_events": {
+            "match_first_home_run": 1,
+            "first_team_mentor_end": 1,
+            "season_coach_offer": 1,
+            "first_team_trial_end": 1,
+            "contract_renewed": 519,
+            "throwing_reform": 8,
+            "release": 67,
+            "transfer": 43,
+            "contract_signed": 43,
+            "awakening": 63,
+            "pitch_development": 8,
+            "velocity_reform": 4,
+            "speed_reform": 10,
+            "coach_encounter": 16,
+            "form_collapse": 2,
+            "no_offer_retire": 24,
+            "strength_reform": 12,
+            "rehab": 5,
+            "rivalry": 8,
+            "control_reform": 3,
+            "mobility": 7,
+            "form_rebuild": 6,
+            "fielding_breakout": 4,
+            "power_breakout": 10,
+            "sequencing": 5,
+            "pitch_form": 8,
+            "motivation_loss": 2,
+            "stamina_reform": 4,
+            "slump_recovery": 1,
+            "discipline_reform": 4,
+            "launch_angle": 2,
+            "chronic_injury": 1,
+            "voluntary_retire": 1,
+            "rookie": 25,
+            "contract_rookie": 25,
+            "coverage_review": 24,
+            "pickoff_specialization": 10,
+            "position_specialist": 11,
+            "rebuild_conditioning": 4
+          },
+          "active_after": 624
+        }
+      ]
+    },
+    {
+      "seed": 1124,
+      "years": [
+        {
+          "year": 2027,
+          "first_record": {
+            "avg": 0.2441035763273226,
+            "era": 3.3914086302642668,
+            "ops": 0.6779338292609244,
+            "runs": 3.6334498834498836
+          },
+          "career_events": {
+            "match_first_appearance": 1,
+            "match_first_strikeout": 1,
+            "match_first_win": 1,
+            "first_team_mentor_end": 3,
+            "season_coach_offer": 1,
+            "contract_renewed": 555,
+            "awakening": 53,
+            "mobility": 13,
+            "speed_reform": 5,
+            "pitch_form": 6,
+            "release": 68,
+            "no_offer_retire": 30,
+            "throwing_reform": 5,
+            "slump_recovery": 3,
+            "rehab": 6,
+            "discipline_reform": 2,
+            "rivalry": 11,
+            "coach_encounter": 6,
+            "transfer": 38,
+            "contract_signed": 38,
+            "strength_reform": 10,
+            "stamina_reform": 3,
+            "pitch_development": 6,
+            "yips": 2,
+            "sequencing": 5,
+            "control_reform": 5,
+            "form_rebuild": 5,
+            "launch_angle": 8,
+            "velocity_reform": 2,
+            "voluntary_retire": 1,
+            "form_collapse": 4,
+            "fielding_breakout": 2,
+            "power_breakout": 3,
+            "contact_revolution": 2,
+            "motivation_loss": 1,
+            "rookie": 31,
+            "contract_rookie": 31,
+            "coverage_review": 24,
+            "pickoff_specialization": 7,
+            "rebuild_conditioning": 5
+          },
+          "active_after": 624
+        },
+        {
+          "year": 2028,
+          "first_record": {
+            "avg": 0.2460842616634559,
+            "era": 3.3049039587217623,
+            "ops": 0.6785423881996822,
+            "runs": 3.5005827505827507
+          },
+          "career_events": {
+            "first_team_debut_insight": 1,
+            "first_team_mentor_end": 3,
+            "season_coach_offer": 1,
+            "release": 59,
+            "transfer": 35,
+            "contract_signed": 35,
+            "contract_renewed": 524,
+            "power_breakout": 7,
+            "coach_encounter": 14,
+            "strength_reform": 7,
+            "mobility": 12,
+            "no_offer_retire": 24,
+            "stamina_reform": 7,
+            "awakening": 52,
+            "speed_reform": 6,
+            "contact_revolution": 5,
+            "slump_recovery": 2,
+            "rehab": 3,
+            "velocity_reform": 3,
+            "pitch_form": 5,
+            "rivalry": 6,
+            "throwing_reform": 6,
+            "sequencing": 5,
+            "discipline_reform": 4,
+            "form_rebuild": 5,
+            "fielding_breakout": 5,
+            "control_reform": 5,
+            "launch_angle": 3,
+            "voluntary_retire": 2,
+            "chronic_injury": 1,
+            "pitch_development": 3,
+            "motivation_loss": 2,
+            "rookie": 26,
+            "contract_rookie": 26,
+            "coverage_review": 24,
+            "conversion_training": 1,
+            "position_specialist": 8,
+            "pickoff_specialization": 12,
+            "rebuild_conditioning": 5
+          },
+          "active_after": 624
+        }
+      ]
+    }
+  ],
+  "by_group": {
+    "B/first": {
+      "player_seasons": 1438,
+      "major": 363.2134909596662,
+      "farm": 75.89082058414465,
+      "active_after": 0.9923504867872045,
+      "first_only": {
+        "mean": 0.8079299570645333,
+        "median": 0.9510228411791404,
+        "p90": 1.0,
+        "capped": 607
+      },
+      "combined": {
+        "mean": 0.9115859926227635,
+        "median": 1.0,
+        "p90": 1.0,
+        "capped": 802
+      },
+      "first_premium": {
+        "mean": 0.9199053410507956,
+        "median": 1.0,
+        "p90": 1.0,
+        "capped": 944
+      }
+    },
+    "B/age 23–29": {
+      "player_seasons": 1021,
+      "major": 219.86092066601373,
+      "farm": 176.22820763956906,
+      "active_after": 0.9559255631733594,
+      "first_only": {
+        "mean": 0.48669677337020945,
+        "median": 0.5120763831912406,
+        "p90": 1.0,
+        "capped": 262
+      },
+      "combined": {
+        "mean": 0.8666204815638124,
+        "median": 0.976387901058454,
+        "p90": 1.0,
+        "capped": 450
+      },
+      "first_premium": {
+        "mean": 0.8327456592899237,
+        "median": 0.9128709291752769,
+        "p90": 1.0,
+        "capped": 409
+      }
+    },
+    "B/farm_only": {
+      "player_seasons": 985,
+      "major": 0,
+      "farm": 333.7126903553299,
+      "active_after": 0.9076142131979695,
+      "first_only": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "capped": 0
+      },
+      "combined": {
+        "mean": 0.8162371637370631,
+        "median": 0.9043106644167025,
+        "p90": 1.0,
+        "capped": 244
+      },
+      "first_premium": {
+        "mean": 0.7175042920065074,
+        "median": 0.7831560082980487,
+        "p90": 0.9137833441248533,
+        "capped": 0
+      }
+    },
+    "B/age 18–22": {
+      "player_seasons": 535,
+      "major": 78.55887850467289,
+      "farm": 226.25794392523363,
+      "active_after": 0.9495327102803738,
+      "first_only": {
+        "mean": 0.19592126991923922,
+        "median": 0.0,
+        "p90": 0.9104333522498442,
+        "capped": 42
+      },
+      "combined": {
+        "mean": 0.7339269331650781,
+        "median": 0.8640987597877147,
+        "p90": 1.0,
+        "capped": 142
+      },
+      "first_premium": {
+        "mean": 0.6748713610505678,
+        "median": 0.7745966692414834,
+        "p90": 1.0,
+        "capped": 71
+      }
+    },
+    "B/low quartile": {
+      "player_seasons": 624,
+      "major": 9.868589743589743,
+      "farm": 255.98076923076923,
+      "active_after": 0.8493589743589743,
+      "first_only": {
+        "mean": 0.04149091726447106,
+        "median": 0.0,
+        "p90": 0.0,
+        "capped": 1
+      },
+      "combined": {
+        "mean": 0.6892876202274542,
+        "median": 0.8,
+        "p90": 1.0,
+        "capped": 101
+      },
+      "first_premium": {
+        "mean": 0.6085161903724674,
+        "median": 0.6988085097745543,
+        "p90": 0.9036961141150639,
+        "capped": 8
+      }
+    },
+    "B/age 30+": {
+      "player_seasons": 940,
+      "major": 272.1212765957447,
+      "farm": 145.5968085106383,
+      "active_after": 0.9542553191489361,
+      "first_only": {
+        "mean": 0.5958170140861936,
+        "median": 0.7958224257542215,
+        "p90": 1.0,
+        "capped": 303
+      },
+      "combined": {
+        "mean": 0.8908338752686935,
+        "median": 0.9921917377424812,
+        "p90": 1.0,
+        "capped": 454
+      },
+      "first_premium": {
+        "mean": 0.8705065018727532,
+        "median": 0.9947082207584516,
+        "p90": 1.0,
+        "capped": 464
+      }
+    },
+    "P/first": {
+      "player_seasons": 1467,
+      "major": 356.0334014996592,
+      "farm": 80.31152010906612,
+      "active_after": 0.9884117246080436,
+      "first_only": {
+        "mean": 0.8416321346884518,
+        "median": 0.9549869109050658,
+        "p90": 1.0,
+        "capped": 507
+      },
+      "combined": {
+        "mean": 0.935035890678237,
+        "median": 1.0,
+        "p90": 1.0,
+        "capped": 756
+      },
+      "first_premium": {
+        "mean": 0.9459840352611802,
+        "median": 1.0,
+        "p90": 1.0,
+        "capped": 1062
+      }
+    },
+    "P/age 23–29": {
+      "player_seasons": 1028,
+      "major": 230.56225680933852,
+      "farm": 158.51653696498053,
+      "active_after": 0.9562256809338522,
+      "first_only": {
+        "mean": 0.5498472420059606,
+        "median": 0.7797435475847171,
+        "p90": 1.0,
+        "capped": 230
+      },
+      "combined": {
+        "mean": 0.881440631867072,
+        "median": 0.9554355775546266,
+        "p90": 1.0,
+        "capped": 369
+      },
+      "first_premium": {
+        "mean": 0.8535216288508359,
+        "median": 0.9821623374691463,
+        "p90": 1.0,
+        "capped": 498
+      }
+    },
+    "P/age 18–22": {
+      "player_seasons": 607,
+      "major": 88.90444810543657,
+      "farm": 266.2207578253707,
+      "active_after": 0.9719934102141681,
+      "first_only": {
+        "mean": 0.23500274405498572,
+        "median": 0.0,
+        "p90": 0.9486832980505138,
+        "capped": 39
+      },
+      "combined": {
+        "mean": 0.8429509686471733,
+        "median": 0.9,
+        "p90": 1.0,
+        "capped": 103
+      },
+      "first_premium": {
+        "mean": 0.7700451168061688,
+        "median": 0.7930952023559341,
+        "p90": 1.0,
+        "capped": 102
+      }
+    },
+    "P/low quartile": {
+      "player_seasons": 624,
+      "major": 15.440705128205128,
+      "farm": 297.34455128205127,
+      "active_after": 0.8878205128205128,
+      "first_only": {
+        "mean": 0.04852926235065245,
+        "median": 0.0,
+        "p90": 0.2683281572999748,
+        "capped": 0
+      },
+      "combined": {
+        "mean": 0.7908157268967809,
+        "median": 0.8508818954473059,
+        "p90": 0.9717436463829925,
+        "capped": 28
+      },
+      "first_premium": {
+        "mean": 0.6931162674664716,
+        "median": 0.7409453421137082,
+        "p90": 0.8579460522500402,
+        "capped": 1
+      }
+    },
+    "P/age 30+": {
+      "player_seasons": 861,
+      "major": 268.6620209059233,
+      "farm": 131.57607433217188,
+      "active_after": 0.9581881533101045,
+      "first_only": {
+        "mean": 0.6118289328274739,
+        "median": 0.8809086218218096,
+        "p90": 1.0,
+        "capped": 238
+      },
+      "combined": {
+        "mean": 0.9027515526371765,
+        "median": 0.9761440174775149,
+        "p90": 1.0,
+        "capped": 365
+      },
+      "first_premium": {
+        "mean": 0.8807841421627342,
+        "median": 1.0,
+        "p90": 1.0,
+        "capped": 462
+      }
+    },
+    "P/farm_only": {
+      "player_seasons": 991,
+      "major": 0,
+      "farm": 322.92734611503533,
+      "active_after": 0.9192734611503531,
+      "first_only": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "capped": 0
+      },
+      "combined": {
+        "mean": 0.8308412136466393,
+        "median": 0.8831760866327847,
+        "p90": 0.992831448793946,
+        "capped": 81
+      },
+      "first_premium": {
+        "mean": 0.7219315711745373,
+        "median": 0.7648529270389177,
+        "p90": 0.8598172563316663,
+        "capped": 0
+      }
+    },
+    "P/no_games": {
+      "player_seasons": 38,
+      "major": 0,
+      "farm": 0,
+      "active_after": 0.9736842105263158,
+      "first_only": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "capped": 0
+      },
+      "combined": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "capped": 0
+      },
+      "first_premium": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "capped": 0
+      }
+    },
+    "B/no_games": {
+      "player_seasons": 73,
+      "major": 0,
+      "farm": 0,
+      "active_after": 0.821917808219178,
+      "first_only": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "capped": 0
+      },
+      "combined": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "capped": 0
+      },
+      "first_premium": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "capped": 0
+      }
+    }
+  }
+}
