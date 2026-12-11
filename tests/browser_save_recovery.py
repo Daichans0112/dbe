@@ -30,6 +30,19 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,direct
     boot(second,url)
     second.evaluate("async()=>await durableAction({op:'save',slot:'1'})")
     newer=second.evaluate('async()=>await readSlots()')
+    # A closed IndexedDB connection with no close event simulates a stale
+    # handle after the page resumes. Retrying must retain the latest data.
+    second.evaluate('async()=>{(await openSaveDatabase()).close()}')
+    assert second.evaluate('async()=>await readSlots()') == newer
+    await_close_before_write = """async()=>{
+        const db=await openSaveDatabase();
+        db.close();
+        await durableAction({op:'save',slot:'2'});
+        return await readSlots();
+    }"""
+    updated=second.evaluate(await_close_before_write)
+    assert updated['1']==newer['1'] and updated['auto']==newer['auto'] and '2' in updated
+    newer=updated
     first.evaluate("async()=>await act({op:'advance',days:1})")
     expect(first.locator('#status')).to_contain_text('別の画面で保存データが変更')
     expect(first.locator('#recoveryBackup')).to_be_visible()
@@ -45,4 +58,4 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,direct
     assert recovery.evaluate('async()=>await readSlots()')==newer
     browser.close()
     http.shutdown()
-print('IndexedDB: stale tab blocked; Worker startup failure still exports exact auto and manual slots')
+print('IndexedDB: closed handle reopens for reads and writes; stale tab blocked; Worker failure still exports exact slots')

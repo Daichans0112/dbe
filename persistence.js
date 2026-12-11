@@ -1,6 +1,38 @@
 const isProductionDBE=location.origin==='https://daichans0112.github.io'&&['/dbe/','/dbe/index.html'].includes(location.pathname);
 const saveDatabaseName=isProductionDBE?'dbe-career':'dbe-career-dev:'+location.pathname.replace(/index\.html$/,'').replace(/\/$/,'');
-const database=new Promise((resolve,reject)=>{const r=indexedDB.open(saveDatabaseName,1);r.onupgradeneeded=()=>r.result.createObjectStore('saves');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('保存DBが使用中です'))});
+let database;
+function openSaveDatabase(){
+ if(database)return database;
+ const opening=new Promise((resolve,reject)=>{
+  const r=indexedDB.open(saveDatabaseName,1);
+  let blocked=false;
+  r.onupgradeneeded=()=>r.result.createObjectStore('saves');
+  r.onblocked=()=>{blocked=true;reject(Error('保存DBが使用中です'))};
+  r.onerror=()=>reject(r.error);
+  r.onsuccess=()=>{
+   const db=r.result;
+   if(blocked){db.close();return}
+   const invalidate=()=>{if(database===opening)database=undefined};
+   db.onclose=invalidate;
+   db.onversionchange=()=>{db.close();invalidate()};
+   resolve(db);
+  };
+ });
+ database=opening;
+ opening.catch(()=>{if(database===opening)database=undefined});
+ return opening;
+}
+
+async function saveTransaction(mode='readonly'){
+ const opening=openSaveDatabase();
+ const db=await opening;
+ try{return db.transaction('saves',mode)}catch(error){
+  if(error.name!=='InvalidStateError')throw error;
+  // No transaction started. Reopen a stale handle, but never replay a write.
+  if(database===opening)database=undefined;
+  return (await openSaveDatabase()).transaction('saves',mode);
+ }
+}
 const compressedSlotsFormat = 'DBE-slots-gzip-1';
 const minimumCompressionBytes = 16 * 1024;
 
@@ -72,9 +104,9 @@ async function restoreFromStorage(timing) {
  return view;
 }
 async function readStoredSlots() {
- const db=await database;
+ const tx=await saveTransaction();
  return new Promise((resolve,reject)=>{
-  const request=db.transaction('saves').objectStore('saves').get('slots');
+  const request=tx.objectStore('saves').get('slots');
   request.onsuccess=()=>resolve(request.result);
   request.onerror=()=>reject(request.error);
  });
@@ -91,9 +123,8 @@ async function readSlots(){
 async function writeSlots(slots,exhibits,timing,base){
  // Finish asynchronous encoding before opening the IndexedDB transaction.
  const stored=await encodeStoredSlots(slots,timing);
- const db=await database, started=performance.now();
+ const started=performance.now(),transaction=await saveTransaction('readwrite');
  await new Promise((resolve,reject)=>{
-  const transaction=db.transaction('saves','readwrite');
   const store=transaction.objectStore('saves');
   let conflict=false;
   transaction.oncomplete=resolve;
@@ -191,13 +222,13 @@ async function importBackup(file){const data=JSON.parse(await file.text());if(![
 
  // Collection is independent of save slots, so starting a new career cannot overwrite exhibits.
  async function readExhibits(){
-  const db=await database;
-  return new Promise((resolve,reject)=>{const r=db.transaction('saves').objectStore('saves').get('exhibits-v1');r.onsuccess=()=>resolve(r.result??[]);r.onerror=()=>reject(r.error)});
+  const tx=await saveTransaction();
+  return new Promise((resolve,reject)=>{const r=tx.objectStore('saves').get('exhibits-v1');r.onsuccess=()=>resolve(r.result??[]);r.onerror=()=>reject(r.error)});
  }
  async function saveExhibit(entry){
-  const db=await database;
+  const tx=await saveTransaction('readwrite');
   return new Promise((resolve,reject)=>{
-   const tx=db.transaction('saves','readwrite'),store=tx.objectStore('saves'),r=store.get('exhibits-v1');
+   const store=tx.objectStore('saves'),r=store.get('exhibits-v1');
    r.onsuccess=()=>{const rows=r.result??[];const i=rows.findIndex(x=>x.key===entry.key);if(i>=0)rows[i]={...entry,favorite:!!rows[i].favorite};else rows.push(entry);store.put(rows,'exhibits-v1')};
    tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error||Error('展示保存失敗'));
   });
@@ -205,9 +236,9 @@ async function importBackup(file){const data=JSON.parse(await file.text());if(![
 
 async function manageExhibit(key,action){
  if(!['favorite','delete'].includes(action))throw Error('不明な展示操作');
- const db=await database;
+ const tx=await saveTransaction('readwrite');
  return new Promise((resolve,reject)=>{
-  const tx=db.transaction('saves','readwrite'),store=tx.objectStore('saves'),r=store.get('exhibits-v1');
+  const store=tx.objectStore('saves'),r=store.get('exhibits-v1');
   r.onsuccess=()=>{const rows=r.result??[];const i=rows.findIndex(x=>x.key===key);if(i<0)return;if(action==='delete')rows.splice(i,1);else rows[i].favorite=!rows[i].favorite;store.put(rows,'exhibits-v1')};
   tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error||Error('展示更新失敗'));
  });
