@@ -1,0 +1,35 @@
+name: Research specialist match audit
+on:
+  push:
+    branches: [research/update6]
+    paths:
+      - 'research/update6/specialist-match-audit.py'
+      - '.github/workflows/research-specialist-match.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  specialist:
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [B, P]
+        model: [0, 2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch pinned bundle
+        run: |
+          git fetch --depth=1 origin c6e15475f06b5f65204da021aad1e6b7dd3152a4
+          git show FETCH_HEAD:engine_bundle.json > /tmp/dbe-bundle.json
+      - name: Compare equal-sum specialists
+        run: python research/update6/specialist-match-audit.py --bundle /tmp/dbe-bundle.json --role ${{ matrix.role }} --model ${{ matrix.model }} --output results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: specialist-${{ matrix.role }}-${{ matrix.model }}
+          path: results.json
