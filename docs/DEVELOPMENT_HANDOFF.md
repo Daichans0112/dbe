@@ -266,3 +266,6 @@ Read [UPDATE6_CAREER_TURNING_POINTS.md](UPDATE6_CAREER_TURNING_POINTS.md). Resea
 
 ## Update 6 r12e player test candidate
 Start from 50cb3f1 for the candidate assets; read [UPDATE6_LAB_RC.md](UPDATE6_LAB_RC.md) for rules, natural samples, compatibility, benchmark and rollback. Pitchers receive real temporary starter/relief/mixed deployments, a rare mentor breakthrough uses actual instruction and skill differences, documented first-team debuts can improve adaptation, and returning to fundamentals uses the ordinary practice loop. Keep old policy 0/1 saves on their earlier path. Verify Safari and L5 with the owner before publication. Existing LAB and release/r10-rc1 remain untouched.
+
+## Update 6 LAB publication
+User approved publishing r12e. Product fe566ca has the shared SS spectrum meter. LAB main at 4d2716f contains the six matching assets, with Pages serving r12e-career-rc.1. Prepublication LAB f72f489 is on backup/r12c-before-r12e-20261211. [Verification and rollback notes](UPDATE6_LAB_RC.md). Next are owner iPhone Safari and L5 checks, then fixes only if needed.

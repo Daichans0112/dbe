@@ -57,3 +57,17 @@
 ## 候補コミットと回帰
 
 製品候補50cb3f1。[Quick・Full](https://github.com/Daichans0112/dbe/actions/runs/48735018784)・[ブラウザWT](https://github.com/Daichans0112/dbe/actions/runs/48735018731)・[Performance Lab](https://github.com/Daichans0112/dbe/actions/runs/48735018844)。実機iPhone Safari、L5の本人評価は公開判定までに実施する。
+
+## 2026-12-11 LAB公開 — r12e-career-rc.1
+
+ユーザー承認後に実施。製品 fe566ca39653195270de9eee6ff151878c744bd2 の6資産を、LABコミット 4d2716fd1834a60014445bb406cd2cc866519a8c に一括反映。LABの公開ルートと6資産が製品コミットとバイト単位で一致した。Worker、エンジンのURLクエリ、Service Workerのキャッシュ名を r12e-career-rc.1 に統一。製品 main と release/r10-rc1 は維持。
+
+能力表示は共通メーターを使用。100以下のランク・色・バーは従来どおり。100超では実値を保持し、SSの文字とバーに同じ淡い虹色を適用。バーの幅だけを100%に制限する。320pxと390pxの Chromium で通常色と虹色、実値108・112、横はみ出しがないことを確認した。公開URLでも新規キャリア、1週間の進行と再読込、能力表示を確認した。
+
+[Quick・Full](https://github.com/Daichans0112/dbe/actions/runs/48738228645) と [Chromium WT](https://github.com/Daichans0112/dbe/actions/runs/48738228521) は成功。WTは旧r9・r12cのセーブ互換とService Worker更新を含む。[GitHub Pages公開](https://github.com/Daichans0112/dbe-lab/actions/runs/48738671334) も成功。
+
+旧LABを開いたブラウザを公開後に更新し、自動・手動スロットがバイト単位で一致すること、Workerとエンジンのキャッシュが新しいビルドへ切り替わることを確認。旧公開コミットから生成したバックアップも公開版で読み込み、再読込と次の1週間進行を確認した。追加で公開URLをオフライン起動すると、キャッシュにない Pyodide の起動スクリプトを読み込めないケースがあった。旧公開版をHTTPSで再現した比較でも同じ起動スクリプトの失敗を確認した。公開版の起動・更新確認はオンラインで行う。
+
+旧公開版 f72f489bc5fb81161a7da98894c1c67c6e3cc49e は LAB の [退避ブランチ](https://github.com/Daichans0112/dbe-lab/tree/backup/r12c-before-r12e-20261211) と検証済みGit bundleに保全。切り戻し時はLABの現行先端と差分を確認し、公開コミットを打ち消して旧6資産を一括復旧する。Pages完了後に旧公開資産のハッシュと旧版表示を確認。候補版で開始したバージョン2のセーブを保管し、旧版の動作確認には公開前のバックアップを使用する。
+
+公開後の次工程は、iPhone Safariで既存セーブを読み込み、能力表示と進行・再読込を確認すること。続いてオーナーがL5のプレイテストを行い、必要なら微修正する。今回はいずれも未実施。
