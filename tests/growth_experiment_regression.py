@@ -20,7 +20,8 @@ for before,after in zip(current_players(base.state),current_players(candidate.st
     assert before['ability']['skill']==after['ability']['skill']
     assert before['records']==after['records']
     assert after['ability']['growth_experiment']==7
-assert 'growth_experiment' not in base.state
+assert base.state['engine']=='2.22' and 'growth_experiment' not in base.state
+assert candidate.state['engine']=='2.22-growth-exp1'
 a=deepcopy(current_players(base.state)[0]['ability'])
 b=deepcopy(a)
 setup(a,2)
