@@ -1,0 +1,25 @@
+name: Research velocity reform
+on:
+  push:
+    branches: [research/update6]
+    paths:
+      - 'research/update6/velocity-reform-v2.py'
+      - '.github/workflows/research-velocity-reform.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -o pipefail
+          python research/update6/velocity-reform-v2.py | tee velocity-reform.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: velocity-reform
+          path: velocity-reform.json
