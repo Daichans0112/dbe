@@ -20,10 +20,15 @@ function browser(stored, options = {}) {
         abort() { transaction.onabort(); },
         objectStore() {
           return {
-            get() {
+            get(key) {
               const request = {};
               queueMicrotask(() => {
-                request.result = structuredClone(memory.stored);
+                if (key==='exhibits-v1' && options.exhibitError) {
+                  request.error=Error('unreadable exhibits');
+                  request.onerror();
+                  return;
+                }
+                request.result = key==='exhibits-v1' ? undefined : structuredClone(memory.stored);
                 request.onsuccess();
               });
               return request;
@@ -192,5 +197,14 @@ test('recovery downloads compressed bytes unchanged when decompression is unavai
   await app.run('exportRecovery()');
   assert.equal(app.downloads[0].name,'DBE-recovery-slots.json.gz');
   assert.deepEqual(await app.downloads[0].blob.arrayBuffer(),bytes);
+  assert.equal(app.memory.writeCount,0);
+});
+
+test('recovery exports all career slots even when the museum cannot be read', async () => {
+  const app = browser(snapshot, {exhibitError:true});
+  assert.match(await app.run('exportRecovery()'), /展示データは読み取れなかった/);
+  assert.equal(app.downloads[0].name, 'DBE-recovery-slots.json');
+  const backup=JSON.parse(await app.downloads[0].blob.text());
+  assert.deepEqual(backup,{format:'DBE-slots-1',slots:snapshot});
   assert.equal(app.memory.writeCount,0);
 });

@@ -214,7 +214,11 @@ async function exportRecovery(){
   backupDownload(JSON.stringify(stored),'application/json','DBE-recovery-raw.json');
   return '読み取れた保存レコードを退避しました。復旧調査用に保管してください。';
  }
- const exhibits=await readExhibits();
+ let exhibits;
+ try{exhibits=await readExhibits()}catch{
+  backupDownload(JSON.stringify({format:'DBE-slots-1',slots}),'application/json','DBE-recovery-slots.json');
+  return '選手のセーブを退避しました。博物館の展示データは読み取れなかったため、ファイルに含まれません。';
+ }
  backupDownload(JSON.stringify({format:'DBE-slots-2',slots,exhibits}),'application/json','DBE-backup.json');
  return '保存されていたバックアップを出力しました。';
 }
