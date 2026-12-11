@@ -1,0 +1,44 @@
+name: Research natural demographic turnover v5
+on:
+  push:
+    branches: [research/update6]
+    paths:
+      - 'research/update6/natural-demography-v5.py'
+      - '.github/workflows/research-natural-demography-v5.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {seed: 521, model: current, competition: '0', stress: '0'}
+          - {seed: 521, model: G, competition: '1', stress: '0'}
+          - {seed: 521, model: G_daily, competition: '1', stress: '0'}
+          - {seed: 521, model: G, competition: '1', stress: '1'}
+          - {seed: 521, model: G_daily, competition: '1', stress: '1'}
+          - {seed: 522, model: current, competition: '0', stress: '0'}
+          - {seed: 522, model: G, competition: '1', stress: '0'}
+          - {seed: 522, model: G_daily, competition: '1', stress: '0'}
+          - {seed: 522, model: G, competition: '1', stress: '1'}
+          - {seed: 522, model: G_daily, competition: '1', stress: '1'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      RESEARCH_SEED: ${{ matrix.seed }}
+      RESEARCH_COMPETITION: ${{ matrix.competition }}
+      RESEARCH_MODEL: ${{ matrix.model }}
+      RESEARCH_STRESS: ${{ matrix.stress }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: fe566ca39653195270de9eee6ff151878c744bd2
+          path: pinned
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile research/update6/natural-demography-v5.py
+      - run: python research/update6/natural-demography-v5.py
