@@ -10,6 +10,7 @@ from threading import Thread
 from playwright.sync_api import expect, sync_playwright
 from browser_bridge import Bridge
 from browser_release_walkthrough import acknowledge
+from career_turning_points_regression import prepared, trial_offer
 
 WIDTHS=(320,375,390,430,768,1280,1920)
 TABS=('HOME','PLAYER','RECORDS','WORLD','MUSEUM','EVENTS','SYSTEM')
@@ -65,6 +66,38 @@ def run(page,url,slots):
     print(f'{len(WIDTHS)} widths x {len(TABS)} tabs; restored preparation and duplicate click passed')
 
 
+def trial_walkthrough(page, url):
+    b,_ = prepared()
+    b.state['season_offer'] = trial_offer(b)
+    b.state['offer_year'] = 2027
+    b.state['notifications'] = []
+    page.set_viewport_size(dict(width=320,height=844))
+    page.goto(url)
+    page.wait_for_function("window.startupPerformance!=null",timeout=120000)
+    page.once('dialog',lambda dialog:dialog.accept())
+    backup = {'format':'DBE-slots-1','slots':{'auto':json.dumps(b.state)}}
+    page.locator('#restorefile').set_input_files({
+        'name':'trial.json','mimeType':'application/json','buffer':json.dumps(backup).encode()})
+    dialog = page.locator('#seasonOfferDialog')
+    expect(dialog).to_contain_text('最大10試合先発',timeout=120000)
+    fit(page)
+    dialog.get_by_role('button',name='一軍の起用トライアルを受ける').click()
+    expect(page.locator('#careerOpportunity')).to_contain_text('0 / 10試合',timeout=120000)
+    page.locator('#stopOnStatus').uncheck()
+    page.get_by_role('button',name='1週間',exact=True).click()
+    expect(page.locator('#careerOpportunity')).to_contain_text('7 / 10試合',timeout=120000)
+    page.reload()
+    expect(page.locator('#careerOpportunity')).to_contain_text('7 / 10試合',timeout=120000)
+    page.locator('#stopOnStatus').uncheck()
+    page.get_by_role('button',name='1週間',exact=True).click()
+    expect(page.locator('#notificationDialog')).to_contain_text('トライアル終了',timeout=120000)
+    acknowledge(page)
+    page.locator('#nav').get_by_role('button',name='RECORDS',exact=True).click()
+    expect(page.get_by_text('節目 · 一軍初出場',exact=True)).to_be_visible()
+    fit(page)
+    print('320px career trial: choice, seven recorded starts, reload, completion, real debut')
+
+
 if __name__=='__main__':
     with redirect_stdout(io.StringIO()):
         b=Bridge()
@@ -73,7 +106,10 @@ if __name__=='__main__':
     with ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever,daemon=True).start()
         browser=p.chromium.launch(args=['--no-sandbox'],executable_path=shutil.which('chromium') if '--system-chromium' in sys.argv else None)
-        try:run(browser.new_page(),f'http://127.0.0.1:{server.server_port}/',slots)
+        try:
+            url=f'http://127.0.0.1:{server.server_port}/'
+            run(browser.new_page(),url,slots)
+            trial_walkthrough(browser.new_page(),url)
         finally:
             browser.close()
             server.shutdown()

@@ -67,10 +67,10 @@ def run(browser, candidate, legacy, r12c=False):
             assert (page.evaluate('state.contracts') is not None)==r12c
             assert page.evaluate("""async()=>{
               const keys=await caches.keys();
-              const key=keys.find(x=>x.startsWith('dbe-237-r12c-mentor-status-dev:'));
+              const key=keys.find(x=>x.startsWith('dbe-237-r12d-career-dev:'));
               const c=await caches.open(key);
-              return !!(await c.match('./engine_worker.js?build=r12c-mentor-status-dev')) &&
-                !!(await c.match('./engine_bundle.json?build=r12c-mentor-status-dev'));
+              return !!(await c.match('./engine_worker.js?build=r12d-career-dev')) &&
+                !!(await c.match('./engine_bundle.json?build=r12d-career-dev'));
             }""")
             if page.locator('#notificationDialog').count():
                 page.locator('#notificationDialog').get_by_role('button',name='確認して閉じる').click()

@@ -102,6 +102,8 @@ jobs:
         run: PYTHONPATH=. python tests/model_g_product_regression.py
       - name: Automatic career flow and model integration boundary
         run: PYTHONPATH=. python tests/product_career_flow_regression.py
+      - name: Career turning points and actual lineup replay
+        run: PYTHONPATH=. python tests/career_turning_points_regression.py
       - name: Playable unsigned career and contract re-entry
         run: PYTHONPATH=. python tests/career_reentry_regression.py
       - name: Experimental valuation conservation, prices and replay
