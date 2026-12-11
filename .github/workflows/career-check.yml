@@ -108,6 +108,8 @@ jobs:
         run: PYTHONPATH=. python tests/career_final_regression.py
       - name: Experimental growth replay
         run: PYTHONPATH=. python tests/growth_experiment_regression.py
+      - name: Experimental pitching and checkpoint replay
+        run: PYTHONPATH=. python tests/pitch_experiment_regression.py
       - name: Playable unsigned career and contract re-entry
         run: PYTHONPATH=. python tests/career_reentry_regression.py
       - name: Experimental valuation conservation, prices and replay

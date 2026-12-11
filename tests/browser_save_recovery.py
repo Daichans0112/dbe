@@ -56,6 +56,24 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,direct
     backup=json.loads(Path(captured.value.path()).read_text())
     assert backup['format']=='DBE-slots-2' and backup['slots']==newer
     assert recovery.evaluate('async()=>await readSlots()')==newer
+    pitch_context=browser.new_context(viewport={'width':390,'height':844},ignore_https_errors=bool(transport))
+    pitch=pitch_context.new_page()
+    boot(pitch,url+'?experiments=1')
+    pitch.locator('#role').select_option('P')
+    pitch.locator('#start').click()
+    pitch.locator('#pitchExperiment').check(timeout=120000)
+    pitch.locator('[data-pick]').first.click()
+    pitch.locator('[data-tab="PLAYER"]').click(timeout=120000)
+    panel=pitch.locator('section',has=pitch.get_by_role('heading',name='球速・球種（実験版）'))
+    expect(panel).to_contain_text('km/h')
+    expect(panel).to_contain_text('フォーシーム')
+    previously=panel.inner_text()
+    boot(pitch,url)
+    pitch.locator('[data-tab="PLAYER"]').click()
+    assert panel.inner_text()==previously
+    assert pitch.evaluate('document.documentElement.scrollWidth')==390
     browser.close()
     http.shutdown()
 print('IndexedDB: closed handle reopens for reads and writes; stale tab blocked; Worker failure still exports exact slots')
+
+print('Pitch experiment: opt-in draft, 390 px PLAYER profile and reload through the normal URL')

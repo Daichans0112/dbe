@@ -144,7 +144,8 @@ def run_world(seed,args):
             seed=bridge.state['seed']
         else:
             bridge.step(dict(op='new',seed=seed,role=args.role,teams=args.teams,games=args.games,
-                             economy_policy=args.economy_policy,foundation_policy=args.foundation_policy,valuation_policy=args.valuation_policy,match_model=args.match_model))
+                             economy_policy=args.economy_policy,foundation_policy=args.foundation_policy,valuation_policy=args.valuation_policy,match_model=args.match_model,
+                             pitch_experiment=args.pitch_experiment))
         if args.inject:
             injection=json.loads(args.inject.read_text())
             player=next(p for p in current_players(bridge.state) if p['id']==injection['id'])
@@ -302,6 +303,7 @@ def main():
     simulation.add_argument('--economy-policy',type=int,choices=(0,1,2,3),default=2)
     simulation.add_argument('--valuation-policy',type=int,choices=(0,1,2),default=0)
     simulation.add_argument('--match-model',type=int,choices=(0,1,2),default=0)
+    simulation.add_argument('--pitch-experiment',type=int,choices=(0,1),default=0)
     simulation.add_argument('--foundation-policy',type=int,choices=(0,1),default=1)
     simulation.add_argument('--decision',choices=('accept','decline'),default='decline')
     simulation.add_argument('--workers',type=int,default=1)
