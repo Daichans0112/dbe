@@ -107,6 +107,8 @@ def events():
     offer=dict(key='fixture',event='season_coach_offer',kind=ENCOUNTER,plan='mentor',day=1,
                duration=14,details=dict(partner=mentor['id'],name='先輩',known=False,techniques=[],intensive=True))
     assert len(describe(offer)['options'])==2
+    assert len(describe(variants(dict(offer,duration=5)))['options'])==2
+    assert len(describe(variants(dict(offer,duration=7)))['options'])==2
     offer=variants(offer)
     assert len(describe(offer)['options'])==3
     b.state['season_offer']=offer
