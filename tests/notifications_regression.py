@@ -12,7 +12,7 @@ def focus(state):
     return next(p for p in state['partial']['players'] if p['id'] == state['focus'])
 
 
-def discoveries(state, days, _):
+def discoveries(state, days, _, *, share_archive=False):
     updated = deepcopy(state)
     updated['partial']['day'] += days
     ability = focus(updated)['ability']
