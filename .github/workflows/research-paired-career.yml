@@ -1,0 +1,30 @@
+name: Research paired career audit
+on:
+  push:
+    branches: [research/update6]
+    paths:
+      - 'research/update6/paired-career-audit.py'
+      - '.github/workflows/research-paired-career.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Extract pinned product bundle
+        run: |
+          git fetch --depth=1 origin c6e15475f06b5f65204da021aad1e6b7dd3152a4
+          git show FETCH_HEAD:engine_bundle.json > /tmp/dbe-product-bundle.json
+      - name: Run paired smoke
+        run: python research/update6/paired-career-audit.py --bundle /tmp/dbe-product-bundle.json --years 3 --output paired-career-results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paired-career-results
+          path: paired-career-results.json
