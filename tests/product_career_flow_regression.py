@@ -45,9 +45,15 @@ def run():
     reload.restore({'auto':json.dumps(preparation.state)},present=False)
     assert reload.view()['mentor_selection']==preparation.view()['mentor_selection']
     assert reload.view()['condition']['rest_days']==3
+    assert reload.view()['mentor_selection']['pause'].startswith('負傷・休養')
     reload.step(dict(op='advance',days=1))
     assert reload.view()['condition']['rest_days']==2
     assert reload.state['season_training']['plan']=='mentor'
+    partner=next(row for row in current_players(reload.state) if row['id']==q['id'])
+    partner['club']=1-partner['club']
+    assert reload.view()['mentor_selection']['name']==q['name']
+    assert '選び直し' in reload.view()['mentor_selection']['pause']
+    assert reload.state['season_training']['partner']==q['id']
     reload.step(dict(op='season_training',plan='analysis'))
     assert reload.state['season_training']==dict(id=focus,plan='analysis')
     assert reload.view()['mentor_selection'] is None
