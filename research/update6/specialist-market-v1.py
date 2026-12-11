@@ -14,7 +14,8 @@ def run():
   from league_config import LeagueConfig
   from player_store import Player
   from economy_policy3 import projected
-  from awards import batting,runs
+  from awards import batting
+  def runs(s):return sum(s.get(k,0)*v for k,v in {'1B':.47,'2B':.78,'3B':1.09,'HR':1.4,'BB':.33,'SB':.2,'CS':-.4,'K':-.27,'OUT':-.27,'DP':-.54,'SF':-.1,'ROE':.25}.items())
   import match
   rows=[]
   for seed in (515,516,517,518,519):
