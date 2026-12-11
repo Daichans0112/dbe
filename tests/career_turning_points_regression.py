@@ -71,6 +71,12 @@ def trial_replay():
     close = next(e for e in end['events'] if e.get('event') == 'first_team_trial_end')
     assert close['played'] == 0
 
+    fatigued = restore(target)
+    player(fatigued.state, focus['id'])['fatigue'] = 14
+    next_day = advance_days(fatigued.state, 1, True)
+    held = player(next_day, focus['id'])
+    assert held['ability'][TRIAL]['played'] == 0
+
     illegal = restore(target)
     p = player(illegal.state, focus['id'])
     p['ability'][TRIAL]['played'] = 11
