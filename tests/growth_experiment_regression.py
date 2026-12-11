@@ -1,5 +1,7 @@
 """Experiment factors, shared roster application and exact checkpoint replay."""
 from copy import deepcopy
+from types import SimpleNamespace
+from unittest.mock import patch
 import json
 
 from browser_bridge import Bridge, current_players
@@ -45,6 +47,14 @@ else:
     raise AssertionError('an unversioned roster cannot run experimental growth')
 b.update(awakening_practice_days=0,awakening_practice_year=2027)
 before=b['growth_reserve'][:]
-assert discover(b,2027,[1,0,0],18,30) is None
+player=SimpleNamespace(ability=b,role='B',records={})
+assert discover(player,2027,[1,0,0],18,30) is None
 assert before==b['growth_reserve']
+player.records={'2027:farm':{'G':20}}
+with patch('growth_experiment.player_stream') as rng:
+    rng.return_value.random.return_value=0
+    rng.return_value.choices.return_value=[0]
+    event=discover(player,2027,[0,0,0],18,30)
+assert event['source']=='appearances' and b['growth_reserve'][0]==0
+assert event['before']<=event['after']<=100
 print('Factor separation, identical first-day skills/results, full season, hidden fields and exact split replay passed')
