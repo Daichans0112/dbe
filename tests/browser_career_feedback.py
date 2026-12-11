@@ -31,7 +31,7 @@ def restore(page, url, payload):
     backup=dict(format='DBE-slots-1',slots={'auto':json.dumps(payload)})
     page.locator('#restorefile').set_input_files(dict(name='career.json',mimeType='application/json',
         buffer=json.dumps(backup).encode()))
-    expect(page.locator('[data-tab="PLAYER"]')).to_be_visible(timeout=120000)
+    expect(page.locator('#nav [data-tab="PLAYER"]')).to_be_visible(timeout=120000)
 
 
 def capture(section, target, name):
@@ -51,7 +51,7 @@ def sample():
 def check(page,url,pictures):
     state=sample()
     restore(page,url,state)
-    page.locator('[data-tab="PLAYER"]').click()
+    page.locator('#nav [data-tab="PLAYER"]').click()
     panel=page.locator('#careerGrowth')
     expect(panel.locator('#maintenancePending')).to_contain_text('能力値には加算されていません')
     expect(panel).to_contain_text('0.00')
@@ -118,7 +118,7 @@ def check_update6(page,url,pictures):
     acknowledge(page)
     page.goto(url)
     page.wait_for_function("window.startupPerformance!=null && state.career_info?.model_g",timeout=120000)
-    page.locator('[data-tab="PLAYER"]').click()
+    page.locator('#nav [data-tab="PLAYER"]').click()
     expect(page.locator('#careerGrowth')).to_contain_text('コントロール')
     assert page.evaluate('state.career_info.growth.practice.control.gains.skill2>0')
     expect(page.locator('#careerGrowth')).to_contain_text('統合候補')
@@ -211,7 +211,7 @@ if __name__=='__main__':
             with serve(args.before_root) as old:
                 page=browser.new_page(viewport={'width':390,'height':1100},ignore_https_errors=bool(proxy))
                 restore(page,f'http://127.0.0.1:{old.server_port}/',json.loads(args.before_save.read_text()))
-                page.locator('[data-tab="PLAYER"]').click()
+                page.locator('#nav [data-tab="PLAYER"]').click()
                 capture(page.locator('section').filter(has=page.get_by_role('heading',name='能力推移',exact=True)),
                         args.pictures,'growth-before-390')
                 old.shutdown()
