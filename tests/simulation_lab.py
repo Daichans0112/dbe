@@ -235,6 +235,8 @@ def package(path):
                      'tests/exceptional_career_audit.py','docs/audits/update6-market-workload.json',
                      'tests/fa_market_trace.py','tests/run_environment_audit.py',
                      'tests/valuation_regression.py','docs/UPDATE6_VALUATION_CANDIDATES.md',
+                     'tests/product_career_flow_regression.py','tests/archive_progress_benchmark.py',
+                     'docs/UPDATE6_PRODUCT_PROGRESS.md','docs/audits/product-career-archive-performance.json',
                      'docs/audits/update6-valuation-candidates.json',
                      'docs/audits/update6-fa-trace.json','docs/audits/npb-2025-run-environment.json',
                      'docs/UPDATE6_MARKET_WORKLOAD.md'):

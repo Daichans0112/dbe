@@ -24,7 +24,7 @@ def walk(page, state):
     panel=page.locator('#marketDecision')
     expect(panel.locator('article')).to_have_count(2,timeout=120000)
     before=panel.inner_text()
-    assert '総額' in before and '今季勝率' in before
+    assert all(label in before for label in ('総額','今季勝率','現年俸比','現契約'))
     page.reload()
     page.wait_for_function('window.startupPerformance != null',timeout=120000)
     assert panel.inner_text()==before
@@ -67,7 +67,11 @@ def walk_unsigned(page):
     page.reload()
     page.wait_for_function("state?.player?.league==='unsigned'",timeout=120000)
     expect(page.get_by_role('button',name='シーズン終了',exact=True)).to_be_visible()
-    print('Mobile Chromium unsigned career WT passed: choice, advance and reload')
+    page.locator('#autoProgress').get_by_role('button',name='最大1季進める',exact=True).click()
+    expect(page.locator('#marketDecision')).to_be_visible(timeout=120000)
+    assert page.evaluate("state.auto_progress.reason")=='market'
+    assert page.evaluate("state.player.league")=='unsigned'
+    print('Mobile Chromium unsigned career WT passed: choice, reload and automatic stop at re-entry market')
 
 
 if __name__=='__main__':

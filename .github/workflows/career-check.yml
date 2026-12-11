@@ -98,6 +98,8 @@ jobs:
         run: PYTHONPATH=. python tests/contract_market_regression.py
       - name: Contract choices, compatibility and once-only settlement
         run: PYTHONPATH=. python tests/market_choices_regression.py
+      - name: Automatic career flow and model integration boundary
+        run: PYTHONPATH=. python tests/product_career_flow_regression.py
       - name: Playable unsigned career and contract re-entry
         run: PYTHONPATH=. python tests/career_reentry_regression.py
       - name: Experimental valuation conservation, prices and replay

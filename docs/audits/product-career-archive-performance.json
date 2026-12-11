@@ -1,0 +1,46 @@
+{
+  "baseline": "e30f461",
+  "mode": "Bridge.step(advance,days=7); standard 12 clubs, seed 509, CPython; restore excluded",
+  "samples": {
+    "baseline": {
+      "10": {
+        "seconds": [
+          0.968624,
+          0.684703,
+          0.701662
+        ],
+        "sha256": "efa34b30c2273bee6ebd4bd5e674c604b80e8011e7e4389e9f4aa938b01835b5",
+        "median_seconds": 0.701662
+      },
+      "50": {
+        "seconds": [
+          3.350408,
+          2.389176,
+          2.424063
+        ],
+        "sha256": "fa449e194ddd3e692109eb2a54c448e8cbcc8e8637a6af096cdfa6e4fdf5aed9",
+        "median_seconds": 2.424063
+      }
+    },
+    "optimized": {
+      "10": {
+        "seconds": [
+          0.610873,
+          0.60543,
+          0.638829
+        ],
+        "sha256": "efa34b30c2273bee6ebd4bd5e674c604b80e8011e7e4389e9f4aa938b01835b5",
+        "median_seconds": 0.610873
+      },
+      "50": {
+        "seconds": [
+          2.159475,
+          1.824729,
+          1.986726
+        ],
+        "sha256": "fa449e194ddd3e692109eb2a54c448e8cbcc8e8637a6af096cdfa6e4fdf5aed9",
+        "median_seconds": 1.986726
+      }
+    }
+  }
+}
