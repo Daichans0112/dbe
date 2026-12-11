@@ -56,6 +56,6 @@ def run():
        observations.append(dict(id=p.id,pa=pa,batting_value=bw,pre=before[0],post=after[0]))
      assert observations
      target=t['B'][0]; pa=batting(target)[2]
-     rows.append(dict(seed=seed,model=model,profile=name,ratings=v,W=t['W'],R=b['R'],PA=pa,HR=target['HR'],BB=target['BB'],K=target['K'],players=observations,pre=observations[0]['pre'],post=observations[0]['post'],batting_value=observations[0]['batting_value'],runs_per_600=600*runs(target)/pa,league_PA=sum(batting(x)[2] for x in all_rows),league_BB=sum(x.get('BB',0) for x in all_rows),league_HR=sum(x.get('HR',0) for x in all_rows)))
+     rows.append(dict(seed=seed,model=model,profile=name,ratings=v,W=t['W'],R=b['R'],PA=pa,HR=target.get('HR',0),BB=target.get('BB',0),K=target.get('K',0),players=observations,pre=observations[0]['pre'],post=observations[0]['post'],batting_value=observations[0]['batting_value'],runs_per_600=600*runs(target)/pa,league_PA=sum(batting(x)[2] for x in all_rows),league_BB=sum(x.get('BB',0) for x in all_rows),league_HR=sum(x.get('HR',0) for x in all_rows)))
   print(json.dumps(dict(test='PASS',rows=rows),indent=2))
 if __name__=='__main__':run()
