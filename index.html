@@ -50,6 +50,8 @@ nav button{min-height:44px}
 .world-toolbar{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
 .world-toolbar label{max-width:100%}
 .world-toolbar select,.world-toolbar input{max-width:100%}
+.world-table-scroll{overflow-x:auto;max-width:100%}
+.world-results{display:table;width:100%}
 .world-results th,.world-results td{white-space:nowrap}
 .world-own td{background:#304657}
 .growth-chart svg{display:block;width:100%;height:auto}
@@ -249,6 +251,7 @@ function homeSummary(){
  const traits=p.ability.traits, timing=traits?.timing==='normal'?'普通型':traitLabels[traits?.timing];
  const names=p.role==='B'?['コンタクト','長打力','選球眼']:['奪三振力','球質','コントロール'];
  const delta=info?.growth?.month;
+ const contract=state.contracts?.current;
  const project=state.career_project;
  const plan=project?.mentor||trainingLabels[project?.plan||state.season_training];
  const health=q?.injured_days?'負傷・復帰まで '+q.injured_days+'日':q?.rest_days?'休養 '+q.rest_days+'日':'';
@@ -256,6 +259,7 @@ function homeSummary(){
   <p>${[timing,stage].filter(Boolean).map(esc).join(' · ')}${q?` · 疲労 ${esc(q.fatigue)} · 調子 ${q.form.toFixed(1)}`:''} ${esc(health)}</p>
   <p>${p.ability.skill.map((n,i)=>`<span>${names[i]} <strong>${n.toFixed(1)}</strong>${delta?.['skill'+i]?(` <small>${delta['skill'+i]>0?'+':''}${delta['skill'+i].toFixed(2)}</small>`):''}</span>`).join(' ／ ')}</p>
   ${p.league!=='retired'?`<p>${project?'特別練習':'育成方針'} ${esc(p.league==='unsigned'?{maintain:'維持',research:'研究',rehab:'回復'}[state.independent_plan]:plan)}${project?' · 残り'+project.days+'日':''} <button data-tab="TRAINING">育成へ</button></p>`:''}
+  ${contract?`<p id="contractPanel">年俸 ${esc(yen(contract.salary))} · 残り ${Math.max(0,contract.end-state.year+1)}季 <button data-tab="PLAYER">契約詳細</button></p>`:''}
   ${state.contracts?.pending?'<p><button data-tab="EVENTS">契約の判断</button></p>':''}
  </section>`;
 }
@@ -805,13 +809,13 @@ const worldOption=(value,label,selected)=>`<option value="${esc(value)}" ${Strin
 const worldClubLabel=club=>'球団 '+(Number(club)+1);
 const worldRowLink=p=>`<button data-world-id="${p.id}">${esc(p.name)}</button>`;
 function worldTable(head,body){
- return `<table class="world-results"><thead><tr>${head.map(label=>'<th scope="col">'+esc(label)+'</th>').join('')}</tr></thead><tbody>${body}</tbody></table>`;
+ return `<div class="world-table-scroll"><table class="world-results"><thead><tr>${head.map(label=>'<th scope="col">'+esc(label)+'</th>').join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 const worldTd=v=>'<td>'+esc(v??'—')+'</td>';
 function worldQuery(){
  const query={op:'world_read',kind:worldPlayer===null?worldType:'player',year:worldYear??state.year,tier:worldTier,start:worldStart};
  if(worldPlayer!==null)query.id=worldPlayer;
- if(worldClub!=='')query.club=Number(worldClub);
+ if(worldPlayer===null&&['roster','market'].includes(worldType)&&worldClub!=='')query.club=Number(worldClub);
  if(worldType==='roster'||worldType==='archive')Object.assign(query,{search:worldSearch,sort:worldSort});
  if(worldType==='leaders')Object.assign(query,{metric:worldMetric,qualified:worldQualified});
  return query;
@@ -837,7 +841,8 @@ function renderWorld(){
   body=`<h3>${year}年 ${esc(leagueName(worldTier))} · ${labels[world.standings.status]}</h3>`;
   if(world.standings.rows.length){
    body+=worldTable(['球団','勝','敗','分','勝率','差','残り'],world.standings.rows.map(r=>
-    '<tr class="'+(r.club===state.player.club&&state.player.league!=='unsigned'?'world-own':'')+'"><td><button data-world-club="'+r.club+'">'+worldClubLabel(r.club)+'</button></td>'+
+    '<tr class="'+(year===state.year&&r.club===state.player.club&&state.player.league!=='unsigned'?'world-own':'')+'"><td>'+
+    (year===state.year?'<button data-world-club="'+r.club+'">'+worldClubLabel(r.club)+'</button>':worldClubLabel(r.club))+'</td>'+
     [r.W,r.L,r.T,r.percentage?.toFixed(3),r.behind,r.remaining].map(worldTd).join('')+'</tr>').join(''));
   }else body+='<p>開幕前、またはこの年度・階層の順位が保存されていません。</p>';
   const titles=Object.entries(world.titles).map(([key,value])=>
