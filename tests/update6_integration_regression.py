@@ -150,6 +150,13 @@ def saved_career():
             pass
         else:
             raise AssertionError(mutation)
+    for match in (0,1):
+        try:
+            Bridge().step(dict(path,match_model=match))
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('Inconsistent match policy accepted')
     ordinary=Bridge()
     ordinary.step(dict(path,pitch_experiment=0,update6_model=0,match_model=2))
     assert not ordinary.view()['career_info']['model_g']
