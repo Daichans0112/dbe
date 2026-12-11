@@ -9,6 +9,9 @@ from threading import Thread
 from playwright.sync_api import expect, sync_playwright
 
 from market_choices_regression import fixture
+from browser_bridge import Bridge
+from career_reentry_regression import until_market
+from unittest.mock import patch
 
 
 def walk(page, state):
@@ -40,6 +43,32 @@ def walk(page, state):
     print('Mobile Chromium market WT passed: two offers, exact reload and alternate contract')
 
 
+def walk_unsigned(page):
+    bridge=Bridge()
+    bridge.step(dict(op='new',seed=509,teams=2,games=(36,30),economy_policy=2))
+    focus=bridge.state['focus']
+    with patch('career.exit_probabilities',side_effect=lambda p,*_,**__: (0,int(p.id==focus))):
+        until_market(bridge)
+    page.once('dialog',lambda dialog:dialog.accept())
+    backup={'format':'DBE-slots-1','slots':{'auto':json.dumps(bridge.state)}}
+    page.locator('#restorefile').set_input_files({
+        'name':'unsigned.json','mimeType':'application/json','buffer':json.dumps(backup).encode(),
+    })
+    panel=page.locator('#marketDecision')
+    panel.get_by_role('button',name='無所属で現役続行',exact=True).click(timeout=120000)
+    page.get_by_role('button',name='翌年へ',exact=True).click(timeout=120000)
+    page.wait_for_function("state.player.league==='unsigned' && !busy",timeout=120000)
+    while page.locator("#notificationDialog button").count():
+        page.locator("#notificationDialog button").first.click()
+        page.wait_for_function('!busy')
+    page.get_by_role('button',name='HOME',exact=True).click()
+    expect(page.locator('#unsignedCareer')).to_be_visible()
+    page.reload()
+    page.wait_for_function("state?.player?.league==='unsigned'",timeout=120000)
+    expect(page.get_by_role('button',name='シーズン終了',exact=True)).to_be_visible()
+    print('Mobile Chromium unsigned career WT passed: choice, advance and reload')
+
+
 if __name__=='__main__':
     state=fixture()
     root=Path(__file__).resolve().parents[1]
@@ -55,6 +84,11 @@ if __name__=='__main__':
             page.goto(f'http://127.0.0.1:{server.server_port}/')
             page.wait_for_function('window.startupPerformance != null',timeout=120000)
             walk(page,state)
+            unsigned_page=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
+            unsigned_page.on('pageerror',lambda error:errors.append(str(error)))
+            unsigned_page.goto(f'http://127.0.0.1:{server.server_port}/')
+            unsigned_page.wait_for_function('window.startupPerformance != null',timeout=120000)
+            walk_unsigned(unsigned_page)
             assert not errors,errors
         finally:
             browser.close()

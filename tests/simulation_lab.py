@@ -171,8 +171,9 @@ def run_world(seed,args):
             roster=current_players(state)
             record=dict(seed=seed,year=state['next_year']-1,seconds=perf_counter()-tick)
             if 'roster' in args.stats:
-                record['active']=sum(p['league']!='retired' for p in roster)
-                record['retired']=len(roster)-record['active']
+                record['active']=sum(p['league'] in ('first','farm') for p in roster)
+                record['retired']=sum(p['league']=='retired' for p in roster)
+                record['unsigned']=sum(p['league']=='unsigned' for p in roster)
                 record['focus_league']=next(p['league'] for p in roster if p['id']==state['focus'])
             if 'valuation' in args.stats and 'economy' in state:
                 from phasec_audit import describe
@@ -184,7 +185,7 @@ def run_world(seed,args):
                     active_terms=dict(Counter(c['end']-c['start']+1 for c in contracts.values())))
             if 'ratings' in args.stats:
                 from technology import effective
-                active=[p for p in roster if p['league']!='retired']
+                active=[p for p in roster if p['league'] in ('first','farm')]
                 record['ratings']=dict(
                     raw_over_100=[p['id'] for p in active if max(p['ability']['skill'])>100],
                     effective_over_100=[p['id'] for p in active if max(effective(p['ability']))>100],
