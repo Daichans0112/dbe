@@ -10,7 +10,8 @@ from pathlib import Path
 from threading import Thread
 
 from playwright.sync_api import expect, sync_playwright
-from browser_bridge import current_players
+from browser_bridge import Bridge, current_players
+from simulation_lab import advance_season
 from career_feedback_regression import fixture
 from browser_release_walkthrough import acknowledge, goto_tab
 from career_turning_points import ENCOUNTER
@@ -160,6 +161,32 @@ def check_update6(page,url,pictures):
     print('WORLD Chromium: farm pagination, player detail, ranking, stale-world invalidation, fits 320/390px')
 
 
+def check_chart(page,url,pictures):
+    fixture=Bridge()
+    with redirect_stdout(StringIO()):
+        fixture.step(dict(op='new',seed=859,teams=4,games=(54,44),role='P'))
+        for _ in range(3):
+            advance_season(fixture,fixture.step)
+    fixture.state['notifications']=[]
+    assert fixture.view()['career_info']['growth_chart']['forecast']
+    restore(page,url,fixture.state)
+    acknowledge(page)
+    expect(page.locator('#homeGrowth svg')).to_be_visible()
+    goto_tab(page,'PLAYER')
+    section=page.locator('#playerGrowth')
+    expect(section.locator('path[stroke-dasharray]')).to_have_count(2)
+    expect(section).to_contain_text('期間内の推定最高点')
+    for width in (320,390):
+        page.set_viewport_size(dict(width=width,height=844))
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    capture(section,pictures,'growth-forecast-390')
+    goto_tab(page,'WORLD')
+    page.locator('#worldYear').select_option('2027')
+    expect(page.locator('#content')).to_contain_text('確定',timeout=120000)
+    page.locator('#worldTier').select_option('farm')
+    expect(page.locator('#content')).to_contain_text('二軍 · 確定',timeout=120000)
+    print('Chromium: three settled seasons, two forecast lines and historical farm standings')
+
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
@@ -178,6 +205,8 @@ if __name__=='__main__':
         check(page,f'http://127.0.0.1:{server.server_port}/',args.pictures)
         candidate=browser.new_page(viewport={'width':390,'height':844},ignore_https_errors=bool(proxy))
         check_update6(candidate,f'http://127.0.0.1:{server.server_port}/',args.pictures)
+        charts=browser.new_page(viewport={'width':390,'height':844},ignore_https_errors=bool(proxy))
+        check_chart(charts,f'http://127.0.0.1:{server.server_port}/',args.pictures)
         if args.before_root and args.before_save:
             with serve(args.before_root) as old:
                 page=browser.new_page(viewport={'width':390,'height':1100},ignore_https_errors=bool(proxy))

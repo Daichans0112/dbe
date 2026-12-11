@@ -275,8 +275,8 @@ function growthChart(compact){
  const values=[...actual.flatMap(p=>!compact&&p.axes?[p.average,...p.axes]:[p.average]),...estimate.flatMap(p=>[p.low,p.high])];
  const low=Math.min(...values)-1,high=Math.max(...values)+1;
  const minYear=actual[0].year,maxYear=Math.max(...actual.map(p=>p.year),...estimate.map(p=>p.year),minYear+1);
- const x=p=16+268*(p.year-minYear)/(maxYear-minYear);
- const y=n=92-78*(n-low)/(high-low);
+ const x=p=>16+268*(p.year-minYear)/(maxYear-minYear);
+ const y=n=>92-78*(n-low)/(high-low);
  const line=(data,get,color,dash=false)=>{
   let previous=null;const segments=[];
   for(const point of data){

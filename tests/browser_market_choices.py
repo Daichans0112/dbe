@@ -10,7 +10,7 @@ from playwright.sync_api import expect, sync_playwright
 
 from market_choices_regression import fixture
 from browser_bridge import Bridge
-from browser_release_walkthrough import acknowledge
+from browser_release_walkthrough import acknowledge, goto_tab
 from career_reentry_regression import until_market
 from unittest.mock import patch
 
@@ -63,6 +63,7 @@ def walk_unsigned(page):
     page.wait_for_function("state.player.league==='unsigned' && !busy",timeout=120000)
     acknowledge(page)
     page.get_by_role('button',name='HOME',exact=True).click()
+    goto_tab(page,'TRAINING')
     expect(page.locator('#unsignedCareer')).to_be_visible()
     page.locator('#unsignedCareer').get_by_role('button',name='技術研究',exact=True).click()
     expect(page.locator('#unsignedCareer')).to_contain_text('技術研究（選択中）')
