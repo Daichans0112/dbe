@@ -1,0 +1,48 @@
+"""Prove recovery with real IndexedDB and two tabs in Chromium."""
+import json
+import os
+import sys
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+
+from playwright.sync_api import expect, sync_playwright
+
+
+def boot(page, url):
+    page.goto(url)
+    page.wait_for_function('window.startupPerformance!=null',timeout=120000)
+
+
+with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(Path(__file__).resolve().parents[1]))) as http, sync_playwright() as p:
+    Thread(target=http.serve_forever,daemon=True).start()
+    url=f'http://127.0.0.1:{http.server_port}/'
+    proxy=os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy')
+    transport={'proxy':{'server':proxy,'bypass':'localhost,127.0.0.1'}} if '--system' in sys.argv and proxy else {}
+    args=['--no-sandbox','--ignore-certificate-errors'] if transport else ['--no-sandbox']
+    browser=p.chromium.launch(executable_path='/usr/bin/chromium' if '--system' in sys.argv else None,args=args,**transport)
+    context=browser.new_context(viewport={'width':390,'height':844},ignore_https_errors=bool(transport))
+    first=context.new_page()
+    boot(first,url)
+    first.evaluate("async()=>await act({op:'new',seed:509,role:'B'})")
+    second=context.new_page()
+    boot(second,url)
+    second.evaluate("async()=>await durableAction({op:'save',slot:'1'})")
+    newer=second.evaluate('async()=>await readSlots()')
+    first.evaluate("async()=>await act({op:'advance',days:1})")
+    expect(first.locator('#status')).to_contain_text('別の画面で保存データが変更')
+    expect(first.locator('#recoveryBackup')).to_be_visible()
+    assert first.evaluate('async()=>await readSlots()')==newer
+    recovery=context.new_page()
+    recovery.add_init_script("window.Worker=class {constructor(){throw Error('simulated Web Worker startup failure')}};")
+    recovery.goto(url)
+    expect(recovery.locator('#status')).to_contain_text('simulated Web Worker startup failure',timeout=120000)
+    with recovery.expect_download() as captured:
+        recovery.locator('#recoveryBackup').click()
+    backup=json.loads(Path(captured.value.path()).read_text())
+    assert backup['format']=='DBE-slots-2' and backup['slots']==newer
+    assert recovery.evaluate('async()=>await readSlots()')==newer
+    browser.close()
+    http.shutdown()
+print('IndexedDB: stale tab blocked; Worker startup failure still exports exact auto and manual slots')

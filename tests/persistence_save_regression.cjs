@@ -12,11 +12,12 @@ const snapshot = {auto: JSON.stringify({teams: '東京'.repeat(5000), unusual: '
                   1: '{"career":"旧版"}', 2: '{"slot":2}', 3: '{"slot":3}'};
 
 function browser(stored, options = {}) {
-  const restored = [];
+  const restored = [], downloads = [];
   const memory = {stored, rejectWrites: false, writeCount: 0};
   const database = {
     transaction() {
       const transaction = {
+        abort() { transaction.onabort(); },
         objectStore() {
           return {
             get() {
@@ -59,18 +60,24 @@ function browser(stored, options = {}) {
     window: {},
     Blob,
     Response,
+    URL: {createObjectURL(blob) { downloads.push({blob}); return 'blob:test'; }, revokeObjectURL() {}},
+    document: {createElement() { return {click() { downloads.at(-1).name=this.download; }}; }},
+    setTimeout() {},
     CompressionStream: options.withoutStreams ? undefined : options.codec ?? CompressionStream,
     DecompressionStream: options.withoutStreams ? undefined : DecompressionStream,
     async request(message, captureSlots) {
       if (message.op === 'restore') restored.push(message.slots);
       if (message.op === 'snapshot') return options.nextSnapshot ?? snapshot;
-      if (captureSlots) return {view: {}, slots: options.nextSnapshot ?? snapshot};
+      if (captureSlots) {
+        if(options.externalWrite)memory.stored=options.externalWrite;
+        return {view: {}, slots: options.nextSnapshot ?? snapshot};
+      }
       return {};
     },
     stopWorker() { throw Error('unexpected stop'); }
   });
   vm.runInContext(source, context);
-  return {run: expression => vm.runInContext(expression, context), memory, restored};
+  return {run: expression => vm.runInContext(expression, context), memory, restored, downloads};
 }
 
 test('reads legacy slots intact, compresses all slots on next write, and decodes losslessly', async () => {
@@ -152,9 +159,10 @@ test('warm verified saves skip inflation and reread on external change', async (
   const fresh=browser(snapshot,{nextSnapshot:replacement});
   await fresh.run("durableAction({op:'advance'})");
   app.memory.stored=fresh.memory.stored;
-  app.memory.rejectWrites=true;
-  await assert.rejects(app.run("durableAction({op:'advance'})"), /injected abort/);
-  assert.equal(app.restored.at(-1)['2'],'{"changedInOtherTab":true}');
+  await assert.rejects(app.run("durableAction({op:'advance'})"), /別の画面/);
+  assert.equal(app.memory.writeCount,2);
+  assert.equal(app.run('window.recoveryRequired'),true);
+  assert.deepEqual(app.memory.stored,fresh.memory.stored);
 });
 
 test('a changed corrupt byte cannot reuse warm validation', async () => {
@@ -164,4 +172,25 @@ test('a changed corrupt byte cannot reuse warm validation', async () => {
   bytes[0]^=1;
   await assert.rejects(app.run("durableAction({op:'advance'})"), /圧縮された保存データ/);
   assert.equal(app.memory.writeCount,1);
+});
+
+
+test('a concurrent write inside the worker gap aborts the atomic overwrite', async () => {
+  const newer={auto:'{"newCareer":1}',1:'{"manual":2}'};
+  const app=browser({auto:'{"previous":1}'},{externalWrite:newer});
+  await app.run('restoreFromStorage()');
+  await assert.rejects(app.run("durableAction({op:'advance'})"),/別の画面/);
+  assert.equal(app.run('window.recoveryRequired'),true);
+  assert.equal(app.memory.writeCount,0);
+  assert.deepEqual(app.memory.stored,newer);
+  assert.deepEqual(app.restored.at(-1),newer);
+});
+
+test('recovery downloads compressed bytes unchanged when decompression is unavailable', async () => {
+  const bytes=new Uint8Array([31,139,0,10]).buffer;
+  const app=browser({format:'DBE-slots-gzip-1',bytes},{withoutStreams:true});
+  await app.run('exportRecovery()');
+  assert.equal(app.downloads[0].name,'DBE-recovery-slots.json.gz');
+  assert.deepEqual(await app.downloads[0].blob.arrayBuffer(),bytes);
+  assert.equal(app.memory.writeCount,0);
 });
