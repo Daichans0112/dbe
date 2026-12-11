@@ -44,6 +44,7 @@ def run(browser,url,raw):
       }
       return times;
     }""")
+    if page.locator('#stopOnStatus').count():page.locator('#stopOnStatus').uncheck()
     page.get_by_role('button',name='1週間',exact=True).click()
     page.wait_for_function('state.day>=7 && !busy',timeout=120000)
     data=page.evaluate("""()=>({step:window.lastPerformance,main_thread_long_tasks:longTasks})""")

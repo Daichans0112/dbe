@@ -11,3 +11,9 @@ All seven tabs remain visible in a two-row mobile navigation where needed. File 
 The Chromium responsive test opens all 7 tabs at 320, 375, 390, 430, 768, 1280 and 1920 pixels. It checks that navigation buttons remain in viewport and document width does not overflow, then checks preparation persistence and duplicate advance. The engine regressions cover policy exclusivity, assistive mentor summaries, rest scheduling without fatigue or calendar changes, rest decrement on progress, and mandatory stops with the optional setting off. Real-device follow-up remains a release gate.
 
 No numerical model changes, main merge or release deployment. See subsequent performance notes for compressed save validation and timing.
+
+## Long-save optimization
+
+Normal durable actions now fetch the raw rollback record. A locally committed or previously validated gzip record can skip redundant decompression and parsing **only** when every byte matches the persisted record. Unfamiliar records are decoded and validated before the worker mutates state. On write failure, the raw before-image is decoded to restore the worker, and IndexedDB retains its previous contents. Lossless format and external backup formats are unchanged. Tests cover cache hits, other-tab changes, corrupt bytes and failed writes.
+
+The action trace now records IndexedDB read, verification/decode, worker compute plus Python state encoding, UI JSON decode inside the worker, snapshot conversion, save encoding, compression, IndexedDB write and UI render. CPU computation and Python's internal normalization/serialization remain combined; worker round-trip also captures queue/transfer overhead. No intermediate rendering or saving is introduced inside automatic progression.

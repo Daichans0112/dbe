@@ -49,13 +49,15 @@ def exercise(page, url, expect_cumulative, expect_recruitment, expect_lineage, e
         ("MUSEUM", "球界博物館"),
         ("EVENTS", "キャリアの転機"),
         ("SYSTEM", "セーブ管理"),
-        ("HOME", "日程進行"),
+        ("HOME", "日程進行" if expect_information else "日程を進める"),
     ):
         button = nav.get_by_role("button", name=tab, exact=True)
         button.click(timeout=15000)
         # Check intersection with the viewport, not just CSS visibility.
         box = button.bounding_box()
         assert box and box["x"] >= -1 and box["x"] + box["width"] <= page.viewport_size["width"] + 1, (tab, box)
+        if tab == 'HOME':
+            heading='日程進行' if page.locator('#homeProgress').count() else '日程を進める'
         expect(page.get_by_role("heading", name=heading, exact=True).first).to_be_visible(timeout=15000)
         page.wait_for_function("!busy")
         if expect_information and tab == "PLAYER":
@@ -72,21 +74,23 @@ def exercise(page, url, expect_cumulative, expect_recruitment, expect_lineage, e
     expect(page.get_by_text("怪我リスクの目安", exact=False)).to_be_visible()
     if expect_cumulative:
         expect(page.get_by_text("回以内に1回以上負傷する目安", exact=False)).to_be_visible()
-    page.locator('#homePreparation > summary').click()
+    if page.locator('#homePreparation:not([open]) > summary').count():
+        page.locator('#homePreparation > summary').click()
     rest.click()
-    expect(page.get_by_text("自主休養中", exact=False).first).to_contain_text("3日")
+    expect(page.get_by_text("自主休養中", exact=False).first).to_contain_text("3日" if page.locator("#homePreparation").count() else "復帰まで 3 日")
     expect(page.get_by_text("怪我リスクの目安", exact=False)).to_have_count(0)
 
     page.reload(wait_until="domcontentloaded")
-    expect(page.get_by_text("自主休養中", exact=False).first).to_contain_text("3日", timeout=65000)
+    expect(page.get_by_text("自主休養中", exact=False).first).to_contain_text("3日" if page.locator("#homePreparation").count() else "復帰まで 3 日", timeout=65000)
     page.wait_for_function("window.startupPerformance != null")
     restart = page.evaluate("window.startupPerformance")
     page.get_by_role("button", name="翌日").click()
     try:
-        expect(page.get_by_text("自主休養中", exact=False).first).to_contain_text("2日", timeout=65000)
+        expect(page.get_by_text("自主休養中", exact=False).first).to_contain_text("2日" if page.locator("#homePreparation").count() else "復帰まで 2 日", timeout=65000)
     except AssertionError as error:
         raise AssertionError(page.locator("#status").text_content()) from error
-    page.locator('#homePreparation > summary').click()
+    if page.locator('#homePreparation:not([open]) > summary').count():
+        page.locator('#homePreparation > summary').click()
     page.get_by_role("button", name="自主休養を終了").click()
     expect(page.get_by_text("怪我リスクの目安", exact=False)).to_be_visible()
     expect(page.get_by_role("button", name="自主休養を終了")).to_have_count(0)

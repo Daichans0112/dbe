@@ -32,12 +32,12 @@ nav button{min-height:44px}
  nav button{margin:0;padding:6px 2px}
  .notice-dialog{padding:14px}
 }
-</style><main><header>DAI BASEBALL ENGINE <span style="float:right"><span id="environment">CAREER</span> / 0.237 r12c-home-dev</span></header><p id="status" role="status"></p><div id="content"></div></main><nav id="nav"></nav><script src="persistence.js"></script><script>
+</style><main><header>DAI BASEBALL ENGINE <span style="float:right"><span id="environment">CAREER</span> / 0.237 r12c-home-perf-dev</span></header><p id="status" role="status"></p><div id="content"></div></main><nav id="nav"></nav><script src="persistence.js"></script><script>
 document.getElementById('environment').textContent=location.pathname.startsWith('/dbe-lab/')?'LAB':'LIVE';
 let worker;let seq=0;
 let workerStartupTiming;const pending=new Map();
 function stopWorker(error){if(worker)worker.terminate();worker=null;for(const p of pending.values()){clearTimeout(p.timer);p.reject(error)}pending.clear()}
-function startWorker(){if(worker)return;worker=new Worker('./engine_worker.js?build=r12c-home-dev');worker.onmessage=e=>{if(e.data.type==='startup-timing'){workerStartupTiming={...workerStartupTiming,...e.data.timing};return}const p=pending.get(e.data.id);if(!p)return;pending.delete(e.data.id);clearTimeout(p.timer);e.data.error?p.reject(Error(e.data.error)):p.resolve(e.data.value)};worker.onerror=e=>stopWorker(Error(e.message||'Worker failed'));worker.onmessageerror=()=>stopWorker(Error('Worker message failed'))}
+function startWorker(){if(worker)return;worker=new Worker('./engine_worker.js?build=r12c-home-perf-dev');worker.onmessage=e=>{if(e.data.type==='startup-timing'){workerStartupTiming={...workerStartupTiming,...e.data.timing};return}const p=pending.get(e.data.id);if(!p)return;pending.delete(e.data.id);clearTimeout(p.timer);e.data.error?p.reject(Error(e.data.error)):p.resolve(e.data.value)};worker.onerror=e=>stopWorker(Error(e.message||'Worker failed'));worker.onmessageerror=()=>stopWorker(Error('Worker message failed'))}
 function request(d,captureSlots=false){return new Promise((resolve,reject)=>{startWorker();const id=++seq;const timer=setTimeout(()=>stopWorker(Error('処理時間超過。保存済みデータから再起動します。')),180000);pending.set(id,{resolve,reject,timer});try{worker.postMessage({id,d,captureSlots})}catch(e){stopWorker(e)}})}
 function deadline(p,ms){let t;return Promise.race([p,new Promise((_,reject)=>{t=setTimeout(()=>reject(Error('起動時間超過。通信環境を確認してください。')),ms)})]).finally(()=>clearTimeout(t))}
 let worldError='',state,tab='HOME',busy=false,world=null,worldFilter='',worldClub='',worldLeague='',worldSort='name',worldPage=0,worldSelected=null;const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const btn=(label,action,primary=false)=>`<button ${primary?'class="primary"':''} data-action="${esc(JSON.stringify(action))}">${esc(label)}</button>`;const metric=(l,v)=>`<div class="metric"><small>${l}</small><strong>${esc(v)}</strong></div>`;function stats(s,role){let h=['1B','2B','3B','HR'].reduce((a,k)=>a+(s[k]||0),0),ab=h+['K','OUT','DP','ROE'].reduce((a,k)=>a+(s[k]||0),0);return role==='B'?[['AVG',ab?(h/ab).toFixed(3):'—'],['HR',s.HR||0],['H',h]]:[['RA9',s.O?(27*(s.R||0)/s.O).toFixed(2):'—'],['K',s.K||0],['IP',Math.floor((s.O||0)/3)+'.'+(s.O||0)%3]]}
@@ -242,6 +242,7 @@ function competitionPanel(){
 const contractLabels={contract_initial:'初年度契約',contract_renewed:'契約更新',contract_fa:'国内FA契約',contract_signed:'自由契約から再契約',contract_rookie:'新人契約',contract_requested:'移籍希望後の契約'};
 function yen(millions){
  const amount=Math.round(Math.abs(Number(millions))*100);
+ if(!amount)return '0円';
  const oku=Math.floor(amount/10000), man=amount%10000;
  return (millions<0?'−':'')+(oku?oku.toLocaleString('ja-JP')+'億':'')+
   (man||!oku?man.toLocaleString('ja-JP')+'万':'')+'円';
@@ -331,7 +332,7 @@ function marketPanel(){
   (offers.length?'<p>提示された枠と条件を比較できます。出場機会や成績は今後の起用で変わります。</p>':
    view.can_continue?'<p>提示はありません。無所属で現役を続け、次の市場で再交渉できます。</p>':'<p>新しい契約の提示はありません。この判断を確定すると引退が記録されます。</p>')+
   offers.map(o=>'<article class="mentor-card"><h3>球団 '+esc(o.club+1)+' · '+leagueName(o.league)+'枠 · '+(state.player.league==='unsigned'?'復帰':o.club===state.player.club?'残留':'移籍')+'</h3><p>年俸 '+esc(yen(o.salary))+' × '+esc(o.term)+'季 · 総額 '+esc(yen(o.salary*o.term))+'</p>'+
-   (current?'<p>現年俸比 '+esc((o.salary-current.salary>=0?'+':'')+yen(o.salary-current.salary))+'</p>':'')+
+   (current?'<p>現年俸比 '+esc((o.salary-current.salary>0?'+':'')+yen(o.salary-current.salary))+'</p>':'')+
    '<p>同役割で能力平均が上の登録選手 '+esc(o.ahead)+'人 · 球団の今季勝率 '+esc((o.win_pct*100).toFixed(1))+'%</p>'+
    btn('球団 '+(o.club+1)+'の提示を選ぶ',{op:'market_decision',decision:o.slot},true)+'</article>').join('')+
   (offers.length||!view.can_continue?btn(offers.length?'選手の判断に任せる':'結果を確認する',{op:'market_decision',decision:'auto'}):'')+
@@ -405,7 +406,7 @@ function performancePanel(){
   Number.isFinite(values[key])?`<li>${label} ${Math.round(values[key])} ms</li>`:'').join('');
  return '<section><h2>処理時間（開発用）</h2>'+
   (startup?`<h3>起動</h3><ul>${rows(startup,{registration:'Service Worker 登録',control:'Service Worker 制御待ち',read:'セーブ読み込み',runtimeScript:'Pyodide スクリプト',runtimeInit:'Pyodide 初期化',bundleLoad:'エンジン取得・JSON 読み込み',engineImport:'エンジン展開・読み込み',workerRestore:'Worker 内のセーブ復元',restoreWait:'起動・復元応答待ち（Worker 処理を含む）',render:'初回描画',total:'ナビゲーションからの合計'})}</ul>`:'')+
-  (action?`<h3>直近の操作</h3><p>${esc(action.operation)} ${esc(action.days||'')}</p><ul>${rows(action,{read:'セーブ読み込み',engineRoundTrip:'エンジン応答・保存データ転送',snapshotRoundTrip:'セーブデータ取得',write:'セーブ書き込み',render:'描画',total:'保存までの合計'})}</ul>`:'')+'</section>';
+  (action?`<h3>直近の操作</h3><p>${esc(action.operation)} ${esc(action.days||'')}</p><ul>${rows(action,{read:'保存データ読み込み',readVerification:'保存データの照合・展開',workerEngine:'Worker内の計算・状態変換',workerViewDecode:'表示データのJSON展開',workerSnapshot:'Worker内の転送準備',slotEncoding:'保存データの変換',compression:'圧縮',persist:'IndexedDB書き込み',engineRoundTrip:'エンジン応答・保存データ転送',snapshotRoundTrip:'セーブデータ取得',write:'セーブ書き込み',render:'描画',total:'保存までの合計'})}</ul>`:'')+'</section>';
 }
 function rating(v){v=Math.max(0,Math.min(100,Math.round(v)));return v>=90?['S','#e8c36b']:v>=80?['A','#b7a0ed']:v>=70?['B','#77b5e9']:v>=60?['C','#75b6a4']:v>=50?['D','#b8c3ce']:v>=40?['E','#a0a8b2']:['F','#88929e']}
 const traitLabels={ultra_early:'超早熟',early:'早熟',late:'晩成',ultra_late:'超晩成',late_bloomer:'遅咲き',learner:'吸収が早い',mimic:'模倣の天才',stagnant:'伸び悩み',genius:'天才',exceptional:'規格外の才能',limited:'才能の限界',short_peak:'短い全盛期',long_peak:'長い全盛期',ageless:'衰え知らず',iron:'鉄人',golden:'黄金の身体',glass:'ガラスの身体',recovery:'驚異の回復力',alchemist:'技術の錬金術師',reinventor:'自己改革者',versatile:'万能適応',explorer:'探究者',competitor:'勝負師',mentor:'生きた教科書'};

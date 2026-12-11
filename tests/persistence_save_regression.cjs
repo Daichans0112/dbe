@@ -141,3 +141,27 @@ test('preserves an existing compressed checkpoint byte-for-byte on a later write
   assert.deepEqual(next.memory.stored, previous);
   assert.equal(JSON.stringify(await next.run("readSlots()")), JSON.stringify(snapshot));
 });
+
+test('warm verified saves skip inflation and reread on external change', async () => {
+  const app=browser(snapshot);
+  await app.run("durableAction({op:'advance'})");
+  assert.equal(await app.run('window.lastPerformance.cachedValidation'),false);
+  await app.run("durableAction({op:'advance'})");
+  assert.equal(await app.run('window.lastPerformance.cachedValidation'),true);
+  const replacement={...snapshot,2:'{"changedInOtherTab":true}'};
+  const fresh=browser(snapshot,{nextSnapshot:replacement});
+  await fresh.run("durableAction({op:'advance'})");
+  app.memory.stored=fresh.memory.stored;
+  app.memory.rejectWrites=true;
+  await assert.rejects(app.run("durableAction({op:'advance'})"), /injected abort/);
+  assert.equal(app.restored.at(-1)['2'],'{"changedInOtherTab":true}');
+});
+
+test('a changed corrupt byte cannot reuse warm validation', async () => {
+  const app=browser(snapshot);
+  await app.run("durableAction({op:'advance'})");
+  const bytes=new Uint8Array(app.memory.stored.bytes);
+  bytes[0]^=1;
+  await assert.rejects(app.run("durableAction({op:'advance'})"), /圧縮された保存データ/);
+  assert.equal(app.memory.writeCount,1);
+});
