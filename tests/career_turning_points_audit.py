@@ -76,6 +76,9 @@ def audit(seed, seasons, policy=1):
         event['player_name'] = p['ability']['profile']['name']
         event['role']=p['role']
         event['final_league']=p['league']
+        farm=p['records'].get(f"{event['year']}:farm",{})
+        event['season_farm_games']=farm.get('G',0)
+        if p['role']=='P':event['season_farm_starts']=farm.get('GS',0)
         event['season_first_games'] = p['records'].get(f"{event['year']}:first",{}).get('G',0)
     focus = players[bridge.state['focus']]
     return dict(seed=seed, years=[row['year'] for row in bridge.state['history']],

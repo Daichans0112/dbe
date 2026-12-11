@@ -96,6 +96,10 @@ def career_effects():
         rng.return_value.uniform.return_value=5
         event=debut_insight(p,2027,34,509)
         assert event['day']==35 and event['gain']==2
+        route=p.ability['profile']['entry_route']
+        p.ability['profile']['entry_route']='不明'
+        assert debut_insight(p,2027,34,509) is None
+        p.ability['profile']['entry_route']=route
 
         assert opportunities(ordinary,p,[],509,2027,35,(84,70),policy=2)['kind']==REBUILD
         coach=Player(**next(q for q in current_players(b.state) if q['role']=='P' and q['league']=='first' and q['club']==p.club))
