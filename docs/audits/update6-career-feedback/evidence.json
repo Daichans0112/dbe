@@ -1,0 +1,63 @@
+{
+  "product": "377fab5",
+  "baseline": "bc5e10d",
+  "weekly_checkpoint": {
+    "seed": 509,
+    "completed_seasons": 31,
+    "focus": 811,
+    "role": "B",
+    "before": {
+      "year": 2058,
+      "day": 7,
+      "raw": 23915861,
+      "gzip": 5111580,
+      "seconds": [
+        1.4081848899950273,
+        1.521167699000216,
+        1.3464905419969,
+        1.433025947000715,
+        1.3405721919989446
+      ],
+      "median": 1.4081848899950273,
+      "game_hash": "ce7b1b4369abdc0b0c342fb1609d6f0ef7d05c81b99918f51a4510811198c3ac"
+    },
+    "after": {
+      "year": 2058,
+      "day": 7,
+      "raw": 23915992,
+      "gzip": 5111591,
+      "seconds": [
+        1.5165196069938247,
+        1.4183390760008479,
+        1.3969635930043296,
+        1.720395322998229,
+        1.4434312339944881
+      ],
+      "median": 1.4434312339944881,
+      "game_hash": "ce7b1b4369abdc0b0c342fb1609d6f0ef7d05c81b99918f51a4510811198c3ac"
+    }
+  },
+  "legacy_two_season_replay": "2029 53 6d83e563551dd957c0c16a8c8070886c24137671787c9551ac504557f914cf63",
+  "npc_natural": [
+    {
+      "seed": 840,
+      "years": 3,
+      "role": "B",
+      "npc_decisions": {
+        "first_team_mentor:decline": 3,
+        "first_team_mentor:accept": 1,
+        "first_team_mentor:short_mentor": 3
+      }
+    },
+    {
+      "seed": 841,
+      "years": 3,
+      "role": "P",
+      "npc_decisions": {
+        "first_team_mentor:accept": 6,
+        "first_team_mentor:short_mentor": 6,
+        "first_team_mentor:decline": 2
+      }
+    }
+  ]
+}

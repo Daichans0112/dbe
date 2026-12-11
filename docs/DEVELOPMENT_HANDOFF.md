@@ -281,3 +281,9 @@ Use the isolated integration/update6-research branch with research handoff 7aa5c
 次はiPhone Safari実機で再開不能を切り分け、球速・球種実験を同一対戦の比較で校正。球種習得・投球術、野手詳細能力、実戦経験と復帰イベント、UIは未統合の優先順を維持する。通常キャリア、LAB、本番、リリース候補は変更対象外。公開にはオーナーの承認が必要。
 
 検証済み製品コミットは `bfad186`。Quick・Full、Chromium WTとも合格。旧r9・r12cから同じオリジン上でセーブとキャッシュを移行し、読み込み後の進行とChromiumオフライン再開を確認した。390pxの投手ドラフトから実験を選び、通常URLで読み直して同じ球速・持ち球が表示された。iPhone Safari実機は別の受入条件。初回WTで試験が旧ビルド名を固定参照していたため候補のWorkerから取得するよう修正し、新規キャリアの通知は既存の確認ボタンを押してからPLAYERを開くよう実操作を反映した。[Quick・Full](https://github.com/Daichans0112/dbe/actions/runs/48782672458) · [Chromium WT](https://github.com/Daichans0112/dbe/actions/runs/48782672472)
+
+## 第6弾 実機フィードバック・次期LAB統合
+
+再開は `integration/update6-research`、製品変更は `ef7b74d`、`377fab5`、`1f027bc`。実機の重点練習の課題、能力変化の観測、PLAYERの特性、段階目標、合同練習と休養の三択は[検証報告](UPDATE6_CAREER_FEEDBACK.md)を参照。画面と生データも保存した。現行の成長・衰退・加齢の係数に変更はない。研究は最新製品への差分として統合し、日次成長、年次成長、維持の重複を検証する。追加の研究成果、フォーム改革、段階目標の季中の見せ方、5タブ移行、iPhone Safariの移行と再開不能の実機調査は引き続き対象。LAB・本番反映にはオーナー承認が必要。
+
+最終製品 `1f027bc` の [Quick・Full 48794506302](https://github.com/Daichans0112/dbe/actions/runs/48794506302) と [Chromium WT 48794506367](https://github.com/Daichans0112/dbe/actions/runs/48794506367) が合格。旧r9・r12cの移行と古いキャリアの決定論を維持。実機報告の真壁選手の保存データは未検証。
