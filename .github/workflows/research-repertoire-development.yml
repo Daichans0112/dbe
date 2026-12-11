@@ -1,0 +1,19 @@
+name: Research repertoire development
+on:
+  push:
+    branches: [research/update6]
+    paths:
+      - 'research/update6/repertoire-development-v1.py'
+      - '.github/workflows/research-repertoire-development.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/update6/repertoire-development-v1.py
