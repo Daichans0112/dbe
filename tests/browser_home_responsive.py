@@ -99,7 +99,9 @@ def trial_walkthrough(page, url):
     expect(page.locator('#notificationDialog')).to_contain_text('トライアル終了',timeout=120000)
     acknowledge(page)
     goto_tab(page,'RECORDS')
-    expect(page.get_by_text('節目 · 一軍初出場',exact=True)).to_be_visible()
+    debut=page.evaluate("state.events.find(e=>e.event==='match_first_team_debut')")
+    assert debut['league']=='first' and 1<=debut['day']<=page.evaluate('state.day')
+    expect(page.get_by_text(f"一軍初出場 · 一軍 第{debut['day']}日",exact=True)).to_be_visible()
     fit(page)
     print('320px career trial: choice, seven recorded starts, reload, completion, real debut')
 
