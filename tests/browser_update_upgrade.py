@@ -1,4 +1,4 @@
-"""Upgrade a real LAB r9 browser save and service worker on the same origin."""
+"""Upgrade real LAB browser saves and service workers on the same origin."""
 import re
 import shutil
 import subprocess
@@ -16,7 +16,9 @@ def boot(page, url):
     page.wait_for_function('window.startupPerformance != null', timeout=120000)
 
 
-def run(browser, candidate, legacy, r12c=False):
+def run(browser, candidate, legacy, legacy_build):
+    modern = legacy_build != "r9"
+    model_g = legacy_build.startswith("r12j-")
     served = {'directory': str(legacy)}
     build = re.search(r"const build='([^']+)'", (candidate/'engine_worker.js').read_text())[1]
 
@@ -40,8 +42,10 @@ def run(browser, candidate, legacy, r12c=False):
             old = context.new_page()
             old.on('pageerror', lambda e: errors.append(str(e)))
             boot(old, url)
-            if r12c:
-                old.evaluate("async()=>await durableAction({op:'new',seed:42,role:'B'})")
+            if modern:
+                old.evaluate("async model=>await durableAction({op:'new',seed:42,role:'B',update6_model:model})", model_g)
+                if model_g:
+                    assert old.evaluate('state.career_info.model_g')
             else:
                 old.locator('#seed').fill('42')
                 old.locator('#start').click()
@@ -50,14 +54,14 @@ def run(browser, candidate, legacy, r12c=False):
             old.evaluate("async()=>await durableAction({op:'save',slot:'1'})")
             slots = old.evaluate('async()=>await readSlots()')
             assert slots['auto'] and slots['1']
-            prefix='dbe-237-r12c-model-g-dev:' if r12c else 'dbe-237-r9:'
+            prefix=f'dbe-237-{legacy_build}:'
             assert old.evaluate("async prefix=> (await caches.keys()).some(x=>x.startsWith(prefix))",prefix)
 
             served['directory'] = str(candidate)
             old.evaluate("async()=>{const r=await navigator.serviceWorker.ready;await r.update()}")
             old.wait_for_function("async()=>!!(await navigator.serviceWorker.getRegistration()).waiting", timeout=120000)
             # The older page stays coherent until its last controlled tab closes.
-            marker='r12c-model-g-dev' if r12c else 'id="seed"'
+            marker=legacy_build if modern else 'id="seed"'
             assert old.evaluate("async marker=> (await fetch('./index.html').then(r=>r.text())).includes(marker)",marker)
             old.close()
 
@@ -66,7 +70,9 @@ def run(browser, candidate, legacy, r12c=False):
             boot(page, url)
             expect(page.locator('#nextMilestone')).to_be_visible(timeout=120000)
             assert page.evaluate('async()=>await readSlots()') == slots
-            assert (page.evaluate('state.contracts') is not None)==r12c
+            assert (page.evaluate('state.contracts') is not None) == modern
+            if model_g:
+                assert page.evaluate('state.career_info.model_g')
             assert page.evaluate("""async build=>{
               const keys=await caches.keys();
               const key=keys.find(x=>x.startsWith('dbe-237-'+build+':'));
@@ -91,7 +97,7 @@ def run(browser, candidate, legacy, r12c=False):
             assert page.evaluate('async()=>await readSlots()') == advanced
             context.set_offline(False)
             assert not errors, errors
-            print(('LAB r12c' if r12c else 'LAB r9')+' upgrade passed: old client, waiting worker, new assets, both slots, advance and exact offline reload', flush=True)
+            print(f'LAB {legacy_build} upgrade passed: old client, waiting worker, new assets, both slots, advance and exact offline reload', flush=True)
         finally:
             context.close()
             server.shutdown()
@@ -100,15 +106,19 @@ def run(browser, candidate, legacy, r12c=False):
 
 if __name__ == '__main__':
     candidate = Path(__file__).resolve().parents[1]
-    revisions=('f8020378f5cd6c5e6dd6e51ce7152188798a71be','af126a2')
+    revisions = (
+        ('f8020378f5cd6c5e6dd6e51ce7152188798a71be', 'r9'),
+        ('af126a2', 'r12c-model-g-dev'),
+        ('14b8b94', 'r12j-update6-g-candidate'),
+    )
     with sync_playwright() as p:
         browser = p.chromium.launch(args=['--no-sandbox'], executable_path=shutil.which('chromium') if '--system-chromium' in sys.argv else None)
         try:
-            for revision in revisions:
+            for revision, legacy_build in revisions:
                 with TemporaryDirectory() as directory:
                     legacy=Path(directory)
                     for name in ('index.html','engine_bundle.json','engine_worker.js','persistence.js','sw.js','manifest.webmanifest'):
                         (legacy/name).write_bytes(subprocess.check_output(['git','show',f'{revision}:{name}'],cwd=candidate))
-                    run(browser,candidate,legacy,r12c=revision=='af126a2')
+                    run(browser, candidate, legacy, legacy_build)
         finally:
             browser.close()
