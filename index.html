@@ -874,7 +874,7 @@ async function openDraft(role){
  };
  document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();await draw();
 }
-document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b||busy)return;if(b.dataset.tab){tab=b.dataset.tab;render();if(tab==='WORLD'&&!world)loadWorld()}else if(b.id==='nextCareer'||b.id==='start')openDraft(b.id==='start'?$('role').value:null);else if(b.dataset.action){let d=JSON.parse(b.dataset.action);if(d.op==='save'&&state.slots.includes(d.slot)&&!confirm('上書きしますか？'))return;if((d.op==='market_retire'||d.op==='market_decision'&&d.decision==='decline')&&!confirm('来季の契約を辞退し、今季限りで引退しますか？'))return;act(d)}});$('status').textContent='エンジン起動中…';
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b||busy)return;if(b.dataset.tab){tab=b.dataset.tab;render();if(tab==='WORLD'&&!world)loadWorld()}else if(b.id==='nextCareer'||b.id==='start')openDraft(b.id==='start'?$('role').value:null);else if(b.dataset.action){let d=JSON.parse(b.dataset.action);if(state.career_project&&['season_training','mentor','study_revival'].includes(d.op)&&!confirm('方針を変更すると実施中の特別練習は終了します。変更しますか？'))return;if(d.op==='save'&&state.slots.includes(d.slot)&&!confirm('上書きしますか？'))return;if((d.op==='market_retire'||d.op==='market_decision'&&d.decision==='decline')&&!confirm('来季の契約を辞退し、今季限りで引退しますか？'))return;act(d)}});$('status').textContent='エンジン起動中…';
 async function bootCareer(){
  const timing={};
  if('serviceWorker' in navigator){

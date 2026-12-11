@@ -118,7 +118,10 @@ async function writeSlots(slots,exhibits,timing,base){
  if(timing)timing.persist=performance.now()-started;
 }
 async function durableAction(d,exhibits){
- const start=performance.now(), before=await readStoredSlots(), readEnd=performance.now();
+ const start=performance.now();
+ let before;
+ try{before=await readStoredSlots()}catch(error){window.recoveryRequired=true;throw error}
+ const readEnd=performance.now();
  const bytes=before?.format===compressedSlotsFormat?new Uint8Array(before.bytes):undefined;
  // IndexedDB is authoritative, including writes from another tab. Skip
  // decompression only after exact comparison with a previously decoded or
@@ -126,7 +129,7 @@ async function durableAction(d,exhibits){
  const known=!!(bytes&&validatedCompressedBytes&&bytes.length===validatedCompressedBytes.length&&
   bytes.every((value,i)=>value===validatedCompressedBytes[i]));
  if(!known){
-  await decodeStoredSlots(before);
+  try{await decodeStoredSlots(before)}catch(error){window.recoveryRequired=true;throw error}
   rememberValidated(before);
  }
  if(sessionRestored&&!sameStoredSlots(sessionStored,before)){
