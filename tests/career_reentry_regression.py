@@ -57,6 +57,7 @@ def run(policy):
     assert bridge.state==carried.state
     assert player(bridge)['league']=='unsigned' and key not in bridge.state['economy']['active']
     assert bridge.archive()[0]['league']=='unsigned'
+    assert bridge.view()['contracts']['guarantees']==[dict(club=guarantee['club'],start=2028,end=2029,salary=32)]
     assert guarantee in bridge.state['economy']['dead']
     assert len(bridge.state['economy']['active'])==104
     records=player(bridge)['records'].copy()

@@ -47,7 +47,7 @@ def run(browser,url,role):
     expect(page.locator('#progressDialog')).to_have_count(0)
     for tab in ('PLAYER','RECORDS','WORLD','MUSEUM','EVENTS','SYSTEM','HOME'):
         page.wait_for_function('!busy',timeout=120000)
-        button=page.locator('[data-tab='+tab+']')
+        button=page.locator('#nav [data-tab='+tab+']')
         button.click()
         expect(button).to_have_class('active')
         expect(page.locator('#content section').first).to_be_visible(timeout=120000)
@@ -166,12 +166,13 @@ def institutional_draft(browser,url):
     page.close()
     print('BROWSER WT PASS institutional draft and restore',flush=True)
 
-with ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler) as server:
-    thread=Thread(target=server.serve_forever,daemon=True);thread.start()
-    try:
-        with sync_playwright() as p:
-            browser=p.chromium.launch(args=['--no-sandbox'], executable_path=shutil.which('chromium') if '--system-chromium' in sys.argv else None)
-            for role in ('B','P'):run(browser,f'http://127.0.0.1:{server.server_port}/',role)
-            institutional_draft(browser,f'http://127.0.0.1:{server.server_port}/')
-            browser.close()
-    finally:server.shutdown();thread.join()
+if __name__=='__main__':
+    with ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler) as server:
+        thread=Thread(target=server.serve_forever,daemon=True);thread.start()
+        try:
+            with sync_playwright() as p:
+                browser=p.chromium.launch(args=['--no-sandbox'], executable_path=shutil.which('chromium') if '--system-chromium' in sys.argv else None)
+                for role in ('B','P'):run(browser,f'http://127.0.0.1:{server.server_port}/',role)
+                institutional_draft(browser,f'http://127.0.0.1:{server.server_port}/')
+                browser.close()
+        finally:server.shutdown();thread.join()
