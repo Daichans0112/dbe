@@ -1,0 +1,4014 @@
+{
+  "baseline": "5acb507",
+  "source_checkpoints": {
+    "seed-509-season-5.json": "9ae8c0c45250894614f0527141d731c30d3413cf0b18664e1e527edfc1a53d4a",
+    "seed-510-season-5.json": "ce74aa356100f56ffd579eba584e464efb71debccae658989e841b4c15eec37c",
+    "seed-510-season-10.json": "cd395d1f0dafb46f71e9623cbe3aa12a8cdbeb91f1804ab7e06a0e8a24c8788b",
+    "seed-509-season-10.json": "54a8feebc61747b4a9aa99187f7f4e6f816c49c7159104f0f47d568ee04b8bb9"
+  },
+  "market": [
+    {
+      "seed": 509,
+      "year": 2032,
+      "scenarios": {
+        "promotion0-exit0-recency0": {
+          "unsigned": [
+            150,
+            158,
+            162,
+            200,
+            222,
+            238,
+            282,
+            285,
+            298,
+            305,
+            407,
+            408,
+            435,
+            447,
+            509,
+            521,
+            548,
+            556,
+            632,
+            648,
+            713,
+            719
+          ],
+          "reasons": {
+            "released/no_quote": 21,
+            "released/quote": 1
+          },
+          "established": [],
+          "regulars": {
+            "BAT": {
+              "n": 120,
+              "median_salary": 32.0,
+              "mean_war": 1.645
+            },
+            "SP": {
+              "n": 59,
+              "median_salary": 36,
+              "mean_war": 1.691
+            },
+            "RP": {
+              "n": 84,
+              "median_salary": 16.0,
+              "mean_war": 0.572
+            }
+          },
+          "salary_median": 8.5
+        },
+        "promotion0-exit1-recency0": {
+          "unsigned": [
+            150,
+            158,
+            162,
+            200,
+            222,
+            238,
+            282,
+            285,
+            298,
+            305,
+            407,
+            408,
+            435,
+            447,
+            509,
+            521,
+            548,
+            556,
+            632,
+            648,
+            713,
+            719
+          ],
+          "reasons": {
+            "released/no_quote": 21,
+            "released/quote": 1
+          },
+          "established": [],
+          "regulars": {
+            "BAT": {
+              "n": 120,
+              "median_salary": 32.0,
+              "mean_war": 1.645
+            },
+            "SP": {
+              "n": 59,
+              "median_salary": 36,
+              "mean_war": 1.691
+            },
+            "RP": {
+              "n": 84,
+              "median_salary": 16.5,
+              "mean_war": 0.572
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion0-exit0-recency1": {
+          "unsigned": [
+            150,
+            158,
+            162,
+            200,
+            222,
+            238,
+            282,
+            285,
+            298,
+            305,
+            407,
+            408,
+            435,
+            447,
+            509,
+            521,
+            548,
+            556,
+            632,
+            648,
+            713,
+            719
+          ],
+          "reasons": {
+            "released/no_quote": 21,
+            "released/quote": 1
+          },
+          "established": [],
+          "regulars": {
+            "BAT": {
+              "n": 120,
+              "median_salary": 32.5,
+              "mean_war": 1.645
+            },
+            "SP": {
+              "n": 59,
+              "median_salary": 36,
+              "mean_war": 1.691
+            },
+            "RP": {
+              "n": 84,
+              "median_salary": 17.0,
+              "mean_war": 0.572
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion0-exit1-recency1": {
+          "unsigned": [
+            150,
+            158,
+            162,
+            200,
+            222,
+            238,
+            282,
+            285,
+            298,
+            305,
+            407,
+            408,
+            435,
+            447,
+            509,
+            521,
+            548,
+            556,
+            632,
+            648,
+            713,
+            719
+          ],
+          "reasons": {
+            "released/no_quote": 21,
+            "released/quote": 1
+          },
+          "established": [],
+          "regulars": {
+            "BAT": {
+              "n": 120,
+              "median_salary": 32.5,
+              "mean_war": 1.645
+            },
+            "SP": {
+              "n": 59,
+              "median_salary": 36,
+              "mean_war": 1.691
+            },
+            "RP": {
+              "n": 84,
+              "median_salary": 17.0,
+              "mean_war": 0.572
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion1-exit0-recency0": {
+          "unsigned": [
+            150,
+            158,
+            162,
+            200,
+            222,
+            238,
+            282,
+            285,
+            298,
+            305,
+            407,
+            408,
+            435,
+            447,
+            463,
+            509,
+            521,
+            548,
+            556,
+            632,
+            719
+          ],
+          "reasons": {
+            "released/no_quote": 21
+          },
+          "established": [],
+          "regulars": {
+            "BAT": {
+              "n": 122,
+              "median_salary": 34.0,
+              "mean_war": 1.639
+            },
+            "SP": {
+              "n": 57,
+              "median_salary": 47,
+              "mean_war": 1.819
+            },
+            "RP": {
+              "n": 86,
+              "median_salary": 15.0,
+              "mean_war": 0.53
+            }
+          },
+          "salary_median": 8
+        },
+        "promotion1-exit1-recency1": {
+          "unsigned": [
+            150,
+            158,
+            162,
+            200,
+            222,
+            238,
+            282,
+            285,
+            298,
+            305,
+            407,
+            408,
+            435,
+            447,
+            463,
+            509,
+            521,
+            548,
+            556,
+            632,
+            692,
+            713,
+            719
+          ],
+          "reasons": {
+            "released/no_quote": 22,
+            "released/quote": 1
+          },
+          "established": [],
+          "regulars": {
+            "BAT": {
+              "n": 122,
+              "median_salary": 36.0,
+              "mean_war": 1.639
+            },
+            "SP": {
+              "n": 57,
+              "median_salary": 49,
+              "mean_war": 1.819
+            },
+            "RP": {
+              "n": 86,
+              "median_salary": 16.5,
+              "mean_war": 0.53
+            }
+          },
+          "salary_median": 9
+        },
+        "promotion1-exit1-recency1-workload1": {
+          "unsigned": [
+            150,
+            158,
+            162,
+            200,
+            222,
+            238,
+            282,
+            285,
+            298,
+            305,
+            407,
+            408,
+            435,
+            447,
+            463,
+            509,
+            521,
+            548,
+            556,
+            632,
+            692,
+            719
+          ],
+          "reasons": {
+            "released/no_quote": 22
+          },
+          "established": [],
+          "regulars": {
+            "BAT": {
+              "n": 122,
+              "median_salary": 34.0,
+              "mean_war": 1.639
+            },
+            "SP": {
+              "n": 57,
+              "median_salary": 46,
+              "mean_war": 1.819
+            },
+            "RP": {
+              "n": 86,
+              "median_salary": 16.5,
+              "mean_war": 0.53
+            }
+          },
+          "salary_median": 9.0
+        }
+      }
+    },
+    {
+      "seed": 510,
+      "year": 2032,
+      "scenarios": {
+        "promotion0-exit0-recency0": {
+          "unsigned": [
+            3,
+            42,
+            50,
+            88,
+            123,
+            154,
+            156,
+            164,
+            297,
+            314,
+            318,
+            331,
+            412,
+            447,
+            513,
+            580,
+            588,
+            589,
+            629,
+            637,
+            677,
+            714
+          ],
+          "reasons": {
+            "released/no_quote": 20,
+            "released/quote": 2
+          },
+          "established": [
+            {
+              "id": 314,
+              "role": "B",
+              "war": -0.07798806237292231,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 119,
+              "median_salary": 25,
+              "mean_war": 1.601
+            },
+            "RP": {
+              "n": 81,
+              "median_salary": 14,
+              "mean_war": 0.574
+            },
+            "SP": {
+              "n": 59,
+              "median_salary": 35,
+              "mean_war": 1.662
+            }
+          },
+          "salary_median": 9
+        },
+        "promotion0-exit1-recency0": {
+          "unsigned": [
+            3,
+            42,
+            50,
+            88,
+            123,
+            156,
+            164,
+            297,
+            314,
+            318,
+            331,
+            412,
+            447,
+            513,
+            580,
+            588,
+            589,
+            635,
+            637,
+            677,
+            681,
+            714
+          ],
+          "reasons": {
+            "released/no_quote": 19,
+            "released/quote": 3
+          },
+          "established": [
+            {
+              "id": 314,
+              "role": "B",
+              "war": -0.07798806237292231,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 119,
+              "median_salary": 25,
+              "mean_war": 1.601
+            },
+            "RP": {
+              "n": 81,
+              "median_salary": 14,
+              "mean_war": 0.574
+            },
+            "SP": {
+              "n": 59,
+              "median_salary": 35,
+              "mean_war": 1.662
+            }
+          },
+          "salary_median": 9
+        },
+        "promotion0-exit0-recency1": {
+          "unsigned": [
+            3,
+            42,
+            50,
+            88,
+            123,
+            154,
+            156,
+            164,
+            297,
+            314,
+            318,
+            331,
+            412,
+            447,
+            464,
+            513,
+            580,
+            588,
+            589,
+            629,
+            637,
+            677,
+            714
+          ],
+          "reasons": {
+            "released/no_quote": 20,
+            "released/quote": 3
+          },
+          "established": [
+            {
+              "id": 314,
+              "role": "B",
+              "war": -0.07798806237292231,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 119,
+              "median_salary": 26,
+              "mean_war": 1.601
+            },
+            "RP": {
+              "n": 81,
+              "median_salary": 14,
+              "mean_war": 0.574
+            },
+            "SP": {
+              "n": 59,
+              "median_salary": 36,
+              "mean_war": 1.662
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion0-exit1-recency1": {
+          "unsigned": [
+            3,
+            42,
+            50,
+            88,
+            123,
+            156,
+            164,
+            297,
+            314,
+            318,
+            331,
+            412,
+            447,
+            464,
+            513,
+            580,
+            588,
+            589,
+            635,
+            637,
+            677,
+            681,
+            714
+          ],
+          "reasons": {
+            "released/no_quote": 19,
+            "released/quote": 4
+          },
+          "established": [
+            {
+              "id": 314,
+              "role": "B",
+              "war": -0.07798806237292231,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 119,
+              "median_salary": 26,
+              "mean_war": 1.601
+            },
+            "RP": {
+              "n": 81,
+              "median_salary": 14,
+              "mean_war": 0.574
+            },
+            "SP": {
+              "n": 59,
+              "median_salary": 36,
+              "mean_war": 1.662
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion1-exit0-recency0": {
+          "unsigned": [
+            3,
+            42,
+            50,
+            88,
+            123,
+            154,
+            164,
+            251,
+            297,
+            314,
+            318,
+            325,
+            331,
+            412,
+            447,
+            464,
+            473,
+            493,
+            513,
+            580,
+            588,
+            629,
+            635,
+            637,
+            677,
+            714
+          ],
+          "reasons": {
+            "released/no_quote": 19,
+            "released/quote": 7
+          },
+          "established": [
+            {
+              "id": 314,
+              "role": "B",
+              "war": -0.07773346203503667,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 119,
+              "median_salary": 27,
+              "mean_war": 1.639
+            },
+            "RP": {
+              "n": 86,
+              "median_salary": 17.0,
+              "mean_war": 0.607
+            },
+            "SP": {
+              "n": 59,
+              "median_salary": 37,
+              "mean_war": 1.727
+            }
+          },
+          "salary_median": 9
+        },
+        "promotion1-exit1-recency1": {
+          "unsigned": [
+            3,
+            42,
+            50,
+            88,
+            123,
+            164,
+            297,
+            314,
+            318,
+            331,
+            412,
+            447,
+            464,
+            473,
+            493,
+            513,
+            580,
+            588,
+            595,
+            629,
+            635,
+            637,
+            677,
+            714
+          ],
+          "reasons": {
+            "released/no_quote": 18,
+            "released/quote": 6
+          },
+          "established": [
+            {
+              "id": 314,
+              "role": "B",
+              "war": -0.07773346203503667,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 119,
+              "median_salary": 27,
+              "mean_war": 1.639
+            },
+            "RP": {
+              "n": 86,
+              "median_salary": 18.0,
+              "mean_war": 0.607
+            },
+            "SP": {
+              "n": 59,
+              "median_salary": 40,
+              "mean_war": 1.727
+            }
+          },
+          "salary_median": 9
+        },
+        "promotion1-exit1-recency1-workload1": {
+          "unsigned": [
+            3,
+            42,
+            50,
+            88,
+            123,
+            164,
+            297,
+            314,
+            318,
+            331,
+            412,
+            447,
+            464,
+            473,
+            493,
+            513,
+            580,
+            588,
+            595,
+            629,
+            635,
+            637,
+            677,
+            714
+          ],
+          "reasons": {
+            "released/no_quote": 18,
+            "released/quote": 6
+          },
+          "established": [
+            {
+              "id": 314,
+              "role": "B",
+              "war": -0.07773346203503667,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 119,
+              "median_salary": 27,
+              "mean_war": 1.639
+            },
+            "RP": {
+              "n": 86,
+              "median_salary": 18.0,
+              "mean_war": 0.607
+            },
+            "SP": {
+              "n": 59,
+              "median_salary": 37,
+              "mean_war": 1.727
+            }
+          },
+          "salary_median": 9
+        }
+      }
+    }
+  ],
+  "worlds": [
+    {
+      "seed": 509,
+      "year": 2027,
+      "seconds": 18.242847693996737,
+      "active": 624,
+      "retired": 30,
+      "focus_league": "farm",
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 566,
+        "speed_reform": 8,
+        "awakening": 43,
+        "release": 58,
+        "no_offer_retire": 30,
+        "transfer": 28,
+        "contract_signed": 28,
+        "stamina_reform": 7,
+        "coach_encounter": 12,
+        "throwing_reform": 4,
+        "discipline_reform": 2,
+        "form_rebuild": 7,
+        "power_breakout": 4,
+        "pitch_development": 7,
+        "velocity_reform": 3,
+        "control_reform": 5,
+        "launch_angle": 3,
+        "yips": 2,
+        "pitch_form": 7,
+        "strength_reform": 6,
+        "mobility": 6,
+        "rivalry": 9,
+        "rehab": 1,
+        "fielding_breakout": 7,
+        "sequencing": 5,
+        "contact_revolution": 5,
+        "slump_recovery": 4,
+        "form_collapse": 2,
+        "motivation_loss": 2,
+        "rookie": 30,
+        "contract_rookie": 30,
+        "coverage_review": 24,
+        "conversion_training": 1,
+        "rebuild_conditioning": 4,
+        "pickoff_specialization": 15
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 14,
+        "exiting_without_reserved_slot": 30
+      }
+    },
+    {
+      "seed": 509,
+      "year": 2028,
+      "seconds": 21.142751027990016,
+      "active": 624,
+      "retired": 52,
+      "focus_league": "farm",
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "roster_move": 2,
+        "contract_renewed": 533,
+        "coach_encounter": 13,
+        "discipline_reform": 5,
+        "pitch_development": 8,
+        "chronic_injury": 1,
+        "voluntary_retire": 2,
+        "velocity_reform": 3,
+        "awakening": 50,
+        "strength_reform": 6,
+        "speed_reform": 5,
+        "fielding_breakout": 2,
+        "rivalry": 10,
+        "motivation_loss": 4,
+        "contact_revolution": 4,
+        "stamina_reform": 6,
+        "launch_angle": 5,
+        "mobility": 8,
+        "control_reform": 4,
+        "release": 47,
+        "no_offer_retire": 20,
+        "transfer": 27,
+        "contract_signed": 27,
+        "pitch_form": 6,
+        "form_collapse": 2,
+        "slump_recovery": 1,
+        "power_breakout": 4,
+        "sequencing": 1,
+        "form_rebuild": 3,
+        "rehab": 3,
+        "yips": 2,
+        "throwing_reform": 2,
+        "rookie": 22,
+        "contract_rookie": 22,
+        "coverage_review": 24,
+        "conversion_training": 3,
+        "rebuild_conditioning": 5,
+        "pickoff_specialization": 13,
+        "position_specialist": 9,
+        "mentor_succession": 2
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 15,
+        "exiting_without_reserved_slot": 22
+      }
+    },
+    {
+      "seed": 509,
+      "year": 2029,
+      "seconds": 18.08842324599391,
+      "active": 624,
+      "retired": 75,
+      "focus_league": "first",
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "roster_move": 1,
+        "contract_renewed": 522,
+        "strength_reform": 6,
+        "contact_revolution": 5,
+        "release": 50,
+        "transfer": 32,
+        "contract_signed": 32,
+        "awakening": 49,
+        "control_reform": 8,
+        "discipline_reform": 2,
+        "slump_recovery": 2,
+        "throwing_reform": 10,
+        "stamina_reform": 8,
+        "pitch_form": 6,
+        "fielding_breakout": 2,
+        "launch_angle": 8,
+        "coach_encounter": 12,
+        "rivalry": 9,
+        "mobility": 7,
+        "form_rebuild": 5,
+        "velocity_reform": 3,
+        "power_breakout": 4,
+        "motivation_loss": 5,
+        "speed_reform": 7,
+        "pitch_development": 6,
+        "sequencing": 4,
+        "no_offer_retire": 18,
+        "voluntary_retire": 5,
+        "form_collapse": 3,
+        "yips": 1,
+        "rookie": 23,
+        "contract_rookie": 23,
+        "coverage_review": 24,
+        "conversion_training": 2,
+        "rebuild_conditioning": 4,
+        "position_specialist": 7,
+        "mentor_succession": 3,
+        "pickoff_specialization": 7
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 11,
+        "exiting_without_reserved_slot": 23
+      }
+    },
+    {
+      "seed": 509,
+      "year": 2030,
+      "seconds": 9.598517380989506,
+      "active": 624,
+      "retired": 117,
+      "focus_league": "first",
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 504,
+        "speed_reform": 5,
+        "awakening": 44,
+        "strength_reform": 11,
+        "rehab": 2,
+        "voluntary_retire": 14,
+        "yips": 3,
+        "pitch_form": 5,
+        "pitch_development": 8,
+        "rivalry": 5,
+        "mobility": 10,
+        "stamina_reform": 6,
+        "sequencing": 4,
+        "coach_encounter": 5,
+        "power_breakout": 4,
+        "release": 69,
+        "transfer": 41,
+        "contract_signed": 41,
+        "no_offer_retire": 28,
+        "velocity_reform": 3,
+        "form_collapse": 7,
+        "fielding_breakout": 6,
+        "motivation_loss": 2,
+        "control_reform": 5,
+        "form_rebuild": 2,
+        "contact_revolution": 3,
+        "chronic_injury": 2,
+        "catcher_training": 2,
+        "throwing_reform": 3,
+        "discipline_reform": 5,
+        "launch_angle": 1,
+        "rookie": 42,
+        "contract_rookie": 42,
+        "coverage_review": 24,
+        "mentor_succession": 2,
+        "pickoff_specialization": 3,
+        "position_specialist": 3,
+        "rebuild_conditioning": 2
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 25,
+        "exiting_without_reserved_slot": 42
+      }
+    },
+    {
+      "seed": 510,
+      "year": 2027,
+      "seconds": 20.280302778992336,
+      "active": 624,
+      "retired": 36,
+      "focus_league": "farm",
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 559,
+        "release": 62,
+        "no_offer_retire": 33,
+        "velocity_reform": 9,
+        "awakening": 45,
+        "transfer": 29,
+        "contract_signed": 29,
+        "rivalry": 11,
+        "motivation_loss": 2,
+        "power_breakout": 9,
+        "throwing_reform": 2,
+        "control_reform": 7,
+        "stamina_reform": 5,
+        "strength_reform": 8,
+        "pitch_development": 6,
+        "coach_encounter": 11,
+        "mobility": 5,
+        "slump_recovery": 3,
+        "fielding_breakout": 5,
+        "sequencing": 5,
+        "chronic_injury": 2,
+        "discipline_reform": 3,
+        "form_rebuild": 4,
+        "pitch_form": 5,
+        "contact_revolution": 5,
+        "speed_reform": 3,
+        "voluntary_retire": 3,
+        "launch_angle": 1,
+        "yips": 1,
+        "rehab": 2,
+        "form_collapse": 1,
+        "rookie": 36,
+        "contract_rookie": 36,
+        "coverage_review": 24,
+        "rebuild_conditioning": 9,
+        "pickoff_specialization": 12
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 11,
+        "exiting_without_reserved_slot": 36
+      }
+    },
+    {
+      "seed": 510,
+      "year": 2028,
+      "seconds": 34.792357580998214,
+      "active": 624,
+      "retired": 66,
+      "focus_league": "retired",
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 529,
+        "form_rebuild": 8,
+        "power_breakout": 6,
+        "throwing_reform": 7,
+        "release": 55,
+        "transfer": 30,
+        "contract_signed": 30,
+        "mobility": 10,
+        "stamina_reform": 3,
+        "launch_angle": 5,
+        "no_offer_retire": 25,
+        "pitch_form": 4,
+        "awakening": 58,
+        "coach_encounter": 8,
+        "velocity_reform": 6,
+        "rivalry": 10,
+        "strength_reform": 10,
+        "rehab": 1,
+        "control_reform": 4,
+        "fielding_breakout": 1,
+        "speed_reform": 4,
+        "voluntary_retire": 5,
+        "motivation_loss": 3,
+        "discipline_reform": 4,
+        "contact_revolution": 1,
+        "form_collapse": 3,
+        "slump_recovery": 1,
+        "sequencing": 2,
+        "pitch_development": 2,
+        "yips": 1,
+        "chronic_injury": 1,
+        "rookie": 30,
+        "contract_rookie": 30,
+        "coverage_review": 24,
+        "pickoff_specialization": 14,
+        "mentor_succession": 2,
+        "position_specialist": 15,
+        "rebuild_conditioning": 1
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 16,
+        "exiting_without_reserved_slot": 30
+      }
+    },
+    {
+      "seed": 510,
+      "year": 2029,
+      "seconds": 12.803865244000917,
+      "active": 624,
+      "retired": 92,
+      "focus_league": "retired",
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 527,
+        "release": 47,
+        "no_offer_retire": 22,
+        "coach_encounter": 10,
+        "voluntary_retire": 4,
+        "rivalry": 9,
+        "awakening": 56,
+        "mobility": 9,
+        "yips": 2,
+        "transfer": 25,
+        "contract_signed": 25,
+        "throwing_reform": 6,
+        "power_breakout": 6,
+        "strength_reform": 6,
+        "sequencing": 7,
+        "stamina_reform": 9,
+        "form_rebuild": 7,
+        "fielding_breakout": 6,
+        "velocity_reform": 4,
+        "discipline_reform": 3,
+        "pitch_development": 9,
+        "rehab": 3,
+        "speed_reform": 3,
+        "launch_angle": 5,
+        "form_collapse": 3,
+        "pitch_form": 4,
+        "control_reform": 6,
+        "contact_revolution": 1,
+        "motivation_loss": 1,
+        "slump_recovery": 2,
+        "rookie": 26,
+        "contract_rookie": 26,
+        "coverage_review": 24,
+        "position_specialist": 7,
+        "pickoff_specialization": 7,
+        "rebuild_conditioning": 4
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 12,
+        "exiting_without_reserved_slot": 26
+      }
+    },
+    {
+      "seed": 510,
+      "year": 2030,
+      "seconds": 6.172126011995715,
+      "active": 624,
+      "retired": 132,
+      "focus_league": "retired",
+      "ratings": {
+        "raw_over_100": [],
+        "effective_over_100": [],
+        "talent_over_100": []
+      },
+      "events": {
+        "contract_renewed": 508,
+        "strength_reform": 8,
+        "awakening": 52,
+        "release": 71,
+        "transfer": 42,
+        "contract_signed": 42,
+        "mobility": 14,
+        "form_rebuild": 7,
+        "power_breakout": 6,
+        "rivalry": 10,
+        "throwing_reform": 4,
+        "launch_angle": 6,
+        "no_offer_retire": 29,
+        "velocity_reform": 5,
+        "sequencing": 3,
+        "voluntary_retire": 11,
+        "pitch_development": 7,
+        "speed_reform": 9,
+        "stamina_reform": 4,
+        "fielding_breakout": 3,
+        "coach_encounter": 7,
+        "control_reform": 2,
+        "chronic_injury": 2,
+        "discipline_reform": 4,
+        "pitch_form": 6,
+        "contact_revolution": 3,
+        "motivation_loss": 5,
+        "rehab": 6,
+        "yips": 1,
+        "form_collapse": 1,
+        "slump_recovery": 1,
+        "rookie": 40,
+        "contract_rookie": 40,
+        "coverage_review": 24,
+        "pickoff_specialization": 10,
+        "mentor_succession": 3,
+        "rebuild_conditioning": 5,
+        "position_specialist": 7
+      },
+      "market": {
+        "fa_entrants": 0,
+        "fa_assigned": 0,
+        "competing_all_rights": 21,
+        "exiting_without_reserved_slot": 40
+      }
+    }
+  ],
+  "training": [
+    {
+      "seed": 509,
+      "plan": "balanced",
+      "rows": [
+        {
+          "before": [
+            32.290835059252245,
+            33.25665899870775,
+            22.14525253230933
+          ],
+          "during": {
+            "skill": [
+              32.290835059252245,
+              33.25665899870775,
+              22.14525253230933
+            ],
+            "league": "farm",
+            "fatigue": 0,
+            "record": {
+              "2027:farm": {
+                "1B": 37,
+                "2B": 11,
+                "BB": 17,
+                "CS": 1,
+                "DP": 7,
+                "FCE": 1,
+                "FCH": 131,
+                "FE": 1,
+                "FO": 92,
+                "FXO": 89471265,
+                "G": 53,
+                "HR": 5,
+                "K": 60,
+                "OUT": 104,
+                "R": 23,
+                "RBI": 26,
+                "ROE": 3,
+                "SB": 5
+              }
+            }
+          },
+          "after": [
+            33.28696453487281,
+            34.05656814444036,
+            24.358094634424063
+          ],
+          "league": "farm",
+          "awakening_count": 0,
+          "techniques": 0
+        },
+        {
+          "before": [
+            33.28696453487281,
+            34.05656814444036,
+            24.358094634424063
+          ],
+          "during": {
+            "skill": [
+              33.28696453487281,
+              34.05656814444036,
+              24.358094634424063
+            ],
+            "league": "farm",
+            "fatigue": 0,
+            "record": {
+              "2028:farm": {
+                "1B": 46,
+                "2B": 8,
+                "3B": 1,
+                "BB": 19,
+                "CS": 1,
+                "DP": 3,
+                "FCH": 119,
+                "FO": 86,
+                "FXO": 81330490,
+                "G": 54,
+                "K": 50,
+                "OUT": 123,
+                "R": 21,
+                "RBI": 12,
+                "ROE": 1,
+                "SB": 9
+              }
+            }
+          },
+          "after": [
+            34.85395700124863,
+            34.66095821783765,
+            25.393088049759875
+          ],
+          "league": "farm",
+          "awakening_count": 0,
+          "techniques": 0
+        },
+        {
+          "before": [
+            34.85395700124863,
+            34.66095821783765,
+            25.393088049759875
+          ],
+          "during": {
+            "skill": [
+              34.85395700124863,
+              34.66095821783765,
+              25.393088049759875
+            ],
+            "league": "farm",
+            "fatigue": 0,
+            "record": {
+              "2029:farm": {
+                "1B": 32,
+                "2B": 6,
+                "3B": 3,
+                "BB": 17,
+                "DP": 1,
+                "FCE": 1,
+                "FCH": 95,
+                "FE": 1,
+                "FO": 68,
+                "FXO": 64841235,
+                "G": 42,
+                "HR": 1,
+                "K": 33,
+                "OUT": 95,
+                "R": 21,
+                "RBI": 8,
+                "SB": 4
+              }
+            }
+          },
+          "after": [
+            36.55842661980535,
+            35.86327803311872,
+            27.296695412148836
+          ],
+          "league": "farm",
+          "awakening_count": 0,
+          "techniques": 0
+        },
+        {
+          "before": [
+            36.55842661980535,
+            35.86327803311872,
+            27.296695412148836
+          ],
+          "during": {
+            "skill": [
+              36.55842661980535,
+              35.86327803311872,
+              27.296695412148836
+            ],
+            "league": "first",
+            "fatigue": 11.11035929751019,
+            "record": {
+              "2030:farm": {
+                "1B": 57,
+                "2B": 8,
+                "3B": 1,
+                "BB": 22,
+                "CS": 1,
+                "DP": 1,
+                "FCH": 87,
+                "FO": 62,
+                "FXO": 60153654,
+                "G": 56,
+                "HR": 2,
+                "K": 53,
+                "OUT": 126,
+                "R": 26,
+                "RBI": 13,
+                "ROE": 2,
+                "SB": 10
+              },
+              "2030:first": {
+                "1B": 13,
+                "2B": 3,
+                "BB": 6,
+                "CS": 1,
+                "DP": 1,
+                "FCE": 1,
+                "FCH": 19,
+                "FE": 1,
+                "FO": 17,
+                "FXO": 13517152,
+                "G": 16,
+                "HR": 1,
+                "K": 14,
+                "OUT": 33,
+                "R": 7,
+                "RBI": 4,
+                "ROE": 1,
+                "SB": 1
+              }
+            }
+          },
+          "after": [
+            39.03604566182762,
+            37.47462205209885,
+            28.940894862752867
+          ],
+          "league": "first",
+          "awakening_count": 0,
+          "techniques": 0
+        },
+        {
+          "before": [
+            39.03604566182762,
+            37.47462205209885,
+            28.940894862752867
+          ],
+          "during": {
+            "skill": [
+              39.03604566182762,
+              37.47462205209885,
+              28.940894862752867
+            ],
+            "league": "farm",
+            "fatigue": 0,
+            "record": {
+              "2031:farm": {
+                "1B": 34,
+                "2B": 5,
+                "BB": 14,
+                "CS": 2,
+                "DP": 2,
+                "FCE": 1,
+                "FCH": 58,
+                "FE": 1,
+                "FO": 41,
+                "FXO": 40444559,
+                "G": 46,
+                "HR": 3,
+                "K": 40,
+                "OUT": 115,
+                "R": 15,
+                "RBI": 12,
+                "ROE": 2,
+                "SB": 7
+              }
+            }
+          },
+          "after": [
+            40.56327637747995,
+            40.38110994782219,
+            30.093999465887816
+          ],
+          "league": "farm",
+          "awakening_count": 0,
+          "techniques": 0
+        }
+      ]
+    },
+    {
+      "seed": 509,
+      "plan": "contact",
+      "rows": [
+        {
+          "before": [
+            32.290835059252245,
+            33.25665899870775,
+            22.14525253230933
+          ],
+          "during": {
+            "skill": [
+              32.56110191705269,
+              33.25665899870775,
+              22.14525253230933
+            ],
+            "league": "farm",
+            "fatigue": 0,
+            "record": {
+              "2027:farm": {
+                "1B": 48,
+                "2B": 8,
+                "3B": 1,
+                "BB": 19,
+                "CS": 1,
+                "DP": 2,
+                "FCE": 4,
+                "FCH": 105,
+                "FE": 4,
+                "FO": 71,
+                "FXO": 71271441,
+                "G": 53,
+                "HR": 1,
+                "K": 58,
+                "OUT": 108,
+                "R": 25,
+                "RBI": 12,
+                "SB": 5
+              }
+            }
+          },
+          "after": [
+            33.505782026163736,
+            33.51118562120721,
+            23.547125734492425
+          ],
+          "league": "farm",
+          "awakening_count": 0,
+          "techniques": 0
+        },
+        {
+          "before": [
+            33.505782026163736,
+            33.51118562120721,
+            23.547125734492425
+          ],
+          "during": {
+            "skill": [
+              33.76069136017566,
+              33.51118562120721,
+              23.547125734492425
+            ],
+            "league": "farm",
+            "fatigue": 0,
+            "record": {
+              "2028:farm": {
+                "1B": 46,
+                "2B": 7,
+                "3B": 1,
+                "BB": 17,
+                "DP": 5,
+                "FCH": 75,
+                "FO": 58,
+                "FXO": 51097532,
+                "G": 54,
+                "HR": 3,
+                "K": 29,
+                "OUT": 136,
+                "R": 23,
+                "RBI": 12,
+                "ROE": 2,
+                "SB": 7,
+                "SF": 1
+              }
+            }
+          },
+          "after": [
+            35.15758414712647,
+            35.103148748905994,
+            25.746177121090103
+          ],
+          "league": "farm",
+          "awakening_count": 0,
+          "techniques": 0
+        },
+        {
+          "before": [
+            35.15758414712647,
+            35.103148748905994,
+            25.746177121090103
+          ],
+          "during": {
+            "skill": [
+              35.4067660094605,
+              35.103148748905994,
+              25.746177121090103
+            ],
+            "league": "farm",
+            "fatigue": 0,
+            "record": {
+              "2029:farm": {
+                "1B": 41,
+                "2B": 9,
+                "3B": 2,
+                "BB": 9,
+                "CS": 1,
+                "DP": 7,
+                "FCH": 62,
+                "FO": 50,
+                "FXO": 43206364,
+                "G": 54,
+                "HR": 4,
+                "K": 36,
+                "OUT": 137,
+                "R": 17,
+                "RBI": 14,
+                "ROE": 4,
+                "SB": 2
+              }
+            }
+          },
+          "after": [
+            36.555777900346655,
+            36.739195498761894,
+            27.013399010566214
+          ],
+          "league": "farm",
+          "awakening_count": 0,
+          "techniques": 0
+        },
+        {
+          "before": [
+            36.555777900346655,
+            36.739195498761894,
+            27.013399010566214
+          ],
+          "during": {
+            "skill": [
+              36.806449533578736,
+              36.739195498761894,
+              27.013399010566214
+            ],
+            "league": "farm",
+            "fatigue": 0,
+            "record": {
+              "2030:farm": {
+                "1B": 48,
+                "2B": 9,
+                "3B": 1,
+                "BB": 13,
+                "DP": 3,
+                "FCE": 1,
+                "FCH": 75,
+                "FE": 1,
+                "FO": 54,
+                "FXO": 52326729,
+                "G": 54,
+                "HR": 1,
+                "K": 40,
+                "OUT": 136,
+                "R": 24,
+                "RBI": 13,
+                "ROE": 4,
+                "SB": 3
+              }
+            }
+          },
+          "after": [
+            37.8717994240197,
+            38.78316469588726,
+            27.846743639740914
+          ],
+          "league": "farm",
+          "awakening_count": 0,
+          "techniques": 0
+        },
+        {
+          "before": [
+            37.8717994240197,
+            38.78316469588726,
+            27.846743639740914
+          ],
+          "during": {
+            "skill": [
+              38.13114995441871,
+              38.78316469588726,
+              27.846743639740914
+            ],
+            "league": "farm",
+            "fatigue": 0,
+            "record": {
+              "2031:farm": {
+                "1B": 47,
+                "2B": 5,
+                "BB": 13,
+                "CS": 1,
+                "DP": 5,
+                "FCE": 3,
+                "FCH": 56,
+                "FE": 3,
+                "FO": 36,
+                "FXO": 39027043,
+                "G": 53,
+                "HR": 5,
+                "K": 42,
+                "OUT": 123,
+                "R": 23,
+                "RBI": 16,
+                "ROE": 5,
+                "SB": 10,
+                "SF": 1
+              }
+            }
+          },
+          "after": [
+            39.913467055569,
+            39.65814444331325,
+            29.216272922652664
+          ],
+          "league": "farm",
+          "awakening_count": 0,
+          "techniques": 0
+        }
+      ]
+    },
+    {
+      "seed": 509,
+      "plan": "analysis",
+      "rows": [
+        {
+          "before": [
+            32.290835059252245,
+            33.25665899870775,
+            22.14525253230933
+          ],
+          "during": {
+            "skill": [
+              32.290835059252245,
+              33.25665899870775,
+              22.14525253230933
+            ],
+            "league": "farm",
+            "fatigue": 0,
+            "record": {
+              "2027:farm": {
+                "1B": 49,
+                "2B": 10,
+                "3B": 4,
+                "BB": 22,
+                "CS": 2,
+                "DP": 5,
+                "FCE": 2,
+                "FCH": 124,
+                "FE": 2,
+                "FO": 83,
+                "FXO": 83992977,
+                "G": 56,
+                "HR": 2,
+                "K": 61,
+                "OUT": 102,
+                "R": 24,
+                "RBI": 12,
+                "ROE": 2,
+                "SB": 3
+              }
+            }
+          },
+          "after": [
+            33.59465623172864,
+            34.639227980410645,
+            22.73573991431424
+          ],
+          "league": "farm",
+          "awakening_count": 0,
+          "techniques": 1
+        },
+        {
+          "before": [
+            33.59465623172864,
+            34.639227980410645,
+            22.73573991431424
+          ],
+          "during": {
+            "skill": [
+              33.59465623172864,
+              34.639227980410645,
+              22.73573991431424
+            ],
+            "league": "first",
+            "fatigue": 8.754352280280226,
+            "record": {
+              "2028:farm": {
+                "1B": 36,
+                "2B": 8,
+                "BB": 15,
+                "DP": 1,
+                "FCH": 59,
+                "FO": 38,
+                "FXO": 40585589,
+                "G": 42,
+                "HR": 1,
+                "K": 34,
+                "OUT": 104,
+                "R": 18,
+                "RBI": 10,
+                "ROE": 1,
+                "SB": 4
+              },
+              "2028:first": {
+                "1B": 23,
+                "2B": 3,
+                "BB": 7,
+                "CS": 1,
+                "DP": 4,
+                "FCE": 1,
+                "FCH": 35,
+                "FE": 1,
+                "FO": 20,
+                "FXO": 24545716,
+                "G": 25,
+                "HR": 1,
+                "K": 22,
+                "OUT": 50,
+                "R": 8,
+                "RBI": 10,
+                "ROE": 3,
+                "SB": 2
+              }
+            }
+          },
+          "after": [
+            35.104191318091274,
+            36.04318404824219,
+            25.070022270941614
+          ],
+          "league": "first",
+          "awakening_count": 0,
+          "techniques": 1
+        },
+        {
+          "before": [
+            35.104191318091274,
+            36.04318404824219,
+            25.070022270941614
+          ],
+          "during": {
+            "skill": [
+              35.104191318091274,
+              36.04318404824219,
+              25.070022270941614
+            ],
+            "league": "first",
+            "fatigue": 12.29535929751021,
+            "record": {
+              "2029:farm": {
+                "1B": 17,
+                "2B": 8,
+                "BB": 6,
+                "DP": 5,
+                "FCE": 1,
+                "FCH": 31,
+                "FE": 1,
+                "FO": 27,
+                "FXO": 22022836,
+                "G": 27,
+                "HR": 2,
+                "K": 35,
+                "OUT": 53,
+                "R": 10,
+                "RBI": 12,
+                "ROE": 2,
+                "SB": 1,
+                "SF": 1
+              },
+              "2029:first": {
+                "1B": 25,
+                "2B": 5,
+                "BB": 14,
+                "CS": 1,
+                "DP": 3,
+                "FCE": 1,
+                "FCH": 54,
+                "FE": 1,
+                "FO": 33,
+                "FXO": 37916924,
+                "G": 44,
+                "HR": 1,
+                "K": 48,
+                "OUT": 101,
+                "R": 13,
+                "RBI": 10,
+                "ROE": 2,
+                "SB": 1
+              }
+            }
+          },
+          "after": [
+            37.17328756821595,
+            37.23640188970191,
+            26.963026310636703
+          ],
+          "league": "first",
+          "awakening_count": 0,
+          "techniques": 1
+        },
+        {
+          "before": [
+            37.17328756821595,
+            37.23640188970191,
+            26.963026310636703
+          ],
+          "during": {
+            "skill": [
+              37.17328756821595,
+              37.23640188970191,
+              26.963026310636703
+            ],
+            "league": "first",
+            "fatigue": 10.995359297510209,
+            "record": {
+              "2030:farm": {
+                "1B": 34,
+                "2B": 8,
+                "3B": 1,
+                "BB": 8,
+                "DP": 4,
+                "FCH": 54,
+                "FO": 40,
+                "FXO": 37482500,
+                "G": 40,
+                "HR": 6,
+                "K": 39,
+                "OUT": 88,
+                "R": 30,
+                "RBI": 20,
+                "ROE": 1,
+                "SB": 4,
+                "SF": 1
+              },
+              "2030:first": {
+                "1B": 18,
+                "2B": 6,
+                "BB": 10,
+                "DP": 1,
+                "FCH": 43,
+                "FO": 33,
+                "FXO": 29355175,
+                "G": 30,
+                "HR": 1,
+                "K": 38,
+                "OUT": 62,
+                "R": 16,
+                "RBI": 8,
+                "ROE": 5,
+                "SB": 4,
+                "SF": 1
+              }
+            }
+          },
+          "after": [
+            37.44236975405104,
+            38.75634252580996,
+            27.72204484198764
+          ],
+          "league": "first",
+          "awakening_count": 0,
+          "techniques": 1
+        },
+        {
+          "before": [
+            37.44236975405104,
+            38.75634252580996,
+            27.72204484198764
+          ],
+          "during": {
+            "skill": [
+              37.44236975405104,
+              38.75634252580996,
+              27.72204484198764
+            ],
+            "league": "farm",
+            "fatigue": 0,
+            "record": {
+              "2031:farm": {
+                "1B": 28,
+                "2B": 6,
+                "BB": 11,
+                "DP": 7,
+                "FCE": 1,
+                "FCH": 66,
+                "FE": 1,
+                "FO": 49,
+                "FXO": 45346261,
+                "G": 43,
+                "HR": 2,
+                "K": 42,
+                "OUT": 101,
+                "R": 14,
+                "RBI": 13,
+                "SB": 4,
+                "SF": 2
+              },
+              "2031:first": {
+                "1B": 8,
+                "2B": 1,
+                "3B": 1,
+                "BB": 3,
+                "DP": 1,
+                "FCH": 14,
+                "FO": 9,
+                "FXO": 9927909,
+                "G": 14,
+                "HR": 1,
+                "K": 21,
+                "OUT": 27,
+                "R": 4,
+                "RBI": 2
+              }
+            }
+          },
+          "after": [
+            38.62050809316041,
+            39.77014234553271,
+            30.075091117856662
+          ],
+          "league": "farm",
+          "awakening_count": 0,
+          "techniques": 1
+        }
+      ]
+    },
+    {
+      "seed": 510,
+      "plan": "balanced",
+      "rows": [
+        {
+          "before": [
+            48.54032823713535,
+            50.712952597410386,
+            33.7028020946412
+          ],
+          "during": {
+            "skill": [
+              48.54032823713535,
+              50.712952597410386,
+              33.7028020946412
+            ],
+            "league": "farm",
+            "fatigue": 0,
+            "record": {
+              "2027:farm": {
+                "1B": 32,
+                "2B": 4,
+                "3B": 1,
+                "BB": 19,
+                "CS": 3,
+                "DP": 4,
+                "FCE": 3,
+                "FCH": 55,
+                "FE": 3,
+                "FO": 35,
+                "FXO": 37445971,
+                "G": 46,
+                "HR": 11,
+                "K": 34,
+                "OUT": 111,
+                "R": 21,
+                "RBI": 30,
+                "ROE": 1,
+                "SF": 1
+              }
+            }
+          },
+          "after": [
+            49.23429760611724,
+            50.04841194806673,
+            34.75017526241665
+          ],
+          "league": "farm",
+          "awakening_count": 0,
+          "techniques": 0
+        },
+        {
+          "before": [
+            49.23429760611724,
+            50.04841194806673,
+            34.75017526241665
+          ],
+          "during": {
+            "skill": [
+              49.23429760611724,
+              50.04841194806673,
+              34.75017526241665
+            ],
+            "league": "farm",
+            "fatigue": 0,
+            "record": {
+              "2028:farm": {
+                "1B": 55,
+                "2B": 11,
+                "BB": 18,
+                "CS": 1,
+                "DP": 4,
+                "FCE": 1,
+                "FCH": 104,
+                "FE": 1,
+                "FO": 71,
+                "FXO": 71509341,
+                "G": 60,
+                "HR": 4,
+                "K": 42,
+                "OUT": 144,
+                "R": 27,
+                "RBI": 18,
+                "ROE": 1,
+                "SB": 6
+              }
+            }
+          },
+          "after": [
+            48.51180924634477,
+            49.90965408571818,
+            34.270089496394206
+          ],
+          "league": "farm",
+          "awakening_count": 0,
+          "techniques": 0
+        },
+        {
+          "before": [
+            48.51180924634477,
+            49.90965408571818,
+            34.270089496394206
+          ],
+          "during": {
+            "skill": [
+              48.51180924634477,
+              49.90965408571818,
+              34.270089496394206
+            ],
+            "league": "farm",
+            "fatigue": 0,
+            "record": {
+              "2029:farm": {
+                "1B": 46,
+                "2B": 11,
+                "BB": 28,
+                "CS": 1,
+                "DP": 12,
+                "FCH": 76,
+                "FO": 49,
+                "FXO": 51858290,
+                "G": 59,
+                "HR": 6,
+                "K": 36,
+                "OUT": 138,
+                "R": 27,
+                "RBI": 21,
+                "ROE": 2,
+                "SB": 1
+              }
+            }
+          },
+          "after": [
+            48.751993020229335,
+            50.0335921901028,
+            33.97012051502767
+          ],
+          "league": "farm",
+          "awakening_count": 0,
+          "techniques": 0
+        },
+        {
+          "before": [
+            48.751993020229335,
+            50.0335921901028,
+            33.97012051502767
+          ],
+          "during": {
+            "skill": [
+              48.751993020229335,
+              50.0335921901028,
+              33.97012051502767
+            ],
+            "league": "farm",
+            "fatigue": 0,
+            "record": {
+              "2030:farm": {
+                "1B": 55,
+                "2B": 15,
+                "3B": 1,
+                "BB": 29,
+                "DP": 5,
+                "FCE": 1,
+                "FCH": 83,
+                "FE": 1,
+                "FO": 62,
+                "FXO": 56786024,
+                "G": 60,
+                "HR": 4,
+                "K": 46,
+                "OUT": 122,
+                "R": 31,
+                "RBI": 27,
+                "ROE": 4,
+                "SB": 5
+              }
+            }
+          },
+          "after": [
+            49.459751853521375,
+            50.8508608431037,
+            34.11451636090716
+          ],
+          "league": "farm",
+          "awakening_count": 0,
+          "techniques": 0
+        },
+        {
+          "before": [
+            49.459751853521375,
+            50.8508608431037,
+            34.11451636090716
+          ],
+          "during": {
+            "skill": [
+              49.459751853521375,
+              50.8508608431037,
+              34.11451636090716
+            ],
+            "league": "first",
+            "fatigue": 0,
+            "record": {
+              "2031:farm": {
+                "1B": 12,
+                "BB": 1,
+                "DP": 2,
+                "FCH": 8,
+                "FO": 7,
+                "FXO": 5382186,
+                "G": 14,
+                "HR": 2,
+                "K": 11,
+                "OUT": 28,
+                "R": 3,
+                "RBI": 7,
+                "SB": 1
+              }
+            }
+          },
+          "after": [
+            49.363389291668305,
+            51.41577562972638,
+            34.630706049807515
+          ],
+          "league": "first",
+          "awakening_count": 0,
+          "techniques": 0
+        }
+      ]
+    },
+    {
+      "seed": 510,
+      "plan": "contact",
+      "rows": [
+        {
+          "before": [
+            48.54032823713535,
+            50.712952597410386,
+            33.7028020946412
+          ],
+          "during": {
+            "skill": [
+              48.57426202382727,
+              50.712952597410386,
+              33.7028020946412
+            ],
+            "league": "farm",
+            "fatigue": 0,
+            "record": {
+              "2027:farm": {
+                "1B": 32,
+                "2B": 4,
+                "3B": 1,
+                "BB": 19,
+                "CS": 3,
+                "DP": 4,
+                "FCE": 3,
+                "FCH": 55,
+                "FE": 3,
+                "FO": 35,
+                "FXO": 37445971,
+                "G": 46,
+                "HR": 11,
+                "K": 34,
+                "OUT": 111,
+                "R": 21,
+                "RBI": 30,
+                "ROE": 1,
+                "SF": 1
+              }
+            }
+          },
+          "after": [
+            49.251264499463204,
+            50.04841194806673,
+            34.75017526241665
+          ],
+          "league": "farm",
+          "awakening_count": 0,
+          "techniques": 0
+        },
+        {
+          "before": [
+            49.251264499463204,
+            50.04841194806673,
+            34.75017526241665
+          ],
+          "during": {
+            "skill": [
+              49.261260590407126,
+              50.04841194806673,
+              34.75017526241665
+            ],
+            "league": "farm",
+            "fatigue": 0,
+            "record": {
+              "2028:farm": {
+                "1B": 55,
+                "2B": 11,
+                "BB": 18,
+                "CS": 1,
+                "DP": 4,
+                "FCE": 1,
+                "FCH": 105,
+                "FE": 1,
+                "FO": 71,
+                "FXO": 72178891,
+                "G": 60,
+                "HR": 4,
+                "K": 43,
+                "OUT": 142,
+                "R": 27,
+                "RBI": 19,
+                "ROE": 1,
+                "SB": 5
+              }
+            }
+          },
+          "after": [
+            48.53088981329388,
+            49.90965408571818,
+            34.270089496394206
+          ],
+          "league": "farm",
+          "awakening_count": 0,
+          "techniques": 0
+        },
+        {
+          "before": [
+            48.53088981329388,
+            49.90965408571818,
+            34.270089496394206
+          ],
+          "during": {
+            "skill": [
+              48.57577764573934,
+              49.90965408571818,
+              34.270089496394206
+            ],
+            "league": "farm",
+            "fatigue": 0,
+            "record": {
+              "2029:farm": {
+                "1B": 45,
+                "2B": 11,
+                "BB": 27,
+                "DP": 13,
+                "FCH": 81,
+                "FO": 52,
+                "FXO": 55325533,
+                "G": 59,
+                "HR": 6,
+                "K": 39,
+                "OUT": 138,
+                "R": 24,
+                "RBI": 24,
+                "ROE": 2,
+                "SB": 1
+              }
+            }
+          },
+          "after": [
+            48.7894628829245,
+            50.0335921901028,
+            33.97012051502767
+          ],
+          "league": "farm",
+          "awakening_count": 0,
+          "techniques": 0
+        },
+        {
+          "before": [
+            48.7894628829245,
+            50.0335921901028,
+            33.97012051502767
+          ],
+          "during": {
+            "skill": [
+              48.8333472976752,
+              50.0335921901028,
+              33.97012051502767
+            ],
+            "league": "farm",
+            "fatigue": 0,
+            "record": {
+              "2030:farm": {
+                "1B": 48,
+                "2B": 13,
+                "3B": 1,
+                "BB": 34,
+                "CS": 2,
+                "DP": 6,
+                "FCE": 3,
+                "FCH": 80,
+                "FE": 3,
+                "FO": 55,
+                "FXO": 54517830,
+                "G": 60,
+                "HR": 5,
+                "K": 40,
+                "OUT": 134,
+                "R": 22,
+                "RBI": 27,
+                "ROE": 3,
+                "SB": 2
+              }
+            }
+          },
+          "after": [
+            49.09216589669698,
+            52.115990706849374,
+            34.795492717813076
+          ],
+          "league": "farm",
+          "awakening_count": 0,
+          "techniques": 0
+        },
+        {
+          "before": [
+            49.09216589669698,
+            52.115990706849374,
+            34.795492717813076
+          ],
+          "during": {
+            "skill": [
+              49.140319977897796,
+              52.115990706849374,
+              34.795492717813076
+            ],
+            "league": "first",
+            "fatigue": 0,
+            "record": {
+              "2031:farm": {
+                "1B": 12,
+                "2B": 3,
+                "BB": 5,
+                "CS": 1,
+                "FCE": 1,
+                "FCH": 54,
+                "FE": 1,
+                "FO": 37,
+                "FXO": 37168378,
+                "G": 14,
+                "HR": 3,
+                "K": 9,
+                "OUT": 31,
+                "R": 7,
+                "RBI": 14
+              },
+              "2031:first": {
+                "2B": 2,
+                "FCH": 9,
+                "FO": 2,
+                "FXO": 6136345,
+                "G": 3,
+                "K": 2,
+                "OUT": 9,
+                "R": 1
+              }
+            }
+          },
+          "after": [
+            49.50090279236197,
+            52.959414289493594,
+            34.858479849516904
+          ],
+          "league": "first",
+          "awakening_count": 0,
+          "techniques": 0
+        }
+      ]
+    },
+    {
+      "seed": 510,
+      "plan": "analysis",
+      "rows": [
+        {
+          "before": [
+            48.54032823713535,
+            50.712952597410386,
+            33.7028020946412
+          ],
+          "during": {
+            "skill": [
+              48.54032823713535,
+              50.712952597410386,
+              33.7028020946412
+            ],
+            "league": "farm",
+            "fatigue": 0,
+            "record": {
+              "2027:farm": {
+                "1B": 32,
+                "2B": 4,
+                "3B": 1,
+                "BB": 19,
+                "CS": 3,
+                "DP": 4,
+                "FCE": 3,
+                "FCH": 55,
+                "FE": 3,
+                "FO": 35,
+                "FXO": 37445971,
+                "G": 46,
+                "HR": 11,
+                "K": 34,
+                "OUT": 111,
+                "R": 21,
+                "RBI": 30,
+                "ROE": 1,
+                "SF": 1
+              }
+            }
+          },
+          "after": [
+            49.23429760611724,
+            50.04841194806673,
+            34.75017526241665
+          ],
+          "league": "farm",
+          "awakening_count": 0,
+          "techniques": 0
+        },
+        {
+          "before": [
+            49.23429760611724,
+            50.04841194806673,
+            34.75017526241665
+          ],
+          "during": {
+            "skill": [
+              49.23429760611724,
+              50.04841194806673,
+              34.75017526241665
+            ],
+            "league": "farm",
+            "fatigue": 0,
+            "record": {
+              "2028:farm": {
+                "1B": 55,
+                "2B": 11,
+                "BB": 18,
+                "CS": 1,
+                "DP": 4,
+                "FCE": 1,
+                "FCH": 105,
+                "FE": 1,
+                "FO": 71,
+                "FXO": 72178891,
+                "G": 60,
+                "HR": 4,
+                "K": 43,
+                "OUT": 142,
+                "R": 27,
+                "RBI": 19,
+                "ROE": 1,
+                "SB": 5
+              }
+            }
+          },
+          "after": [
+            48.51180924634477,
+            49.90965408571818,
+            34.270089496394206
+          ],
+          "league": "farm",
+          "awakening_count": 0,
+          "techniques": 0
+        },
+        {
+          "before": [
+            48.51180924634477,
+            49.90965408571818,
+            34.270089496394206
+          ],
+          "during": {
+            "skill": [
+              48.51180924634477,
+              49.90965408571818,
+              34.270089496394206
+            ],
+            "league": "farm",
+            "fatigue": 0,
+            "record": {
+              "2029:farm": {
+                "1B": 46,
+                "2B": 11,
+                "BB": 28,
+                "CS": 1,
+                "DP": 12,
+                "FCH": 76,
+                "FO": 49,
+                "FXO": 51858290,
+                "G": 59,
+                "HR": 6,
+                "K": 36,
+                "OUT": 138,
+                "R": 27,
+                "RBI": 21,
+                "ROE": 2,
+                "SB": 1
+              }
+            }
+          },
+          "after": [
+            48.751993020229335,
+            50.0335921901028,
+            33.97012051502767
+          ],
+          "league": "farm",
+          "awakening_count": 0,
+          "techniques": 0
+        },
+        {
+          "before": [
+            48.751993020229335,
+            50.0335921901028,
+            33.97012051502767
+          ],
+          "during": {
+            "skill": [
+              48.751993020229335,
+              50.0335921901028,
+              33.97012051502767
+            ],
+            "league": "farm",
+            "fatigue": 0,
+            "record": {
+              "2030:farm": {
+                "1B": 55,
+                "2B": 15,
+                "3B": 1,
+                "BB": 29,
+                "DP": 5,
+                "FCE": 1,
+                "FCH": 83,
+                "FE": 1,
+                "FO": 62,
+                "FXO": 56786024,
+                "G": 60,
+                "HR": 4,
+                "K": 46,
+                "OUT": 122,
+                "R": 31,
+                "RBI": 27,
+                "ROE": 4,
+                "SB": 5
+              }
+            }
+          },
+          "after": [
+            49.459751853521375,
+            50.8508608431037,
+            34.11451636090716
+          ],
+          "league": "farm",
+          "awakening_count": 0,
+          "techniques": 0
+        },
+        {
+          "before": [
+            49.459751853521375,
+            50.8508608431037,
+            34.11451636090716
+          ],
+          "during": {
+            "skill": [
+              49.459751853521375,
+              50.8508608431037,
+              34.11451636090716
+            ],
+            "league": "first",
+            "fatigue": 0,
+            "record": {
+              "2031:farm": {
+                "1B": 12,
+                "BB": 1,
+                "DP": 2,
+                "FCH": 8,
+                "FO": 7,
+                "FXO": 5382186,
+                "G": 14,
+                "HR": 2,
+                "K": 11,
+                "OUT": 28,
+                "R": 3,
+                "RBI": 7,
+                "SB": 1
+              }
+            }
+          },
+          "after": [
+            49.363389291668305,
+            51.41577562972638,
+            34.630706049807515
+          ],
+          "league": "first",
+          "awakening_count": 0,
+          "techniques": 0
+        }
+      ]
+    }
+  ],
+  "exceptional": {
+    "seed": 509,
+    "trials": 10000,
+    "years": 20,
+    "counts": {
+      "awakened": 8820,
+      "raw_over_100": 2,
+      "effective_over_100": 2
+    }
+  },
+  "market_after_ten_seasons": [
+    {
+      "seed": 509,
+      "year": 2037,
+      "scenarios": {
+        "promotion0-exit0-recency0": {
+          "unsigned": [
+            5,
+            48,
+            70,
+            107,
+            117,
+            155,
+            167,
+            257,
+            275,
+            307,
+            330,
+            354,
+            357,
+            444,
+            508,
+            514,
+            534,
+            545,
+            797,
+            821,
+            852,
+            855,
+            888
+          ],
+          "reasons": {
+            "released/no_quote": 14,
+            "fa/no_quote": 4,
+            "released/quote": 4,
+            "fa/quote": 1
+          },
+          "established": [
+            {
+              "id": 545,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 11,
+              "rights": "released",
+              "quote": true
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 127,
+              "median_salary": 37,
+              "mean_war": 1.562
+            },
+            "SP": {
+              "n": 60,
+              "median_salary": 38.0,
+              "mean_war": 1.547
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 21,
+              "mean_war": 0.685
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion0-exit1-recency0": {
+          "unsigned": [
+            5,
+            48,
+            70,
+            73,
+            107,
+            111,
+            117,
+            155,
+            167,
+            257,
+            275,
+            307,
+            330,
+            354,
+            357,
+            444,
+            508,
+            514,
+            797,
+            821,
+            852,
+            855,
+            907
+          ],
+          "reasons": {
+            "released/no_quote": 15,
+            "fa/no_quote": 4,
+            "released/quote": 2,
+            "fa/quote": 2
+          },
+          "established": [],
+          "regulars": {
+            "BAT": {
+              "n": 127,
+              "median_salary": 37,
+              "mean_war": 1.562
+            },
+            "SP": {
+              "n": 60,
+              "median_salary": 36.5,
+              "mean_war": 1.547
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 22,
+              "mean_war": 0.685
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion0-exit0-recency1": {
+          "unsigned": [
+            5,
+            45,
+            48,
+            70,
+            107,
+            111,
+            117,
+            155,
+            167,
+            257,
+            275,
+            307,
+            330,
+            354,
+            357,
+            444,
+            508,
+            514,
+            545,
+            604,
+            782,
+            797,
+            821,
+            852,
+            855,
+            888
+          ],
+          "reasons": {
+            "released/no_quote": 15,
+            "fa/no_quote": 6,
+            "released/quote": 4,
+            "fa/quote": 1
+          },
+          "established": [
+            {
+              "id": 545,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 11,
+              "rights": "released",
+              "quote": false
+            },
+            {
+              "id": 604,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 127,
+              "median_salary": 39,
+              "mean_war": 1.562
+            },
+            "SP": {
+              "n": 60,
+              "median_salary": 37.0,
+              "mean_war": 1.547
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 20,
+              "mean_war": 0.685
+            }
+          },
+          "salary_median": 9
+        },
+        "promotion0-exit1-recency1": {
+          "unsigned": [
+            5,
+            48,
+            70,
+            73,
+            107,
+            111,
+            117,
+            155,
+            167,
+            257,
+            275,
+            307,
+            330,
+            354,
+            357,
+            444,
+            514,
+            604,
+            797,
+            821,
+            852,
+            855,
+            907
+          ],
+          "reasons": {
+            "released/no_quote": 15,
+            "fa/no_quote": 6,
+            "released/quote": 2
+          },
+          "established": [
+            {
+              "id": 604,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 127,
+              "median_salary": 39,
+              "mean_war": 1.562
+            },
+            "SP": {
+              "n": 60,
+              "median_salary": 37.0,
+              "mean_war": 1.547
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 21,
+              "mean_war": 0.685
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion1-exit0-recency0": {
+          "unsigned": [
+            5,
+            48,
+            70,
+            73,
+            107,
+            117,
+            155,
+            167,
+            176,
+            257,
+            275,
+            307,
+            330,
+            354,
+            357,
+            386,
+            444,
+            508,
+            514,
+            792,
+            797,
+            852,
+            855
+          ],
+          "reasons": {
+            "released/no_quote": 14,
+            "fa/no_quote": 5,
+            "fa/quote": 1,
+            "released/quote": 3
+          },
+          "established": [
+            {
+              "id": 386,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": true
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 128,
+              "median_salary": 32.0,
+              "mean_war": 1.59
+            },
+            "SP": {
+              "n": 57,
+              "median_salary": 41,
+              "mean_war": 1.603
+            },
+            "RP": {
+              "n": 85,
+              "median_salary": 19,
+              "mean_war": 0.713
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion1-exit1-recency1": {
+          "unsigned": [
+            5,
+            44,
+            48,
+            70,
+            107,
+            111,
+            117,
+            155,
+            167,
+            176,
+            257,
+            275,
+            307,
+            330,
+            354,
+            357,
+            444,
+            508,
+            514,
+            604,
+            797,
+            821,
+            852,
+            855,
+            907
+          ],
+          "reasons": {
+            "released/no_quote": 16,
+            "fa/no_quote": 7,
+            "released/quote": 1,
+            "fa/quote": 1
+          },
+          "established": [
+            {
+              "id": 604,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 128,
+              "median_salary": 34.0,
+              "mean_war": 1.59
+            },
+            "SP": {
+              "n": 57,
+              "median_salary": 40,
+              "mean_war": 1.603
+            },
+            "RP": {
+              "n": 85,
+              "median_salary": 20,
+              "mean_war": 0.713
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion1-exit1-recency1-workload1": {
+          "unsigned": [
+            5,
+            44,
+            48,
+            70,
+            73,
+            107,
+            111,
+            117,
+            155,
+            167,
+            176,
+            257,
+            275,
+            307,
+            330,
+            354,
+            357,
+            386,
+            444,
+            508,
+            514,
+            604,
+            797,
+            821,
+            852,
+            855,
+            907
+          ],
+          "reasons": {
+            "released/no_quote": 16,
+            "fa/no_quote": 7,
+            "released/quote": 3,
+            "fa/quote": 1
+          },
+          "established": [
+            {
+              "id": 386,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": true
+            },
+            {
+              "id": 604,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 128,
+              "median_salary": 36.5,
+              "mean_war": 1.59
+            },
+            "SP": {
+              "n": 57,
+              "median_salary": 39,
+              "mean_war": 1.603
+            },
+            "RP": {
+              "n": 85,
+              "median_salary": 21,
+              "mean_war": 0.713
+            }
+          },
+          "salary_median": 9.0
+        }
+      }
+    },
+    {
+      "seed": 510,
+      "year": 2037,
+      "scenarios": {
+        "promotion0-exit0-recency0": {
+          "unsigned": [
+            36,
+            41,
+            84,
+            95,
+            99,
+            107,
+            115,
+            117,
+            128,
+            216,
+            230,
+            251,
+            265,
+            282,
+            293,
+            303,
+            305,
+            350,
+            380,
+            392,
+            487,
+            497,
+            541,
+            542,
+            595,
+            598,
+            619,
+            870,
+            921,
+            939
+          ],
+          "reasons": {
+            "released/no_quote": 19,
+            "fa/no_quote": 7,
+            "released/quote": 4
+          },
+          "established": [
+            {
+              "id": 41,
+              "role": "P",
+              "war": -0.39430868050701773,
+              "prior_salary": 6,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 216,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            },
+            {
+              "id": 392,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 541,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            },
+            {
+              "id": 619,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "SP": {
+              "n": 59,
+              "median_salary": 38,
+              "mean_war": 1.5
+            },
+            "BAT": {
+              "n": 123,
+              "median_salary": 39,
+              "mean_war": 1.605
+            },
+            "RP": {
+              "n": 86,
+              "median_salary": 19.5,
+              "mean_war": 0.732
+            }
+          },
+          "salary_median": 9
+        },
+        "promotion0-exit1-recency0": {
+          "unsigned": [
+            36,
+            41,
+            84,
+            95,
+            99,
+            107,
+            115,
+            117,
+            128,
+            216,
+            230,
+            251,
+            265,
+            282,
+            293,
+            305,
+            350,
+            380,
+            392,
+            487,
+            490,
+            497,
+            541,
+            542,
+            595,
+            598,
+            619,
+            870,
+            921
+          ],
+          "reasons": {
+            "released/no_quote": 18,
+            "fa/no_quote": 7,
+            "released/quote": 4
+          },
+          "established": [
+            {
+              "id": 41,
+              "role": "P",
+              "war": -0.39430868050701773,
+              "prior_salary": 6,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 216,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            },
+            {
+              "id": 392,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 541,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            },
+            {
+              "id": 619,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "SP": {
+              "n": 59,
+              "median_salary": 38,
+              "mean_war": 1.5
+            },
+            "BAT": {
+              "n": 123,
+              "median_salary": 39,
+              "mean_war": 1.605
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 20,
+              "mean_war": 0.707
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion0-exit0-recency1": {
+          "unsigned": [
+            36,
+            41,
+            84,
+            95,
+            99,
+            107,
+            115,
+            117,
+            128,
+            191,
+            230,
+            239,
+            251,
+            265,
+            282,
+            293,
+            305,
+            319,
+            350,
+            380,
+            392,
+            415,
+            487,
+            497,
+            541,
+            542,
+            595,
+            606,
+            619,
+            870,
+            921,
+            939
+          ],
+          "reasons": {
+            "released/no_quote": 18,
+            "fa/no_quote": 7,
+            "released/quote": 4,
+            "fa/quote": 3
+          },
+          "established": [
+            {
+              "id": 41,
+              "role": "P",
+              "war": -0.39430868050701773,
+              "prior_salary": 6,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 191,
+              "role": "B",
+              "war": -0.39027657182709996,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": true
+            },
+            {
+              "id": 239,
+              "role": "B",
+              "war": -1.257579494193391,
+              "prior_salary": 8,
+              "rights": "released",
+              "quote": true
+            },
+            {
+              "id": 392,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 541,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": true
+            },
+            {
+              "id": 619,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "SP": {
+              "n": 59,
+              "median_salary": 33,
+              "mean_war": 1.5
+            },
+            "BAT": {
+              "n": 123,
+              "median_salary": 40,
+              "mean_war": 1.605
+            },
+            "RP": {
+              "n": 86,
+              "median_salary": 19.5,
+              "mean_war": 0.732
+            }
+          },
+          "salary_median": 9
+        },
+        "promotion0-exit1-recency1": {
+          "unsigned": [
+            36,
+            41,
+            84,
+            95,
+            99,
+            107,
+            115,
+            117,
+            128,
+            191,
+            230,
+            239,
+            251,
+            265,
+            282,
+            293,
+            305,
+            319,
+            350,
+            380,
+            392,
+            415,
+            487,
+            497,
+            542,
+            595,
+            598,
+            606,
+            619,
+            870,
+            921
+          ],
+          "reasons": {
+            "released/no_quote": 17,
+            "fa/no_quote": 7,
+            "released/quote": 4,
+            "fa/quote": 3
+          },
+          "established": [
+            {
+              "id": 41,
+              "role": "P",
+              "war": -0.39430868050701773,
+              "prior_salary": 6,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 191,
+              "role": "B",
+              "war": -0.39027657182709996,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": true
+            },
+            {
+              "id": 239,
+              "role": "B",
+              "war": -1.257579494193391,
+              "prior_salary": 8,
+              "rights": "released",
+              "quote": true
+            },
+            {
+              "id": 392,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 619,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "SP": {
+              "n": 59,
+              "median_salary": 33,
+              "mean_war": 1.5
+            },
+            "BAT": {
+              "n": 123,
+              "median_salary": 40,
+              "mean_war": 1.605
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 20,
+              "mean_war": 0.707
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion1-exit0-recency0": {
+          "unsigned": [
+            8,
+            84,
+            95,
+            99,
+            107,
+            115,
+            117,
+            128,
+            216,
+            230,
+            265,
+            282,
+            293,
+            305,
+            350,
+            380,
+            392,
+            454,
+            472,
+            487,
+            496,
+            497,
+            515,
+            541,
+            542,
+            595,
+            619,
+            870,
+            921,
+            939
+          ],
+          "reasons": {
+            "released/quote": 3,
+            "released/no_quote": 20,
+            "fa/no_quote": 4,
+            "fa/quote": 3
+          },
+          "established": [
+            {
+              "id": 8,
+              "role": "B",
+              "war": -1.1103176237105632,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": true
+            },
+            {
+              "id": 216,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            },
+            {
+              "id": 392,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 496,
+              "role": "B",
+              "war": -0.6912967969622451,
+              "prior_salary": 16,
+              "rights": "fa",
+              "quote": true
+            },
+            {
+              "id": 515,
+              "role": "P",
+              "war": -0.04919973980748738,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": true
+            },
+            {
+              "id": 541,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            },
+            {
+              "id": 619,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "SP": {
+              "n": 60,
+              "median_salary": 35.0,
+              "mean_war": 1.563
+            },
+            "BAT": {
+              "n": 121,
+              "median_salary": 39,
+              "mean_war": 1.62
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 19,
+              "mean_war": 0.659
+            }
+          },
+          "salary_median": 10
+        },
+        "promotion1-exit1-recency1": {
+          "unsigned": [
+            8,
+            84,
+            95,
+            99,
+            107,
+            115,
+            117,
+            128,
+            191,
+            230,
+            251,
+            265,
+            282,
+            293,
+            303,
+            305,
+            350,
+            380,
+            392,
+            425,
+            454,
+            458,
+            487,
+            496,
+            497,
+            515,
+            522,
+            542,
+            595,
+            619,
+            870,
+            921,
+            939
+          ],
+          "reasons": {
+            "released/quote": 3,
+            "released/no_quote": 19,
+            "fa/no_quote": 8,
+            "fa/quote": 3
+          },
+          "established": [
+            {
+              "id": 8,
+              "role": "B",
+              "war": -1.1103176237105632,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 191,
+              "role": "B",
+              "war": -0.37936197963543666,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": true
+            },
+            {
+              "id": 392,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 425,
+              "role": "B",
+              "war": -1.9208298069797434,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 496,
+              "role": "B",
+              "war": -0.6912967969622451,
+              "prior_salary": 16,
+              "rights": "fa",
+              "quote": true
+            },
+            {
+              "id": 515,
+              "role": "P",
+              "war": -0.04919973980748738,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": true
+            },
+            {
+              "id": 522,
+              "role": "B",
+              "war": -0.8215296386270566,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 619,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "SP": {
+              "n": 60,
+              "median_salary": 34.0,
+              "mean_war": 1.563
+            },
+            "BAT": {
+              "n": 120,
+              "median_salary": 43.0,
+              "mean_war": 1.65
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 22,
+              "mean_war": 0.659
+            }
+          },
+          "salary_median": 10.0
+        },
+        "promotion1-exit1-recency1-workload1": {
+          "unsigned": [
+            8,
+            36,
+            84,
+            95,
+            99,
+            107,
+            115,
+            117,
+            128,
+            184,
+            230,
+            265,
+            282,
+            293,
+            305,
+            350,
+            380,
+            392,
+            425,
+            454,
+            458,
+            472,
+            487,
+            496,
+            497,
+            522,
+            542,
+            595,
+            619,
+            870,
+            921,
+            939
+          ],
+          "reasons": {
+            "released/no_quote": 19,
+            "fa/no_quote": 8,
+            "released/quote": 3,
+            "fa/quote": 2
+          },
+          "established": [
+            {
+              "id": 8,
+              "role": "B",
+              "war": -1.1103176237105632,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 392,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 425,
+              "role": "B",
+              "war": -1.9208298069797434,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 496,
+              "role": "B",
+              "war": -0.6912967969622451,
+              "prior_salary": 16,
+              "rights": "fa",
+              "quote": true
+            },
+            {
+              "id": 522,
+              "role": "B",
+              "war": -0.8215296386270566,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 619,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "SP": {
+              "n": 61,
+              "median_salary": 32,
+              "mean_war": 1.536
+            },
+            "BAT": {
+              "n": 120,
+              "median_salary": 41.0,
+              "mean_war": 1.65
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 20,
+              "mean_war": 0.659
+            }
+          },
+          "salary_median": 9
+        }
+      }
+    }
+  ],
+  "experimental_match_tail": {
+    "talent": {
+      "players": 100000,
+      "single_over_100": 10,
+      "multi_over_100": 0,
+      "axes_over_110": 0,
+      "axes_over_120": 0
+    },
+    "batting": {
+      "100": {
+        "pa": 17186,
+        "avg": 0.2963762137462715,
+        "hr_per_pa": 0.02118003025718608,
+        "bb_per_pa": 0.0786104969160945
+      },
+      "115": {
+        "pa": 17392,
+        "avg": 0.30590227686131843,
+        "hr_per_pa": 0.02219411223551058,
+        "bb_per_pa": 0.07917433302667894
+      },
+      "power": {
+        "pa": 17791,
+        "avg": 0.3360805860805861,
+        "hr_per_pa": 0.0730144455061548,
+        "bb_per_pa": 0.07571243887358776
+      },
+      "discipline": {
+        "pa": 17724,
+        "avg": 0.2949089270772994,
+        "hr_per_pa": 0.020311442112389978,
+        "bb_per_pa": 0.11961182577296321
+      },
+      "ordinary": {
+        "pa": 16224,
+        "avg": 0.24003216511425315,
+        "hr_per_pa": 0.020710059171597635,
+        "bb_per_pa": 0.07716962524654833
+      }
+    }
+  }
+}

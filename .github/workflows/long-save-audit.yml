@@ -1,0 +1,38 @@
+name: Standard 50-year save audit
+on:
+  push:
+    branches: ['dev/v237']
+    paths: ['.github/workflows/long-save-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - name: Extract engine
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          for name,source in json.load(open('engine_bundle.json')).items():
+              pathlib.Path(name).write_text(source)
+          PY
+      - name: Independent new-world 50-year profile
+        run: |
+          set -o pipefail
+          PYTHONPATH=. python tests/save_profile.py --seed 509 --teams 12 --games 143 120 --years 50 --export /tmp/dbe-standard | tee profile.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: standard-v3-save-profile
+          path: |
+            profile.jsonl
+            /tmp/dbe-standard/season-30.json
+            /tmp/dbe-standard/season-50.json
+          retention-days: 14

@@ -1,0 +1,2283 @@
+{
+  "revision": "dbc85dd",
+  "seed": 509,
+  "clubs": 12,
+  "calendar": [
+    143,
+    120
+  ],
+  "seasons": [
+    {
+      "year": 2027,
+      "salaries": {
+        "n": 624,
+        "median": 5.0,
+        "mean": 7.554,
+        "p90": 14,
+        "p99": 19,
+        "max": 22
+      },
+      "groups": {
+        "age": {
+          "under24": {
+            "n": 213,
+            "median": 5,
+            "mean": 6.07,
+            "p90": 9,
+            "p99": 15,
+            "max": 20
+          },
+          "30to35": {
+            "n": 195,
+            "median": 7,
+            "mean": 8.687,
+            "p90": 16,
+            "p99": 20,
+            "max": 21
+          },
+          "24to29": {
+            "n": 216,
+            "median": 6.0,
+            "mean": 7.995,
+            "p90": 14,
+            "p99": 21,
+            "max": 22
+          }
+        },
+        "role": {
+          "B": {
+            "n": 312,
+            "median": 5.0,
+            "mean": 7.551,
+            "p90": 14,
+            "p99": 20,
+            "max": 22
+          },
+          "P": {
+            "n": 312,
+            "median": 5.0,
+            "mean": 7.558,
+            "p90": 14,
+            "p99": 19,
+            "max": 21
+          }
+        },
+        "rights": {
+          "initial": {
+            "n": 624,
+            "median": 5.0,
+            "mean": 7.554,
+            "p90": 14,
+            "p99": 19,
+            "max": 22
+          }
+        },
+        "war": {
+          "0to2": {
+            "n": 181,
+            "median": 8,
+            "mean": 8.895,
+            "p90": 15,
+            "p99": 19,
+            "max": 21
+          },
+          "2plus": {
+            "n": 78,
+            "median": 13.0,
+            "mean": 12.756,
+            "p90": 18,
+            "p99": 22,
+            "max": 22
+          },
+          "negative": {
+            "n": 107,
+            "median": 6,
+            "mean": 7.206,
+            "p90": 12,
+            "p99": 18,
+            "max": 21
+          },
+          "no_first_games": {
+            "n": 258,
+            "median": 5.0,
+            "mean": 5.186,
+            "p90": 6,
+            "p99": 7,
+            "max": 9
+          }
+        }
+      },
+      "salary_current_war_pearson": 0.4865,
+      "age_first_games": {
+        "under24": {
+          "n": 213,
+          "median": 0,
+          "mean": 21.784,
+          "p90": 86,
+          "p99": 143,
+          "max": 143
+        },
+        "30to35": {
+          "n": 195,
+          "median": 28,
+          "mean": 42.287,
+          "p90": 120,
+          "p99": 143,
+          "max": 143
+        },
+        "24to29": {
+          "n": 216,
+          "median": 22.0,
+          "mean": 36.694,
+          "p90": 120,
+          "p99": 143,
+          "max": 143
+        }
+      },
+      "payroll_pct": [
+        23.28,
+        24.24,
+        20.7,
+        22.33,
+        21.1,
+        26.33,
+        22.36,
+        20.55,
+        23.77,
+        21.39,
+        22.34,
+        17.71
+      ],
+      "payroll_millions": [
+        396,
+        439,
+        383,
+        426,
+        409,
+        427,
+        394,
+        354,
+        395,
+        363,
+        394,
+        334
+      ],
+      "future_commitments": 0,
+      "minimum_future_room": 873,
+      "offered_terms": {
+        "3": 10,
+        "2": 60,
+        "1": 524
+      },
+      "renewal_opportunities": 568,
+      "fa_service_eligible": 0,
+      "fa_entrants": 0,
+      "multiple_offers": null,
+      "events": {
+        "contract_renewed": 568,
+        "release": 56,
+        "no_offer_retire": 30,
+        "transfer": 26,
+        "contract_signed": 26,
+        "rookie": 30,
+        "contract_rookie": 30
+      },
+      "standings": [
+        3,
+        10,
+        1,
+        8,
+        5,
+        4,
+        2,
+        6,
+        9,
+        0,
+        11,
+        7
+      ],
+      "youth_rookies": 30,
+      "seconds": 10.306,
+      "save_bytes": 1576651
+    },
+    {
+      "year": 2028,
+      "salaries": {
+        "n": 624,
+        "median": 5.0,
+        "mean": 13.312,
+        "p90": 35,
+        "p99": 73,
+        "max": 101
+      },
+      "groups": {
+        "age": {
+          "24to29": {
+            "n": 220,
+            "median": 5.0,
+            "mean": 14,
+            "p90": 35,
+            "p99": 94,
+            "max": 101
+          },
+          "30to35": {
+            "n": 198,
+            "median": 5.0,
+            "mean": 16.934,
+            "p90": 45,
+            "p99": 81,
+            "max": 86
+          },
+          "under24": {
+            "n": 187,
+            "median": 5,
+            "mean": 8.262,
+            "p90": 14,
+            "p99": 59,
+            "max": 74
+          },
+          "36plus": {
+            "n": 19,
+            "median": 21,
+            "mean": 17.316,
+            "p90": 38,
+            "p99": 44,
+            "max": 44
+          }
+        },
+        "role": {
+          "B": {
+            "n": 312,
+            "median": 5.0,
+            "mean": 14.167,
+            "p90": 41,
+            "p99": 74,
+            "max": 101
+          },
+          "P": {
+            "n": 312,
+            "median": 5.0,
+            "mean": 12.458,
+            "p90": 31,
+            "p99": 62,
+            "max": 86
+          }
+        },
+        "rights": {
+          "reserve": {
+            "n": 568,
+            "median": 5.0,
+            "mean": 13.731,
+            "p90": 38,
+            "p99": 74,
+            "max": 101
+          },
+          "released": {
+            "n": 26,
+            "median": 11.0,
+            "mean": 13.769,
+            "p90": 26,
+            "p99": 34,
+            "max": 34
+          },
+          "rookie": {
+            "n": 30,
+            "median": 5.0,
+            "mean": 5,
+            "p90": 5,
+            "p99": 5,
+            "max": 5
+          }
+        },
+        "war": {
+          "2plus": {
+            "n": 73,
+            "median": 33,
+            "mean": 34.575,
+            "p90": 65,
+            "p99": 101,
+            "max": 101
+          },
+          "0to2": {
+            "n": 172,
+            "median": 7.5,
+            "mean": 16.901,
+            "p90": 41,
+            "p99": 81,
+            "max": 86
+          },
+          "negative": {
+            "n": 89,
+            "median": 5,
+            "mean": 12.079,
+            "p90": 27,
+            "p99": 56,
+            "max": 56
+          },
+          "no_first_games": {
+            "n": 290,
+            "median": 5.0,
+            "mean": 6.21,
+            "p90": 5,
+            "p99": 33,
+            "max": 36
+          }
+        }
+      },
+      "salary_current_war_pearson": 0.5051,
+      "age_first_games": {
+        "24to29": {
+          "n": 220,
+          "median": 24.0,
+          "mean": 36.909,
+          "p90": 118,
+          "p99": 143,
+          "max": 143
+        },
+        "30to35": {
+          "n": 198,
+          "median": 28.0,
+          "mean": 42.662,
+          "p90": 125,
+          "p99": 143,
+          "max": 143
+        },
+        "under24": {
+          "n": 187,
+          "median": 0,
+          "mean": 19.385,
+          "p90": 88,
+          "p99": 142,
+          "max": 143
+        },
+        "36plus": {
+          "n": 19,
+          "median": 26,
+          "mean": 37.316,
+          "p90": 119,
+          "p99": 140,
+          "max": 140
+        }
+      },
+      "payroll_pct": [
+        36.63,
+        49.03,
+        40.16,
+        46.02,
+        39.78,
+        46.18,
+        36.04,
+        30.35,
+        41.1,
+        34.77,
+        40.99,
+        26.56
+      ],
+      "payroll_millions": [
+        623,
+        888,
+        743,
+        878,
+        771,
+        749,
+        635,
+        523,
+        683,
+        590,
+        723,
+        501
+      ],
+      "future_commitments": 4370,
+      "minimum_future_room": 766,
+      "offered_terms": {
+        "2": 33,
+        "1": 497
+      },
+      "renewal_opportunities": 500,
+      "fa_service_eligible": 0,
+      "fa_entrants": 0,
+      "multiple_offers": null,
+      "events": {
+        "contract_renewed": 500,
+        "release": 52,
+        "no_offer_retire": 22,
+        "voluntary_retire": 2,
+        "transfer": 30,
+        "contract_signed": 30,
+        "rookie": 24,
+        "contract_rookie": 24
+      },
+      "standings": [
+        1,
+        6,
+        8,
+        5,
+        10,
+        11,
+        4,
+        3,
+        2,
+        7,
+        9,
+        0
+      ],
+      "youth_rookies": 24,
+      "seconds": 10.241,
+      "save_bytes": 2106303
+    },
+    {
+      "year": 2029,
+      "salaries": {
+        "n": 624,
+        "median": 5.0,
+        "mean": 15.056,
+        "p90": 40,
+        "p99": 73,
+        "max": 101
+      },
+      "groups": {
+        "age": {
+          "24to29": {
+            "n": 218,
+            "median": 5.0,
+            "mean": 15.376,
+            "p90": 40,
+            "p99": 94,
+            "max": 101
+          },
+          "30to35": {
+            "n": 200,
+            "median": 11.0,
+            "mean": 19.155,
+            "p90": 45,
+            "p99": 73,
+            "max": 86
+          },
+          "under24": {
+            "n": 156,
+            "median": 5.0,
+            "mean": 8.077,
+            "p90": 14,
+            "p99": 56,
+            "max": 74
+          },
+          "36plus": {
+            "n": 50,
+            "median": 13.0,
+            "mean": 19.04,
+            "p90": 41,
+            "p99": 56,
+            "max": 56
+          }
+        },
+        "role": {
+          "B": {
+            "n": 312,
+            "median": 5.0,
+            "mean": 16.026,
+            "p90": 44,
+            "p99": 74,
+            "max": 101
+          },
+          "P": {
+            "n": 312,
+            "median": 5.0,
+            "mean": 14.087,
+            "p90": 35,
+            "p99": 62,
+            "max": 86
+          }
+        },
+        "rights": {
+          "reserve": {
+            "n": 569,
+            "median": 5,
+            "mean": 15.555,
+            "p90": 41,
+            "p99": 74,
+            "max": 101
+          },
+          "released": {
+            "n": 31,
+            "median": 8,
+            "mean": 13.677,
+            "p90": 34,
+            "p99": 38,
+            "max": 38
+          },
+          "rookie": {
+            "n": 24,
+            "median": 5.0,
+            "mean": 5,
+            "p90": 5,
+            "p99": 5,
+            "max": 5
+          }
+        },
+        "war": {
+          "2plus": {
+            "n": 79,
+            "median": 35,
+            "mean": 37.937,
+            "p90": 72,
+            "p99": 101,
+            "max": 101
+          },
+          "0to2": {
+            "n": 174,
+            "median": 12.0,
+            "mean": 18.925,
+            "p90": 41,
+            "p99": 66,
+            "max": 71
+          },
+          "negative": {
+            "n": 75,
+            "median": 5,
+            "mean": 12.96,
+            "p90": 36,
+            "p99": 55,
+            "max": 55
+          },
+          "no_first_games": {
+            "n": 296,
+            "median": 5.0,
+            "mean": 7.206,
+            "p90": 14,
+            "p99": 36,
+            "max": 49
+          }
+        }
+      },
+      "salary_current_war_pearson": 0.562,
+      "age_first_games": {
+        "24to29": {
+          "n": 218,
+          "median": 24.0,
+          "mean": 36.046,
+          "p90": 121,
+          "p99": 143,
+          "max": 143
+        },
+        "30to35": {
+          "n": 200,
+          "median": 29.0,
+          "mean": 43,
+          "p90": 123,
+          "p99": 143,
+          "max": 143
+        },
+        "under24": {
+          "n": 156,
+          "median": 0.0,
+          "mean": 19.654,
+          "p90": 92,
+          "p99": 143,
+          "max": 143
+        },
+        "36plus": {
+          "n": 50,
+          "median": 0.0,
+          "mean": 27.66,
+          "p90": 109,
+          "p99": 143,
+          "max": 143
+        }
+      },
+      "payroll_pct": [
+        40.15,
+        57.7,
+        42.7,
+        53.77,
+        44.89,
+        52.4,
+        42.17,
+        36.68,
+        43.32,
+        38.54,
+        43.03,
+        33.03
+      ],
+      "payroll_millions": [
+        683,
+        1045,
+        790,
+        1026,
+        870,
+        850,
+        743,
+        632,
+        720,
+        654,
+        759,
+        623
+      ],
+      "future_commitments": 2102,
+      "minimum_future_room": 638,
+      "offered_terms": {
+        "3": 9,
+        "2": 56,
+        "1": 492
+      },
+      "renewal_opportunities": 523,
+      "fa_service_eligible": 0,
+      "fa_entrants": 0,
+      "multiple_offers": null,
+      "events": {
+        "contract_renewed": 523,
+        "release": 55,
+        "transfer": 34,
+        "contract_signed": 34,
+        "no_offer_retire": 21,
+        "voluntary_retire": 4,
+        "rookie": 25,
+        "contract_rookie": 25
+      },
+      "standings": [
+        1,
+        10,
+        6,
+        8,
+        5,
+        4,
+        3,
+        7,
+        2,
+        11,
+        0,
+        9
+      ],
+      "youth_rookies": 25,
+      "seconds": 10.14,
+      "save_bytes": 2624196
+    },
+    {
+      "year": 2030,
+      "salaries": {
+        "n": 624,
+        "median": 5.0,
+        "mean": 16.875,
+        "p90": 41,
+        "p99": 81,
+        "max": 103
+      },
+      "groups": {
+        "age": {
+          "24to29": {
+            "n": 223,
+            "median": 5,
+            "mean": 16.879,
+            "p90": 41,
+            "p99": 94,
+            "max": 103
+          },
+          "30to35": {
+            "n": 200,
+            "median": 16.5,
+            "mean": 22.36,
+            "p90": 49,
+            "p99": 86,
+            "max": 97
+          },
+          "under24": {
+            "n": 128,
+            "median": 5.0,
+            "mean": 7.688,
+            "p90": 13,
+            "p99": 49,
+            "max": 64
+          },
+          "36plus": {
+            "n": 73,
+            "median": 8,
+            "mean": 17.945,
+            "p90": 39,
+            "p99": 63,
+            "max": 63
+          }
+        },
+        "role": {
+          "B": {
+            "n": 312,
+            "median": 5.0,
+            "mean": 17.965,
+            "p90": 47,
+            "p99": 94,
+            "max": 103
+          },
+          "P": {
+            "n": 312,
+            "median": 5.0,
+            "mean": 15.785,
+            "p90": 37,
+            "p99": 78,
+            "max": 97
+          }
+        },
+        "rights": {
+          "reserve": {
+            "n": 562,
+            "median": 5.0,
+            "mean": 17.381,
+            "p90": 43,
+            "p99": 86,
+            "max": 103
+          },
+          "released": {
+            "n": 37,
+            "median": 15,
+            "mean": 17.216,
+            "p90": 37,
+            "p99": 49,
+            "max": 49
+          },
+          "rookie": {
+            "n": 25,
+            "median": 5,
+            "mean": 5,
+            "p90": 5,
+            "p99": 5,
+            "max": 5
+          }
+        },
+        "war": {
+          "2plus": {
+            "n": 75,
+            "median": 41,
+            "mean": 43.453,
+            "p90": 76,
+            "p99": 103,
+            "max": 103
+          },
+          "0to2": {
+            "n": 167,
+            "median": 17,
+            "mean": 20.162,
+            "p90": 43,
+            "p99": 64,
+            "max": 86
+          },
+          "negative": {
+            "n": 91,
+            "median": 7,
+            "mean": 15.407,
+            "p90": 37,
+            "p99": 66,
+            "max": 66
+          },
+          "no_first_games": {
+            "n": 291,
+            "median": 5,
+            "mean": 8.598,
+            "p90": 19,
+            "p99": 40,
+            "max": 49
+          }
+        }
+      },
+      "salary_current_war_pearson": 0.554,
+      "age_first_games": {
+        "24to29": {
+          "n": 223,
+          "median": 28,
+          "mean": 39.605,
+          "p90": 124,
+          "p99": 143,
+          "max": 143
+        },
+        "30to35": {
+          "n": 200,
+          "median": 29.0,
+          "mean": 44.305,
+          "p90": 122,
+          "p99": 143,
+          "max": 143
+        },
+        "under24": {
+          "n": 128,
+          "median": 0.0,
+          "mean": 16.242,
+          "p90": 84,
+          "p99": 126,
+          "max": 143
+        },
+        "36plus": {
+          "n": 73,
+          "median": 0,
+          "mean": 16.452,
+          "p90": 48,
+          "p99": 137,
+          "max": 137
+        }
+      },
+      "payroll_pct": [
+        42.03,
+        62.95,
+        51.19,
+        53.62,
+        53.51,
+        60.67,
+        49.49,
+        42.08,
+        53.13,
+        36.65,
+        50.79,
+        36.37
+      ],
+      "payroll_millions": [
+        715,
+        1140,
+        947,
+        1023,
+        1037,
+        984,
+        872,
+        725,
+        883,
+        622,
+        896,
+        686
+      ],
+      "future_commitments": 4002,
+      "minimum_future_room": 511,
+      "offered_terms": {
+        "3": 6,
+        "2": 44,
+        "1": 477
+      },
+      "renewal_opportunities": 483,
+      "fa_service_eligible": 0,
+      "fa_entrants": 0,
+      "multiple_offers": null,
+      "events": {
+        "contract_renewed": 483,
+        "voluntary_retire": 16,
+        "release": 64,
+        "transfer": 44,
+        "contract_signed": 44,
+        "no_offer_retire": 20,
+        "rookie": 36,
+        "contract_rookie": 36
+      },
+      "standings": [
+        5,
+        6,
+        1,
+        11,
+        8,
+        0,
+        10,
+        2,
+        4,
+        7,
+        9,
+        3
+      ],
+      "youth_rookies": 36,
+      "seconds": 10.808,
+      "save_bytes": 3152048
+    },
+    {
+      "year": 2031,
+      "salaries": {
+        "n": 624,
+        "median": 7.0,
+        "mean": 17.856,
+        "p90": 46,
+        "p99": 76,
+        "max": 139
+      },
+      "groups": {
+        "age": {
+          "24to29": {
+            "n": 230,
+            "median": 9.0,
+            "mean": 18.013,
+            "p90": 43,
+            "p99": 78,
+            "max": 139
+          },
+          "30to35": {
+            "n": 193,
+            "median": 18,
+            "mean": 24.202,
+            "p90": 55,
+            "p99": 99,
+            "max": 103
+          },
+          "36plus": {
+            "n": 87,
+            "median": 8,
+            "mean": 16.138,
+            "p90": 47,
+            "p99": 63,
+            "max": 63
+          },
+          "under24": {
+            "n": 114,
+            "median": 5.0,
+            "mean": 8.105,
+            "p90": 15,
+            "p99": 63,
+            "max": 64
+          }
+        },
+        "role": {
+          "B": {
+            "n": 312,
+            "median": 7.5,
+            "mean": 19.186,
+            "p90": 50,
+            "p99": 99,
+            "max": 139
+          },
+          "P": {
+            "n": 312,
+            "median": 7.0,
+            "mean": 16.526,
+            "p90": 40,
+            "p99": 72,
+            "max": 97
+          }
+        },
+        "rights": {
+          "reserve": {
+            "n": 541,
+            "median": 8,
+            "mean": 18.665,
+            "p90": 47,
+            "p99": 78,
+            "max": 139
+          },
+          "released": {
+            "n": 47,
+            "median": 13,
+            "mean": 18.383,
+            "p90": 38,
+            "p99": 64,
+            "max": 64
+          },
+          "rookie": {
+            "n": 36,
+            "median": 5.0,
+            "mean": 5,
+            "p90": 5,
+            "p99": 5,
+            "max": 5
+          }
+        },
+        "war": {
+          "2plus": {
+            "n": 76,
+            "median": 42.5,
+            "mean": 43.987,
+            "p90": 71,
+            "p99": 139,
+            "max": 139
+          },
+          "0to2": {
+            "n": 164,
+            "median": 18.5,
+            "mean": 23.262,
+            "p90": 52,
+            "p99": 97,
+            "max": 99
+          },
+          "negative": {
+            "n": 86,
+            "median": 6.5,
+            "mean": 13.779,
+            "p90": 29,
+            "p99": 64,
+            "max": 64
+          },
+          "no_first_games": {
+            "n": 298,
+            "median": 5.0,
+            "mean": 9.393,
+            "p90": 23,
+            "p99": 49,
+            "max": 64
+          }
+        }
+      },
+      "salary_current_war_pearson": 0.5905,
+      "age_first_games": {
+        "24to29": {
+          "n": 230,
+          "median": 20.5,
+          "mean": 37.23,
+          "p90": 121,
+          "p99": 143,
+          "max": 143
+        },
+        "30to35": {
+          "n": 193,
+          "median": 29,
+          "mean": 47.171,
+          "p90": 130,
+          "p99": 143,
+          "max": 143
+        },
+        "36plus": {
+          "n": 87,
+          "median": 0,
+          "mean": 12.862,
+          "p90": 49,
+          "p99": 139,
+          "max": 139
+        },
+        "under24": {
+          "n": 114,
+          "median": 0.0,
+          "mean": 18.877,
+          "p90": 67,
+          "p99": 143,
+          "max": 143
+        }
+      },
+      "payroll_pct": [
+        46.85,
+        68.86,
+        55.24,
+        53.46,
+        51.03,
+        68.5,
+        52.78,
+        47.88,
+        54.81,
+        42.13,
+        52.21,
+        38.65
+      ],
+      "payroll_millions": [
+        797,
+        1247,
+        1022,
+        1020,
+        989,
+        1111,
+        930,
+        825,
+        911,
+        715,
+        921,
+        729
+      ],
+      "future_commitments": 3923,
+      "minimum_future_room": 522,
+      "offered_terms": {
+        "3": 4,
+        "2": 59,
+        "1": 474
+      },
+      "renewal_opportunities": 501,
+      "fa_service_eligible": 0,
+      "fa_entrants": 0,
+      "multiple_offers": null,
+      "events": {
+        "contract_renewed": 501,
+        "voluntary_retire": 9,
+        "release": 57,
+        "transfer": 36,
+        "contract_signed": 36,
+        "no_offer_retire": 21,
+        "rookie": 30,
+        "contract_rookie": 30
+      },
+      "standings": [
+        6,
+        2,
+        5,
+        3,
+        1,
+        10,
+        7,
+        11,
+        0,
+        4,
+        8,
+        9
+      ],
+      "youth_rookies": 30,
+      "seconds": 11.535,
+      "save_bytes": 3683608
+    },
+    {
+      "year": 2032,
+      "salaries": {
+        "n": 624,
+        "median": 7.0,
+        "mean": 18.353,
+        "p90": 47,
+        "p99": 78,
+        "max": 139
+      },
+      "groups": {
+        "age": {
+          "24to29": {
+            "n": 246,
+            "median": 10.0,
+            "mean": 18.809,
+            "p90": 47,
+            "p99": 74,
+            "max": 103
+          },
+          "36plus": {
+            "n": 96,
+            "median": 5.0,
+            "mean": 18.083,
+            "p90": 47,
+            "p99": 97,
+            "max": 97
+          },
+          "30to35": {
+            "n": 192,
+            "median": 15.0,
+            "mean": 22.964,
+            "p90": 55,
+            "p99": 103,
+            "max": 139
+          },
+          "under24": {
+            "n": 90,
+            "median": 5.0,
+            "mean": 7.556,
+            "p90": 10,
+            "p99": 63,
+            "max": 63
+          }
+        },
+        "role": {
+          "B": {
+            "n": 312,
+            "median": 6.5,
+            "mean": 19.904,
+            "p90": 51,
+            "p99": 99,
+            "max": 139
+          },
+          "P": {
+            "n": 312,
+            "median": 8.0,
+            "mean": 16.801,
+            "p90": 42,
+            "p99": 72,
+            "max": 97
+          }
+        },
+        "rights": {
+          "reserve": {
+            "n": 553,
+            "median": 9,
+            "mean": 19.125,
+            "p90": 47,
+            "p99": 84,
+            "max": 139
+          },
+          "released": {
+            "n": 41,
+            "median": 11,
+            "mean": 17.707,
+            "p90": 38,
+            "p99": 64,
+            "max": 64
+          },
+          "rookie": {
+            "n": 30,
+            "median": 5.0,
+            "mean": 5,
+            "p90": 5,
+            "p99": 5,
+            "max": 5
+          }
+        },
+        "war": {
+          "2plus": {
+            "n": 78,
+            "median": 45.5,
+            "mean": 47.179,
+            "p90": 76,
+            "p99": 139,
+            "max": 139
+          },
+          "0to2": {
+            "n": 169,
+            "median": 18,
+            "mean": 22.302,
+            "p90": 47,
+            "p99": 64,
+            "max": 74
+          },
+          "negative": {
+            "n": 81,
+            "median": 9,
+            "mean": 14.852,
+            "p90": 35,
+            "p99": 72,
+            "max": 72
+          },
+          "no_first_games": {
+            "n": 296,
+            "median": 5.0,
+            "mean": 9.459,
+            "p90": 21,
+            "p99": 50,
+            "max": 69
+          }
+        }
+      },
+      "salary_current_war_pearson": 0.5742,
+      "age_first_games": {
+        "24to29": {
+          "n": 246,
+          "median": 22.5,
+          "mean": 37.74,
+          "p90": 118,
+          "p99": 143,
+          "max": 143
+        },
+        "36plus": {
+          "n": 96,
+          "median": 0.0,
+          "mean": 17.677,
+          "p90": 62,
+          "p99": 143,
+          "max": 143
+        },
+        "30to35": {
+          "n": 192,
+          "median": 29.0,
+          "mean": 44.875,
+          "p90": 130,
+          "p99": 143,
+          "max": 143
+        },
+        "under24": {
+          "n": 90,
+          "median": 0.0,
+          "mean": 16.489,
+          "p90": 52,
+          "p99": 143,
+          "max": 143
+        }
+      },
+      "payroll_pct": [
+        50.79,
+        71.01,
+        57.51,
+        56.66,
+        53.82,
+        67.82,
+        50.0,
+        49.39,
+        52.23,
+        43.08,
+        51.64,
+        42.79
+      ],
+      "payroll_millions": [
+        864,
+        1286,
+        1064,
+        1081,
+        1043,
+        1100,
+        881,
+        851,
+        868,
+        731,
+        911,
+        807
+      ],
+      "future_commitments": 3868,
+      "minimum_future_room": 271,
+      "offered_terms": {
+        "3": 18,
+        "2": 74,
+        "1": 400
+      },
+      "renewal_opportunities": 371,
+      "fa_service_eligible": 144,
+      "fa_entrants": 101,
+      "multiple_offers": null,
+      "events": {
+        "contract_renewed": 371,
+        "no_offer_retire": 49,
+        "release": 69,
+        "transfer": 106,
+        "contract_signed": 25,
+        "contract_fa": 96,
+        "voluntary_retire": 17,
+        "rookie": 66,
+        "contract_rookie": 66
+      },
+      "standings": [
+        1,
+        11,
+        4,
+        2,
+        6,
+        8,
+        3,
+        5,
+        10,
+        7,
+        0,
+        9
+      ],
+      "youth_rookies": 66,
+      "seconds": 12.039,
+      "save_bytes": 4248182
+    },
+    {
+      "year": 2033,
+      "salaries": {
+        "n": 624,
+        "median": 8.0,
+        "mean": 20.505,
+        "p90": 52,
+        "p99": 84,
+        "max": 139
+      },
+      "groups": {
+        "age": {
+          "30to35": {
+            "n": 190,
+            "median": 20.5,
+            "mean": 28.353,
+            "p90": 65,
+            "p99": 103,
+            "max": 139
+          },
+          "24to29": {
+            "n": 221,
+            "median": 13,
+            "mean": 22.059,
+            "p90": 50,
+            "p99": 81,
+            "max": 126
+          },
+          "36plus": {
+            "n": 80,
+            "median": 11.5,
+            "mean": 21.075,
+            "p90": 51,
+            "p99": 69,
+            "max": 69
+          },
+          "under24": {
+            "n": 133,
+            "median": 5,
+            "mean": 6.368,
+            "p90": 5,
+            "p99": 40,
+            "max": 59
+          }
+        },
+        "role": {
+          "B": {
+            "n": 312,
+            "median": 9.0,
+            "mean": 22.577,
+            "p90": 56,
+            "p99": 99,
+            "max": 139
+          },
+          "P": {
+            "n": 312,
+            "median": 5.5,
+            "mean": 18.433,
+            "p90": 46,
+            "p99": 74,
+            "max": 92
+          }
+        },
+        "rights": {
+          "reserve": {
+            "n": 435,
+            "median": 5,
+            "mean": 18.037,
+            "p90": 46,
+            "p99": 84,
+            "max": 139
+          },
+          "released": {
+            "n": 27,
+            "median": 12,
+            "mean": 16.889,
+            "p90": 50,
+            "p99": 65,
+            "max": 65
+          },
+          "fa": {
+            "n": 96,
+            "median": 42.5,
+            "mean": 43.365,
+            "p90": 71,
+            "p99": 126,
+            "max": 126
+          },
+          "rookie": {
+            "n": 66,
+            "median": 5.0,
+            "mean": 5,
+            "p90": 5,
+            "p99": 5,
+            "max": 5
+          }
+        },
+        "war": {
+          "2plus": {
+            "n": 74,
+            "median": 46.0,
+            "mean": 46.365,
+            "p90": 77,
+            "p99": 139,
+            "max": 139
+          },
+          "0to2": {
+            "n": 195,
+            "median": 18,
+            "mean": 25.431,
+            "p90": 56,
+            "p99": 81,
+            "max": 99
+          },
+          "no_first_games": {
+            "n": 260,
+            "median": 5.0,
+            "mean": 10.454,
+            "p90": 22,
+            "p99": 64,
+            "max": 80
+          },
+          "negative": {
+            "n": 95,
+            "median": 15,
+            "mean": 17.758,
+            "p90": 41,
+            "p99": 56,
+            "max": 56
+          }
+        }
+      },
+      "salary_current_war_pearson": 0.4849,
+      "age_first_games": {
+        "30to35": {
+          "n": 190,
+          "median": 21.5,
+          "mean": 35.974,
+          "p90": 115,
+          "p99": 143,
+          "max": 143
+        },
+        "24to29": {
+          "n": 221,
+          "median": 28,
+          "mean": 45.267,
+          "p90": 123,
+          "p99": 143,
+          "max": 143
+        },
+        "36plus": {
+          "n": 80,
+          "median": 0.0,
+          "mean": 17.3,
+          "p90": 38,
+          "p99": 134,
+          "max": 134
+        },
+        "under24": {
+          "n": 133,
+          "median": 0,
+          "mean": 21.782,
+          "p90": 59,
+          "p99": 143,
+          "max": 143
+        }
+      },
+      "payroll_pct": [
+        56.08,
+        79.9,
+        82.22,
+        73.64,
+        53.3,
+        83.29,
+        42.96,
+        50.96,
+        38.39,
+        68.06,
+        39.0,
+        56.15
+      ],
+      "payroll_millions": [
+        954,
+        1447,
+        1521,
+        1405,
+        1033,
+        1351,
+        757,
+        878,
+        638,
+        1155,
+        688,
+        1059
+      ],
+      "future_commitments": 6512,
+      "minimum_future_room": 94,
+      "offered_terms": {
+        "3": 14,
+        "2": 64,
+        "1": 414
+      },
+      "renewal_opportunities": 390,
+      "fa_service_eligible": 173,
+      "fa_entrants": 90,
+      "multiple_offers": null,
+      "events": {
+        "transfer": 74,
+        "contract_fa": 82,
+        "contract_renewed": 390,
+        "voluntary_retire": 11,
+        "release": 38,
+        "contract_signed": 20,
+        "no_offer_retire": 26,
+        "rookie": 37,
+        "contract_rookie": 37
+      },
+      "standings": [
+        1,
+        3,
+        11,
+        7,
+        5,
+        4,
+        6,
+        2,
+        9,
+        0,
+        8,
+        10
+      ],
+      "youth_rookies": 37,
+      "seconds": 12.739,
+      "save_bytes": 4827908
+    },
+    {
+      "year": 2034,
+      "salaries": {
+        "n": 624,
+        "median": 12.0,
+        "mean": 22.123,
+        "p90": 55,
+        "p99": 84,
+        "max": 143
+      },
+      "groups": {
+        "age": {
+          "24to29": {
+            "n": 204,
+            "median": 15.5,
+            "mean": 22.672,
+            "p90": 53,
+            "p99": 84,
+            "max": 87
+          },
+          "36plus": {
+            "n": 85,
+            "median": 15,
+            "mean": 24.812,
+            "p90": 59,
+            "p99": 81,
+            "max": 81
+          },
+          "30to35": {
+            "n": 195,
+            "median": 27,
+            "mean": 31.056,
+            "p90": 64,
+            "p99": 126,
+            "max": 143
+          },
+          "under24": {
+            "n": 140,
+            "median": 5.0,
+            "mean": 7.25,
+            "p90": 14,
+            "p99": 39,
+            "max": 40
+          }
+        },
+        "role": {
+          "B": {
+            "n": 312,
+            "median": 14.0,
+            "mean": 23.862,
+            "p90": 58,
+            "p99": 87,
+            "max": 143
+          },
+          "P": {
+            "n": 312,
+            "median": 8.0,
+            "mean": 20.385,
+            "p90": 51,
+            "p99": 75,
+            "max": 92
+          }
+        },
+        "rights": {
+          "reserve": {
+            "n": 421,
+            "median": 5,
+            "mean": 14.876,
+            "p90": 40,
+            "p99": 70,
+            "max": 87
+          },
+          "fa": {
+            "n": 145,
+            "median": 46,
+            "mean": 47.593,
+            "p90": 75,
+            "p99": 126,
+            "max": 143
+          },
+          "released": {
+            "n": 21,
+            "median": 18,
+            "mean": 21.714,
+            "p90": 42,
+            "p99": 65,
+            "max": 65
+          },
+          "rookie": {
+            "n": 37,
+            "median": 5,
+            "mean": 5,
+            "p90": 5,
+            "p99": 5,
+            "max": 5
+          }
+        },
+        "war": {
+          "2plus": {
+            "n": 72,
+            "median": 47.0,
+            "mean": 50,
+            "p90": 77,
+            "p99": 143,
+            "max": 143
+          },
+          "0to2": {
+            "n": 201,
+            "median": 22,
+            "mean": 27.184,
+            "p90": 56,
+            "p99": 81,
+            "max": 126
+          },
+          "no_first_games": {
+            "n": 258,
+            "median": 5.0,
+            "mean": 11.659,
+            "p90": 33,
+            "p99": 69,
+            "max": 80
+          },
+          "negative": {
+            "n": 93,
+            "median": 12,
+            "mean": 18.634,
+            "p90": 46,
+            "p99": 81,
+            "max": 81
+          }
+        }
+      },
+      "salary_current_war_pearson": 0.5085,
+      "age_first_games": {
+        "24to29": {
+          "n": 204,
+          "median": 29.0,
+          "mean": 45.505,
+          "p90": 127,
+          "p99": 143,
+          "max": 143
+        },
+        "36plus": {
+          "n": 85,
+          "median": 0,
+          "mean": 22.624,
+          "p90": 93,
+          "p99": 143,
+          "max": 143
+        },
+        "30to35": {
+          "n": 195,
+          "median": 22,
+          "mean": 35.928,
+          "p90": 120,
+          "p99": 143,
+          "max": 143
+        },
+        "under24": {
+          "n": 140,
+          "median": 0.0,
+          "mean": 20.65,
+          "p90": 54,
+          "p99": 137,
+          "max": 138
+        }
+      },
+      "payroll_pct": [
+        49.38,
+        94.81,
+        77.78,
+        84.01,
+        63.67,
+        79.84,
+        36.55,
+        51.31,
+        40.79,
+        92.22,
+        42.97,
+        62.94
+      ],
+      "payroll_millions": [
+        840,
+        1717,
+        1439,
+        1603,
+        1234,
+        1295,
+        644,
+        884,
+        678,
+        1565,
+        758,
+        1187
+      ],
+      "future_commitments": 6676,
+      "minimum_future_room": 6,
+      "offered_terms": {
+        "3": 16,
+        "2": 66,
+        "1": 406
+      },
+      "renewal_opportunities": 368,
+      "fa_service_eligible": 183,
+      "fa_entrants": 104,
+      "multiple_offers": null,
+      "events": {
+        "contract_fa": 101,
+        "contract_renewed": 368,
+        "transfer": 59,
+        "voluntary_retire": 14,
+        "release": 48,
+        "no_offer_retire": 32,
+        "contract_signed": 19,
+        "rookie": 46,
+        "contract_rookie": 46
+      },
+      "standings": [
+        1,
+        4,
+        3,
+        9,
+        11,
+        5,
+        7,
+        10,
+        2,
+        8,
+        0,
+        6
+      ],
+      "youth_rookies": 46,
+      "seconds": 14.902,
+      "save_bytes": 5382489
+    },
+    {
+      "year": 2035,
+      "salaries": {
+        "n": 624,
+        "median": 13.0,
+        "mean": 23.41,
+        "p90": 61,
+        "p99": 92,
+        "max": 143
+      },
+      "groups": {
+        "age": {
+          "30to35": {
+            "n": 198,
+            "median": 26.5,
+            "mean": 32.788,
+            "p90": 71,
+            "p99": 126,
+            "max": 143
+          },
+          "24to29": {
+            "n": 197,
+            "median": 16,
+            "mean": 21.827,
+            "p90": 58,
+            "p99": 87,
+            "max": 92
+          },
+          "36plus": {
+            "n": 89,
+            "median": 28,
+            "mean": 31.169,
+            "p90": 68,
+            "p99": 92,
+            "max": 92
+          },
+          "under24": {
+            "n": 140,
+            "median": 5.0,
+            "mean": 7.443,
+            "p90": 12,
+            "p99": 39,
+            "max": 40
+          }
+        },
+        "role": {
+          "B": {
+            "n": 312,
+            "median": 13.5,
+            "mean": 25.234,
+            "p90": 63,
+            "p99": 113,
+            "max": 143
+          },
+          "P": {
+            "n": 312,
+            "median": 11.5,
+            "mean": 21.587,
+            "p90": 52,
+            "p99": 86,
+            "max": 99
+          }
+        },
+        "rights": {
+          "reserve": {
+            "n": 397,
+            "median": 5,
+            "mean": 14.816,
+            "p90": 39,
+            "p99": 84,
+            "max": 87
+          },
+          "fa": {
+            "n": 160,
+            "median": 47.0,
+            "mean": 49.725,
+            "p90": 79,
+            "p99": 126,
+            "max": 143
+          },
+          "released": {
+            "n": 21,
+            "median": 20,
+            "mean": 25.714,
+            "p90": 51,
+            "p99": 65,
+            "max": 65
+          },
+          "rookie": {
+            "n": 46,
+            "median": 5.0,
+            "mean": 5,
+            "p90": 5,
+            "p99": 5,
+            "max": 5
+          }
+        },
+        "war": {
+          "2plus": {
+            "n": 79,
+            "median": 54,
+            "mean": 53.253,
+            "p90": 87,
+            "p99": 143,
+            "max": 143
+          },
+          "0to2": {
+            "n": 188,
+            "median": 22.5,
+            "mean": 27.532,
+            "p90": 60,
+            "p99": 86,
+            "max": 92
+          },
+          "no_first_games": {
+            "n": 247,
+            "median": 5,
+            "mean": 12.773,
+            "p90": 33,
+            "p99": 69,
+            "max": 80
+          },
+          "negative": {
+            "n": 110,
+            "median": 9.0,
+            "mean": 18.818,
+            "p90": 47,
+            "p99": 65,
+            "max": 85
+          }
+        }
+      },
+      "salary_current_war_pearson": 0.5607,
+      "age_first_games": {
+        "30to35": {
+          "n": 198,
+          "median": 20.0,
+          "mean": 38.313,
+          "p90": 120,
+          "p99": 143,
+          "max": 143
+        },
+        "24to29": {
+          "n": 197,
+          "median": 25,
+          "mean": 39.041,
+          "p90": 118,
+          "p99": 143,
+          "max": 143
+        },
+        "36plus": {
+          "n": 89,
+          "median": 0,
+          "mean": 18.337,
+          "p90": 57,
+          "p99": 143,
+          "max": 143
+        },
+        "under24": {
+          "n": 140,
+          "median": 9.0,
+          "mean": 29.129,
+          "p90": 90,
+          "p99": 143,
+          "max": 143
+        }
+      },
+      "payroll_pct": [
+        55.91,
+        99.67,
+        98.92,
+        79.98,
+        76.99,
+        90.38,
+        36.15,
+        44.34,
+        45.67,
+        96.58,
+        40.48,
+        61.29
+      ],
+      "payroll_millions": [
+        951,
+        1805,
+        1830,
+        1526,
+        1492,
+        1466,
+        637,
+        764,
+        759,
+        1639,
+        714,
+        1156
+      ],
+      "future_commitments": 6961,
+      "minimum_future_room": 0,
+      "offered_terms": {
+        "3": 15,
+        "2": 76,
+        "1": 393
+      },
+      "renewal_opportunities": 367,
+      "fa_service_eligible": 193,
+      "fa_entrants": 102,
+      "multiple_offers": null,
+      "events": {
+        "transfer": 61,
+        "contract_fa": 96,
+        "release": 50,
+        "no_offer_retire": 35,
+        "contract_renewed": 367,
+        "voluntary_retire": 16,
+        "contract_signed": 21,
+        "rookie": 51,
+        "contract_rookie": 51
+      },
+      "standings": [
+        3,
+        9,
+        7,
+        1,
+        4,
+        5,
+        11,
+        2,
+        8,
+        10,
+        0,
+        6
+      ],
+      "youth_rookies": 51,
+      "seconds": 13.522,
+      "save_bytes": 5974309
+    },
+    {
+      "year": 2036,
+      "salaries": {
+        "n": 624,
+        "median": 12.0,
+        "mean": 23.324,
+        "p90": 59,
+        "p99": 94,
+        "max": 143
+      },
+      "groups": {
+        "age": {
+          "24to29": {
+            "n": 187,
+            "median": 9,
+            "mean": 19.727,
+            "p90": 51,
+            "p99": 87,
+            "max": 92
+          },
+          "30to35": {
+            "n": 195,
+            "median": 30,
+            "mean": 32.892,
+            "p90": 70,
+            "p99": 117,
+            "max": 143
+          },
+          "36plus": {
+            "n": 92,
+            "median": 34.0,
+            "mean": 34.87,
+            "p90": 67,
+            "p99": 113,
+            "max": 113
+          },
+          "under24": {
+            "n": 150,
+            "median": 5.0,
+            "mean": 8.287,
+            "p90": 14,
+            "p99": 58,
+            "max": 86
+          }
+        },
+        "role": {
+          "B": {
+            "n": 312,
+            "median": 14.0,
+            "mean": 24.676,
+            "p90": 61,
+            "p99": 98,
+            "max": 143
+          },
+          "P": {
+            "n": 312,
+            "median": 9.5,
+            "mean": 21.971,
+            "p90": 54,
+            "p99": 90,
+            "max": 99
+          }
+        },
+        "rights": {
+          "reserve": {
+            "n": 389,
+            "median": 5,
+            "mean": 14.792,
+            "p90": 38,
+            "p99": 86,
+            "max": 87
+          },
+          "fa": {
+            "n": 161,
+            "median": 47,
+            "mean": 49.565,
+            "p90": 80,
+            "p99": 117,
+            "max": 143
+          },
+          "released": {
+            "n": 23,
+            "median": 23,
+            "mean": 24.565,
+            "p90": 43,
+            "p99": 65,
+            "max": 65
+          },
+          "rookie": {
+            "n": 51,
+            "median": 5,
+            "mean": 5,
+            "p90": 5,
+            "p99": 5,
+            "max": 5
+          }
+        },
+        "war": {
+          "2plus": {
+            "n": 74,
+            "median": 45.0,
+            "mean": 48.811,
+            "p90": 87,
+            "p99": 143,
+            "max": 143
+          },
+          "0to2": {
+            "n": 203,
+            "median": 23,
+            "mean": 28.557,
+            "p90": 61,
+            "p99": 86,
+            "max": 99
+          },
+          "negative": {
+            "n": 92,
+            "median": 10.0,
+            "mean": 19.424,
+            "p90": 45,
+            "p99": 81,
+            "max": 81
+          },
+          "no_first_games": {
+            "n": 255,
+            "median": 5,
+            "mean": 13.169,
+            "p90": 36,
+            "p99": 73,
+            "max": 88
+          }
+        }
+      },
+      "salary_current_war_pearson": 0.442,
+      "age_first_games": {
+        "24to29": {
+          "n": 187,
+          "median": 27,
+          "mean": 41.439,
+          "p90": 113,
+          "p99": 143,
+          "max": 143
+        },
+        "30to35": {
+          "n": 195,
+          "median": 21,
+          "mean": 40.872,
+          "p90": 121,
+          "p99": 143,
+          "max": 143
+        },
+        "36plus": {
+          "n": 92,
+          "median": 0.0,
+          "mean": 16.533,
+          "p90": 38,
+          "p99": 143,
+          "max": 143
+        },
+        "under24": {
+          "n": 150,
+          "median": 0.0,
+          "mean": 25.16,
+          "p90": 94,
+          "p99": 143,
+          "max": 143
+        }
+      },
+      "payroll_pct": [
+        57.08,
+        90.89,
+        100.0,
+        70.86,
+        85.55,
+        85.64,
+        39.5,
+        48.11,
+        38.27,
+        95.58,
+        43.48,
+        66.44
+      ],
+      "payroll_millions": [
+        971,
+        1646,
+        1850,
+        1352,
+        1658,
+        1389,
+        696,
+        829,
+        636,
+        1622,
+        767,
+        1253
+      ],
+      "future_commitments": 7144,
+      "minimum_future_room": 0,
+      "offered_terms": {
+        "3": 16,
+        "2": 77,
+        "1": 386
+      },
+      "renewal_opportunities": 357,
+      "fa_service_eligible": 199,
+      "fa_entrants": 103,
+      "multiple_offers": null,
+      "events": {
+        "contract_fa": 98,
+        "release": 49,
+        "transfer": 58,
+        "contract_signed": 24,
+        "contract_renewed": 357,
+        "voluntary_retire": 14,
+        "no_offer_retire": 30,
+        "rookie": 44,
+        "contract_rookie": 44
+      },
+      "standings": [
+        9,
+        4,
+        7,
+        10,
+        11,
+        1,
+        2,
+        5,
+        0,
+        6,
+        3,
+        8
+      ],
+      "youth_rookies": 44,
+      "seconds": 14.165,
+      "save_bytes": 6543866
+    }
+  ],
+  "seconds": 120.662,
+  "peak_rss_kib": 187776,
+  "first_team_win_pct_leaders": {
+    "3": 2,
+    "1": 5,
+    "5": 1,
+    "6": 1,
+    "9": 1
+  }
+}

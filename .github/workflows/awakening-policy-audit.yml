@@ -1,0 +1,46 @@
+name: Awakening policy pilot
+on:
+  push:
+    branches: ['dev/v237']
+    paths: ['.github/workflows/awakening-policy-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [3201, 3202]
+        role: [B, P]
+        policy: [base, C, D, CD]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - run: |
+          python - <<'PY'
+          import json,pathlib
+          for name,source in json.load(open('engine_bundle.json')).items():
+              pathlib.Path(name).write_text(source)
+          PY
+      - name: Smoke
+        run: |
+          python tests/awakening_policy_probe.py
+          PYTHONPATH=. python tests/awakening_live_probe.py --teams 2 --games 36 30 --years 1 --role ${{ matrix.role }} --policy ${{ matrix.policy }} > smoke.json
+      - name: Standard career
+        run: |
+          PYTHONPATH=. python tests/awakening_live_probe.py --seed ${{ matrix.seed }} --role ${{ matrix.role }} --policy ${{ matrix.policy }} > result.json
+          python - <<'PY'
+          import json
+          d=json.load(open('result.json'))
+          print(d['policy'],d['focus'],d['focus_draws'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: policy-${{ matrix.seed }}-${{ matrix.role }}-${{ matrix.policy }}
+          path: result.json

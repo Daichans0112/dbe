@@ -1,0 +1,5184 @@
+{
+  "baseline": "ca89174",
+  "frozen_market_traces": [
+    {
+      "seed": 509,
+      "year": 2037,
+      "eligible_entrants": 122,
+      "signed": 117,
+      "unsigned": [
+        "48",
+        "107",
+        "275",
+        "354",
+        "508"
+      ],
+      "reasons": {
+        "below_replacement": 119,
+        "quote": 1,
+        "slot_reserved_for_competitor": 9,
+        "slot_won_by_competitor": 2
+      },
+      "details": [
+        {
+          "player": "48",
+          "club": 10,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.2242784738504047,
+          "marginal": -1.4742784738504047,
+          "appetite": -1.4742784738504047,
+          "ahead": 11,
+          "health": 1.0
+        },
+        {
+          "player": "48",
+          "club": 0,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.213734842112558,
+          "marginal": -1.463734842112558,
+          "appetite": -1.463734842112558,
+          "ahead": 5,
+          "health": 1.0
+        },
+        {
+          "player": "48",
+          "club": 9,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.9194661568423531,
+          "marginal": -1.1694661568423532,
+          "appetite": -1.1694661568423532,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "48",
+          "club": 1,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.1246357325638416,
+          "marginal": -2.3746357325638416,
+          "appetite": -2.3746357325638416,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "48",
+          "club": 1,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -2.1246357325638416,
+          "marginal": -1.5746357325638416,
+          "appetite": -1.5746357325638416,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "48",
+          "club": 0,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.213734842112558,
+          "marginal": -0.663734842112558,
+          "appetite": -0.663734842112558,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "48",
+          "club": 8,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.7206445669283503,
+          "marginal": -1.1706445669283503,
+          "appetite": -1.1706445669283503,
+          "ahead": 5,
+          "health": 1.0
+        },
+        {
+          "player": "48",
+          "club": 5,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -0.8178694077387729,
+          "marginal": -0.2678694077387729,
+          "appetite": -0.2678694077387729,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "48",
+          "club": 5,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.8178694077387729,
+          "marginal": -1.067869407738773,
+          "appetite": -1.067869407738773,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "48",
+          "club": 2,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -2.2344946543818542,
+          "marginal": -1.6844946543818542,
+          "appetite": -1.6844946543818542,
+          "ahead": 4,
+          "health": 1.0
+        },
+        {
+          "player": "48",
+          "club": 3,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.1250414723936641,
+          "marginal": -0.5750414723936641,
+          "appetite": -0.5750414723936641,
+          "ahead": 10,
+          "health": 1.0
+        },
+        {
+          "player": "48",
+          "club": 2,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.2344946543818542,
+          "marginal": -2.4844946543818542,
+          "appetite": -2.4844946543818542,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "48",
+          "club": 6,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.362310438605002,
+          "marginal": -2.612310438605002,
+          "appetite": -2.612310438605002,
+          "ahead": 11,
+          "health": 1.0
+        },
+        {
+          "player": "48",
+          "club": 11,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.1589041701705944,
+          "marginal": -1.4089041701705944,
+          "appetite": -1.4089041701705944,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "48",
+          "club": 4,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.5199745591084877,
+          "marginal": -1.7699745591084877,
+          "appetite": -1.7699745591084877,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "48",
+          "club": 4,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.5199745591084877,
+          "marginal": -0.9699745591084876,
+          "appetite": -0.9699745591084876,
+          "ahead": 4,
+          "health": 1.0
+        },
+        {
+          "player": "48",
+          "club": 11,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.1589041701705944,
+          "marginal": -0.6089041701705944,
+          "appetite": -0.6089041701705944,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "48",
+          "club": 6,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -2.362310438605002,
+          "marginal": -1.812310438605002,
+          "appetite": -1.812310438605002,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "48",
+          "club": 8,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.7206445669283503,
+          "marginal": -1.9706445669283503,
+          "appetite": -1.9706445669283503,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "48",
+          "club": 9,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -0.9194661568423531,
+          "marginal": -0.36946615684235307,
+          "appetite": -0.36946615684235307,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "48",
+          "club": 3,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.1250414723936641,
+          "marginal": -1.3750414723936641,
+          "appetite": -1.3750414723936641,
+          "ahead": 10,
+          "health": 1.0
+        },
+        {
+          "player": "48",
+          "club": 10,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.2242784738504047,
+          "marginal": -0.6742784738504046,
+          "appetite": -0.6742784738504046,
+          "ahead": 12,
+          "health": 1.0
+        },
+        {
+          "player": "48",
+          "club": 7,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.3023217787417138,
+          "marginal": -1.5523217787417138,
+          "appetite": -1.5523217787417138,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "48",
+          "club": 7,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.3023217787417138,
+          "marginal": -0.7523217787417138,
+          "appetite": -0.7523217787417138,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "107",
+          "club": 0,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.6110146844147435,
+          "marginal": -1.8610146844147435,
+          "appetite": -1.8610146844147435,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "107",
+          "club": 7,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.7459264266913963,
+          "marginal": -0.9959264266913963,
+          "appetite": -0.9959264266913963,
+          "ahead": 4,
+          "health": 1.0
+        },
+        {
+          "player": "107",
+          "club": 0,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.6110146844147435,
+          "marginal": -1.0610146844147434,
+          "appetite": -0.9644736192716169,
+          "ahead": 0,
+          "health": 1.0
+        },
+        {
+          "player": "107",
+          "club": 11,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.4101193638018146,
+          "marginal": -0.8601193638018145,
+          "appetite": -0.8601193638018145,
+          "ahead": 1,
+          "health": 1.0
+        },
+        {
+          "player": "107",
+          "club": 3,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.9486869334854697,
+          "marginal": -1.1986869334854697,
+          "appetite": -1.1986869334854697,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "107",
+          "club": 6,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.5829121364661254,
+          "marginal": -1.8329121364661254,
+          "appetite": -1.8329121364661254,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "107",
+          "club": 9,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -0.669802360664455,
+          "marginal": -0.11980236066445493,
+          "appetite": -0.11980236066445493,
+          "ahead": 1,
+          "health": 1.0
+        },
+        {
+          "player": "107",
+          "club": 7,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -0.7459264266913963,
+          "marginal": -0.19592642669139626,
+          "appetite": -0.19592642669139626,
+          "ahead": 3,
+          "health": 1.0
+        },
+        {
+          "player": "107",
+          "club": 9,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.669802360664455,
+          "marginal": -0.919802360664455,
+          "appetite": -0.919802360664455,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "107",
+          "club": 1,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -0.773941993803011,
+          "marginal": -0.22394199380301094,
+          "appetite": -0.14846304213303174,
+          "ahead": 4,
+          "health": 1.0
+        },
+        {
+          "player": "107",
+          "club": 10,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -0.6809673838059275,
+          "marginal": -0.13096738380592743,
+          "appetite": -0.13096738380592743,
+          "ahead": 2,
+          "health": 1.0
+        },
+        {
+          "player": "107",
+          "club": 4,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.7269511057243753,
+          "marginal": -0.9769511057243753,
+          "appetite": -0.9769511057243753,
+          "ahead": 5,
+          "health": 1.0
+        },
+        {
+          "player": "107",
+          "club": 6,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.5829121364661254,
+          "marginal": -1.0329121364661253,
+          "appetite": -1.0329121364661253,
+          "ahead": 5,
+          "health": 1.0
+        },
+        {
+          "player": "107",
+          "club": 3,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -0.9486869334854697,
+          "marginal": -0.3986869334854697,
+          "appetite": -0.3986869334854697,
+          "ahead": 2,
+          "health": 1.0
+        },
+        {
+          "player": "107",
+          "club": 1,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.773941993803011,
+          "marginal": -1.023941993803011,
+          "appetite": -1.023941993803011,
+          "ahead": 11,
+          "health": 1.0
+        },
+        {
+          "player": "107",
+          "club": 5,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.6646473788543612,
+          "marginal": -1.1146473788543612,
+          "appetite": -1.1146473788543612,
+          "ahead": 2,
+          "health": 1.0
+        },
+        {
+          "player": "107",
+          "club": 5,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.6646473788543612,
+          "marginal": -1.9146473788543612,
+          "appetite": -1.7636894755144028,
+          "ahead": 10,
+          "health": 1.0
+        },
+        {
+          "player": "107",
+          "club": 2,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.124404507659556,
+          "marginal": -2.374404507659556,
+          "appetite": -2.374404507659556,
+          "ahead": 10,
+          "health": 1.0
+        },
+        {
+          "player": "107",
+          "club": 11,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.4101193638018146,
+          "marginal": -1.6601193638018146,
+          "appetite": -1.6601193638018146,
+          "ahead": 10,
+          "health": 1.0
+        },
+        {
+          "player": "107",
+          "club": 8,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.2438979023112695,
+          "marginal": -0.6938979023112695,
+          "appetite": -0.6184189506412903,
+          "ahead": 3,
+          "health": 1.0
+        },
+        {
+          "player": "107",
+          "club": 4,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -0.7269511057243753,
+          "marginal": -0.17695110572437522,
+          "appetite": -0.17695110572437522,
+          "ahead": 0,
+          "health": 1.0
+        },
+        {
+          "player": "107",
+          "club": 8,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.2438979023112695,
+          "marginal": -1.4938979023112695,
+          "appetite": -1.4938979023112695,
+          "ahead": 12,
+          "health": 1.0
+        },
+        {
+          "player": "107",
+          "club": 2,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -2.124404507659556,
+          "marginal": -1.5744045076595559,
+          "appetite": -1.5744045076595559,
+          "ahead": 0,
+          "health": 1.0
+        },
+        {
+          "player": "107",
+          "club": 10,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.6809673838059275,
+          "marginal": -0.9309673838059275,
+          "appetite": -0.9309673838059275,
+          "ahead": 11,
+          "health": 1.0
+        },
+        {
+          "player": "275",
+          "club": 10,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.8553708763616166,
+          "marginal": -1.1053708763616166,
+          "appetite": -1.1053708763616166,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "275",
+          "club": 0,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.6058212679302457,
+          "marginal": -1.8558212679302457,
+          "appetite": -1.8558212679302457,
+          "ahead": 5,
+          "health": 1.0
+        },
+        {
+          "player": "275",
+          "club": 9,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.5842212839262435,
+          "marginal": -1.8342212839262435,
+          "appetite": -1.8342212839262435,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "275",
+          "club": 1,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.3324214931381309,
+          "marginal": -1.5824214931381309,
+          "appetite": -1.5824214931381309,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "275",
+          "club": 1,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.3324214931381309,
+          "marginal": -0.7824214931381308,
+          "appetite": -0.7824214931381308,
+          "ahead": 2,
+          "health": 1.0
+        },
+        {
+          "player": "275",
+          "club": 0,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.6058212679302457,
+          "marginal": -1.0558212679302457,
+          "appetite": -1.0558212679302457,
+          "ahead": 2,
+          "health": 1.0
+        },
+        {
+          "player": "275",
+          "club": 8,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -0.8124373335592373,
+          "marginal": -0.26243733355923726,
+          "appetite": -0.26243733355923726,
+          "ahead": 3,
+          "health": 1.0
+        },
+        {
+          "player": "275",
+          "club": 5,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.5804003910577014,
+          "marginal": -1.0304003910577013,
+          "appetite": -1.0304003910577013,
+          "ahead": 3,
+          "health": 1.0
+        },
+        {
+          "player": "275",
+          "club": 5,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.5804003910577014,
+          "marginal": -1.8304003910577014,
+          "appetite": -1.8304003910577014,
+          "ahead": 5,
+          "health": 1.0
+        },
+        {
+          "player": "275",
+          "club": 2,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.7033277639186388,
+          "marginal": -1.1533277639186388,
+          "appetite": -1.1533277639186388,
+          "ahead": 1,
+          "health": 1.0
+        },
+        {
+          "player": "275",
+          "club": 3,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.2765115984609159,
+          "marginal": -0.7265115984609158,
+          "appetite": -0.7265115984609158,
+          "ahead": 5,
+          "health": 1.0
+        },
+        {
+          "player": "275",
+          "club": 2,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.7033277639186388,
+          "marginal": -1.9533277639186388,
+          "appetite": -1.9533277639186388,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "275",
+          "club": 6,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.3733721066283782,
+          "marginal": -1.6233721066283782,
+          "appetite": -1.6233721066283782,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "275",
+          "club": 11,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.8513085480790913,
+          "marginal": -1.1013085480790914,
+          "appetite": -1.1013085480790914,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "275",
+          "club": 4,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.6687310476339317,
+          "marginal": -2.9187310476339317,
+          "appetite": -2.9187310476339317,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "275",
+          "club": 4,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -2.6687310476339317,
+          "marginal": -2.118731047633932,
+          "appetite": -2.118731047633932,
+          "ahead": 0,
+          "health": 1.0
+        },
+        {
+          "player": "275",
+          "club": 11,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -0.8513085480790913,
+          "marginal": -0.30130854807909124,
+          "appetite": -0.30130854807909124,
+          "ahead": 2,
+          "health": 1.0
+        },
+        {
+          "player": "275",
+          "club": 6,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.3733721066283782,
+          "marginal": -0.8233721066283781,
+          "appetite": -0.8233721066283781,
+          "ahead": 1,
+          "health": 1.0
+        },
+        {
+          "player": "275",
+          "club": 8,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.8124373335592373,
+          "marginal": -1.0624373335592372,
+          "appetite": -1.0624373335592372,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "275",
+          "club": 9,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.5842212839262435,
+          "marginal": -1.0342212839262435,
+          "appetite": -1.0342212839262435,
+          "ahead": 5,
+          "health": 1.0
+        },
+        {
+          "player": "275",
+          "club": 3,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.2765115984609159,
+          "marginal": -1.5265115984609159,
+          "appetite": -1.5265115984609159,
+          "ahead": 10,
+          "health": 1.0
+        },
+        {
+          "player": "275",
+          "club": 10,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -0.8553708763616166,
+          "marginal": -0.30537087636161653,
+          "appetite": -0.30537087636161653,
+          "ahead": 2,
+          "health": 1.0
+        },
+        {
+          "player": "275",
+          "club": 7,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.215285717722699,
+          "marginal": -1.465285717722699,
+          "appetite": -1.465285717722699,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "275",
+          "club": 7,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.215285717722699,
+          "marginal": -0.665285717722699,
+          "appetite": -0.665285717722699,
+          "ahead": 3,
+          "health": 1.0
+        },
+        {
+          "player": "354",
+          "club": 10,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.73605453399822,
+          "marginal": -1.98605453399822,
+          "appetite": -1.98605453399822,
+          "ahead": 11,
+          "health": 1.0
+        },
+        {
+          "player": "354",
+          "club": 0,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.7541663700520442,
+          "marginal": -1.0041663700520442,
+          "appetite": -1.0041663700520442,
+          "ahead": 5,
+          "health": 1.0
+        },
+        {
+          "player": "354",
+          "club": 9,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.9467448682451671,
+          "marginal": -2.196744868245167,
+          "appetite": -2.196744868245167,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "354",
+          "club": 1,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.6652185908621844,
+          "marginal": -2.9152185908621844,
+          "appetite": -2.9152185908621844,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "354",
+          "club": 1,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -2.6652185908621844,
+          "marginal": -2.1152185908621846,
+          "appetite": -2.1152185908621846,
+          "ahead": 3,
+          "health": 1.0
+        },
+        {
+          "player": "354",
+          "club": 0,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -0.7541663700520442,
+          "marginal": -0.2041663700520442,
+          "appetite": -0.2041663700520442,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "354",
+          "club": 8,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.6441769882617847,
+          "marginal": -1.0941769882617847,
+          "appetite": -1.0941769882617847,
+          "ahead": 4,
+          "health": 1.0
+        },
+        {
+          "player": "354",
+          "club": 5,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -2.0458239577361237,
+          "marginal": -1.4958239577361236,
+          "appetite": -1.4958239577361236,
+          "ahead": 4,
+          "health": 1.0
+        },
+        {
+          "player": "354",
+          "club": 5,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.0458239577361237,
+          "marginal": -2.2958239577361237,
+          "appetite": -2.2958239577361237,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "354",
+          "club": 2,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.6697127753405576,
+          "marginal": -1.1197127753405576,
+          "appetite": -1.1197127753405576,
+          "ahead": 2,
+          "health": 1.0
+        },
+        {
+          "player": "354",
+          "club": 3,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.406616679217706,
+          "marginal": -0.8566166792177059,
+          "appetite": -0.8566166792177059,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "354",
+          "club": 2,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.6697127753405576,
+          "marginal": -1.9197127753405576,
+          "appetite": -1.9197127753405576,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "354",
+          "club": 6,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.7361500819604674,
+          "marginal": -1.9861500819604674,
+          "appetite": -1.9861500819604674,
+          "ahead": 10,
+          "health": 1.0
+        },
+        {
+          "player": "354",
+          "club": 11,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.8232515653495143,
+          "marginal": -2.0732515653495143,
+          "appetite": -2.0732515653495143,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "354",
+          "club": 4,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.181439493280145,
+          "marginal": -1.431439493280145,
+          "appetite": -1.431439493280145,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "354",
+          "club": 4,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.181439493280145,
+          "marginal": -0.631439493280145,
+          "appetite": -0.631439493280145,
+          "ahead": 1,
+          "health": 1.0
+        },
+        {
+          "player": "354",
+          "club": 11,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.8232515653495143,
+          "marginal": -1.2732515653495142,
+          "appetite": -1.2732515653495142,
+          "ahead": 4,
+          "health": 1.0
+        },
+        {
+          "player": "354",
+          "club": 6,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.7361500819604674,
+          "marginal": -1.1861500819604673,
+          "appetite": -1.1861500819604673,
+          "ahead": 4,
+          "health": 1.0
+        },
+        {
+          "player": "354",
+          "club": 8,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.6441769882617847,
+          "marginal": -1.8941769882617847,
+          "appetite": -1.8941769882617847,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "354",
+          "club": 9,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.9467448682451671,
+          "marginal": -1.396744868245167,
+          "appetite": -1.396744868245167,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "354",
+          "club": 3,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.406616679217706,
+          "marginal": -1.656616679217706,
+          "appetite": -1.656616679217706,
+          "ahead": 10,
+          "health": 1.0
+        },
+        {
+          "player": "354",
+          "club": 10,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.73605453399822,
+          "marginal": -1.18605453399822,
+          "appetite": -1.18605453399822,
+          "ahead": 4,
+          "health": 1.0
+        },
+        {
+          "player": "354",
+          "club": 7,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.7281413398493881,
+          "marginal": -1.9781413398493881,
+          "appetite": -1.9781413398493881,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "354",
+          "club": 7,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.7281413398493881,
+          "marginal": -1.178141339849388,
+          "appetite": -1.178141339849388,
+          "ahead": 5,
+          "health": 1.0
+        },
+        {
+          "player": "508",
+          "club": 10,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.43665728963591,
+          "marginal": -1.68665728963591,
+          "appetite": -1.68665728963591,
+          "ahead": 11,
+          "health": 1.0
+        },
+        {
+          "player": "508",
+          "club": 0,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.7022424640292486,
+          "marginal": -1.9522424640292486,
+          "appetite": -1.9522424640292486,
+          "ahead": 5,
+          "health": 1.0
+        },
+        {
+          "player": "508",
+          "club": 9,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.5312425298381295,
+          "marginal": -0.7812425298381295,
+          "appetite": -0.7812425298381295,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "508",
+          "club": 1,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.1185065025193,
+          "marginal": -1.3685065025193,
+          "appetite": -1.3685065025193,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "508",
+          "club": 1,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.1185065025193,
+          "marginal": -0.5685065025192999,
+          "appetite": -0.5685065025192999,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "508",
+          "club": 0,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.7022424640292486,
+          "marginal": -1.1522424640292486,
+          "appetite": -1.1522424640292486,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "508",
+          "club": 8,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -0.9168428118893114,
+          "marginal": -0.36684281188931134,
+          "appetite": -0.36684281188931134,
+          "ahead": 5,
+          "health": 1.0
+        },
+        {
+          "player": "508",
+          "club": 5,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -0.7517870112898416,
+          "marginal": -0.20178701128984156,
+          "appetite": -0.20178701128984156,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "508",
+          "club": 5,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.7517870112898416,
+          "marginal": -1.0017870112898417,
+          "appetite": -1.0017870112898417,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "508",
+          "club": 2,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.8464797988700377,
+          "marginal": -1.2964797988700376,
+          "appetite": -1.2964797988700376,
+          "ahead": 4,
+          "health": 1.0
+        },
+        {
+          "player": "508",
+          "club": 3,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -0.9146566149116441,
+          "marginal": -0.36465661491164403,
+          "appetite": -0.36465661491164403,
+          "ahead": 10,
+          "health": 1.0
+        },
+        {
+          "player": "508",
+          "club": 2,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.8464797988700377,
+          "marginal": -2.0964797988700377,
+          "appetite": -2.0964797988700377,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "508",
+          "club": 6,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.298871655203878,
+          "marginal": -1.548871655203878,
+          "appetite": -1.548871655203878,
+          "ahead": 11,
+          "health": 1.0
+        },
+        {
+          "player": "508",
+          "club": 11,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.3417522857245467,
+          "marginal": -2.5917522857245467,
+          "appetite": -2.5917522857245467,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "508",
+          "club": 4,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.0724439506261856,
+          "marginal": -2.3224439506261856,
+          "appetite": -2.3224439506261856,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "508",
+          "club": 4,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -2.0724439506261856,
+          "marginal": -1.5224439506261855,
+          "appetite": -1.5224439506261855,
+          "ahead": 3,
+          "health": 1.0
+        },
+        {
+          "player": "508",
+          "club": 11,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -2.3417522857245467,
+          "marginal": -1.7917522857245467,
+          "appetite": -1.7917522857245467,
+          "ahead": 5,
+          "health": 1.0
+        },
+        {
+          "player": "508",
+          "club": 6,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.298871655203878,
+          "marginal": -0.7488716552038779,
+          "appetite": -0.7488716552038779,
+          "ahead": 5,
+          "health": 1.0
+        },
+        {
+          "player": "508",
+          "club": 8,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.9168428118893114,
+          "marginal": -1.1668428118893113,
+          "appetite": -1.1668428118893113,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "508",
+          "club": 9,
+          "league": "farm",
+          "reason": "quote",
+          "rate": -0.5312425298381295,
+          "marginal": 0.01875747016187057,
+          "appetite": 0.01875747016187057,
+          "ahead": 7,
+          "opportunity": 0.3088235294117647,
+          "packages": [
+            [
+              5,
+              1
+            ]
+          ],
+          "fitting": [
+            [
+              5,
+              1
+            ]
+          ],
+          "room": [
+            1864,
+            2364,
+            2364,
+            2421,
+            2514,
+            2514,
+            2514
+          ]
+        },
+        {
+          "player": "508",
+          "club": 3,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.9146566149116441,
+          "marginal": -1.1646566149116442,
+          "appetite": -1.1646566149116442,
+          "ahead": 10,
+          "health": 1.0
+        },
+        {
+          "player": "508",
+          "club": 10,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.43665728963591,
+          "marginal": -0.88665728963591,
+          "appetite": -0.88665728963591,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "508",
+          "club": 7,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.1053540219647702,
+          "marginal": -1.3553540219647702,
+          "appetite": -1.3553540219647702,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "508",
+          "club": 7,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.1053540219647702,
+          "marginal": -0.5553540219647701,
+          "appetite": -0.5553540219647701,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "508",
+          "club": 9,
+          "league": "farm",
+          "slot": "257",
+          "reason": "slot_reserved_for_competitor",
+          "round": 1
+        },
+        {
+          "player": "508",
+          "club": 9,
+          "league": "farm",
+          "slot": "508",
+          "reason": "slot_reserved_for_competitor",
+          "round": 1
+        },
+        {
+          "player": "508",
+          "club": 9,
+          "league": "farm",
+          "slot": "257",
+          "reason": "slot_reserved_for_competitor",
+          "round": 2
+        },
+        {
+          "player": "508",
+          "club": 9,
+          "league": "farm",
+          "slot": "508",
+          "reason": "slot_reserved_for_competitor",
+          "round": 2
+        },
+        {
+          "player": "508",
+          "club": 9,
+          "league": "farm",
+          "slot": "257",
+          "reason": "slot_reserved_for_competitor",
+          "round": 3
+        },
+        {
+          "player": "508",
+          "club": 9,
+          "league": "farm",
+          "slot": "508",
+          "reason": "slot_reserved_for_competitor",
+          "round": 3
+        },
+        {
+          "player": "508",
+          "club": 9,
+          "league": "farm",
+          "slot": "257",
+          "reason": "slot_reserved_for_competitor",
+          "round": 4
+        },
+        {
+          "player": "508",
+          "club": 9,
+          "league": "farm",
+          "slot": "508",
+          "reason": "slot_reserved_for_competitor",
+          "round": 4
+        },
+        {
+          "player": "508",
+          "club": 9,
+          "league": "farm",
+          "slot": "508",
+          "reason": "slot_reserved_for_competitor",
+          "round": 5
+        },
+        {
+          "player": "508",
+          "club": 9,
+          "league": "farm",
+          "reason": "slot_won_by_competitor",
+          "slot": "257",
+          "rival": "283"
+        },
+        {
+          "player": "508",
+          "club": 9,
+          "league": "farm",
+          "reason": "slot_won_by_competitor",
+          "slot": "508",
+          "rival": "45"
+        }
+      ]
+    },
+    {
+      "seed": 510,
+      "year": 2037,
+      "eligible_entrants": 117,
+      "signed": 110,
+      "unsigned": [
+        "41",
+        "95",
+        "99",
+        "128",
+        "265",
+        "392",
+        "619"
+      ],
+      "reasons": {
+        "below_replacement": 156
+      },
+      "details": [
+        {
+          "player": "41",
+          "club": 2,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.27861249893106,
+          "marginal": -0.7286124989310601,
+          "appetite": -0.7286124989310601,
+          "ahead": 2,
+          "health": 1.0
+        },
+        {
+          "player": "41",
+          "club": 11,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.6551467206562762,
+          "marginal": -1.9051467206562762,
+          "appetite": -1.9051467206562762,
+          "ahead": 5,
+          "health": 1.0
+        },
+        {
+          "player": "41",
+          "club": 6,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.655071324187229,
+          "marginal": -1.105071324187229,
+          "appetite": -1.105071324187229,
+          "ahead": 1,
+          "health": 1.0
+        },
+        {
+          "player": "41",
+          "club": 3,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -0.8918110261533934,
+          "marginal": -0.3418110261533933,
+          "appetite": -0.3418110261533933,
+          "ahead": 2,
+          "health": 1.0
+        },
+        {
+          "player": "41",
+          "club": 3,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.8918110261533934,
+          "marginal": -1.1418110261533934,
+          "appetite": -1.1418110261533934,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "41",
+          "club": 1,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.6591083617381734,
+          "marginal": -1.9091083617381734,
+          "appetite": -1.9091083617381734,
+          "ahead": 5,
+          "health": 1.0
+        },
+        {
+          "player": "41",
+          "club": 1,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.6591083617381734,
+          "marginal": -1.1091083617381734,
+          "appetite": -1.1091083617381734,
+          "ahead": 0,
+          "health": 1.0
+        },
+        {
+          "player": "41",
+          "club": 2,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.27861249893106,
+          "marginal": -1.52861249893106,
+          "appetite": -1.52861249893106,
+          "ahead": 5,
+          "health": 1.0
+        },
+        {
+          "player": "41",
+          "club": 8,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.6070619803673325,
+          "marginal": -1.8570619803673325,
+          "appetite": -1.8570619803673325,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "41",
+          "club": 5,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.2425219380795935,
+          "marginal": -1.4925219380795935,
+          "appetite": -1.4925219380795935,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "41",
+          "club": 0,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.5341907954953504,
+          "marginal": -1.7841907954953504,
+          "appetite": -1.7841907954953504,
+          "ahead": 5,
+          "health": 1.0
+        },
+        {
+          "player": "41",
+          "club": 4,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.4266790061736878,
+          "marginal": -1.6766790061736878,
+          "appetite": -1.6766790061736878,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "41",
+          "club": 4,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.4266790061736878,
+          "marginal": -0.8766790061736878,
+          "appetite": -0.8766790061736878,
+          "ahead": 2,
+          "health": 1.0
+        },
+        {
+          "player": "41",
+          "club": 9,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.9486543747839433,
+          "marginal": -1.3986543747839433,
+          "appetite": -1.3986543747839433,
+          "ahead": 0,
+          "health": 1.0
+        },
+        {
+          "player": "41",
+          "club": 6,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.655071324187229,
+          "marginal": -1.905071324187229,
+          "appetite": -1.905071324187229,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "41",
+          "club": 7,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.7597160207230909,
+          "marginal": -2.009716020723091,
+          "appetite": -2.009716020723091,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "41",
+          "club": 8,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.6070619803673325,
+          "marginal": -1.0570619803673325,
+          "appetite": -1.0570619803673325,
+          "ahead": 3,
+          "health": 1.0
+        },
+        {
+          "player": "41",
+          "club": 9,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.9486543747839433,
+          "marginal": -2.1986543747839433,
+          "appetite": -2.1986543747839433,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "41",
+          "club": 10,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.2533999925749046,
+          "marginal": -0.7033999925749046,
+          "appetite": -0.7033999925749046,
+          "ahead": 3,
+          "health": 1.0
+        },
+        {
+          "player": "41",
+          "club": 11,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.6551467206562762,
+          "marginal": -1.1051467206562762,
+          "appetite": -1.1051467206562762,
+          "ahead": 0,
+          "health": 1.0
+        },
+        {
+          "player": "41",
+          "club": 5,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.2425219380795935,
+          "marginal": -0.6925219380795935,
+          "appetite": -0.6925219380795935,
+          "ahead": 2,
+          "health": 1.0
+        },
+        {
+          "player": "41",
+          "club": 0,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.5341907954953504,
+          "marginal": -0.9841907954953504,
+          "appetite": -0.9841907954953504,
+          "ahead": 0,
+          "health": 1.0
+        },
+        {
+          "player": "95",
+          "club": 2,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -2.426267539658172,
+          "marginal": -1.876267539658172,
+          "appetite": -1.876267539658172,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "95",
+          "club": 11,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.7680105123813648,
+          "marginal": -2.0180105123813648,
+          "appetite": -2.0180105123813648,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "95",
+          "club": 6,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.0571022855137153,
+          "marginal": -0.5071022855137153,
+          "appetite": -0.5071022855137153,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "95",
+          "club": 3,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.7284911979793522,
+          "marginal": -1.1784911979793522,
+          "appetite": -1.1784911979793522,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "95",
+          "club": 3,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.7284911979793522,
+          "marginal": -1.9784911979793522,
+          "appetite": -1.9784911979793522,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "95",
+          "club": 1,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.8981581918923958,
+          "marginal": -1.1481581918923958,
+          "appetite": -1.1481581918923958,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "95",
+          "club": 1,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -0.8981581918923958,
+          "marginal": -0.3481581918923957,
+          "appetite": -0.3481581918923957,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "95",
+          "club": 2,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.426267539658172,
+          "marginal": -2.676267539658172,
+          "appetite": -2.676267539658172,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "95",
+          "club": 8,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.1321191025768123,
+          "marginal": -2.3821191025768123,
+          "appetite": -2.3821191025768123,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "95",
+          "club": 5,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.3527648651242643,
+          "marginal": -2.6027648651242643,
+          "appetite": -2.6027648651242643,
+          "ahead": 10,
+          "health": 1.0
+        },
+        {
+          "player": "95",
+          "club": 0,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.8283373137238177,
+          "marginal": -2.078337313723818,
+          "appetite": -2.078337313723818,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "95",
+          "club": 4,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.313743679989095,
+          "marginal": -2.563743679989095,
+          "appetite": -2.563743679989095,
+          "ahead": 10,
+          "health": 1.0
+        },
+        {
+          "player": "95",
+          "club": 4,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -2.313743679989095,
+          "marginal": -1.7637436799890949,
+          "appetite": -1.7637436799890949,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "95",
+          "club": 9,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.3020735443125815,
+          "marginal": -0.7520735443125814,
+          "appetite": -0.7520735443125814,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "95",
+          "club": 6,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.0571022855137153,
+          "marginal": -1.3071022855137153,
+          "appetite": -1.3071022855137153,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "95",
+          "club": 7,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.909504325907545,
+          "marginal": -1.159504325907545,
+          "appetite": -1.159504325907545,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "95",
+          "club": 8,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -2.1321191025768123,
+          "marginal": -1.5821191025768122,
+          "appetite": -1.5821191025768122,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "95",
+          "club": 9,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.3020735443125815,
+          "marginal": -1.5520735443125815,
+          "appetite": -1.5520735443125815,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "95",
+          "club": 10,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.3937437927945606,
+          "marginal": -0.8437437927945606,
+          "appetite": -0.8437437927945606,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "95",
+          "club": 11,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.7680105123813648,
+          "marginal": -1.2180105123813647,
+          "appetite": -1.2180105123813647,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "95",
+          "club": 5,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -2.3527648651242643,
+          "marginal": -1.8027648651242643,
+          "appetite": -1.8027648651242643,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "95",
+          "club": 0,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.8283373137238177,
+          "marginal": -1.2783373137238176,
+          "appetite": -1.2783373137238176,
+          "ahead": 11,
+          "health": 1.0
+        },
+        {
+          "player": "99",
+          "club": 2,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -2.0241474296765705,
+          "marginal": -1.4741474296765704,
+          "appetite": -1.4741474296765704,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "99",
+          "club": 11,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.3162724345712282,
+          "marginal": -1.5662724345712282,
+          "appetite": -1.5662724345712282,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "99",
+          "club": 6,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.5864008172142436,
+          "marginal": -1.0364008172142436,
+          "appetite": -1.0364008172142436,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "99",
+          "club": 3,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -3.223221276377788,
+          "marginal": -2.673221276377788,
+          "appetite": -2.673221276377788,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "99",
+          "club": 3,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -3.223221276377788,
+          "marginal": -3.473221276377788,
+          "appetite": -3.473221276377788,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "99",
+          "club": 1,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.5458232625624582,
+          "marginal": -1.7958232625624582,
+          "appetite": -1.7958232625624582,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "99",
+          "club": 1,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.5458232625624582,
+          "marginal": -0.9958232625624581,
+          "appetite": -0.9958232625624581,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "99",
+          "club": 2,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.0241474296765705,
+          "marginal": -2.2741474296765705,
+          "appetite": -2.2741474296765705,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "99",
+          "club": 8,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.4461179328429399,
+          "marginal": -1.6961179328429399,
+          "appetite": -1.6961179328429399,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "99",
+          "club": 5,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.390578414710912,
+          "marginal": -2.640578414710912,
+          "appetite": -2.640578414710912,
+          "ahead": 10,
+          "health": 1.0
+        },
+        {
+          "player": "99",
+          "club": 0,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.0988019232997486,
+          "marginal": -1.3488019232997486,
+          "appetite": -1.3488019232997486,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "99",
+          "club": 4,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.2880125178157993,
+          "marginal": -2.5380125178157993,
+          "appetite": -2.5380125178157993,
+          "ahead": 10,
+          "health": 1.0
+        },
+        {
+          "player": "99",
+          "club": 4,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -2.2880125178157993,
+          "marginal": -1.7380125178157992,
+          "appetite": -1.7380125178157992,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "99",
+          "club": 9,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -3.1226463950611407,
+          "marginal": -2.572646395061141,
+          "appetite": -2.572646395061141,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "99",
+          "club": 6,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.5864008172142436,
+          "marginal": -1.8364008172142436,
+          "appetite": -1.8364008172142436,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "99",
+          "club": 7,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.103806748973727,
+          "marginal": -2.353806748973727,
+          "appetite": -2.353806748973727,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "99",
+          "club": 8,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.4461179328429399,
+          "marginal": -0.8961179328429398,
+          "appetite": -0.8961179328429398,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "99",
+          "club": 9,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -3.1226463950611407,
+          "marginal": -3.3726463950611407,
+          "appetite": -3.3726463950611407,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "99",
+          "club": 10,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -2.1709479280273274,
+          "marginal": -1.6209479280273273,
+          "appetite": -1.6209479280273273,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "99",
+          "club": 11,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.3162724345712282,
+          "marginal": -0.7662724345712282,
+          "appetite": -0.7662724345712282,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "99",
+          "club": 5,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -2.390578414710912,
+          "marginal": -1.8405784147109119,
+          "appetite": -1.8405784147109119,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "99",
+          "club": 0,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.0988019232997486,
+          "marginal": -0.5488019232997485,
+          "appetite": -0.5488019232997485,
+          "ahead": 11,
+          "health": 1.0
+        },
+        {
+          "player": "128",
+          "club": 2,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -2.1690521799822244,
+          "marginal": -1.6190521799822244,
+          "appetite": -1.6190521799822244,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "128",
+          "club": 11,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.589519250983074,
+          "marginal": -1.839519250983074,
+          "appetite": -1.839519250983074,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "128",
+          "club": 6,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -2.1310591502280585,
+          "marginal": -1.5810591502280584,
+          "appetite": -1.5810591502280584,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "128",
+          "club": 3,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -3.7749020846200265,
+          "marginal": -3.2249020846200267,
+          "appetite": -3.2249020846200267,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "128",
+          "club": 3,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -3.7749020846200265,
+          "marginal": -4.0249020846200265,
+          "appetite": -4.0249020846200265,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "128",
+          "club": 1,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.794310280220079,
+          "marginal": -2.044310280220079,
+          "appetite": -2.044310280220079,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "128",
+          "club": 1,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.794310280220079,
+          "marginal": -1.244310280220079,
+          "appetite": -1.244310280220079,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "128",
+          "club": 2,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.1690521799822244,
+          "marginal": -2.4190521799822244,
+          "appetite": -2.4190521799822244,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "128",
+          "club": 8,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.694231156075078,
+          "marginal": -1.944231156075078,
+          "appetite": -1.944231156075078,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "128",
+          "club": 5,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.4427372672578191,
+          "marginal": -1.6927372672578191,
+          "appetite": -1.6927372672578191,
+          "ahead": 10,
+          "health": 1.0
+        },
+        {
+          "player": "128",
+          "club": 0,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.4244567910900012,
+          "marginal": -1.6744567910900012,
+          "appetite": -1.6744567910900012,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "128",
+          "club": 4,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.606913801035602,
+          "marginal": -1.856913801035602,
+          "appetite": -1.856913801035602,
+          "ahead": 10,
+          "health": 1.0
+        },
+        {
+          "player": "128",
+          "club": 4,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.606913801035602,
+          "marginal": -1.056913801035602,
+          "appetite": -1.056913801035602,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "128",
+          "club": 9,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -0.9407814114740158,
+          "marginal": -0.3907814114740158,
+          "appetite": -0.3907814114740158,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "128",
+          "club": 6,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.1310591502280585,
+          "marginal": -2.3810591502280585,
+          "appetite": -2.3810591502280585,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "128",
+          "club": 7,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.0511517923925413,
+          "marginal": -2.3011517923925413,
+          "appetite": -2.3011517923925413,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "128",
+          "club": 8,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.694231156075078,
+          "marginal": -1.144231156075078,
+          "appetite": -1.144231156075078,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "128",
+          "club": 9,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.9407814114740158,
+          "marginal": -1.1907814114740158,
+          "appetite": -1.1907814114740158,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "128",
+          "club": 10,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.6615968782347073,
+          "marginal": -1.1115968782347072,
+          "appetite": -1.1115968782347072,
+          "ahead": 10,
+          "health": 1.0
+        },
+        {
+          "player": "128",
+          "club": 11,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.589519250983074,
+          "marginal": -1.039519250983074,
+          "appetite": -1.039519250983074,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "128",
+          "club": 5,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.4427372672578191,
+          "marginal": -0.8927372672578191,
+          "appetite": -0.8927372672578191,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "128",
+          "club": 0,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.4244567910900012,
+          "marginal": -0.8744567910900012,
+          "appetite": -0.8744567910900012,
+          "ahead": 11,
+          "health": 1.0
+        },
+        {
+          "player": "265",
+          "club": 8,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.896135849858625,
+          "marginal": -1.146135849858625,
+          "appetite": -0.9242077915235231,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "265",
+          "club": 5,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.7115520634012942,
+          "marginal": -1.9615520634012942,
+          "appetite": -1.8009004632357508,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "265",
+          "club": 10,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.6742135003809946,
+          "marginal": -0.9242135003809946,
+          "appetite": -0.9242135003809946,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "265",
+          "club": 3,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.6081760202256854,
+          "marginal": -0.8581760202256854,
+          "appetite": -0.8581760202256854,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "265",
+          "club": 0,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.6579374186053633,
+          "marginal": -1.9079374186053633,
+          "appetite": -1.9079374186053633,
+          "ahead": 10,
+          "health": 1.0
+        },
+        {
+          "player": "265",
+          "club": 11,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.6667676111459966,
+          "marginal": -1.9167676111459966,
+          "appetite": -1.8058035819784457,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "265",
+          "club": 9,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.3972570075652981,
+          "marginal": -1.6472570075652981,
+          "appetite": -1.6472570075652981,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "265",
+          "club": 6,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.71647442949181,
+          "marginal": -1.96647442949181,
+          "appetite": -1.855510400324259,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "265",
+          "club": 1,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.618320827382296,
+          "marginal": -1.068320827382296,
+          "appetite": -1.068320827382296,
+          "ahead": 5,
+          "health": 1.0
+        },
+        {
+          "player": "265",
+          "club": 7,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.1042072356481172,
+          "marginal": -0.5542072356481171,
+          "appetite": -0.4432432064805662,
+          "ahead": 3,
+          "health": 1.0
+        },
+        {
+          "player": "265",
+          "club": 2,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.6786495282828382,
+          "marginal": -1.9286495282828382,
+          "appetite": -1.9286495282828382,
+          "ahead": 11,
+          "health": 1.0
+        },
+        {
+          "player": "265",
+          "club": 3,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -0.6081760202256854,
+          "marginal": -0.058176020225685354,
+          "appetite": -0.058176020225685354,
+          "ahead": 0,
+          "health": 1.0
+        },
+        {
+          "player": "265",
+          "club": 4,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.6676299462785011,
+          "marginal": -1.9176299462785011,
+          "appetite": -1.9176299462785011,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "265",
+          "club": 4,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.6676299462785011,
+          "marginal": -1.117629946278501,
+          "appetite": -1.117629946278501,
+          "ahead": 0,
+          "health": 1.0
+        },
+        {
+          "player": "265",
+          "club": 5,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.7115520634012942,
+          "marginal": -1.1615520634012941,
+          "appetite": -1.1615520634012941,
+          "ahead": 3,
+          "health": 1.0
+        },
+        {
+          "player": "265",
+          "club": 9,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.3972570075652981,
+          "marginal": -0.8472570075652981,
+          "appetite": -0.8472570075652981,
+          "ahead": 2,
+          "health": 1.0
+        },
+        {
+          "player": "265",
+          "club": 8,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -0.896135849858625,
+          "marginal": -0.346135849858625,
+          "appetite": -0.346135849858625,
+          "ahead": 3,
+          "health": 1.0
+        },
+        {
+          "player": "265",
+          "club": 10,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -0.6742135003809946,
+          "marginal": -0.12421350038099455,
+          "appetite": -0.12421350038099455,
+          "ahead": 3,
+          "health": 1.0
+        },
+        {
+          "player": "265",
+          "club": 0,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.6579374186053633,
+          "marginal": -1.1079374186053632,
+          "appetite": -1.1079374186053632,
+          "ahead": 4,
+          "health": 1.0
+        },
+        {
+          "player": "265",
+          "club": 2,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.6786495282828382,
+          "marginal": -1.1286495282828382,
+          "appetite": -1.1286495282828382,
+          "ahead": 5,
+          "health": 1.0
+        },
+        {
+          "player": "265",
+          "club": 6,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.71647442949181,
+          "marginal": -1.16647442949181,
+          "appetite": -1.16647442949181,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "265",
+          "club": 1,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.618320827382296,
+          "marginal": -1.868320827382296,
+          "appetite": -1.868320827382296,
+          "ahead": 12,
+          "health": 1.0
+        },
+        {
+          "player": "265",
+          "club": 7,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.1042072356481172,
+          "marginal": -1.3542072356481172,
+          "appetite": -1.3542072356481172,
+          "ahead": 11,
+          "health": 1.0
+        },
+        {
+          "player": "392",
+          "club": 8,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.9508663754541538,
+          "marginal": -2.2008663754541535,
+          "appetite": -2.2008663754541535,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "392",
+          "club": 5,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.8710772059215188,
+          "marginal": -2.1210772059215186,
+          "appetite": -1.9828151162483552,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "392",
+          "club": 10,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.0459700516596273,
+          "marginal": -2.2959700516596273,
+          "appetite": -2.2959700516596273,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "392",
+          "club": 3,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.0537450240139234,
+          "marginal": -2.3037450240139234,
+          "appetite": -2.3037450240139234,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "392",
+          "club": 0,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.942873899520735,
+          "marginal": -3.192873899520735,
+          "appetite": -3.192873899520735,
+          "ahead": 10,
+          "health": 1.0
+        },
+        {
+          "player": "392",
+          "club": 11,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.2955349182886358,
+          "marginal": -2.5455349182886358,
+          "appetite": -2.5455349182886358,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "392",
+          "club": 9,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.0446806959181036,
+          "marginal": -1.2946806959181036,
+          "appetite": -1.1546806959181035,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "392",
+          "club": 6,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.5052841418401175,
+          "marginal": -2.7552841418401175,
+          "appetite": -2.7552841418401175,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "392",
+          "club": 1,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -2.341841194802102,
+          "marginal": -1.791841194802102,
+          "appetite": -1.791841194802102,
+          "ahead": 5,
+          "health": 1.0
+        },
+        {
+          "player": "392",
+          "club": 7,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.8541370457219104,
+          "marginal": -1.3041370457219104,
+          "appetite": -1.3041370457219104,
+          "ahead": 3,
+          "health": 1.0
+        },
+        {
+          "player": "392",
+          "club": 2,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.866003932828294,
+          "marginal": -2.116003932828294,
+          "appetite": -2.116003932828294,
+          "ahead": 11,
+          "health": 1.0
+        },
+        {
+          "player": "392",
+          "club": 3,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -2.0537450240139234,
+          "marginal": -1.5037450240139234,
+          "appetite": -1.5037450240139234,
+          "ahead": 0,
+          "health": 1.0
+        },
+        {
+          "player": "392",
+          "club": 4,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.637876431008388,
+          "marginal": -1.887876431008388,
+          "appetite": -1.887876431008388,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "392",
+          "club": 4,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.637876431008388,
+          "marginal": -1.087876431008388,
+          "appetite": -1.087876431008388,
+          "ahead": 2,
+          "health": 1.0
+        },
+        {
+          "player": "392",
+          "club": 5,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.8710772059215188,
+          "marginal": -1.3210772059215188,
+          "appetite": -1.3210772059215188,
+          "ahead": 4,
+          "health": 1.0
+        },
+        {
+          "player": "392",
+          "club": 9,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.0446806959181036,
+          "marginal": -0.4946806959181036,
+          "appetite": -0.4946806959181036,
+          "ahead": 4,
+          "health": 1.0
+        },
+        {
+          "player": "392",
+          "club": 8,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.9508663754541538,
+          "marginal": -1.4008663754541537,
+          "appetite": -1.4008663754541537,
+          "ahead": 3,
+          "health": 1.0
+        },
+        {
+          "player": "392",
+          "club": 10,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -2.0459700516596273,
+          "marginal": -1.4959700516596273,
+          "appetite": -1.4959700516596273,
+          "ahead": 3,
+          "health": 1.0
+        },
+        {
+          "player": "392",
+          "club": 0,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -2.942873899520735,
+          "marginal": -2.392873899520735,
+          "appetite": -2.392873899520735,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "392",
+          "club": 2,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.866003932828294,
+          "marginal": -1.316003932828294,
+          "appetite": -1.316003932828294,
+          "ahead": 5,
+          "health": 1.0
+        },
+        {
+          "player": "392",
+          "club": 6,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -2.5052841418401175,
+          "marginal": -1.9552841418401175,
+          "appetite": -1.9552841418401175,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "392",
+          "club": 1,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.341841194802102,
+          "marginal": -2.591841194802102,
+          "appetite": -2.591841194802102,
+          "ahead": 12,
+          "health": 1.0
+        },
+        {
+          "player": "392",
+          "club": 7,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.8541370457219104,
+          "marginal": -2.1041370457219104,
+          "appetite": -2.1041370457219104,
+          "ahead": 12,
+          "health": 1.0
+        },
+        {
+          "player": "619",
+          "club": 2,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.4554620810952301,
+          "marginal": -0.9054620810952301,
+          "appetite": -0.9054620810952301,
+          "ahead": 5,
+          "health": 1.0
+        },
+        {
+          "player": "619",
+          "club": 11,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.8084313800699845,
+          "marginal": -2.0584313800699845,
+          "appetite": -2.0584313800699845,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "619",
+          "club": 6,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.07827552344238,
+          "marginal": -0.5282755234423799,
+          "appetite": -0.5282755234423799,
+          "ahead": 4,
+          "health": 1.0
+        },
+        {
+          "player": "619",
+          "club": 3,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -0.6320690128924198,
+          "marginal": -0.08206901289241975,
+          "appetite": -0.08206901289241975,
+          "ahead": 4,
+          "health": 1.0
+        },
+        {
+          "player": "619",
+          "club": 3,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.6320690128924198,
+          "marginal": -0.8820690128924198,
+          "appetite": -0.8820690128924198,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "619",
+          "club": 1,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.2151702815068728,
+          "marginal": -1.4651702815068728,
+          "appetite": -1.4651702815068728,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "619",
+          "club": 1,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.2151702815068728,
+          "marginal": -0.6651702815068727,
+          "appetite": -0.6651702815068727,
+          "ahead": 2,
+          "health": 1.0
+        },
+        {
+          "player": "619",
+          "club": 2,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.4554620810952301,
+          "marginal": -1.7054620810952301,
+          "appetite": -1.7054620810952301,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "619",
+          "club": 8,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -2.101315212200279,
+          "marginal": -2.351315212200279,
+          "appetite": -2.351315212200279,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "619",
+          "club": 5,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.8453663910445092,
+          "marginal": -1.095366391044509,
+          "appetite": -1.095366391044509,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "619",
+          "club": 0,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.6885846954152344,
+          "marginal": -1.9385846954152344,
+          "appetite": -1.9385846954152344,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "619",
+          "club": 4,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.6492257807699817,
+          "marginal": -1.8992257807699817,
+          "appetite": -1.8992257807699817,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "619",
+          "club": 4,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.6492257807699817,
+          "marginal": -1.0992257807699817,
+          "appetite": -1.0992257807699817,
+          "ahead": 4,
+          "health": 1.0
+        },
+        {
+          "player": "619",
+          "club": 9,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -0.6348981731084276,
+          "marginal": -0.08489817310842751,
+          "appetite": -0.08489817310842751,
+          "ahead": 2,
+          "health": 1.0
+        },
+        {
+          "player": "619",
+          "club": 6,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.07827552344238,
+          "marginal": -1.32827552344238,
+          "appetite": -1.32827552344238,
+          "ahead": 8,
+          "health": 1.0
+        },
+        {
+          "player": "619",
+          "club": 7,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -1.6834512928839775,
+          "marginal": -1.9334512928839775,
+          "appetite": -1.9334512928839775,
+          "ahead": 9,
+          "health": 1.0
+        },
+        {
+          "player": "619",
+          "club": 8,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -2.101315212200279,
+          "marginal": -1.5513152122002791,
+          "appetite": -1.5513152122002791,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "619",
+          "club": 9,
+          "league": "first",
+          "reason": "below_replacement",
+          "rate": -0.6348981731084276,
+          "marginal": -0.8848981731084276,
+          "appetite": -0.8848981731084276,
+          "ahead": 6,
+          "health": 1.0
+        },
+        {
+          "player": "619",
+          "club": 10,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.0418459123081139,
+          "marginal": -0.4918459123081138,
+          "appetite": -0.4918459123081138,
+          "ahead": 7,
+          "health": 1.0
+        },
+        {
+          "player": "619",
+          "club": 11,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.8084313800699845,
+          "marginal": -1.2584313800699845,
+          "appetite": -1.2584313800699845,
+          "ahead": 4,
+          "health": 1.0
+        },
+        {
+          "player": "619",
+          "club": 5,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -0.8453663910445092,
+          "marginal": -0.2953663910445091,
+          "appetite": -0.2953663910445091,
+          "ahead": 4,
+          "health": 1.0
+        },
+        {
+          "player": "619",
+          "club": 0,
+          "league": "farm",
+          "reason": "below_replacement",
+          "rate": -1.6885846954152344,
+          "marginal": -1.1385846954152343,
+          "appetite": -1.1385846954152343,
+          "ahead": 6,
+          "health": 1.0
+        }
+      ]
+    }
+  ],
+  "corrected_attribution": [
+    {
+      "seed": 509,
+      "year": 2032,
+      "scenarios": {
+        "promotion0-exit0-recency0": {
+          "unsigned": [
+            150,
+            158,
+            162,
+            200,
+            222,
+            238,
+            282,
+            285,
+            298,
+            305,
+            407,
+            408,
+            435,
+            447,
+            509,
+            521,
+            548,
+            556,
+            632,
+            648,
+            713,
+            719
+          ],
+          "reasons": {
+            "released/no_quote": 21,
+            "released/quote": 1
+          },
+          "established": [],
+          "regulars": {
+            "BAT": {
+              "n": 121,
+              "median_salary": 32,
+              "mean_war": 1.656
+            },
+            "SP": {
+              "n": 61,
+              "median_salary": 36,
+              "mean_war": 1.733
+            },
+            "RP": {
+              "n": 85,
+              "median_salary": 16,
+              "mean_war": 0.599
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion0-exit1-recency0": {
+          "unsigned": [
+            150,
+            158,
+            162,
+            200,
+            222,
+            238,
+            282,
+            285,
+            298,
+            305,
+            407,
+            408,
+            435,
+            447,
+            509,
+            521,
+            548,
+            556,
+            632,
+            648,
+            692,
+            713,
+            719
+          ],
+          "reasons": {
+            "released/no_quote": 21,
+            "released/quote": 2
+          },
+          "established": [],
+          "regulars": {
+            "BAT": {
+              "n": 121,
+              "median_salary": 32,
+              "mean_war": 1.656
+            },
+            "SP": {
+              "n": 61,
+              "median_salary": 36,
+              "mean_war": 1.733
+            },
+            "RP": {
+              "n": 85,
+              "median_salary": 17,
+              "mean_war": 0.599
+            }
+          },
+          "salary_median": 9
+        },
+        "promotion0-exit0-recency1": {
+          "unsigned": [
+            150,
+            158,
+            162,
+            200,
+            222,
+            238,
+            282,
+            285,
+            298,
+            305,
+            407,
+            408,
+            435,
+            447,
+            509,
+            521,
+            548,
+            556,
+            632,
+            648,
+            713,
+            719
+          ],
+          "reasons": {
+            "released/no_quote": 21,
+            "released/quote": 1
+          },
+          "established": [],
+          "regulars": {
+            "BAT": {
+              "n": 121,
+              "median_salary": 33,
+              "mean_war": 1.656
+            },
+            "SP": {
+              "n": 61,
+              "median_salary": 36,
+              "mean_war": 1.733
+            },
+            "RP": {
+              "n": 85,
+              "median_salary": 17,
+              "mean_war": 0.599
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion0-exit1-recency1": {
+          "unsigned": [
+            150,
+            158,
+            162,
+            200,
+            222,
+            238,
+            282,
+            285,
+            298,
+            305,
+            407,
+            408,
+            435,
+            447,
+            509,
+            521,
+            548,
+            556,
+            632,
+            648,
+            692,
+            713,
+            719
+          ],
+          "reasons": {
+            "released/no_quote": 21,
+            "released/quote": 2
+          },
+          "established": [],
+          "regulars": {
+            "BAT": {
+              "n": 121,
+              "median_salary": 33,
+              "mean_war": 1.656
+            },
+            "SP": {
+              "n": 61,
+              "median_salary": 36,
+              "mean_war": 1.733
+            },
+            "RP": {
+              "n": 85,
+              "median_salary": 17,
+              "mean_war": 0.599
+            }
+          },
+          "salary_median": 9
+        },
+        "promotion1-exit0-recency0": {
+          "unsigned": [
+            150,
+            158,
+            162,
+            200,
+            222,
+            238,
+            282,
+            285,
+            298,
+            305,
+            407,
+            408,
+            435,
+            447,
+            463,
+            509,
+            521,
+            526,
+            548,
+            556,
+            632,
+            713,
+            719
+          ],
+          "reasons": {
+            "released/no_quote": 21,
+            "released/quote": 2
+          },
+          "established": [],
+          "regulars": {
+            "BAT": {
+              "n": 122,
+              "median_salary": 34.0,
+              "mean_war": 1.639
+            },
+            "SP": {
+              "n": 59,
+              "median_salary": 46,
+              "mean_war": 1.839
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 15,
+              "mean_war": 0.537
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion1-exit1-recency1": {
+          "unsigned": [
+            150,
+            158,
+            162,
+            200,
+            222,
+            238,
+            282,
+            285,
+            298,
+            305,
+            407,
+            408,
+            435,
+            447,
+            463,
+            509,
+            521,
+            548,
+            556,
+            632,
+            692,
+            713,
+            719
+          ],
+          "reasons": {
+            "released/no_quote": 22,
+            "released/quote": 1
+          },
+          "established": [],
+          "regulars": {
+            "BAT": {
+              "n": 122,
+              "median_salary": 36.0,
+              "mean_war": 1.639
+            },
+            "SP": {
+              "n": 59,
+              "median_salary": 48,
+              "mean_war": 1.839
+            },
+            "RP": {
+              "n": 86,
+              "median_salary": 16.5,
+              "mean_war": 0.53
+            }
+          },
+          "salary_median": 9
+        },
+        "promotion1-exit1-recency1-workload1": {
+          "unsigned": [
+            150,
+            158,
+            162,
+            200,
+            222,
+            238,
+            282,
+            285,
+            298,
+            305,
+            407,
+            408,
+            435,
+            447,
+            463,
+            509,
+            521,
+            548,
+            556,
+            632,
+            692,
+            719
+          ],
+          "reasons": {
+            "released/no_quote": 22
+          },
+          "established": [],
+          "regulars": {
+            "BAT": {
+              "n": 122,
+              "median_salary": 34.5,
+              "mean_war": 1.639
+            },
+            "SP": {
+              "n": 59,
+              "median_salary": 45,
+              "mean_war": 1.839
+            },
+            "RP": {
+              "n": 86,
+              "median_salary": 16.5,
+              "mean_war": 0.53
+            }
+          },
+          "salary_median": 9.0
+        }
+      }
+    },
+    {
+      "seed": 509,
+      "year": 2037,
+      "scenarios": {
+        "promotion0-exit0-recency0": {
+          "unsigned": [
+            5,
+            48,
+            70,
+            107,
+            117,
+            155,
+            167,
+            257,
+            275,
+            307,
+            330,
+            354,
+            357,
+            444,
+            508,
+            514,
+            534,
+            545,
+            797,
+            821,
+            852,
+            855,
+            888
+          ],
+          "reasons": {
+            "released/no_quote": 14,
+            "fa/no_quote": 4,
+            "released/quote": 4,
+            "fa/quote": 1
+          },
+          "established": [
+            {
+              "id": 545,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 11,
+              "rights": "released",
+              "quote": true
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 127,
+              "median_salary": 37,
+              "mean_war": 1.562
+            },
+            "SP": {
+              "n": 61,
+              "median_salary": 37,
+              "mean_war": 1.554
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 22,
+              "mean_war": 0.685
+            }
+          },
+          "salary_median": 9
+        },
+        "promotion0-exit1-recency0": {
+          "unsigned": [
+            5,
+            48,
+            70,
+            107,
+            117,
+            155,
+            167,
+            257,
+            275,
+            307,
+            330,
+            354,
+            357,
+            444,
+            514,
+            797,
+            821,
+            852,
+            855,
+            907
+          ],
+          "reasons": {
+            "released/no_quote": 15,
+            "fa/no_quote": 4,
+            "released/quote": 1
+          },
+          "established": [],
+          "regulars": {
+            "BAT": {
+              "n": 127,
+              "median_salary": 37,
+              "mean_war": 1.562
+            },
+            "SP": {
+              "n": 61,
+              "median_salary": 34,
+              "mean_war": 1.554
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 22,
+              "mean_war": 0.685
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion0-exit0-recency1": {
+          "unsigned": [
+            5,
+            45,
+            48,
+            70,
+            107,
+            111,
+            117,
+            155,
+            167,
+            257,
+            275,
+            307,
+            330,
+            354,
+            357,
+            444,
+            508,
+            514,
+            525,
+            545,
+            604,
+            782,
+            797,
+            821,
+            852,
+            855,
+            888
+          ],
+          "reasons": {
+            "fa/no_quote": 6,
+            "released/no_quote": 15,
+            "released/quote": 4,
+            "fa/quote": 2
+          },
+          "established": [
+            {
+              "id": 525,
+              "role": "B",
+              "war": -0.68043887784803,
+              "prior_salary": 11,
+              "rights": "fa",
+              "quote": true
+            },
+            {
+              "id": 545,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 11,
+              "rights": "released",
+              "quote": false
+            },
+            {
+              "id": 604,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 126,
+              "median_salary": 39.0,
+              "mean_war": 1.579
+            },
+            "SP": {
+              "n": 61,
+              "median_salary": 36,
+              "mean_war": 1.554
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 20,
+              "mean_war": 0.685
+            }
+          },
+          "salary_median": 9
+        },
+        "promotion0-exit1-recency1": {
+          "unsigned": [
+            5,
+            48,
+            70,
+            107,
+            111,
+            117,
+            155,
+            167,
+            257,
+            275,
+            307,
+            330,
+            354,
+            357,
+            444,
+            514,
+            604,
+            797,
+            821,
+            852,
+            855,
+            907
+          ],
+          "reasons": {
+            "fa/no_quote": 6,
+            "released/no_quote": 15,
+            "released/quote": 1
+          },
+          "established": [
+            {
+              "id": 604,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 127,
+              "median_salary": 39,
+              "mean_war": 1.562
+            },
+            "SP": {
+              "n": 61,
+              "median_salary": 36,
+              "mean_war": 1.554
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 21,
+              "mean_war": 0.685
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion1-exit0-recency0": {
+          "unsigned": [
+            5,
+            48,
+            70,
+            73,
+            107,
+            117,
+            155,
+            167,
+            176,
+            257,
+            275,
+            307,
+            330,
+            354,
+            357,
+            386,
+            444,
+            508,
+            514,
+            792,
+            797,
+            852,
+            855
+          ],
+          "reasons": {
+            "released/no_quote": 14,
+            "fa/no_quote": 5,
+            "released/quote": 3,
+            "fa/quote": 1
+          },
+          "established": [
+            {
+              "id": 386,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": true
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 128,
+              "median_salary": 33.0,
+              "mean_war": 1.59
+            },
+            "SP": {
+              "n": 58,
+              "median_salary": 41.0,
+              "mean_war": 1.598
+            },
+            "RP": {
+              "n": 85,
+              "median_salary": 19,
+              "mean_war": 0.713
+            }
+          },
+          "salary_median": 9
+        },
+        "promotion1-exit1-recency1": {
+          "unsigned": [
+            5,
+            44,
+            48,
+            70,
+            107,
+            111,
+            117,
+            155,
+            167,
+            176,
+            257,
+            275,
+            307,
+            330,
+            354,
+            357,
+            444,
+            508,
+            514,
+            604,
+            797,
+            821,
+            852,
+            855,
+            907
+          ],
+          "reasons": {
+            "fa/no_quote": 7,
+            "released/no_quote": 16,
+            "fa/quote": 1,
+            "released/quote": 1
+          },
+          "established": [
+            {
+              "id": 604,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 128,
+              "median_salary": 34.0,
+              "mean_war": 1.59
+            },
+            "SP": {
+              "n": 58,
+              "median_salary": 40.0,
+              "mean_war": 1.598
+            },
+            "RP": {
+              "n": 85,
+              "median_salary": 21,
+              "mean_war": 0.713
+            }
+          },
+          "salary_median": 9
+        },
+        "promotion1-exit1-recency1-workload1": {
+          "unsigned": [
+            5,
+            44,
+            48,
+            70,
+            73,
+            107,
+            111,
+            117,
+            155,
+            167,
+            176,
+            257,
+            275,
+            307,
+            330,
+            354,
+            357,
+            444,
+            508,
+            514,
+            604,
+            797,
+            821,
+            852,
+            855,
+            907
+          ],
+          "reasons": {
+            "fa/no_quote": 7,
+            "released/no_quote": 16,
+            "released/quote": 2,
+            "fa/quote": 1
+          },
+          "established": [
+            {
+              "id": 604,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 128,
+              "median_salary": 34.5,
+              "mean_war": 1.59
+            },
+            "SP": {
+              "n": 58,
+              "median_salary": 38.5,
+              "mean_war": 1.598
+            },
+            "RP": {
+              "n": 85,
+              "median_salary": 21,
+              "mean_war": 0.713
+            }
+          },
+          "salary_median": 9.0
+        }
+      }
+    },
+    {
+      "seed": 510,
+      "year": 2032,
+      "scenarios": {
+        "promotion0-exit0-recency0": {
+          "unsigned": [
+            3,
+            42,
+            50,
+            88,
+            123,
+            154,
+            156,
+            164,
+            297,
+            314,
+            318,
+            331,
+            412,
+            447,
+            513,
+            580,
+            588,
+            589,
+            629,
+            637,
+            677,
+            714
+          ],
+          "reasons": {
+            "released/quote": 2,
+            "released/no_quote": 20
+          },
+          "established": [
+            {
+              "id": 314,
+              "role": "B",
+              "war": -0.07798806237292231,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 122,
+              "median_salary": 27.0,
+              "mean_war": 1.639
+            },
+            "RP": {
+              "n": 81,
+              "median_salary": 14,
+              "mean_war": 0.574
+            },
+            "SP": {
+              "n": 60,
+              "median_salary": 34.5,
+              "mean_war": 1.68
+            }
+          },
+          "salary_median": 9
+        },
+        "promotion0-exit1-recency0": {
+          "unsigned": [
+            3,
+            42,
+            50,
+            88,
+            123,
+            156,
+            164,
+            297,
+            314,
+            318,
+            331,
+            412,
+            447,
+            513,
+            580,
+            588,
+            589,
+            635,
+            637,
+            677,
+            681,
+            714
+          ],
+          "reasons": {
+            "released/no_quote": 19,
+            "released/quote": 3
+          },
+          "established": [
+            {
+              "id": 314,
+              "role": "B",
+              "war": -0.07798806237292231,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 122,
+              "median_salary": 28.5,
+              "mean_war": 1.639
+            },
+            "RP": {
+              "n": 81,
+              "median_salary": 14,
+              "mean_war": 0.574
+            },
+            "SP": {
+              "n": 60,
+              "median_salary": 34.5,
+              "mean_war": 1.68
+            }
+          },
+          "salary_median": 9
+        },
+        "promotion0-exit0-recency1": {
+          "unsigned": [
+            3,
+            42,
+            50,
+            88,
+            123,
+            154,
+            156,
+            164,
+            297,
+            314,
+            318,
+            331,
+            412,
+            447,
+            464,
+            513,
+            580,
+            588,
+            589,
+            629,
+            637,
+            677,
+            714
+          ],
+          "reasons": {
+            "released/quote": 3,
+            "released/no_quote": 20
+          },
+          "established": [
+            {
+              "id": 314,
+              "role": "B",
+              "war": -0.07798806237292231,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 122,
+              "median_salary": 27.0,
+              "mean_war": 1.639
+            },
+            "RP": {
+              "n": 81,
+              "median_salary": 14,
+              "mean_war": 0.574
+            },
+            "SP": {
+              "n": 60,
+              "median_salary": 36.0,
+              "mean_war": 1.68
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion0-exit1-recency1": {
+          "unsigned": [
+            3,
+            42,
+            50,
+            88,
+            123,
+            156,
+            164,
+            297,
+            314,
+            318,
+            331,
+            412,
+            447,
+            464,
+            513,
+            580,
+            588,
+            589,
+            629,
+            637,
+            677,
+            681,
+            714
+          ],
+          "reasons": {
+            "released/quote": 4,
+            "released/no_quote": 19
+          },
+          "established": [
+            {
+              "id": 314,
+              "role": "B",
+              "war": -0.07798806237292231,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 122,
+              "median_salary": 27.5,
+              "mean_war": 1.639
+            },
+            "RP": {
+              "n": 81,
+              "median_salary": 14,
+              "mean_war": 0.574
+            },
+            "SP": {
+              "n": 60,
+              "median_salary": 36.0,
+              "mean_war": 1.68
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion1-exit0-recency0": {
+          "unsigned": [
+            3,
+            42,
+            50,
+            88,
+            123,
+            154,
+            164,
+            251,
+            297,
+            314,
+            318,
+            325,
+            331,
+            412,
+            447,
+            464,
+            473,
+            493,
+            513,
+            580,
+            588,
+            629,
+            635,
+            637,
+            677,
+            714
+          ],
+          "reasons": {
+            "released/quote": 7,
+            "released/no_quote": 19
+          },
+          "established": [
+            {
+              "id": 314,
+              "role": "B",
+              "war": -0.07773346203503667,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 121,
+              "median_salary": 27,
+              "mean_war": 1.654
+            },
+            "RP": {
+              "n": 86,
+              "median_salary": 17.0,
+              "mean_war": 0.607
+            },
+            "SP": {
+              "n": 60,
+              "median_salary": 37.0,
+              "mean_war": 1.726
+            }
+          },
+          "salary_median": 9.5
+        },
+        "promotion1-exit1-recency1": {
+          "unsigned": [
+            3,
+            42,
+            50,
+            88,
+            123,
+            164,
+            297,
+            314,
+            318,
+            331,
+            412,
+            447,
+            464,
+            473,
+            493,
+            513,
+            580,
+            588,
+            595,
+            629,
+            635,
+            637,
+            677,
+            714
+          ],
+          "reasons": {
+            "released/quote": 6,
+            "released/no_quote": 18
+          },
+          "established": [
+            {
+              "id": 314,
+              "role": "B",
+              "war": -0.07773346203503667,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 121,
+              "median_salary": 28,
+              "mean_war": 1.654
+            },
+            "RP": {
+              "n": 86,
+              "median_salary": 17.5,
+              "mean_war": 0.607
+            },
+            "SP": {
+              "n": 60,
+              "median_salary": 38.0,
+              "mean_war": 1.726
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion1-exit1-recency1-workload1": {
+          "unsigned": [
+            3,
+            42,
+            50,
+            88,
+            123,
+            164,
+            297,
+            314,
+            318,
+            331,
+            412,
+            447,
+            464,
+            473,
+            493,
+            513,
+            580,
+            588,
+            595,
+            629,
+            635,
+            637,
+            677,
+            714
+          ],
+          "reasons": {
+            "released/quote": 6,
+            "released/no_quote": 18
+          },
+          "established": [
+            {
+              "id": 314,
+              "role": "B",
+              "war": -0.07773346203503667,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "BAT": {
+              "n": 121,
+              "median_salary": 27,
+              "mean_war": 1.654
+            },
+            "RP": {
+              "n": 86,
+              "median_salary": 18.0,
+              "mean_war": 0.607
+            },
+            "SP": {
+              "n": 60,
+              "median_salary": 36.5,
+              "mean_war": 1.726
+            }
+          },
+          "salary_median": 9.0
+        }
+      }
+    },
+    {
+      "seed": 510,
+      "year": 2037,
+      "scenarios": {
+        "promotion0-exit0-recency0": {
+          "unsigned": [
+            36,
+            41,
+            84,
+            95,
+            99,
+            107,
+            115,
+            117,
+            128,
+            216,
+            230,
+            251,
+            265,
+            282,
+            293,
+            305,
+            350,
+            380,
+            392,
+            487,
+            497,
+            541,
+            542,
+            595,
+            598,
+            619,
+            870,
+            921,
+            939
+          ],
+          "reasons": {
+            "released/no_quote": 19,
+            "fa/no_quote": 7,
+            "released/quote": 3
+          },
+          "established": [
+            {
+              "id": 41,
+              "role": "P",
+              "war": -0.39430868050701773,
+              "prior_salary": 6,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 216,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            },
+            {
+              "id": 392,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 541,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            },
+            {
+              "id": 619,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "SP": {
+              "n": 59,
+              "median_salary": 38,
+              "mean_war": 1.5
+            },
+            "BAT": {
+              "n": 123,
+              "median_salary": 39,
+              "mean_war": 1.605
+            },
+            "RP": {
+              "n": 86,
+              "median_salary": 20.0,
+              "mean_war": 0.732
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion0-exit1-recency0": {
+          "unsigned": [
+            36,
+            41,
+            84,
+            95,
+            99,
+            107,
+            115,
+            117,
+            128,
+            216,
+            230,
+            251,
+            265,
+            282,
+            293,
+            305,
+            350,
+            380,
+            392,
+            487,
+            490,
+            497,
+            541,
+            542,
+            595,
+            598,
+            619,
+            870,
+            921
+          ],
+          "reasons": {
+            "released/no_quote": 18,
+            "fa/no_quote": 7,
+            "released/quote": 4
+          },
+          "established": [
+            {
+              "id": 41,
+              "role": "P",
+              "war": -0.39430868050701773,
+              "prior_salary": 6,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 216,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            },
+            {
+              "id": 392,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 541,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            },
+            {
+              "id": 619,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "SP": {
+              "n": 59,
+              "median_salary": 38,
+              "mean_war": 1.5
+            },
+            "BAT": {
+              "n": 123,
+              "median_salary": 39,
+              "mean_war": 1.605
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 20,
+              "mean_war": 0.707
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion0-exit0-recency1": {
+          "unsigned": [
+            36,
+            41,
+            84,
+            95,
+            99,
+            107,
+            115,
+            117,
+            128,
+            191,
+            230,
+            239,
+            251,
+            265,
+            282,
+            293,
+            305,
+            319,
+            350,
+            380,
+            392,
+            415,
+            487,
+            497,
+            541,
+            542,
+            595,
+            606,
+            619,
+            870,
+            921,
+            939
+          ],
+          "reasons": {
+            "released/no_quote": 18,
+            "fa/no_quote": 7,
+            "released/quote": 4,
+            "fa/quote": 3
+          },
+          "established": [
+            {
+              "id": 41,
+              "role": "P",
+              "war": -0.39430868050701773,
+              "prior_salary": 6,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 191,
+              "role": "B",
+              "war": -0.39027657182709996,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": true
+            },
+            {
+              "id": 239,
+              "role": "B",
+              "war": -1.257579494193391,
+              "prior_salary": 8,
+              "rights": "released",
+              "quote": true
+            },
+            {
+              "id": 392,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 541,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": true
+            },
+            {
+              "id": 619,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "SP": {
+              "n": 59,
+              "median_salary": 33,
+              "mean_war": 1.5
+            },
+            "BAT": {
+              "n": 123,
+              "median_salary": 40,
+              "mean_war": 1.605
+            },
+            "RP": {
+              "n": 86,
+              "median_salary": 19.5,
+              "mean_war": 0.732
+            }
+          },
+          "salary_median": 9
+        },
+        "promotion0-exit1-recency1": {
+          "unsigned": [
+            36,
+            41,
+            84,
+            95,
+            99,
+            107,
+            115,
+            117,
+            128,
+            191,
+            230,
+            239,
+            251,
+            265,
+            282,
+            293,
+            305,
+            319,
+            350,
+            380,
+            392,
+            415,
+            487,
+            497,
+            542,
+            595,
+            598,
+            606,
+            619,
+            870,
+            921
+          ],
+          "reasons": {
+            "fa/no_quote": 7,
+            "released/no_quote": 17,
+            "released/quote": 4,
+            "fa/quote": 3
+          },
+          "established": [
+            {
+              "id": 41,
+              "role": "P",
+              "war": -0.39430868050701773,
+              "prior_salary": 6,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 191,
+              "role": "B",
+              "war": -0.39027657182709996,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": true
+            },
+            {
+              "id": 239,
+              "role": "B",
+              "war": -1.257579494193391,
+              "prior_salary": 8,
+              "rights": "released",
+              "quote": true
+            },
+            {
+              "id": 392,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 619,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "SP": {
+              "n": 59,
+              "median_salary": 33,
+              "mean_war": 1.5
+            },
+            "BAT": {
+              "n": 123,
+              "median_salary": 40,
+              "mean_war": 1.605
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 20,
+              "mean_war": 0.707
+            }
+          },
+          "salary_median": 9.0
+        },
+        "promotion1-exit0-recency0": {
+          "unsigned": [
+            8,
+            84,
+            95,
+            99,
+            107,
+            115,
+            117,
+            128,
+            216,
+            230,
+            282,
+            293,
+            305,
+            350,
+            380,
+            392,
+            454,
+            472,
+            487,
+            496,
+            497,
+            515,
+            541,
+            542,
+            595,
+            619,
+            870,
+            921,
+            939
+          ],
+          "reasons": {
+            "released/no_quote": 20,
+            "fa/no_quote": 4,
+            "released/quote": 3,
+            "fa/quote": 2
+          },
+          "established": [
+            {
+              "id": 8,
+              "role": "B",
+              "war": -1.1103176237105632,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": true
+            },
+            {
+              "id": 216,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            },
+            {
+              "id": 392,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 496,
+              "role": "B",
+              "war": -0.6912967969622451,
+              "prior_salary": 16,
+              "rights": "fa",
+              "quote": true
+            },
+            {
+              "id": 515,
+              "role": "P",
+              "war": -0.04919973980748738,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": true
+            },
+            {
+              "id": 541,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": false
+            },
+            {
+              "id": 619,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "SP": {
+              "n": 60,
+              "median_salary": 32.5,
+              "mean_war": 1.563
+            },
+            "BAT": {
+              "n": 122,
+              "median_salary": 39.0,
+              "mean_war": 1.619
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 19,
+              "mean_war": 0.659
+            }
+          },
+          "salary_median": 10
+        },
+        "promotion1-exit1-recency1": {
+          "unsigned": [
+            8,
+            84,
+            95,
+            99,
+            107,
+            115,
+            117,
+            128,
+            191,
+            230,
+            251,
+            265,
+            282,
+            293,
+            303,
+            305,
+            350,
+            380,
+            392,
+            425,
+            454,
+            458,
+            487,
+            496,
+            497,
+            515,
+            522,
+            542,
+            595,
+            619,
+            870,
+            921,
+            939
+          ],
+          "reasons": {
+            "released/no_quote": 19,
+            "fa/no_quote": 8,
+            "released/quote": 3,
+            "fa/quote": 3
+          },
+          "established": [
+            {
+              "id": 8,
+              "role": "B",
+              "war": -1.1103176237105632,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 191,
+              "role": "B",
+              "war": -0.37936197963543666,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": true
+            },
+            {
+              "id": 392,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 425,
+              "role": "B",
+              "war": -1.9208298069797434,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 496,
+              "role": "B",
+              "war": -0.6912967969622451,
+              "prior_salary": 16,
+              "rights": "fa",
+              "quote": true
+            },
+            {
+              "id": 515,
+              "role": "P",
+              "war": -0.04919973980748738,
+              "prior_salary": 5,
+              "rights": "released",
+              "quote": true
+            },
+            {
+              "id": 522,
+              "role": "B",
+              "war": -0.8215296386270566,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 619,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "SP": {
+              "n": 60,
+              "median_salary": 34.0,
+              "mean_war": 1.563
+            },
+            "BAT": {
+              "n": 121,
+              "median_salary": 42,
+              "mean_war": 1.648
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 22,
+              "mean_war": 0.659
+            }
+          },
+          "salary_median": 10
+        },
+        "promotion1-exit1-recency1-workload1": {
+          "unsigned": [
+            8,
+            36,
+            84,
+            95,
+            99,
+            107,
+            115,
+            117,
+            128,
+            184,
+            191,
+            230,
+            265,
+            282,
+            293,
+            305,
+            350,
+            380,
+            392,
+            425,
+            454,
+            458,
+            472,
+            487,
+            496,
+            497,
+            522,
+            542,
+            595,
+            619,
+            870,
+            921,
+            939
+          ],
+          "reasons": {
+            "released/no_quote": 19,
+            "released/quote": 3,
+            "fa/no_quote": 8,
+            "fa/quote": 3
+          },
+          "established": [
+            {
+              "id": 8,
+              "role": "B",
+              "war": -1.1103176237105632,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 191,
+              "role": "B",
+              "war": -0.37936197963543666,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": true
+            },
+            {
+              "id": 392,
+              "role": "B",
+              "war": 0,
+              "prior_salary": 7,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 425,
+              "role": "B",
+              "war": -1.9208298069797434,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 496,
+              "role": "B",
+              "war": -0.6912967969622451,
+              "prior_salary": 16,
+              "rights": "fa",
+              "quote": true
+            },
+            {
+              "id": 522,
+              "role": "B",
+              "war": -0.8215296386270566,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            },
+            {
+              "id": 619,
+              "role": "P",
+              "war": 0,
+              "prior_salary": 5,
+              "rights": "fa",
+              "quote": false
+            }
+          ],
+          "regulars": {
+            "SP": {
+              "n": 61,
+              "median_salary": 32,
+              "mean_war": 1.536
+            },
+            "BAT": {
+              "n": 121,
+              "median_salary": 41,
+              "mean_war": 1.648
+            },
+            "RP": {
+              "n": 87,
+              "median_salary": 20,
+              "mean_war": 0.659
+            }
+          },
+          "salary_median": 9
+        }
+      }
+    }
+  ]
+}

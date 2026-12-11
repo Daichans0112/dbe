@@ -1,0 +1,384 @@
+{
+  "seed": 42,
+  "world_years": 2,
+  "clubs": 12,
+  "games": [
+    143,
+    120
+  ],
+  "selection_v1": [
+    {
+      "role": "B",
+      "kind": "coach_focus",
+      "eligible": 10,
+      "selected": 10,
+      "accepted": 8
+    },
+    {
+      "role": "B",
+      "kind": "farm_catcher",
+      "eligible": 1,
+      "selected": 1,
+      "accepted": 1
+    },
+    {
+      "role": "B",
+      "kind": "late_advance",
+      "eligible": 5,
+      "selected": 3,
+      "accepted": 1
+    },
+    {
+      "role": "B",
+      "kind": "potential_development",
+      "eligible": 1,
+      "selected": 1,
+      "accepted": 1
+    },
+    {
+      "role": "B",
+      "kind": "productive_contact",
+      "eligible": 4,
+      "selected": 2,
+      "accepted": 1
+    },
+    {
+      "role": "B",
+      "kind": "promotion_preparation",
+      "eligible": 9,
+      "selected": 9,
+      "accepted": 7
+    },
+    {
+      "role": "B",
+      "kind": "recovery",
+      "eligible": 7,
+      "selected": 7,
+      "accepted": 7
+    },
+    {
+      "role": "B",
+      "kind": "restore_contact",
+      "eligible": 22,
+      "selected": 21,
+      "accepted": 12
+    },
+    {
+      "role": "B",
+      "kind": "running_adjustment",
+      "eligible": 17,
+      "selected": 8,
+      "accepted": 5
+    },
+    {
+      "role": "B",
+      "kind": "secondary_position",
+      "eligible": 24,
+      "selected": 8,
+      "accepted": 7
+    },
+    {
+      "role": "B",
+      "kind": "technical_research",
+      "eligible": 1,
+      "selected": 1,
+      "accepted": 1
+    },
+    {
+      "role": "B",
+      "kind": "two_out_power",
+      "eligible": 12,
+      "selected": 9,
+      "accepted": 6
+    },
+    {
+      "role": "B",
+      "kind": "veteran_throwing",
+      "eligible": 8,
+      "selected": 7,
+      "accepted": 1
+    },
+    {
+      "role": "P",
+      "kind": "career_adaptation",
+      "eligible": 4,
+      "selected": 4,
+      "accepted": 2
+    },
+    {
+      "role": "P",
+      "kind": "coach_focus",
+      "eligible": 6,
+      "selected": 6,
+      "accepted": 4
+    },
+    {
+      "role": "P",
+      "kind": "groundball_escape",
+      "eligible": 29,
+      "selected": 14,
+      "accepted": 8
+    },
+    {
+      "role": "P",
+      "kind": "hold_runner",
+      "eligible": 8,
+      "selected": 0,
+      "accepted": 0
+    },
+    {
+      "role": "P",
+      "kind": "open_base_escape",
+      "eligible": 7,
+      "selected": 6,
+      "accepted": 6
+    },
+    {
+      "role": "P",
+      "kind": "pitch_repertoire_review",
+      "eligible": 3,
+      "selected": 3,
+      "accepted": 3
+    },
+    {
+      "role": "P",
+      "kind": "potential_development",
+      "eligible": 1,
+      "selected": 1,
+      "accepted": 1
+    },
+    {
+      "role": "P",
+      "kind": "promotion_preparation",
+      "eligible": 10,
+      "selected": 10,
+      "accepted": 9
+    },
+    {
+      "role": "P",
+      "kind": "recovery",
+      "eligible": 1,
+      "selected": 1,
+      "accepted": 1
+    },
+    {
+      "role": "P",
+      "kind": "relief_return",
+      "eligible": 2,
+      "selected": 0,
+      "accepted": 0
+    },
+    {
+      "role": "P",
+      "kind": "runner_control",
+      "eligible": 26,
+      "selected": 26,
+      "accepted": 19
+    },
+    {
+      "role": "P",
+      "kind": "save_trial",
+      "eligible": 3,
+      "selected": 0,
+      "accepted": 0
+    },
+    {
+      "role": "P",
+      "kind": "short_start",
+      "eligible": 5,
+      "selected": 0,
+      "accepted": 0
+    },
+    {
+      "role": "P",
+      "kind": "zone_trial",
+      "eligible": 5,
+      "selected": 0,
+      "accepted": 0
+    }
+  ],
+  "selection_v2": [
+    {
+      "role": "B",
+      "kind": "coach_focus",
+      "eligible": 11,
+      "selected": 11,
+      "accepted": 8
+    },
+    {
+      "role": "B",
+      "kind": "farm_catcher",
+      "eligible": 1,
+      "selected": 1,
+      "accepted": 1
+    },
+    {
+      "role": "B",
+      "kind": "late_advance",
+      "eligible": 6,
+      "selected": 4,
+      "accepted": 2
+    },
+    {
+      "role": "B",
+      "kind": "potential_development",
+      "eligible": 1,
+      "selected": 1,
+      "accepted": 1
+    },
+    {
+      "role": "B",
+      "kind": "productive_contact",
+      "eligible": 4,
+      "selected": 2,
+      "accepted": 1
+    },
+    {
+      "role": "B",
+      "kind": "promotion_preparation",
+      "eligible": 9,
+      "selected": 9,
+      "accepted": 7
+    },
+    {
+      "role": "B",
+      "kind": "recovery",
+      "eligible": 8,
+      "selected": 8,
+      "accepted": 8
+    },
+    {
+      "role": "B",
+      "kind": "restore_contact",
+      "eligible": 15,
+      "selected": 9,
+      "accepted": 6
+    },
+    {
+      "role": "B",
+      "kind": "running_adjustment",
+      "eligible": 17,
+      "selected": 15,
+      "accepted": 9
+    },
+    {
+      "role": "B",
+      "kind": "running_red_light",
+      "eligible": 1,
+      "selected": 0,
+      "accepted": 0
+    },
+    {
+      "role": "B",
+      "kind": "secondary_position",
+      "eligible": 20,
+      "selected": 11,
+      "accepted": 9
+    },
+    {
+      "role": "B",
+      "kind": "two_out_power",
+      "eligible": 11,
+      "selected": 9,
+      "accepted": 7
+    },
+    {
+      "role": "B",
+      "kind": "veteran_throwing",
+      "eligible": 9,
+      "selected": 6,
+      "accepted": 1
+    },
+    {
+      "role": "P",
+      "kind": "career_adaptation",
+      "eligible": 3,
+      "selected": 3,
+      "accepted": 2
+    },
+    {
+      "role": "P",
+      "kind": "coach_focus",
+      "eligible": 8,
+      "selected": 8,
+      "accepted": 5
+    },
+    {
+      "role": "P",
+      "kind": "groundball_escape",
+      "eligible": 33,
+      "selected": 19,
+      "accepted": 15
+    },
+    {
+      "role": "P",
+      "kind": "hold_runner",
+      "eligible": 9,
+      "selected": 4,
+      "accepted": 2
+    },
+    {
+      "role": "P",
+      "kind": "open_base_escape",
+      "eligible": 7,
+      "selected": 1,
+      "accepted": 1
+    },
+    {
+      "role": "P",
+      "kind": "pitch_repertoire_review",
+      "eligible": 2,
+      "selected": 1,
+      "accepted": 1
+    },
+    {
+      "role": "P",
+      "kind": "promotion_preparation",
+      "eligible": 10,
+      "selected": 10,
+      "accepted": 7
+    },
+    {
+      "role": "P",
+      "kind": "recovery",
+      "eligible": 2,
+      "selected": 2,
+      "accepted": 2
+    },
+    {
+      "role": "P",
+      "kind": "relief_return",
+      "eligible": 1,
+      "selected": 1,
+      "accepted": 0
+    },
+    {
+      "role": "P",
+      "kind": "runner_control",
+      "eligible": 26,
+      "selected": 21,
+      "accepted": 16
+    },
+    {
+      "role": "P",
+      "kind": "save_trial",
+      "eligible": 4,
+      "selected": 1,
+      "accepted": 0
+    },
+    {
+      "role": "P",
+      "kind": "short_start",
+      "eligible": 3,
+      "selected": 1,
+      "accepted": 1
+    },
+    {
+      "role": "P",
+      "kind": "zone_trial",
+      "eligible": 6,
+      "selected": 1,
+      "accepted": 1
+    }
+  ]
+}

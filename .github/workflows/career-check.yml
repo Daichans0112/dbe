@@ -1,0 +1,265 @@
+name: Career regression
+on:
+  push:
+    branches: ['dev/v237']
+permissions:
+  contents: read
+jobs:
+  quick:
+    name: Quick regressions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - name: Extract engine bundle and check UI syntax
+        run: |
+          python - <<'PY'
+          import json,pathlib,re
+          for name,source in json.load(open('engine_bundle.json')).items():
+              compile(source,name,'exec')
+              pathlib.Path(name).write_text(source)
+          pathlib.Path('ui-check.js').write_text('\n'.join(re.findall(r'<script>(.*?)</script>',pathlib.Path('index.html').read_text(),re.S)))
+          PY
+          node --check ui-check.js
+      - name: Mentoring regression
+        run: |
+          python - <<'PY'
+          from mentoring import session
+          from types import SimpleNamespace
+          import copy
+          a=dict(id=1,skill=[30.,30.,30.],talent=[40.,40.,40.],traits={'learning':'mimic'})
+          b=dict(id=2,skill=[95.,95.,95.],profile={'name':'mentor'})
+          p=SimpleNamespace(id=1,club=0,role='B',league='farm',injured_until=-1,fatigue=0.,ability=a)
+          q=SimpleNamespace(id=2,club=0,role='B',league='first',injured_until=-1,fatigue=0.,ability=b)
+          c=copy.deepcopy(p)
+          for day in range(0,365,7):
+              session(p,q,day,42)
+              session(c,q,day,42)
+          assert p.ability==c.ability
+          assert sum(p.ability['skill'])<=93.000001
+          assert p.ability.get('mentor_history')
+          before=copy.deepcopy(p.ability)
+          session(p,p,364,42)
+          assert p.ability==before
+          print('Mentoring regression passed')
+          PY
+      - name: Fielding ledger unit regression
+        run: |
+          python - <<'PY'
+          from fielding import opportunity, record
+          from collections import Counter
+          import random
+          row=Counter()
+          record(row,.7,True,False)
+          record(row,.4,False,True)
+          record(row,.25,False,False)
+          assert dict(row)==dict(FCH=3,FXO=1350000,FO=1,FE=1), row
+          a=random.Random(42); b=random.Random(42)
+          line=list(range(9))
+          for _ in range(1000):
+              x=opportunity(a,line)
+              assert x==opportunity(b,line)
+              assert x[0] in line[:8] and -1<=x[1]<=1
+          print('Fielding opportunity and ledger unit regression passed')
+          PY
+      - name: Defensive WAR regression
+        run: |
+          python - <<'PY'
+          from awards import evaluate
+          from types import SimpleNamespace
+          def player(i,role,stats):
+              return SimpleNamespace(id=i,role=role,club=0,records={'2027:first':stats})
+          a=player(1,'B',dict(G=100,OUT=400,FCH=400,FXO=300000000,FO=330))
+          b=player(2,'B',dict(G=100,OUT=400,FCH=400,FXO=300000000,FO=270))
+          p=player(3,'P',dict(G=100,O=600,R=100))
+          standings=[dict(W=70,L=73,T=0)]
+          w=evaluate([a,b,p],2027,143,standings)['war']
+          assert abs(w[1]-w[2]-4.5)<1e-8,w
+          assert abs(sum(w.values())-.206*143)<1e-8,w
+          dh=player(4,'B',dict(G=100,K=300))
+          wd=evaluate([a,b,p,dh],2027,143,standings)['war']
+          assert abs(wd[1]-wd[2]-4.5)<1e-8,wd
+          a.records['2027:first']['FCH']-=1
+          wm=evaluate([a,b,p,dh],2027,143,standings)['war']
+          assert abs(wm[1]-wm[2])<1e-8,wm
+          for x in (a,b):
+              for k in ('FCH','FXO','FO'):x.records['2027:first'].pop(k)
+          w=evaluate([a,b,p],2027,143,standings)['war']
+          assert abs(w[1]-w[2])<1e-8,w
+          print('Observed defensive WAR and legacy fallback passed')
+          PY
+      - name: Save compatibility
+        run: PYTHONPATH=. python tests/save_regression.py
+      - name: Domestic contract market and replay boundaries
+        run: PYTHONPATH=. python tests/contract_market_regression.py
+      - name: Contract choices, compatibility and once-only settlement
+        run: PYTHONPATH=. python tests/market_choices_regression.py
+      - name: Experimental valuation conservation, prices and replay
+        run: PYTHONPATH=. python tests/valuation_regression.py
+      - name: FA candidate and clearing trace preserves market decisions
+        run: PYTHONPATH=. python tests/fa_market_trace_regression.py
+      - name: NPB-informed experimental economy and legacy invariants
+        run: PYTHONPATH=. python tests/economy_policy3_regression.py
+      - name: Versioned development, ratings, retention and replay
+        run: PYTHONPATH=. python tests/foundation_regression.py
+      - name: Headless action replay and browser state
+        run: PYTHONPATH=. python tests/headless_replay_regression.py
+      - name: Health and availability regression
+        run: PYTHONPATH=. python tests/health_regression.py
+      - name: Persistent notification regression
+        run: PYTHONPATH=. python tests/notifications_regression.py
+      - name: Legendary technique and world lineage regression
+        run: PYTHONPATH=. python tests/technology_regression.py
+      - name: Contextual player and NPC event regression
+        run: PYTHONPATH=. python tests/event_regression.py
+      - name: Career information and training evidence regression
+        run: PYTHONPATH=. python tests/career_info_regression.py
+      - name: Production awakening policy and split replay
+        run: PYTHONPATH=. python tests/awakening_policy_regression.py
+      - name: Awakening eligibility and effect regression
+        run: PYTHONPATH=. python tests/awakening_regression.py
+      - name: Archival revival and replay regression
+        run: PYTHONPATH=. python tests/revival_regression.py
+      - name: Tactical event match and replay regression
+        run: PYTHONPATH=. python tests/tactical_regression.py
+      - name: Tactical follow-up game and replay regression
+        run: PYTHONPATH=. python tests/tactical_followup_regression.py
+      - name: Situational tactical events and lineup ledger regression
+        run: PYTHONPATH=. python tests/tactical_matchup_regression.py
+      - name: Annual decision integration and event catalog coverage
+        run: PYTHONPATH=. python tests/annual_projects_regression.py
+      - name: World RNG domains and legacy replay
+        run: PYTHONPATH=. python tests/world_random_regression.py
+      - name: Career retention and legacy policy regression
+        run: PYTHONPATH=. python tests/retention_regression.py
+      - name: Long-career rarity and empirical cohort regression
+        run: PYTHONPATH=. python tests/career_rarity_regression.py
+      - name: Event semantic routes and combined reveal regression
+        run: PYTHONPATH=. python tests/event_catalog_review.py
+      - name: Lossless IndexedDB save codec regression
+        run: node --test tests/persistence_save_regression.cjs
+      - name: Versioned midseason choice selection
+        run: PYTHONPATH=. python tests/event_selection_regression.py
+      - name: Documented career rarity outcomes
+        run: PYTHONPATH=. python tests/career_outcomes_regression.py
+  full:
+    name: Full integration and audits
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - name: Extract engine bundle and check UI syntax
+        run: |
+          python - <<'PY'
+          import json,pathlib,re
+          for name,source in json.load(open('engine_bundle.json')).items():
+              compile(source,name,'exec')
+              pathlib.Path(name).write_text(source)
+          pathlib.Path('ui-check.js').write_text('\n'.join(re.findall(r'<script>(.*?)</script>',pathlib.Path('index.html').read_text(),re.S)))
+          PY
+          node --check ui-check.js
+      - name: Career and deterministic split progression
+        run: |
+          python - <<'PY'
+          from browser_bridge import Bridge
+          import json
+          b=Bridge()
+          b.act(dict(op='new',seed=42,role='B'))
+          b.act(dict(op='season_training',plan='contact'))
+          saved=json.loads(json.dumps(b.slots))
+          b.act(dict(op='advance',days=7))
+          expected=b.state
+          c=Bridge();c.restore(saved)
+          for _ in range(7):c.act(dict(op='advance',days=1))
+          assert c.state==expected, 'split progression differs'
+          b.act(dict(op='advance',days=200))
+          if not b.view()['offseason']:
+              assert b.view()['choices'], 'expected midseason choice'
+              for e in b.view()['choices']:b.act(dict(op='choose',key=e['key'],decision='accept'))
+              b.act(dict(op='advance',days=200))
+          b.act(dict(op='training',plan='power'))
+          for e in b.view()['choices']:b.act(dict(op='choose',key=e['key'],decision='accept'))
+          b.act(dict(op='finish'))
+          assert b.view()['year']==2028
+          print('Career regression passed')
+          PY
+      - name: Full season fielding reconciliation
+        run: |
+          python - <<'PY'
+          from match import season
+          from collections import Counter
+          result=season(seed=42)
+          b=sum((Counter(s) for t in result['teams'] for s in t['B']),Counter())
+          assert b['FCH']==sum(b[k] for k in ('1B','2B','3B','OUT','DP','SF','ROE'))
+          assert b['FO']==b['OUT']+b['DP']+b['SF']
+          assert b['FE']==b['ROE']==result['errors']
+          for t in result['teams']:
+              for s in t['B']:
+                  c=Counter(s)
+                  assert 0<=c['FXO']<=1000000*c['FCH']
+                  assert 0<=c['FO']+c['FE']<=c['FCH']
+          print('Full season fielding reconciliation passed', {k:b[k] for k in ('FCH','FXO','FO','FE')})
+          PY
+      - name: First and farm season integration
+        run: |
+          python - <<'PY'
+          from integrated import run
+          from collections import Counter
+          result=run(seed=42,games=(143,120))
+          for league in ('first','farm'):
+              rows=[Counter(p['records'].get('2027:'+league,{})) for p in result['players'] if p['role']=='B']
+              b=sum(rows,Counter())
+              assert b['FCH']>0
+              assert b['FCH']==sum(b[k] for k in ('1B','2B','3B','OUT','DP','SF','ROE'))
+              assert b['FO']==b['OUT']+b['DP']+b['SF']
+              assert b['FE']==b['ROE']
+              assert all(0<=s['FXO']<=1000000*s['FCH'] and 0<=s['FO']+s['FE']<=s['FCH'] for s in rows)
+              print(league,'annual player ledger reconciliation passed')
+          PY
+      - name: Technology audit
+        run: |
+          python - <<'PY'
+          from technology import research, transmit, effective, bonus
+          from player_store import Player
+          from collections import Counter
+          import json
+          def player(i,role):
+              return Player(i,role,dict(id=i,skill=[75,75,75],catching=75,arm=75,field=75,latent=dict(learning=75,adaptation=75,innovation=75)),0,'first')
+          names=Counter(); powers=[]; inventions=0
+          for i in range(600):
+              p=player(i,'B' if i%2 else 'P')
+              q=player(i,p.role)
+              for day in range(0,365*15,91):
+                  assert research(p,day,42)==research(q,day,42)
+              assert p.ability==q.ability
+              assert len(p.ability['technologies'])<=3
+              assert all(-3<=bonus(p.ability,j)<=5 for j in range(6))
+              assert all(0<=v<=100 for v in effective(p.ability))
+              for e in p.ability.get('technology_history',[]):
+                  if e['event']=='invent':
+                      t=e['technology'];names[t['name']]+=1;powers.append(t['power']);inventions+=1
+              assert json.loads(json.dumps(p.ability))==p.ability
+          assert inventions>0
+          print('TECH AUDIT',inventions,'inventions',len(names),'distinct names',min(powers),max(powers),'mean',sum(powers)/len(powers))
+          PY
+      - name: Rarity audit
+        run: python rarity_audit.py
+      - name: Multi-seed multi-season save and split replay
+        run: PYTHONPATH=. python tests/career_replay_audit.py
+
+      - name: Event eligibility and selection audit
+        run: PYTHONPATH=. python tests/event_exposure_audit.py --years 1
+
+      - name: Experimental awakening policy bounds and cumulative probabilities
+        run: python tests/awakening_policy_probe.py
+
+      - name: Release multi-season walkthrough stress
+        run: PYTHONPATH=. python tests/release_walkthrough.py

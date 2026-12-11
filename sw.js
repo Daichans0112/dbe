@@ -1,4 +1,21 @@
-const CACHE='dbe-236';const LOCAL=['./','./index.html','./persistence.js','./engine_worker.js','./engine_bundle.json','./manifest.webmanifest','./sw.js'];const BASE='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(LOCAL))));
+const SCOPE=self.registration.scope;
+const CACHE='dbe-237-r12c-valuation-dev:'+SCOPE;
+const PRIOR_CACHES=['dbe-237-r12b-perf-dev','dbe-237-r11b-dev2','dbe-237-r11-dev','dbe-237-r10-rc1','dbe-237-r10-dev-3','dbe-237-r9','dbe-237'].map(name=>name+':'+SCOPE);
+const LOCAL=['./','./index.html','./persistence.js','./engine_worker.js?build=r12c-valuation-dev','./engine_bundle.json?build=r12c-valuation-dev','./manifest.webmanifest','./sw.js'];
+const BASE='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(LOCAL.map(url=>new Request(url,{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(!u.href.startsWith(BASE)&&u.origin!==self.location.origin)return;e.respondWith((async()=>{const c=await caches.open(CACHE);const hit=await c.match(e.request);if(hit)return hit;const r=await fetch(e.request);if(r.ok)await c.put(e.request,r.clone());return r})())});
+self.addEventListener('fetch',e=>{
+ if(e.request.method!=='GET')return;
+ const u=new URL(e.request.url);
+ if(!u.href.startsWith(BASE)&&!u.href.startsWith(SCOPE))return;
+ e.respondWith((async()=>{const c=await caches.open(CACHE);const hit=await c.match(e.request);
+  if(hit)return hit;
+  if(u.href.startsWith(BASE)){
+   for(const name of PRIOR_CACHES){
+    const runtime=await caches.match(e.request,{cacheName:name});
+    if(runtime)return runtime;
+   }
+  }
+  const r=await fetch(e.request);if(r.ok)await c.put(e.request,r.clone());return r})());
+});

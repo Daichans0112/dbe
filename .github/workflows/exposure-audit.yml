@@ -1,0 +1,67 @@
+name: Retirement-inclusive exposure and eligibility audit
+on:
+  push:
+    branches: ['dev/v237']
+    paths: ['.github/workflows/exposure-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exposure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [3201, 3202, 3203, 3204, 3205, 3206, 3207, 3208, 3209, 3210, 3211, 3212]
+        role: [B, P]
+        plan: [balanced]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - run: |
+          python - <<'PY'
+          import json,pathlib
+          for name,source in json.load(open('engine_bundle.json')).items():
+              pathlib.Path(name).write_text(source)
+          PY
+      - name: Run standard world career with versioned RNG and retention
+        run: PYTHONPATH=. python tests/career_exposure_audit.py --seeds ${{ matrix.seed }} --role ${{ matrix.role }} --plan ${{ matrix.plan }} > exposure.json
+      - name: Print focus evidence
+        run: |
+          python - <<'PY'
+          import json
+          d=json.load(open('exposure.json'))
+          print(d['config'])
+          for name in ('entrants:all','entrants:B','entrants:P'):
+              print(name, {y:{k:v for k,v in row.items() if k!='subtype_rates'} for y,row in d['cohorts'][name]['checkpoints'].items()})
+          print([r for r in d['careers'] if r['focus']])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exposure-${{ matrix.seed }}-${{ matrix.role }}-${{ matrix.plan }}
+          path: exposure.json
+  paired-retention:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [42, 101, 3201, 3202, 3203, 3204, 3205, 3206]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - run: |
+          python - <<'PY'
+          import json,pathlib
+          for name,source in json.load(open('engine_bundle.json')).items():
+              pathlib.Path(name).write_text(source)
+          PY
+      - name: Compare retirement policies with identical RNG version
+        run: PYTHONPATH=. python tests/retention_audit.py --seeds ${{ matrix.seed }} --years 4

@@ -1,0 +1,45 @@
+name: Matched training awakening exposure
+on:
+  push:
+    branches: ['dev/v237']
+    paths: ['.github/workflows/training-exposure.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [3201, 3202, 3203, 3204, 3205, 3206, 3207, 3208, 3209, 3210, 3211, 3212]
+        role: [B, P]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3bb8b7430f69f0eea54ac592c229a4f9897b6220
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - run: |
+          python - <<'PY'
+          import json,pathlib
+          for name,source in json.load(open('engine_bundle.json')).items():
+              pathlib.Path(name).write_text(source)
+          PY
+      - name: Match prior balanced cohort engine and seeds
+        run: PYTHONPATH=. python tests/career_exposure_audit.py --seeds ${{ matrix.seed }} --role ${{ matrix.role }} --plan analysis > exposure.json
+      - name: Print focus evidence
+        run: |
+          python - <<'PY'
+          import json
+          d=json.load(open('exposure.json'))
+          print(d['config'])
+          print([r for r in d['careers'] if r['focus']])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: analysis-${{ matrix.seed }}-${{ matrix.role }}
+          path: exposure.json
