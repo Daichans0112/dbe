@@ -4,7 +4,7 @@ from io import StringIO
 from unittest.mock import patch
 
 from browser_bridge import Bridge, current_players
-from career_turning_points import TRIAL, REBUILD, opportunities, mentor_breakthrough
+from career_turning_points import TRIAL, REBUILD, opportunities, mentor_breakthrough, debut_insight
 from career_turning_points_regression import player, restore
 from daily_checkpoint import advance_days
 from pitch_trial import TARGETS, offer_role
@@ -69,6 +69,22 @@ def blocked_pitching(start,pid):
     assert TRIAL not in player(result,pid)['ability']
 
 
+def transferred_pitcher(start,pid):
+    b=restore(start)
+    p=player(b.state,pid)
+    clubs=b.state['partial']['rosters']['farm']
+    old=p['club']
+    new=(old+1)%len(clubs)
+    a,c=clubs[old]['P'],clubs[new]['P']
+    j=a.index(pid)
+    other=player(b.state,c[j])
+    a[j],c[j]=c[j],a[j]
+    p['club'],other['club']=new,old
+    result=advance_days(b.state,1,True)
+    assert any(e['id']==pid and e.get('reason')=='transfer' for e in result['events'])
+    assert TRIAL not in player(result,pid)['ability']
+
+
 def career_effects():
     b,_=pitching_fixture('mixed')
     p=Player(**player(b.state,b.state['focus']))
@@ -78,6 +94,9 @@ def career_effects():
     with patch('career_turning_points.Random') as rng:
         rng.return_value.random.return_value=0
         rng.return_value.uniform.return_value=5
+        event=debut_insight(p,2027,34,509)
+        assert event['day']==35 and event['gain']==2
+
         assert opportunities(ordinary,p,[],509,2027,35,(84,70),policy=2)['kind']==REBUILD
         coach=Player(**next(q for q in current_players(b.state) if q['role']=='P' and q['league']=='first' and q['club']==p.club))
         p.ability['skill']=[40.,45.,55.]
@@ -99,5 +118,6 @@ if __name__=='__main__':
     for mode in TARGETS:
         start,pid=pitch_replay(mode)
     blocked_pitching(start,pid)
+    transferred_pitcher(start,pid)
     career_effects()
     print('Pitch plans, replay, availability, promotion and career effects passed')
