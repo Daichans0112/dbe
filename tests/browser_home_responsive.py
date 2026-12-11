@@ -3,6 +3,8 @@ from contextlib import redirect_stdout
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import io
 import json
+import os
+from pathlib import Path
 import shutil
 import sys
 from threading import Thread
@@ -128,6 +130,52 @@ def pitching_walkthrough(page, url):
     print('390px mixed-role pitcher: proposal, first-team start, checkpoint, first appearance')
 
 
+def ability_walkthrough(page, url):
+    b, player = prepared()
+    b.state['notifications'] = []
+    player['ability']['skill'] = [108, 100, 85]
+    player['ability']['apt']['SS'] = 112
+    page.set_viewport_size(dict(width=320,height=844))
+    page.goto(url)
+    page.wait_for_function("window.startupPerformance!=null",timeout=120000)
+    page.once('dialog',lambda dialog:dialog.accept())
+    backup={'format':'DBE-slots-1','slots':{'auto':json.dumps(b.state)}}
+    page.locator('#restorefile').set_input_files({
+        'name':'ratings.json','mimeType':'application/json','buffer':json.dumps(backup).encode()})
+    page.locator('#nav').get_by_role('button',name='PLAYER',exact=True).click(timeout=120000)
+    meters=page.locator('.ability-meter')
+    for width in (320,390):
+        page.set_viewport_size(dict(width=width,height=844))
+        fit(page)
+        assert page.evaluate("state.player.ability.skill.slice(0,3)") == [108,100,85]
+        for label in ('SS 108','SS 112'):
+            row=meters.filter(has=page.get_by_text(label,exact=True))
+            expect(row.locator('b')).to_have_class('ability-grade--ss')
+            assert row.locator('b').evaluate("el => getComputedStyle(el).backgroundImage.startsWith('linear-gradient')")
+            bar=row.locator('.bar i')
+            expect(bar).to_have_class('ability-fill--ss')
+            assert bar.evaluate("""el => getComputedStyle(el).backgroundImage.startsWith('linear-gradient')
+                                           && el.style.width === '100%'
+                                           && el.clientWidth === el.parentElement.clientWidth""")
+        for label,color,fill in (('S 100','rgb(232, 195, 107)','100%'),('A 85','rgb(183, 160, 237)','85%')):
+            row=meters.filter(has=page.get_by_text(label,exact=True))
+            expect(row.locator('b')).to_have_css('color',color)
+            expect(row.locator('.bar i')).to_have_css('background-color',color)
+            expect(row.locator('.bar i')).to_have_css('background-image','none')
+            assert row.locator('.bar i').evaluate('el => el.style.width') == fill
+        if directory:=os.environ.get('DBE_RATING_SCREENSHOTS'):
+            path=Path(directory)
+            path.mkdir(parents=True,exist_ok=True)
+            meters.first.scroll_into_view_if_needed()
+            page.evaluate("window.scrollBy(0, document.querySelector('.ability-meter').getBoundingClientRect().top - 120)")
+            page.screenshot(path=str(path/f'ability-{width}.png'))
+    for label,rank,color in ((39,'F','#88929e'),(40,'E','#a0a8b2'),(50,'D','#b8c3ce'),
+                             (60,'C','#75b6a4'),(70,'B','#77b5e9'),(80,'A','#b7a0ed'),(90,'S','#e8c36b')):
+        assert page.evaluate('v => rating(v)',label)==[rank,color]
+    assert page.evaluate('rating(100.01)[0]')=='SS'
+    print('320/390px ratings: gold S 100, unchanged A–F, spectrum SS 108 and SS 112, fitted bars')
+
+
 if __name__=='__main__':
     with redirect_stdout(io.StringIO()):
         b=Bridge()
@@ -141,6 +189,7 @@ if __name__=='__main__':
             run(browser.new_page(),url,slots)
             trial_walkthrough(browser.new_page(),url)
             pitching_walkthrough(browser.new_page(),url)
+            ability_walkthrough(browser.new_page(),url)
         finally:
             browser.close()
             server.shutdown()
