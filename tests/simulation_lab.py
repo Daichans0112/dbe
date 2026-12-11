@@ -254,6 +254,8 @@ def package(path):
                      'tests/model_g_product_regression.py','tests/model_g_calibration.py','tests/career_g_lifecycle_audit.py','tests/product_career_flow_regression.py','tests/archive_progress_benchmark.py',
                      'docs/UPDATE6_MODEL_G_PACKAGE.md','docs/audits/update6-model-g-package.json',
                      'docs/UPDATE6_PRODUCT_PROGRESS.md','docs/audits/product-career-archive-performance.json',
+                     'tests/career_exposure_audit.py','tests/career_lifetime_audit.py',
+                     'docs/UPDATE6_RESEARCH_INTEGRATION.md','docs/audits/update6-career-lifetime.json.gz',
                      'docs/audits/update6-valuation-candidates.json',
                      'docs/audits/update6-fa-trace.json','docs/audits/npb-2025-run-environment.json',
                      'docs/UPDATE6_MARKET_WORKLOAD.md'):
