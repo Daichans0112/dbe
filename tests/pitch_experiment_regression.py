@@ -5,9 +5,10 @@ from io import StringIO
 from unittest.mock import patch
 
 from browser_bridge import Bridge, current_players
+from checkpoint import new
 from daily_checkpoint import advance_days
 from match_model import ratings
-from pitch_experiment import competitive_rating, display
+from pitch_experiment import competitive_rating, display, profile
 from simulation_lab import advance_season
 
 
@@ -59,6 +60,14 @@ def run():
             pass
         else:
             raise AssertionError('Accepted mismatched pitch checkpoint')
+
+    try:
+        new(rng_version=2,foundation_policy=1,pitch_experiment=1)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('Accepted pitch experiment without world-specific RNG')
+    assert profile(631,42)!=profile(632,42)
 
     pitcher=next(p['ability'] for p in current_players(candidate.state) if p['role']=='P')
     assert display(dict(pitcher,age=42))['velocity'] < display(dict(pitcher,age=26))['velocity']
