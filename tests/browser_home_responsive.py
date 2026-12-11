@@ -1,0 +1,74 @@
+"""Real browser checks of all seven DBE tabs and compact HOME controls."""
+from contextlib import redirect_stdout
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import io
+import json
+import shutil
+import sys
+from threading import Thread
+
+from playwright.sync_api import expect, sync_playwright
+from browser_bridge import Bridge
+from browser_release_walkthrough import acknowledge
+
+WIDTHS=(320,375,390,430,768,1280,1920)
+TABS=('HOME','PLAYER','RECORDS','WORLD','MUSEUM','EVENTS','SYSTEM')
+
+
+def fit(page):
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), page.evaluate('({tab,w:innerWidth,scroll:document.documentElement.scrollWidth})')
+    assert page.evaluate("""() => [...document.querySelectorAll('nav button')].every(b=>{
+      const r=b.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth && r.bottom<=innerHeight+1;
+    })""")
+
+
+def run(page,url,slots):
+    page.goto(url)
+    page.wait_for_function("window.startupPerformance!=null",timeout=120000)
+    for width in WIDTHS:
+        page.set_viewport_size(dict(width=width,height=844))
+        fit(page)
+        expect(page.locator('#restorefile')).to_be_visible()
+    page.once('dialog',lambda dialog:dialog.accept())
+    backup={'format':'DBE-slots-1','slots':slots}
+    page.locator('#restorefile').set_input_files({
+        'name':'home.json','mimeType':'application/json','buffer':json.dumps(backup).encode()})
+    expect(page.locator('#status')).to_have_text('復元完了',timeout=120000)
+    acknowledge(page)
+    assert page.evaluate('[yen(5),yen(128)]')==['500万円','1億2,800万円']
+    for width in WIDTHS:
+        page.set_viewport_size(dict(width=width,height=844))
+        for name in TABS:
+            page.locator('#nav').get_by_role('button',name=name,exact=True).click()
+            page.wait_for_function('!busy',timeout=120000)
+            fit(page)
+        expect(page.locator('#restorefile')).to_be_visible()
+    page.set_viewport_size(dict(width=320,height=844))
+    page.locator('#nav').get_by_role('button',name='HOME',exact=True).click()
+    expect(page.locator('#homeProgress')).to_be_visible()
+    page.locator('#homePreparation > summary').click()
+    fit(page)
+    page.get_by_role('button',name='動作解析・技術研究').click()
+    page.wait_for_function("!busy && state.season_training==='analysis'",timeout=120000)
+    old=page.evaluate('state.day')
+    page.evaluate("""async()=>await Promise.all([act({op:'advance',days:1}),act({op:'advance',days:1})])""")
+    assert page.evaluate('state.day')==old+1
+    page.reload()
+    page.wait_for_function("window.startupPerformance!=null",timeout=120000)
+    assert page.evaluate('state.season_training')=='analysis'
+    expect(page.locator('#homeProgress')).to_be_visible()
+    print(f'{len(WIDTHS)} widths x {len(TABS)} tabs; restored preparation and duplicate click passed')
+
+
+if __name__=='__main__':
+    with redirect_stdout(io.StringIO()):
+        b=Bridge()
+        b.step(dict(op='new',seed=509,teams=2,games=(36,30)))
+    slots={'auto':json.dumps(b.state)}
+    with ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler) as server, sync_playwright() as p:
+        Thread(target=server.serve_forever,daemon=True).start()
+        browser=p.chromium.launch(args=['--no-sandbox'],executable_path=shutil.which('chromium') if '--system-chromium' in sys.argv else None)
+        try:run(browser.new_page(),f'http://127.0.0.1:{server.server_port}/',slots)
+        finally:
+            browser.close()
+            server.shutdown()

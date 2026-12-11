@@ -60,6 +60,7 @@ def run(browser,url,role):
     page.wait_for_function('!busy',timeout=120000)
     assert len(page.evaluate('async()=>await readExhibits()'))==1
     page.locator('[data-tab=HOME]').click()
+    page.locator('#homePreparation > summary').click()
     cards=page.locator('.training-card')
     assert cards.count()>0
     assert all(t.strip() for t in cards.locator('strong').all_text_contents())

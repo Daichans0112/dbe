@@ -23,13 +23,38 @@ def run():
     a=Bridge()
     a.restore({'auto':json.dumps(b.state)},present=False)
     with patch('browser_bridge.trigger_day',return_value=2):
-        view=b.act(dict(op='auto_progress',years=3))
+        view=b.act(dict(op='auto_progress',years=3,stop_on_status=False))
         a.step(dict(op='advance',days=200))
     assert view['auto_progress']==dict(reason='season_choice',seasons=0)
     assert a.state==b.state and json.loads(b.slots['auto'])==b.state
+    preparation=Bridge()
+    preparation.step(dict(op='new',seed=509,teams=2,games=(36,30)))
+    preparation.step(dict(op='season_training',plan='contact'))
+    focus=preparation.state['focus']
+    before=next(p for p in current_players(preparation.state) if p['id']==focus)
+    day=preparation.state['partial']['day']
+    q=preparation.view()['mentor_options'][0]
+    preparation.act(dict(op='mentor',partner=q['id']))
+    assert preparation.view()['mentor_selection']['name']==q['name']
+    assert preparation.state['season_training']['plan']=='mentor'
+    preparation.step(dict(op='rest',days=3))
+    after=next(p for p in current_players(preparation.state) if p['id']==focus)
+    assert (before['records'],before['fatigue'])==(after['records'],after['fatigue'])
+    assert preparation.state['partial']['day']==day
+    reload=Bridge()
+    reload.restore({'auto':json.dumps(preparation.state)},present=False)
+    assert reload.view()['mentor_selection']==preparation.view()['mentor_selection']
+    assert reload.view()['condition']['rest_days']==3
+    reload.step(dict(op='advance',days=1))
+    assert reload.view()['condition']['rest_days']==2
+    assert reload.state['season_training']['plan']=='mentor'
+    reload.step(dict(op='season_training',plan='analysis'))
+    assert reload.state['season_training']==dict(id=focus,plan='analysis')
+    assert reload.view()['mentor_selection'] is None
+
     market=fixture()
     b.restore({'auto':json.dumps(market)},present=False)
-    view=b.act(dict(op='auto_progress',years=3))
+    view=b.act(dict(op='auto_progress',years=3,stop_on_status=False))
     assert view['auto_progress']==dict(reason='market',seasons=0)
     assert b.state==market
 

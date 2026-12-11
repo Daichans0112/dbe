@@ -30,3 +30,4 @@ jobs:
               (root/name).write_text(source)
           PY
           PYTHONPATH=/tmp/dbe-browser-engine python tests/browser_market_choices.py
+          PYTHONPATH=/tmp/dbe-browser-engine python tests/browser_home_responsive.py

@@ -15,7 +15,7 @@ def boot(page, url):
     page.wait_for_function('window.startupPerformance != null', timeout=120000)
 
 
-def run(browser, candidate, legacy):
+def run(browser, candidate, legacy, r12c=False):
     served = {'directory': str(legacy)}
 
     class Handler(SimpleHTTPRequestHandler):
@@ -38,20 +38,25 @@ def run(browser, candidate, legacy):
             old = context.new_page()
             old.on('pageerror', lambda e: errors.append(str(e)))
             boot(old, url)
-            old.locator('#seed').fill('42')
-            old.locator('#start').click()
-            expect(old.locator('[data-tab=HOME]')).to_be_visible(timeout=120000)
-            old.wait_for_function('!busy', timeout=120000)
+            if r12c:
+                old.evaluate("async()=>await durableAction({op:'new',seed:42,role:'B'})")
+            else:
+                old.locator('#seed').fill('42')
+                old.locator('#start').click()
+                expect(old.locator('[data-tab=HOME]')).to_be_visible(timeout=120000)
+                old.wait_for_function('!busy', timeout=120000)
             old.evaluate("async()=>await durableAction({op:'save',slot:'1'})")
             slots = old.evaluate('async()=>await readSlots()')
             assert slots['auto'] and slots['1']
-            assert old.evaluate("async()=> (await caches.keys()).some(x=>x.startsWith('dbe-237-r9:'))")
+            prefix='dbe-237-r12c-model-g-dev:' if r12c else 'dbe-237-r9:'
+            assert old.evaluate("async prefix=> (await caches.keys()).some(x=>x.startsWith(prefix))",prefix)
 
             served['directory'] = str(candidate)
             old.evaluate("async()=>{const r=await navigator.serviceWorker.ready;await r.update()}")
             old.wait_for_function("async()=>!!(await navigator.serviceWorker.getRegistration()).waiting", timeout=120000)
             # The older page stays coherent until its last controlled tab closes.
-            assert old.evaluate("async()=> (await fetch('./index.html').then(r=>r.text())).includes('id=\"seed\"')")
+            marker='r12c-model-g-dev' if r12c else 'id="seed"'
+            assert old.evaluate("async marker=> (await fetch('./index.html').then(r=>r.text())).includes(marker)",marker)
             old.close()
 
             page = context.new_page()
@@ -59,13 +64,13 @@ def run(browser, candidate, legacy):
             boot(page, url)
             expect(page.locator('#nextMilestone')).to_be_visible(timeout=120000)
             assert page.evaluate('async()=>await readSlots()') == slots
-            assert page.evaluate('state.contracts') is None
+            assert (page.evaluate('state.contracts') is not None)==r12c
             assert page.evaluate("""async()=>{
               const keys=await caches.keys();
-              const key=keys.find(x=>x.startsWith('dbe-237-r12c-model-g-dev:'));
+              const key=keys.find(x=>x.startsWith('dbe-237-r12c-home-dev:'));
               const c=await caches.open(key);
-              return !!(await c.match('./engine_worker.js?build=r12c-model-g-dev')) &&
-                !!(await c.match('./engine_bundle.json?build=r12c-model-g-dev'));
+              return !!(await c.match('./engine_worker.js?build=r12c-home-dev')) &&
+                !!(await c.match('./engine_bundle.json?build=r12c-home-dev'));
             }""")
             if page.locator('#notificationDialog').count():
                 page.locator('#notificationDialog').get_by_role('button',name='確認して閉じる').click()
@@ -83,7 +88,7 @@ def run(browser, candidate, legacy):
             assert page.evaluate('async()=>await readSlots()') == advanced
             context.set_offline(False)
             assert not errors, errors
-            print('LAB r9 upgrade passed: old client, waiting worker, new assets, both slots, advance and exact offline reload', flush=True)
+            print(('LAB r12c' if r12c else 'LAB r9')+' upgrade passed: old client, waiting worker, new assets, both slots, advance and exact offline reload', flush=True)
         finally:
             context.close()
             server.shutdown()
@@ -92,11 +97,15 @@ def run(browser, candidate, legacy):
 
 if __name__ == '__main__':
     candidate = Path(__file__).resolve().parents[1]
-    revision = 'f8020378f5cd6c5e6dd6e51ce7152188798a71be'
-    with TemporaryDirectory() as directory, sync_playwright() as p:
-        legacy = Path(directory)
-        for name in ('index.html', 'engine_bundle.json', 'engine_worker.js', 'persistence.js', 'sw.js', 'manifest.webmanifest'):
-            (legacy/name).write_bytes(subprocess.check_output(['git', 'show', f'{revision}:{name}'], cwd=candidate))
+    revisions=('f8020378f5cd6c5e6dd6e51ce7152188798a71be','af126a2')
+    with sync_playwright() as p:
         browser = p.chromium.launch(args=['--no-sandbox'], executable_path=shutil.which('chromium') if '--system-chromium' in sys.argv else None)
-        run(browser, candidate, legacy)
-        browser.close()
+        try:
+            for revision in revisions:
+                with TemporaryDirectory() as directory:
+                    legacy=Path(directory)
+                    for name in ('index.html','engine_bundle.json','engine_worker.js','persistence.js','sw.js','manifest.webmanifest'):
+                        (legacy/name).write_bytes(subprocess.check_output(['git','show',f'{revision}:{name}'],cwd=candidate))
+                    run(browser,candidate,legacy,r12c=revision=='af126a2')
+        finally:
+            browser.close()

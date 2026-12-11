@@ -70,7 +70,7 @@ def walk_unsigned(page):
     page.wait_for_function("state?.player?.league==='unsigned'",timeout=120000)
     expect(page.get_by_role('button',name='シーズン終了',exact=True)).to_be_visible()
     assert page.evaluate('state.independent_plan')=='research'
-    page.locator('#autoProgress').get_by_role('button',name='最大1季進める',exact=True).click()
+    page.locator('#homeProgress').get_by_role('button',name='最大1季進める',exact=True).click()
     expect(page.locator('#marketDecision')).to_be_visible(timeout=120000)
     assert page.evaluate("state.auto_progress.reason")=='market'
     assert page.evaluate("state.player.league")=='unsigned'
