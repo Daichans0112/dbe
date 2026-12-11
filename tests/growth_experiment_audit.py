@@ -2,9 +2,9 @@
 import argparse
 import json
 import os
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from contextlib import redirect_stdout
-from functools import partial
+from time import perf_counter
 from pathlib import Path
 from statistics import mean
 
@@ -15,6 +15,7 @@ from simulation_lab import advance_season
 def audit(case, years, teams, games):
     seed,model=case
     b=Bridge()
+    started_at=perf_counter()
     comparable={}
     annual=[]
     with open(os.devnull,'w') as sink,redirect_stdout(sink):
@@ -29,8 +30,21 @@ def audit(case, years, teams, games):
                 a=p['ability']
                 if a['profile'].get('entry_route','不明')!='不明' and p['id'] not in comparable:
                     comparable[p['id']]=dict(role=p['role'],entry_year=year,initial=mean(a['skill']),peak=mean(a['skill']),
-                                             axis_peak=a['skill'][0],games=0,war=0.,retired=False)
-            advance_season(b,b.step)
+                                             axis_peak=a['skill'][0],games=0,war=0.,retired=False,
+                                             entry_age=a['age'],entry_axes=a['skill'][:],entry_ceiling=mean(a['talent']),
+                                             talent=a['traits']['potential'],seasons=[])
+            observed={}
+            def observe(state):
+                result=state['offseason']['result']
+                observed['promotions']={event['up'] for event in result['events'] if 'up' in event}
+                observed['players']={p['id']:p for p in result['players'] if p['id'] in old}
+            event_start=advance_season(b,b.step,observe_market=observe)
+            events={}
+            for event in b.state['events'][event_start:]:
+                if event['event'] in ('release','no_offer_retire','voluntary_retire','contract_signed',
+                                      'contract_renewed','contract_fa','contract_requested','market_continue'):
+                    events.setdefault(event['id'],[]).append(event['event'])
+            contracts=b.state['economy']['active']
             players=current_players(b.state)
             season=b.state['history'][-1]
             played=[p for p in players if p['id'] in old]
@@ -44,6 +58,21 @@ def audit(case, years, teams, games):
                     row['war']+=war.get(str(p['id']),0.)
                     row['games']+=p['records'].get(f'{year}:first',{}).get('G',0)
                     row['retired']=p['league']=='retired'
+                    before=observed['players'][p['id']]
+                    pre=before['ability']
+                    farm=before['records'].get(f'{year}:farm',{})
+                    first=before['records'].get(f'{year}:first',{})
+                    entry_axis=max(range(3),key=row['entry_axes'].__getitem__)
+                    contract=contracts.get(str(p['id']))
+                    row['seasons'].append(dict(year=year,age=pre['age'],status=p['league'],
+                        first_games=first.get('G',0),first_outs=first.get('O',0),
+                        farm_games=farm.get('G',0),farm_outs=farm.get('O',0),
+                        promoted=p['id'] in observed['promotions'],
+                        growth=mean(skills)-mean(old[p['id']]),specialty=old[p['id']][entry_axis],
+                        specialization=max(old[p['id']])-mean(old[p['id']]),
+                        premarket_gap=mean(max(0,limit-skill) for skill,limit in zip(pre['skill'],pre['talent'])),
+                        war=war.get(str(p['id']),0.),next_salary=contract['salary'] if contract else None,
+                        events=events.get(p['id'],[])))
             after=[p for p in players if p['league'] in ('first','farm')]
             annual.append(dict(year=year,league=season['leagues']['first'],skill_mean=mean(mean(p['ability']['skill']) for p in after),
                                active=len(after),ss=sum(max(p['ability']['skill'])>100 for p in after),
@@ -59,7 +88,7 @@ def audit(case, years, teams, games):
     return dict(seed=seed,experiment=model,annual=annual,initial_n=len(original),
                 total_mobility=len(bottom & top('peak')),axis_mobility=len(bottom & top('axis_peak')),
                 bottom_n=count,played_first=sum(p['games']>0 for p in original.values()),cumulative_war=sum(p['war'] for p in original.values()),
-                careers=comparable)
+                seconds=perf_counter()-started_at,careers=comparable)
 
 
 if __name__=='__main__':
@@ -73,5 +102,10 @@ if __name__=='__main__':
     args=parser.parse_args()
     cases=[tuple(map(int,key.split(':'))) for key in args.cases]
     with ProcessPoolExecutor(args.workers) as pool:
-        result=list(pool.map(partial(audit,years=args.years,teams=args.teams,games=tuple(args.games)),cases))
+        jobs={pool.submit(audit,case,args.years,args.teams,tuple(args.games)):case for case in cases}
+        results={}
+        for job in as_completed(jobs):
+            results[jobs[job]]=job.result()
+            print(f'completed {jobs[job]}',flush=True)
+        result=[results[case] for case in cases]
     args.output.write_text(json.dumps(result,ensure_ascii=False,allow_nan=False,separators=(',',':'))+'\n')

@@ -1,0 +1,932 @@
+{
+  "0": {
+    "entrants": 1046,
+    "player_seasons": 7112,
+    "mobility": {
+      "played_first": 30,
+      "initial_n": 48,
+      "total_mobility": 0,
+      "axis_mobility": 1,
+      "bottom_n": 12
+    },
+    "league": {
+      "avg": 0.243,
+      "era": 3.3333,
+      "ops": 0.6759,
+      "runs": 3.5465
+    },
+    "active_skill_mean": 45.2565,
+    "ss_active_player_seasons": 0,
+    "rapid_gain_axes": {
+      "count": 15,
+      "total": 56160
+    },
+    "initial": [
+      {
+        "range": [
+          1.2,
+          29.12
+        ],
+        "survival": {
+          "1": {
+            "count": 236,
+            "total": 261
+          },
+          "3": {
+            "count": 165,
+            "total": 229
+          },
+          "5": {
+            "count": 99,
+            "total": 188
+          },
+          "10": {
+            "count": 49,
+            "total": 99
+          }
+        }
+      },
+      {
+        "range": [
+          29.13,
+          37.14
+        ],
+        "survival": {
+          "1": {
+            "count": 260,
+            "total": 262
+          },
+          "3": {
+            "count": 214,
+            "total": 218
+          },
+          "5": {
+            "count": 175,
+            "total": 184
+          },
+          "10": {
+            "count": 78,
+            "total": 85
+          }
+        }
+      },
+      {
+        "range": [
+          37.15,
+          44.51
+        ],
+        "survival": {
+          "1": {
+            "count": 261,
+            "total": 261
+          },
+          "3": {
+            "count": 230,
+            "total": 231
+          },
+          "5": {
+            "count": 195,
+            "total": 196
+          },
+          "10": {
+            "count": 75,
+            "total": 78
+          }
+        }
+      },
+      {
+        "range": [
+          44.57,
+          73.59
+        ],
+        "survival": {
+          "1": {
+            "count": 262,
+            "total": 262
+          },
+          "3": {
+            "count": 221,
+            "total": 221
+          },
+          "5": {
+            "count": 182,
+            "total": 182
+          },
+          "10": {
+            "count": 85,
+            "total": 88
+          }
+        }
+      }
+    ],
+    "entry_ceiling": [
+      {
+        "range": [
+          25.38,
+          45.3
+        ],
+        "survival": {
+          "1": {
+            "count": 248,
+            "total": 261
+          },
+          "3": {
+            "count": 187,
+            "total": 225
+          },
+          "5": {
+            "count": 134,
+            "total": 190
+          },
+          "10": {
+            "count": 51,
+            "total": 88
+          }
+        }
+      },
+      {
+        "range": [
+          45.35,
+          50.32
+        ],
+        "survival": {
+          "1": {
+            "count": 255,
+            "total": 262
+          },
+          "3": {
+            "count": 208,
+            "total": 226
+          },
+          "5": {
+            "count": 160,
+            "total": 189
+          },
+          "10": {
+            "count": 65,
+            "total": 83
+          }
+        }
+      },
+      {
+        "range": [
+          50.36,
+          55.09
+        ],
+        "survival": {
+          "1": {
+            "count": 254,
+            "total": 261
+          },
+          "3": {
+            "count": 215,
+            "total": 224
+          },
+          "5": {
+            "count": 176,
+            "total": 186
+          },
+          "10": {
+            "count": 88,
+            "total": 93
+          }
+        }
+      },
+      {
+        "range": [
+          55.14,
+          77.06
+        ],
+        "survival": {
+          "1": {
+            "count": 262,
+            "total": 262
+          },
+          "3": {
+            "count": 220,
+            "total": 224
+          },
+          "5": {
+            "count": 181,
+            "total": 185
+          },
+          "10": {
+            "count": 83,
+            "total": 86
+          }
+        }
+      }
+    ],
+    "talent": {
+      "exceptional": {
+        "n": 13,
+        "peak": 56.5776,
+        "first_appearance": {
+          "count": 9,
+          "total": 13
+        },
+        "survival_5": {
+          "count": 9,
+          "total": 10
+        }
+      },
+      "genius": {
+        "n": 33,
+        "peak": 51.1684,
+        "first_appearance": {
+          "count": 25,
+          "total": 33
+        },
+        "survival_5": {
+          "count": 23,
+          "total": 26
+        }
+      },
+      "limited": {
+        "n": 24,
+        "peak": 38.0914,
+        "first_appearance": {
+          "count": 11,
+          "total": 24
+        },
+        "survival_5": {
+          "count": 13,
+          "total": 17
+        }
+      },
+      "normal": {
+        "n": 976,
+        "peak": 45.8066,
+        "first_appearance": {
+          "count": 598,
+          "total": 976
+        },
+        "survival_5": {
+          "count": 606,
+          "total": 697
+        }
+      }
+    },
+    "cuts": {
+      "all_release": {
+        "n": 409,
+        "age": 24.6553,
+        "tenure": 5.4474,
+        "unrealized": 11.9448
+      },
+      "released_and_resigned": {
+        "n": 265,
+        "age": 25.7057,
+        "tenure": 6.1321,
+        "unrealized": 8.9472
+      },
+      "release_then_no_offer": {
+        "n": 144,
+        "age": 22.7222,
+        "tenure": 4.1875,
+        "unrealized": 17.4612
+      },
+      "other_no_offer": {
+        "n": 5,
+        "age": 31.8,
+        "tenure": 11.8,
+        "unrealized": 7.0685
+      },
+      "under_25_release": {
+        "n": 243,
+        "age": 21.1358,
+        "tenure": 3.3909,
+        "unrealized": 15.9587
+      },
+      "voluntary": {
+        "n": 11,
+        "age": 36.3636,
+        "tenure": 12.9091,
+        "unrealized": 10.6469
+      }
+    },
+    "role": {
+      "B": {
+        "lower_farm_workload": {
+          "n": 269,
+          "growth": 1.9283,
+          "promotion": {
+            "count": 4,
+            "total": 269
+          },
+          "first_appearance": {
+            "count": 0,
+            "total": 269
+          },
+          "season_war": 0.0,
+          "contract_change": {
+            "count": 268,
+            "total": 269
+          },
+          "new_contract_salary_million": 6.1418,
+          "next_salary_million": 6.2454
+        },
+        "higher_farm_workload": {
+          "n": 1466,
+          "growth": 1.4656,
+          "promotion": {
+            "count": 24,
+            "total": 1466
+          },
+          "first_appearance": {
+            "count": 0,
+            "total": 1466
+          },
+          "season_war": 0.0,
+          "contract_change": {
+            "count": 1435,
+            "total": 1466
+          },
+          "new_contract_salary_million": 8.6209,
+          "next_salary_million": 9.4407
+        },
+        "lowest_specialization_quartile": {
+          "n": 913,
+          "growth": 1.2488,
+          "promotion": {
+            "count": 111,
+            "total": 913
+          },
+          "first_appearance": {
+            "count": 435,
+            "total": 913
+          },
+          "season_war": 0.5135,
+          "contract_change": {
+            "count": 813,
+            "total": 913
+          },
+          "new_contract_salary_million": 14.8672,
+          "next_salary_million": 18.1935
+        },
+        "highest_specialization_quartile": {
+          "n": 913,
+          "growth": 0.865,
+          "promotion": {
+            "count": 121,
+            "total": 913
+          },
+          "first_appearance": {
+            "count": 464,
+            "total": 913
+          },
+          "season_war": 0.6218,
+          "contract_change": {
+            "count": 787,
+            "total": 913
+          },
+          "new_contract_salary_million": 15.7065,
+          "next_salary_million": 20.5538
+        }
+      },
+      "P": {
+        "lower_farm_workload": {
+          "n": 54,
+          "growth": 0.8829,
+          "promotion": {
+            "count": 0,
+            "total": 54
+          },
+          "first_appearance": {
+            "count": 0,
+            "total": 54
+          },
+          "season_war": 0.0,
+          "contract_change": {
+            "count": 51,
+            "total": 54
+          },
+          "new_contract_salary_million": 14.6863,
+          "next_salary_million": 15.8704
+        },
+        "higher_farm_workload": {
+          "n": 1544,
+          "growth": 1.7217,
+          "promotion": {
+            "count": 0,
+            "total": 1544
+          },
+          "first_appearance": {
+            "count": 0,
+            "total": 1544
+          },
+          "season_war": 0.0,
+          "contract_change": {
+            "count": 1534,
+            "total": 1544
+          },
+          "new_contract_salary_million": 7.4009,
+          "next_salary_million": 7.6211
+        },
+        "lowest_specialization_quartile": {
+          "n": 864,
+          "growth": 1.3656,
+          "promotion": {
+            "count": 99,
+            "total": 864
+          },
+          "first_appearance": {
+            "count": 442,
+            "total": 864
+          },
+          "season_war": 0.3083,
+          "contract_change": {
+            "count": 796,
+            "total": 864
+          },
+          "new_contract_salary_million": 12.9585,
+          "next_salary_million": 14.7038
+        },
+        "highest_specialization_quartile": {
+          "n": 864,
+          "growth": 1.1727,
+          "promotion": {
+            "count": 103,
+            "total": 864
+          },
+          "first_appearance": {
+            "count": 431,
+            "total": 864
+          },
+          "season_war": 0.3487,
+          "contract_change": {
+            "count": 766,
+            "total": 864
+          },
+          "new_contract_salary_million": 14.8225,
+          "next_salary_million": 17.5089
+        }
+      }
+    }
+  },
+  "7": {
+    "entrants": 1003,
+    "player_seasons": 6840,
+    "mobility": {
+      "played_first": 32,
+      "initial_n": 48,
+      "total_mobility": 0,
+      "axis_mobility": 0,
+      "bottom_n": 12
+    },
+    "league": {
+      "avg": 0.2434,
+      "era": 3.4597,
+      "ops": 0.6849,
+      "runs": 3.6728
+    },
+    "active_skill_mean": 48.4515,
+    "ss_active_player_seasons": 0,
+    "rapid_gain_axes": {
+      "count": 385,
+      "total": 56160
+    },
+    "initial": [
+      {
+        "range": [
+          1.2,
+          29.6
+        ],
+        "survival": {
+          "1": {
+            "count": 222,
+            "total": 250
+          },
+          "3": {
+            "count": 164,
+            "total": 222
+          },
+          "5": {
+            "count": 107,
+            "total": 175
+          },
+          "10": {
+            "count": 50,
+            "total": 87
+          }
+        }
+      },
+      {
+        "range": [
+          29.61,
+          37.49
+        ],
+        "survival": {
+          "1": {
+            "count": 243,
+            "total": 251
+          },
+          "3": {
+            "count": 201,
+            "total": 214
+          },
+          "5": {
+            "count": 156,
+            "total": 168
+          },
+          "10": {
+            "count": 81,
+            "total": 84
+          }
+        }
+      },
+      {
+        "range": [
+          37.56,
+          44.97
+        ],
+        "survival": {
+          "1": {
+            "count": 250,
+            "total": 251
+          },
+          "3": {
+            "count": 211,
+            "total": 212
+          },
+          "5": {
+            "count": 171,
+            "total": 171
+          },
+          "10": {
+            "count": 70,
+            "total": 76
+          }
+        }
+      },
+      {
+        "range": [
+          44.97,
+          69.3
+        ],
+        "survival": {
+          "1": {
+            "count": 251,
+            "total": 251
+          },
+          "3": {
+            "count": 221,
+            "total": 221
+          },
+          "5": {
+            "count": 181,
+            "total": 181
+          },
+          "10": {
+            "count": 83,
+            "total": 85
+          }
+        }
+      }
+    ],
+    "entry_ceiling": [
+      {
+        "range": [
+          28.1,
+          48.94
+        ],
+        "survival": {
+          "1": {
+            "count": 240,
+            "total": 250
+          },
+          "3": {
+            "count": 190,
+            "total": 217
+          },
+          "5": {
+            "count": 150,
+            "total": 181
+          },
+          "10": {
+            "count": 64,
+            "total": 82
+          }
+        }
+      },
+      {
+        "range": [
+          48.94,
+          55.79
+        ],
+        "survival": {
+          "1": {
+            "count": 238,
+            "total": 251
+          },
+          "3": {
+            "count": 194,
+            "total": 216
+          },
+          "5": {
+            "count": 145,
+            "total": 165
+          },
+          "10": {
+            "count": 71,
+            "total": 84
+          }
+        }
+      },
+      {
+        "range": [
+          55.82,
+          62.44
+        ],
+        "survival": {
+          "1": {
+            "count": 242,
+            "total": 251
+          },
+          "3": {
+            "count": 199,
+            "total": 216
+          },
+          "5": {
+            "count": 162,
+            "total": 186
+          },
+          "10": {
+            "count": 73,
+            "total": 88
+          }
+        }
+      },
+      {
+        "range": [
+          62.47,
+          88.66
+        ],
+        "survival": {
+          "1": {
+            "count": 246,
+            "total": 251
+          },
+          "3": {
+            "count": 214,
+            "total": 220
+          },
+          "5": {
+            "count": 158,
+            "total": 163
+          },
+          "10": {
+            "count": 76,
+            "total": 78
+          }
+        }
+      }
+    ],
+    "talent": {
+      "exceptional": {
+        "n": 10,
+        "peak": 56.7158,
+        "first_appearance": {
+          "count": 9,
+          "total": 10
+        },
+        "survival_5": {
+          "count": 6,
+          "total": 6
+        }
+      },
+      "genius": {
+        "n": 26,
+        "peak": 56.3266,
+        "first_appearance": {
+          "count": 18,
+          "total": 26
+        },
+        "survival_5": {
+          "count": 17,
+          "total": 18
+        }
+      },
+      "limited": {
+        "n": 20,
+        "peak": 40.6691,
+        "first_appearance": {
+          "count": 11,
+          "total": 20
+        },
+        "survival_5": {
+          "count": 7,
+          "total": 8
+        }
+      },
+      "normal": {
+        "n": 947,
+        "peak": 50.3263,
+        "first_appearance": {
+          "count": 575,
+          "total": 947
+        },
+        "survival_5": {
+          "count": 585,
+          "total": 663
+        }
+      }
+    },
+    "cuts": {
+      "all_release": {
+        "n": 316,
+        "age": 24.057,
+        "tenure": 5.0601,
+        "unrealized": 17.715
+      },
+      "released_and_resigned": {
+        "n": 199,
+        "age": 25.3869,
+        "tenure": 6.0854,
+        "unrealized": 13.1251
+      },
+      "release_then_no_offer": {
+        "n": 117,
+        "age": 21.7949,
+        "tenure": 3.3162,
+        "unrealized": 25.5217
+      },
+      "other_no_offer": {
+        "n": 8,
+        "age": 32,
+        "tenure": 10.5,
+        "unrealized": 9.2646
+      },
+      "under_25_release": {
+        "n": 204,
+        "age": 20.8137,
+        "tenure": 3.0833,
+        "unrealized": 21.9667
+      },
+      "voluntary": {
+        "n": 13,
+        "age": 36.4615,
+        "tenure": 12.7692,
+        "unrealized": 14.5248
+      }
+    },
+    "role": {
+      "B": {
+        "lower_farm_workload": {
+          "n": 246,
+          "growth": 2.8148,
+          "promotion": {
+            "count": 5,
+            "total": 246
+          },
+          "first_appearance": {
+            "count": 0,
+            "total": 246
+          },
+          "season_war": 0.0,
+          "contract_change": {
+            "count": 238,
+            "total": 246
+          },
+          "new_contract_salary_million": 6.1891,
+          "next_salary_million": 7.5163
+        },
+        "higher_farm_workload": {
+          "n": 1427,
+          "growth": 2.1699,
+          "promotion": {
+            "count": 31,
+            "total": 1427
+          },
+          "first_appearance": {
+            "count": 0,
+            "total": 1427
+          },
+          "season_war": 0.0,
+          "contract_change": {
+            "count": 1389,
+            "total": 1427
+          },
+          "new_contract_salary_million": 9.8157,
+          "next_salary_million": 10.8591
+        },
+        "lowest_specialization_quartile": {
+          "n": 864,
+          "growth": 1.7236,
+          "promotion": {
+            "count": 109,
+            "total": 864
+          },
+          "first_appearance": {
+            "count": 477,
+            "total": 864
+          },
+          "season_war": 0.62,
+          "contract_change": {
+            "count": 736,
+            "total": 864
+          },
+          "new_contract_salary_million": 17.8492,
+          "next_salary_million": 22.7449
+        },
+        "highest_specialization_quartile": {
+          "n": 864,
+          "growth": 1.7009,
+          "promotion": {
+            "count": 114,
+            "total": 864
+          },
+          "first_appearance": {
+            "count": 398,
+            "total": 864
+          },
+          "season_war": 0.4956,
+          "contract_change": {
+            "count": 743,
+            "total": 864
+          },
+          "new_contract_salary_million": 15.891,
+          "next_salary_million": 20.8719
+        }
+      },
+      "P": {
+        "lower_farm_workload": {
+          "n": 64,
+          "growth": 1.2049,
+          "promotion": {
+            "count": 1,
+            "total": 64
+          },
+          "first_appearance": {
+            "count": 0,
+            "total": 64
+          },
+          "season_war": 0.0,
+          "contract_change": {
+            "count": 54,
+            "total": 64
+          },
+          "new_contract_salary_million": 15.5,
+          "next_salary_million": 21.2344
+        },
+        "higher_farm_workload": {
+          "n": 1529,
+          "growth": 2.3626,
+          "promotion": {
+            "count": 1,
+            "total": 1529
+          },
+          "first_appearance": {
+            "count": 0,
+            "total": 1529
+          },
+          "season_war": 0.0,
+          "contract_change": {
+            "count": 1503,
+            "total": 1529
+          },
+          "new_contract_salary_million": 8.1178,
+          "next_salary_million": 8.7528
+        },
+        "lowest_specialization_quartile": {
+          "n": 845,
+          "growth": 1.8693,
+          "promotion": {
+            "count": 95,
+            "total": 845
+          },
+          "first_appearance": {
+            "count": 394,
+            "total": 845
+          },
+          "season_war": 0.32,
+          "contract_change": {
+            "count": 760,
+            "total": 845
+          },
+          "new_contract_salary_million": 14.0711,
+          "next_salary_million": 16.9036
+        },
+        "highest_specialization_quartile": {
+          "n": 845,
+          "growth": 1.749,
+          "promotion": {
+            "count": 108,
+            "total": 845
+          },
+          "first_appearance": {
+            "count": 407,
+            "total": 845
+          },
+          "season_war": 0.2531,
+          "contract_change": {
+            "count": 756,
+            "total": 845
+          },
+          "new_contract_salary_million": 14.1362,
+          "next_salary_million": 16.9552
+        }
+      }
+    }
+  }
+}

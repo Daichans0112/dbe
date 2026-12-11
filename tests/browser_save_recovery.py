@@ -34,13 +34,13 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,direct
     # handle after the page resumes. Retrying must retain the latest data.
     second.evaluate('async()=>{(await openSaveDatabase()).close()}')
     assert second.evaluate('async()=>await readSlots()') == newer
-    await_close_before_write = """async()=>{
+    reopen_before_write = """async()=>{
         const db=await openSaveDatabase();
         db.close();
         await durableAction({op:'save',slot:'2'});
         return await readSlots();
     }"""
-    updated=second.evaluate(await_close_before_write)
+    updated=second.evaluate(reopen_before_write)
     assert updated['1']==newer['1'] and updated['auto']==newer['auto'] and '2' in updated
     newer=updated
     first.evaluate("async()=>await act({op:'advance',days:1})")
@@ -63,6 +63,9 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,direct
     pitch.locator('#start').click()
     pitch.locator('#pitchExperiment').check(timeout=120000)
     pitch.locator('[data-pick]').first.click()
+    notice=pitch.locator('#notificationDialog')
+    notice.get_by_role('button',name='確認して閉じる').click(timeout=120000)
+    pitch.wait_for_function('!busy',timeout=120000)
     pitch.locator('[data-tab="PLAYER"]').click(timeout=120000)
     panel=pitch.locator('section',has=pitch.get_by_role('heading',name='球速・球種（実験版）'))
     expect(panel).to_contain_text('km/h')
