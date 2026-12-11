@@ -1,0 +1,1254 @@
+[
+  {
+    "seed": 509,
+    "years": [
+      2027,
+      2028,
+      2029,
+      2030,
+      2031
+    ],
+    "offers": [
+      [
+        "first_team_mentor",
+        false,
+        7
+      ],
+      [
+        "first_team_mentor",
+        true,
+        6
+      ],
+      [
+        "first_team_trial",
+        false,
+        1
+      ],
+      [
+        "first_team_trial",
+        true,
+        2
+      ]
+    ],
+    "completions": [
+      {
+        "id": 440,
+        "event": "first_team_mentor_end",
+        "year": 2027,
+        "day": 80,
+        "partner": 128,
+        "name": "渡辺 達也",
+        "gain": 0,
+        "techniques": [],
+        "player_name": "山田 伊織",
+        "role": "P",
+        "final_league": "first",
+        "season_farm_games": 33,
+        "season_farm_starts": 0,
+        "season_first_games": 0
+      },
+      {
+        "id": 430,
+        "event": "first_team_mentor_end",
+        "year": 2028,
+        "day": 71,
+        "partner": 641,
+        "name": "青木 大河",
+        "gain": 0.0,
+        "techniques": [],
+        "player_name": "小林 伊織",
+        "role": "P",
+        "final_league": "farm",
+        "season_farm_games": 24,
+        "season_farm_starts": 24,
+        "season_first_games": 0
+      },
+      {
+        "id": 606,
+        "event": "first_team_mentor_end",
+        "year": 2028,
+        "day": 82,
+        "partner": 604,
+        "name": "岡田 直樹",
+        "gain": 0.0,
+        "techniques": [],
+        "player_name": "西村 直樹",
+        "role": "B",
+        "final_league": "farm",
+        "season_farm_games": 107,
+        "season_first_games": 0
+      },
+      {
+        "id": 643,
+        "event": "first_team_debut_insight",
+        "year": 2028,
+        "day": 99,
+        "gain": 2.0,
+        "player_name": "中島 玲央",
+        "role": "B",
+        "final_league": "first",
+        "season_farm_games": 92,
+        "season_first_games": 38
+      },
+      {
+        "id": 673,
+        "event": "first_team_debut_insight",
+        "year": 2029,
+        "day": 29,
+        "gain": 2.0,
+        "player_name": "山口 悠介",
+        "role": "B",
+        "final_league": "first",
+        "season_farm_games": 28,
+        "season_first_games": 103
+      },
+      {
+        "id": 340,
+        "event": "first_team_trial_end",
+        "year": 2029,
+        "day": 66,
+        "played": 10,
+        "target": 10,
+        "reason": "target",
+        "player_name": "村上 蒼真",
+        "role": "B",
+        "final_league": "retired",
+        "season_farm_games": 91,
+        "season_first_games": 10
+      },
+      {
+        "id": 364,
+        "event": "first_team_mentor_end",
+        "year": 2029,
+        "day": 70,
+        "partner": 50,
+        "name": "有馬 祐樹",
+        "gain": 0,
+        "techniques": [],
+        "player_name": "林 翔太",
+        "role": "P",
+        "final_league": "retired",
+        "season_farm_games": 33,
+        "season_farm_starts": 0,
+        "season_first_games": 0
+      },
+      {
+        "id": 396,
+        "event": "first_team_trial_end",
+        "year": 2029,
+        "day": 74,
+        "played": 7,
+        "target": 10,
+        "reason": "window",
+        "player_name": "青木 玲央",
+        "role": "B",
+        "final_league": "first",
+        "season_farm_games": 105,
+        "season_first_games": 7
+      },
+      {
+        "id": 313,
+        "event": "first_team_mentor_end",
+        "year": 2030,
+        "day": 79,
+        "partner": 625,
+        "name": "渡辺 律",
+        "gain": 0,
+        "techniques": [],
+        "player_name": "片桐 朝陽",
+        "role": "B",
+        "final_league": "farm",
+        "season_farm_games": 86,
+        "season_first_games": 0
+      },
+      {
+        "id": 698,
+        "event": "first_team_debut_insight",
+        "year": 2030,
+        "day": 99,
+        "gain": 2.0,
+        "player_name": "中島 颯太",
+        "role": "P",
+        "final_league": "first",
+        "season_farm_games": 38,
+        "season_farm_starts": 0,
+        "season_first_games": 26
+      },
+      {
+        "id": 724,
+        "event": "first_team_debut_insight",
+        "year": 2031,
+        "day": 1,
+        "gain": 2.0,
+        "player_name": "伊藤 直樹",
+        "role": "B",
+        "final_league": "first",
+        "season_farm_games": 0,
+        "season_first_games": 129
+      },
+      {
+        "id": 709,
+        "event": "first_team_debut_insight",
+        "year": 2031,
+        "day": 1,
+        "gain": 2.0,
+        "player_name": "藤堂 達也",
+        "role": "B",
+        "final_league": "farm",
+        "season_farm_games": 64,
+        "season_first_games": 41
+      },
+      {
+        "id": 734,
+        "event": "first_team_debut_insight",
+        "year": 2031,
+        "day": 15,
+        "gain": 2.0,
+        "player_name": "渡辺 律",
+        "role": "B",
+        "final_league": "first",
+        "season_farm_games": 14,
+        "season_first_games": 129
+      },
+      {
+        "id": 688,
+        "event": "first_team_debut_insight",
+        "year": 2031,
+        "day": 21,
+        "gain": 2.0,
+        "player_name": "阿部 凪",
+        "role": "P",
+        "final_league": "first",
+        "season_farm_games": 10,
+        "season_farm_starts": 0,
+        "season_first_games": 40
+      },
+      {
+        "id": 707,
+        "event": "first_team_debut_insight",
+        "year": 2031,
+        "day": 21,
+        "gain": 2.0,
+        "player_name": "鷹野 綾人",
+        "role": "P",
+        "final_league": "farm",
+        "season_farm_games": 44,
+        "season_farm_starts": 0,
+        "season_first_games": 11
+      },
+      {
+        "id": 711,
+        "event": "first_team_debut_insight",
+        "year": 2031,
+        "day": 47,
+        "gain": 2.0,
+        "player_name": "橋本 樹",
+        "role": "B",
+        "final_league": "first",
+        "season_farm_games": 13,
+        "season_first_games": 32
+      },
+      {
+        "id": 56,
+        "event": "first_team_mentor_end",
+        "year": 2031,
+        "day": 74,
+        "partner": 374,
+        "name": "佐藤 和也",
+        "gain": 1.5,
+        "techniques": [
+          {
+            "id": "509:33:42",
+            "name": "低負荷見極め技術"
+          }
+        ],
+        "player_name": "西園寺 律",
+        "role": "B",
+        "final_league": "first",
+        "season_farm_games": 98,
+        "season_first_games": 1
+      }
+    ],
+    "policy": 2,
+    "sampled_healthy_offer_slots": [
+      [
+        "B",
+        "farm",
+        76
+      ],
+      [
+        "B",
+        "first",
+        95
+      ],
+      [
+        "P",
+        "farm",
+        108
+      ],
+      [
+        "P",
+        "first",
+        99
+      ]
+    ],
+    "legendary": {
+      "research_checks": 4933,
+      "innovation_below_75": 4798,
+      "adaptation_below_60": 3863,
+      "both_latent_requirements": 11,
+      "any_rating_requirements": 0,
+      "latent_and_ratings": 0,
+      "inventions": 0
+    },
+    "focus": {
+      "id": 313,
+      "role": "B",
+      "name": "片桐 朝陽",
+      "choices": [
+        "first_team_mentor"
+      ],
+      "games": {
+        "2027:farm": 9,
+        "2028:farm": 93,
+        "2029:farm": 76,
+        "2030:farm": 86,
+        "2031:farm": 42
+      },
+      "league": "farm"
+    }
+  },
+  {
+    "seed": 510,
+    "years": [
+      2027,
+      2028,
+      2029,
+      2030,
+      2031
+    ],
+    "offers": [
+      [
+        "career_rebuild",
+        false,
+        1
+      ],
+      [
+        "career_rebuild",
+        true,
+        1
+      ],
+      [
+        "first_team_mentor",
+        false,
+        3
+      ],
+      [
+        "first_team_mentor",
+        true,
+        10
+      ],
+      [
+        "first_team_trial",
+        false,
+        2
+      ],
+      [
+        "first_team_trial",
+        true,
+        1
+      ]
+    ],
+    "completions": [
+      {
+        "id": 327,
+        "event": "first_team_mentor_end",
+        "year": 2027,
+        "day": 62,
+        "partner": 16,
+        "name": "高橋 健介",
+        "gain": 0,
+        "techniques": [],
+        "player_name": "田中 亮太",
+        "role": "P",
+        "final_league": "retired",
+        "season_farm_games": 11,
+        "season_farm_starts": 11,
+        "season_first_games": 15
+      },
+      {
+        "id": 375,
+        "event": "first_team_mentor_end",
+        "year": 2027,
+        "day": 70,
+        "partner": 62,
+        "name": "望月 翔",
+        "gain": 4.98,
+        "techniques": [],
+        "breakthrough": {
+          "axis": 1,
+          "gain": 4.981609352053219,
+          "talent_gain": 4.981609352053219
+        },
+        "player_name": "石川 朝陽",
+        "role": "B",
+        "final_league": "farm",
+        "season_farm_games": 84,
+        "season_first_games": 0
+      },
+      {
+        "id": 157,
+        "event": "first_team_mentor_end",
+        "year": 2028,
+        "day": 72,
+        "partner": 165,
+        "name": "佐々木 ノア",
+        "gain": 4.12,
+        "techniques": [],
+        "breakthrough": {
+          "axis": 1,
+          "gain": 4.124230332462417,
+          "talent_gain": 0.0
+        },
+        "player_name": "前田 拓也",
+        "role": "B",
+        "final_league": "retired",
+        "season_farm_games": 56,
+        "season_first_games": 0
+      },
+      {
+        "id": 685,
+        "event": "first_team_debut_insight",
+        "year": 2029,
+        "day": 43,
+        "gain": 2.0,
+        "player_name": "竹内 蓮",
+        "role": "B",
+        "final_league": "farm",
+        "season_farm_games": 92,
+        "season_first_games": 25
+      },
+      {
+        "id": 299,
+        "event": "first_team_mentor_end",
+        "year": 2029,
+        "day": 46,
+        "partner": 476,
+        "name": "鷹野 奏太",
+        "gain": 0.5,
+        "techniques": [],
+        "player_name": "林 陸",
+        "role": "B",
+        "final_league": "farm",
+        "season_farm_games": 82,
+        "season_first_games": 0
+      },
+      {
+        "id": 539,
+        "event": "first_team_mentor_end",
+        "year": 2029,
+        "day": 46,
+        "partner": 228,
+        "name": "片桐 大樹",
+        "gain": 0.5,
+        "techniques": [],
+        "player_name": "木村 樹",
+        "role": "P",
+        "final_league": "retired",
+        "season_farm_games": 24,
+        "season_farm_starts": 24,
+        "season_first_games": 0
+      },
+      {
+        "id": 635,
+        "event": "first_team_mentor_end",
+        "year": 2029,
+        "day": 47,
+        "partner": 225,
+        "name": "田中 亮太",
+        "gain": 0.0,
+        "techniques": [],
+        "player_name": "西村 朔太郎",
+        "role": "P",
+        "final_league": "farm",
+        "season_farm_games": 39,
+        "season_farm_starts": 0,
+        "season_first_games": 0
+      },
+      {
+        "id": 603,
+        "event": "first_team_mentor_end",
+        "year": 2029,
+        "day": 63,
+        "partner": 298,
+        "name": "遠藤 颯太",
+        "gain": 1.5,
+        "techniques": [],
+        "player_name": "小林 アレン",
+        "role": "B",
+        "final_league": "farm",
+        "season_farm_games": 112,
+        "season_first_games": 0
+      },
+      {
+        "id": 339,
+        "event": "first_team_trial_end",
+        "year": 2029,
+        "day": 75,
+        "played": 10,
+        "target": 10,
+        "reason": "target",
+        "player_name": "遠藤 悠斗",
+        "role": "B",
+        "final_league": "first",
+        "season_farm_games": 92,
+        "season_first_games": 10
+      },
+      {
+        "id": 441,
+        "event": "first_team_mentor_end",
+        "year": 2030,
+        "day": 73,
+        "partner": 125,
+        "name": "中島 晴人",
+        "gain": 0,
+        "techniques": [],
+        "player_name": "松本 エリック",
+        "role": "P",
+        "final_league": "farm",
+        "season_farm_games": 30,
+        "season_farm_starts": 0,
+        "season_first_games": 0
+      },
+      {
+        "id": 727,
+        "event": "first_team_debut_insight",
+        "year": 2031,
+        "day": 16,
+        "gain": 2.0,
+        "player_name": "橋本 朝陽",
+        "role": "P",
+        "final_league": "first",
+        "season_farm_games": 12,
+        "season_farm_starts": 0,
+        "season_first_games": 31
+      },
+      {
+        "id": 716,
+        "event": "first_team_debut_insight",
+        "year": 2031,
+        "day": 29,
+        "gain": 2.0,
+        "player_name": "宮坂 陸",
+        "role": "P",
+        "final_league": "first",
+        "season_farm_games": 18,
+        "season_farm_starts": 0,
+        "season_first_games": 38
+      },
+      {
+        "id": 644,
+        "event": "first_team_debut_insight",
+        "year": 2031,
+        "day": 44,
+        "gain": 2.0,
+        "player_name": "三浦 樹",
+        "role": "P",
+        "final_league": "first",
+        "season_farm_games": 25,
+        "season_farm_starts": 0,
+        "season_first_games": 43
+      },
+      {
+        "id": 687,
+        "event": "first_team_mentor_end",
+        "year": 2031,
+        "day": 68,
+        "partner": 507,
+        "name": "佐藤 リアム",
+        "gain": 0,
+        "techniques": [],
+        "player_name": "池田 蒼",
+        "role": "B",
+        "final_league": "farm",
+        "season_farm_games": 29,
+        "season_first_games": 0
+      },
+      {
+        "id": 287,
+        "event": "first_team_mentor_end",
+        "year": 2031,
+        "day": 82,
+        "partner": 298,
+        "name": "遠藤 颯太",
+        "gain": 0,
+        "techniques": [
+          {
+            "id": "511:291:421",
+            "name": "風間式送球技術"
+          }
+        ],
+        "player_name": "神崎 朔太郎",
+        "role": "B",
+        "final_league": "farm",
+        "season_farm_games": 117,
+        "season_first_games": 0
+      }
+    ],
+    "policy": 2,
+    "sampled_healthy_offer_slots": [
+      [
+        "B",
+        "farm",
+        97
+      ],
+      [
+        "B",
+        "first",
+        83
+      ],
+      [
+        "P",
+        "farm",
+        91
+      ],
+      [
+        "P",
+        "first",
+        93
+      ]
+    ],
+    "legendary": {
+      "research_checks": 4903,
+      "innovation_below_75": 4771,
+      "adaptation_below_60": 3948,
+      "both_latent_requirements": 28,
+      "any_rating_requirements": 0,
+      "latent_and_ratings": 0,
+      "inventions": 0
+    },
+    "focus": {
+      "id": 326,
+      "role": "P",
+      "name": "片桐 健介",
+      "choices": [],
+      "games": {
+        "2027:farm": 24,
+        "2028:farm": 12
+      },
+      "league": "retired"
+    }
+  },
+  {
+    "seed": 511,
+    "years": [
+      2027,
+      2028,
+      2029,
+      2030,
+      2031
+    ],
+    "offers": [
+      [
+        "career_rebuild",
+        true,
+        1
+      ],
+      [
+        "first_team_mentor",
+        false,
+        4
+      ],
+      [
+        "first_team_mentor",
+        true,
+        10
+      ],
+      [
+        "first_team_trial",
+        false,
+        2
+      ],
+      [
+        "first_team_trial",
+        true,
+        1
+      ]
+    ],
+    "completions": [
+      {
+        "id": 534,
+        "event": "first_team_mentor_end",
+        "year": 2027,
+        "day": 47,
+        "partner": 234,
+        "name": "黒瀬 蓮",
+        "gain": 0.0,
+        "techniques": [],
+        "player_name": "青木 リアム",
+        "role": "P",
+        "final_league": "farm",
+        "season_farm_games": 23,
+        "season_farm_starts": 23,
+        "season_first_games": 0
+      },
+      {
+        "id": 313,
+        "event": "first_team_mentor_end",
+        "year": 2027,
+        "day": 58,
+        "partner": 5,
+        "name": "水城 蒼",
+        "gain": 0.5,
+        "techniques": [],
+        "player_name": "榊原 大河",
+        "role": "B",
+        "final_league": "farm",
+        "season_farm_games": 109,
+        "season_first_games": 0
+      },
+      {
+        "id": 502,
+        "event": "first_team_mentor_end",
+        "year": 2027,
+        "day": 58,
+        "partner": 193,
+        "name": "前田 健太",
+        "gain": 0.5,
+        "techniques": [],
+        "player_name": "勅使河原 颯太",
+        "role": "B",
+        "final_league": "farm",
+        "season_farm_games": 97,
+        "season_first_games": 0
+      },
+      {
+        "id": 422,
+        "event": "first_team_mentor_end",
+        "year": 2027,
+        "day": 62,
+        "partner": 116,
+        "name": "石川 大樹",
+        "gain": 0.0,
+        "techniques": [],
+        "player_name": "岡田 樹",
+        "role": "B",
+        "final_league": "first",
+        "season_farm_games": 42,
+        "season_first_games": 101
+      },
+      {
+        "id": 644,
+        "event": "first_team_debut_insight",
+        "year": 2028,
+        "day": 39,
+        "gain": 2.0,
+        "player_name": "西村 大河",
+        "role": "P",
+        "final_league": "first",
+        "season_farm_games": 15,
+        "season_farm_starts": 0,
+        "season_first_games": 33
+      },
+      {
+        "id": 340,
+        "event": "first_team_mentor_end",
+        "year": 2028,
+        "day": 61,
+        "partner": 39,
+        "name": "井上 優斗",
+        "gain": 1.0,
+        "techniques": [],
+        "player_name": "西村 翔",
+        "role": "B",
+        "final_league": "farm",
+        "season_farm_games": 11,
+        "season_first_games": 0
+      },
+      {
+        "id": 524,
+        "event": "first_team_mentor_end",
+        "year": 2028,
+        "day": 79,
+        "partner": 533,
+        "name": "山田 律",
+        "gain": 0,
+        "techniques": [],
+        "player_name": "木村 大樹",
+        "role": "B",
+        "final_league": "first",
+        "season_farm_games": 120,
+        "season_first_games": 0
+      },
+      {
+        "id": 643,
+        "event": "first_team_debut_insight",
+        "year": 2029,
+        "day": 15,
+        "gain": 2.0,
+        "player_name": "中島 蒼",
+        "role": "B",
+        "final_league": "first",
+        "season_farm_games": 14,
+        "season_first_games": 129
+      },
+      {
+        "id": 657,
+        "event": "first_team_debut_insight",
+        "year": 2029,
+        "day": 43,
+        "gain": 2.0,
+        "player_name": "三浦 悠真",
+        "role": "B",
+        "final_league": "farm",
+        "season_farm_games": 93,
+        "season_first_games": 5
+      },
+      {
+        "id": 506,
+        "event": "first_team_mentor_end",
+        "year": 2029,
+        "day": 64,
+        "partner": 504,
+        "name": "加藤 亮太",
+        "gain": 0.5,
+        "techniques": [],
+        "player_name": "松本 健介",
+        "role": "B",
+        "final_league": "farm",
+        "season_farm_games": 108,
+        "season_first_games": 0
+      },
+      {
+        "id": 378,
+        "event": "first_team_mentor_end",
+        "year": 2029,
+        "day": 78,
+        "partner": 77,
+        "name": "中村 悠斗",
+        "gain": 0,
+        "techniques": [],
+        "player_name": "新堂 颯太",
+        "role": "P",
+        "final_league": "farm",
+        "season_farm_games": 10,
+        "season_farm_starts": 10,
+        "season_first_games": 0
+      },
+      {
+        "id": 242,
+        "event": "first_team_mentor_end",
+        "year": 2029,
+        "day": 86,
+        "partner": 237,
+        "name": "九条 優斗",
+        "gain": 1.5,
+        "techniques": [],
+        "player_name": "山本 凪",
+        "role": "B",
+        "final_league": "farm",
+        "season_farm_games": 116,
+        "season_first_games": 0
+      },
+      {
+        "id": 688,
+        "event": "first_team_mentor_end",
+        "year": 2030,
+        "day": 78,
+        "partner": 158,
+        "name": "相馬 翔太",
+        "gain": 0,
+        "techniques": [],
+        "player_name": "原 颯太",
+        "role": "B",
+        "final_league": "farm",
+        "season_farm_games": 119,
+        "season_first_games": 0
+      },
+      {
+        "id": 700,
+        "event": "first_team_debut_insight",
+        "year": 2031,
+        "day": 43,
+        "gain": 2.0,
+        "player_name": "榊原 翔太",
+        "role": "B",
+        "final_league": "first",
+        "season_farm_games": 84,
+        "season_first_games": 46
+      },
+      {
+        "id": 390,
+        "event": "first_team_trial_end",
+        "year": 2031,
+        "day": 69,
+        "played": 6,
+        "target": 6,
+        "reason": "target",
+        "mode": "relief",
+        "starts": 0,
+        "relief": 6,
+        "start_target": 0,
+        "relief_target": 6,
+        "player_name": "鷹野 朝陽",
+        "role": "P",
+        "final_league": "first",
+        "season_farm_games": 28,
+        "season_farm_starts": 0,
+        "season_first_games": 30
+      },
+      {
+        "id": 417,
+        "event": "first_team_debut_insight",
+        "year": 2031,
+        "day": 122,
+        "gain": 2.0,
+        "player_name": "中島 蓮",
+        "role": "B",
+        "final_league": "first",
+        "season_farm_games": 112,
+        "season_first_games": 18
+      }
+    ],
+    "policy": 2,
+    "sampled_healthy_offer_slots": [
+      [
+        "B",
+        "farm",
+        97
+      ],
+      [
+        "B",
+        "first",
+        72
+      ],
+      [
+        "P",
+        "farm",
+        100
+      ],
+      [
+        "P",
+        "first",
+        104
+      ]
+    ],
+    "legendary": {
+      "research_checks": 4952,
+      "innovation_below_75": 4816,
+      "adaptation_below_60": 3967,
+      "both_latent_requirements": 38,
+      "any_rating_requirements": 0,
+      "latent_and_ratings": 0,
+      "inventions": 0
+    },
+    "focus": {
+      "id": 313,
+      "role": "B",
+      "name": "榊原 大河",
+      "choices": [
+        "first_team_mentor"
+      ],
+      "games": {
+        "2027:farm": 109,
+        "2028:farm": 111,
+        "2029:farm": 120,
+        "2030:farm": 120,
+        "2031:farm": 120
+      },
+      "league": "farm"
+    }
+  },
+  {
+    "seed": 513,
+    "years": [
+      2027,
+      2028,
+      2029,
+      2030,
+      2031
+    ],
+    "offers": [
+      [
+        "first_team_mentor",
+        false,
+        9
+      ],
+      [
+        "first_team_mentor",
+        true,
+        7
+      ],
+      [
+        "first_team_trial",
+        true,
+        1
+      ]
+    ],
+    "completions": [
+      {
+        "id": 313,
+        "event": "first_team_mentor_end",
+        "year": 2027,
+        "day": 48,
+        "partner": 10,
+        "name": "藤田 湊",
+        "gain": 0.5,
+        "techniques": [],
+        "player_name": "吉田 達也",
+        "role": "B",
+        "final_league": "first",
+        "season_farm_games": 56,
+        "season_first_games": 55
+      },
+      {
+        "id": 396,
+        "event": "first_team_mentor_end",
+        "year": 2027,
+        "day": 75,
+        "partner": 80,
+        "name": "林 祐樹",
+        "gain": 0.0,
+        "techniques": [],
+        "player_name": "前田 律",
+        "role": "B",
+        "final_league": "farm",
+        "season_farm_games": 107,
+        "season_first_games": 0
+      },
+      {
+        "id": 648,
+        "event": "first_team_debut_insight",
+        "year": 2028,
+        "day": 1,
+        "gain": 2.0,
+        "player_name": "石井 蒼",
+        "role": "B",
+        "final_league": "first",
+        "season_farm_games": 0,
+        "season_first_games": 108
+      },
+      {
+        "id": 660,
+        "event": "first_team_debut_insight",
+        "year": 2028,
+        "day": 15,
+        "gain": 2.0,
+        "player_name": "松田 レオン",
+        "role": "B",
+        "final_league": "first",
+        "season_farm_games": 14,
+        "season_first_games": 81
+      },
+      {
+        "id": 602,
+        "event": "first_team_mentor_end",
+        "year": 2028,
+        "day": 47,
+        "partner": 294,
+        "name": "森 悠介",
+        "gain": 0,
+        "techniques": [],
+        "player_name": "石川 伊織",
+        "role": "B",
+        "final_league": "retired",
+        "season_farm_games": 80,
+        "season_first_games": 0
+      },
+      {
+        "id": 378,
+        "event": "first_team_trial_end",
+        "year": 2028,
+        "day": 48,
+        "played": 6,
+        "target": 6,
+        "reason": "target",
+        "mode": "relief",
+        "starts": 0,
+        "relief": 6,
+        "start_target": 0,
+        "relief_target": 6,
+        "player_name": "井上 凪",
+        "role": "P",
+        "final_league": "farm",
+        "season_farm_games": 21,
+        "season_farm_starts": 21,
+        "season_first_games": 6
+      },
+      {
+        "id": 346,
+        "event": "first_team_mentor_end",
+        "year": 2028,
+        "day": 78,
+        "partner": 341,
+        "name": "村上 健介",
+        "gain": 0.5,
+        "techniques": [],
+        "player_name": "村上 拓也",
+        "role": "B",
+        "final_league": "farm",
+        "season_farm_games": 118,
+        "season_first_games": 0
+      },
+      {
+        "id": 663,
+        "event": "first_team_debut_insight",
+        "year": 2029,
+        "day": 16,
+        "gain": 2.0,
+        "player_name": "森 悠斗",
+        "role": "P",
+        "final_league": "first",
+        "season_farm_games": 9,
+        "season_farm_starts": 0,
+        "season_first_games": 38
+      },
+      {
+        "id": 678,
+        "event": "first_team_debut_insight",
+        "year": 2029,
+        "day": 29,
+        "gain": 2.0,
+        "player_name": "黒瀬 亮太",
+        "role": "P",
+        "final_league": "first",
+        "season_farm_games": 12,
+        "season_farm_starts": 0,
+        "season_first_games": 46
+      },
+      {
+        "id": 528,
+        "event": "first_team_mentor_end",
+        "year": 2029,
+        "day": 67,
+        "partner": 211,
+        "name": "九条 翔",
+        "gain": 0.0,
+        "techniques": [],
+        "player_name": "小林 拓也",
+        "role": "B",
+        "final_league": "farm",
+        "season_farm_games": 119,
+        "season_first_games": 0
+      },
+      {
+        "id": 566,
+        "event": "first_team_mentor_end",
+        "year": 2030,
+        "day": 85,
+        "partner": 598,
+        "name": "木村 直樹",
+        "gain": 0.5,
+        "techniques": [],
+        "player_name": "村上 朝陽",
+        "role": "P",
+        "final_league": "farm",
+        "season_farm_games": 24,
+        "season_farm_starts": 0,
+        "season_first_games": 0
+      },
+      {
+        "id": 659,
+        "event": "first_team_debut_insight",
+        "year": 2030,
+        "day": 134,
+        "gain": 2.0,
+        "player_name": "村上 達也",
+        "role": "B",
+        "final_league": "first",
+        "season_farm_games": 14,
+        "season_first_games": 3
+      },
+      {
+        "id": 718,
+        "event": "first_team_debut_insight",
+        "year": 2031,
+        "day": 15,
+        "gain": 2.0,
+        "player_name": "松田 颯太",
+        "role": "B",
+        "final_league": "first",
+        "season_farm_games": 14,
+        "season_first_games": 105
+      },
+      {
+        "id": 736,
+        "event": "first_team_debut_insight",
+        "year": 2031,
+        "day": 43,
+        "gain": 2.0,
+        "player_name": "白河 陸",
+        "role": "P",
+        "final_league": "first",
+        "season_farm_games": 20,
+        "season_farm_starts": 0,
+        "season_first_games": 36
+      },
+      {
+        "id": 708,
+        "event": "first_team_mentor_end",
+        "year": 2031,
+        "day": 49,
+        "partner": 66,
+        "name": "有馬 悠介",
+        "gain": 0.0,
+        "techniques": [],
+        "player_name": "橘 涼介",
+        "role": "P",
+        "final_league": "farm",
+        "season_farm_games": 37,
+        "season_farm_starts": 0,
+        "season_first_games": 0
+      }
+    ],
+    "policy": 2,
+    "sampled_healthy_offer_slots": [
+      [
+        "B",
+        "farm",
+        82
+      ],
+      [
+        "B",
+        "first",
+        99
+      ],
+      [
+        "P",
+        "farm",
+        94
+      ],
+      [
+        "P",
+        "first",
+        101
+      ]
+    ],
+    "legendary": {
+      "research_checks": 4935,
+      "innovation_below_75": 4751,
+      "adaptation_below_60": 3748,
+      "both_latent_requirements": 33,
+      "any_rating_requirements": 0,
+      "latent_and_ratings": 0,
+      "inventions": 0
+    },
+    "focus": {
+      "id": 313,
+      "role": "B",
+      "name": "吉田 達也",
+      "choices": [
+        "first_team_mentor"
+      ],
+      "games": {
+        "2027:farm": 56,
+        "2027:first": 55,
+        "2028:first": 143,
+        "2029:first": 137,
+        "2030:first": 143,
+        "2031:first": 143
+      },
+      "league": "first"
+    }
+  }
+]
