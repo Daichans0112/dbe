@@ -1,7 +1,7 @@
 name: Career regression
 on:
   push:
-    branches: ['dev/v237']
+    branches: ['dev/v237','integration/update6-research']
 permissions:
   contents: read
 jobs:
@@ -106,6 +106,8 @@ jobs:
         run: PYTHONPATH=. python tests/career_turning_points_regression.py
       - name: Pitching trials and career turning point effects
         run: PYTHONPATH=. python tests/career_final_regression.py
+      - name: Experimental growth replay
+        run: PYTHONPATH=. python tests/growth_experiment_regression.py
       - name: Playable unsigned career and contract re-entry
         run: PYTHONPATH=. python tests/career_reentry_regression.py
       - name: Experimental valuation conservation, prices and replay

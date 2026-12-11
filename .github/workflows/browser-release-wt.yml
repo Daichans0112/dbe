@@ -1,8 +1,8 @@
 name: Release browser walkthrough
 on:
   push:
-    branches: ['dev/v237']
-    paths: ['tests/browser_release_walkthrough.py','tests/browser_update_upgrade.py','tests/browser_market_choices.py','tests/browser_home_responsive.py','tests/market_choices_regression.py','.github/workflows/browser-release-wt.yml','index.html','engine_bundle.json','persistence.js','engine_worker.js','sw.js','manifest.webmanifest']
+    branches: ['dev/v237','integration/update6-research']
+    paths: ['tests/browser_release_walkthrough.py','tests/browser_update_upgrade.py','tests/browser_market_choices.py','tests/browser_home_responsive.py','tests/browser_save_recovery.py','tests/market_choices_regression.py','.github/workflows/browser-release-wt.yml','index.html','engine_bundle.json','persistence.js','engine_worker.js','sw.js','manifest.webmanifest']
   workflow_dispatch:
 jobs:
   walkthrough:
@@ -31,3 +31,5 @@ jobs:
           PY
           PYTHONPATH=/tmp/dbe-browser-engine python tests/browser_market_choices.py
           PYTHONPATH=/tmp/dbe-browser-engine python tests/browser_home_responsive.py
+      - name: Recover saved careers after stale tabs and startup failure
+        run: python tests/browser_save_recovery.py
