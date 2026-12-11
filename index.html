@@ -254,6 +254,10 @@ function practiceIntensityPanel(){
  if(!state.practice_depth||state.offseason||state.career_project||state.player.league==='retired')return '';
  const levels=state.practice_levels||[];
  const selected=state.practice_intensity;
+ const plan=state.player.league==='unsigned'?state.independent_plan:state.season_training;
+ const progress=state.career_info?.growth?.practice?.[plan];
+ const gain=progress?Object.values(progress.gains||{}).reduce((sum,value)=>sum+Math.max(0,value),0):0;
+ const nudge=progress?.sessions>=14&&gain<.25?'<p>この練習の今季の伸びは小さめです。実績を見て、別の重点能力・技術研究・休養を選べます。</p>':'';
  const experience=state.experience_week;
  const practiceEvidence=state.experience_focus?'<p class="muted">実戦の振り返り（実験版）：'+(experience?
   '直近の集計は '+experience.calls+(state.player.role==='B'?'打席':'打者に対戦')+'。若手の基礎重点練習では、この実戦経験を年次成長の重点配分に反映します。':
@@ -261,7 +265,7 @@ function practiceIntensityPanel(){
  return '<div id="practiceIntensity"><h4>基礎能力の練習強度</h4><div class="training-grid">'+levels.map(level=>{
   const action={op:'practice_intensity',level:level.id};
   return '<button class="training-card '+(selected===level.id?'primary':'')+'" aria-pressed="'+(selected===level.id)+'" data-action="'+esc(JSON.stringify(action))+'"><strong>'+esc(practiceIntensityLabels[level.id])+'</strong><small>年の比較値 +'+level.reference+' · 負荷 '+level.load.toFixed(2)+'</small></button>';
- }).join('')+'</div><p class="muted">比較値は伸びしろが十分で疲労が少ない基礎能力の目安です。走力・持久力の伸び幅は小さくなります。実績や上昇を保証する値ではありません。高強度以上は疲労がたまると練習でも負傷することがあります。分析・技術研究・特別練習には適用しません。</p>'+practiceEvidence+'</div>';
+ }).join('')+'</div><p class="muted">比較値は伸びしろが十分で疲労が少ない基礎能力の目安です。走力・持久力の伸び幅は小さくなります。実績や上昇を保証する値ではありません。高強度以上は、疲労がたまっているときや無所属の集中練習でも負傷することがあります。分析・技術研究・特別練習には適用しません。</p>'+nudge+practiceEvidence+'</div>';
 }
 function trainingCards(choices,selected,inSeason){
  const groups=[['基本方針',['balanced','rest']],['重点能力',['contact','power','discipline','strikeout','suppression','control','sprint','fielding','throwing','catching','endurance','quickness']],['特殊育成',['analysis','adaptation']]];

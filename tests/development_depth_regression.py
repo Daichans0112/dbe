@@ -73,6 +73,13 @@ def run_unsigned():
     q=player(b)
     assert q['ability']['skill'][0]>opening and q['ability']['independent_progress']['contact']==1
     assert p['records']==q['records']
+    solo=Player(**deepcopy(q))
+    solo.fatigue=0
+    with patch('development_depth.Random') as rng:
+        rng.return_value.random.return_value=0.
+        rng.return_value.randint.return_value=3
+        assert practice(solo,0,'limit',372,36,independent=True)
+        assert solo.fatigue>0 and solo.injured_until>372
     target=next(q for q in b.state['partial']['players']
                 if q['league']=='farm' and q['role']=='B' and q['club']!=p['club'])
     from offseason import stage

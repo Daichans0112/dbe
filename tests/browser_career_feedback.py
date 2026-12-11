@@ -247,7 +247,7 @@ def check_practice_depth(page,url,pictures):
     page.get_by_role('button',name='1週間',exact=True).click()
     page.wait_for_function('!busy && state.day===7',timeout=120000)
     page.reload()
-    page.wait_for_function("!busy && state.practice_intensity==='high' && state.day===7",timeout=120000)
+    page.wait_for_function("!busy && state?.practice_intensity==='high' && state.day===7",timeout=120000)
     assert page.evaluate('state.career_info.growth.practice.contact.gains.skill0')>0
     print('Practice depth Chromium: draft ceremony, workload, actual growth and reload, 320/390px')
 
