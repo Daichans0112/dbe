@@ -5,6 +5,7 @@ from pathlib import Path
 from threading import Thread
 import json
 
+from browser_release_walkthrough import goto_tab
 from playwright.sync_api import expect, sync_playwright
 
 from browser_bridge import Bridge
@@ -47,7 +48,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(Path(__file
   reveals.get_by_role('button',name='確認して閉じる').click()
   expect(reveals).to_have_count(0,timeout=65000)
   page.reload()
-  page.get_by_role('button',name='MUSEUM').click(timeout=65000)
+  goto_tab(page,'MUSEUM')
   page.get_by_text('キャリアの記録（3件）',exact=True).click(timeout=65000)
   assert page.locator('#content h4').all_text_contents()==['プロ入り','✦ SECRET 限界突破','✦ LEGENDARY 無音捕球']
   assert not errors,errors

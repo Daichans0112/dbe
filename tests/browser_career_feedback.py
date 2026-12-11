@@ -12,7 +12,7 @@ from threading import Thread
 from playwright.sync_api import expect, sync_playwright
 from browser_bridge import current_players
 from career_feedback_regression import fixture
-from browser_release_walkthrough import acknowledge
+from browser_release_walkthrough import acknowledge, goto_tab
 from career_turning_points import ENCOUNTER
 from season_events import variants
 
@@ -73,7 +73,7 @@ def check(page,url,pictures):
     b.state['season_offer']=variants(dict(key='browser-mentor',event='season_coach_offer',
         kind=ENCOUNTER,plan='mentor',day=1,duration=14,
         details=dict(partner=p['id'],name=p['ability']['profile']['name'],known=False,techniques=[],intensive=True)))
-    page.locator('[data-tab="SYSTEM"]').click()
+    goto_tab(page,'SYSTEM')
     page.once('dialog',lambda dialog:dialog.accept())
     backup=dict(format='DBE-slots-1',slots={'auto':json.dumps(b.state)})
     page.locator('#restorefile').set_input_files(dict(name='offer.json',mimeType='application/json',
@@ -106,9 +106,11 @@ def check_update6(page,url,pictures):
     page.locator('[data-pick]').first.click()
     page.wait_for_function("!busy && state.career_info?.model_g===true",timeout=120000)
     acknowledge(page)
+    goto_tab(page,'TRAINING')
     page.locator('#homePreparation > summary').click()
     page.locator('button.training-card').filter(has_text='コントロール').click()
     page.wait_for_function("!busy && state.season_training==='control'",timeout=120000)
+    goto_tab(page,'HOME')
     page.locator('#stopOnStatus').uncheck()
     page.get_by_role('button',name='1週間',exact=True).click()
     page.wait_for_function("!busy && state.day===7",timeout=120000)
@@ -125,6 +127,38 @@ def check_update6(page,url,pictures):
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     capture(page.locator('#careerGrowth'),pictures,'update6-g-career-390')
     print('Update 6 G Chromium: opt-in draft, pitch, actual control practice and saved resume')
+    goto_tab(page,'WORLD')
+    expect(page.locator('#content')).to_contain_text('シーズン途中',timeout=120000)
+    old_revision=page.evaluate('worldData.revision')
+    page.locator('[data-world-mode=roster]').click()
+    page.locator('#worldTier').select_option('farm')
+    expect(page.locator('[data-world-id]').first).to_be_visible(timeout=120000)
+    expect(page.locator('#worldNext')).to_be_enabled()
+    page.locator('#worldNext').click()
+    expect(page.locator('#content')).to_contain_text('2ページ',timeout=120000)
+    page.locator('[data-world-id]').first.click()
+    expect(page.locator('#worldBack')).to_be_visible(timeout=120000)
+    expect(page.locator('#content')).to_contain_text('2027年の成績')
+    page.locator('#worldBack').click()
+    page.locator('[data-world-mode=leaders]').click()
+    page.locator('#worldMetric').select_option('ERA')
+    expect(page.locator('#content h3')).to_have_text('防御率',timeout=120000)
+    goto_tab(page,'HOME')
+    expect(page.locator('#homeGrowth')).to_contain_text('年次記録がまだありません。')
+    page.locator('#stopOnStatus').uncheck()
+    page.get_by_role('button',name='翌日',exact=True).click()
+    page.wait_for_function("!busy && state.day===8",timeout=120000)
+    acknowledge(page)
+    goto_tab(page,'WORLD')
+    page.locator('[data-world-mode=summary]').click()
+    page.wait_for_function('worldData?.revision>'+str(old_revision),timeout=120000)
+    expect(page.locator('#content')).to_contain_text('シーズン途中')
+    for width in (320,390):
+        page.set_viewport_size(dict(width=width,height=844))
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    capture(page.locator('#content section'),pictures,'update7-world-390')
+    print('WORLD Chromium: farm pagination, player detail, ranking, stale-world invalidation, fits 320/390px')
+
 
 
 if __name__=='__main__':

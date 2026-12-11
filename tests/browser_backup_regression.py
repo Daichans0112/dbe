@@ -7,6 +7,7 @@ from pathlib import Path
 from threading import Thread
 from time import perf_counter
 
+from browser_release_walkthrough import goto_tab
 from playwright.sync_api import expect, sync_playwright
 
 from browser_smoke import QuietHandler
@@ -26,8 +27,8 @@ def exercise(page, url, seed, role):
     expect(notice).to_have_count(0, timeout=65000)
     page.reload()
     nav = page.locator('#nav')
-    expect(nav.get_by_role('button', name='MUSEUM')).to_be_visible(timeout=65000)
-    nav.get_by_role('button', name='MUSEUM').click()
+    expect(nav.locator('[data-tab=MORE], [data-tab=MUSEUM]')).to_be_visible(timeout=65000)
+    goto_tab(page,'MUSEUM')
     page.get_by_text('キャリアの記録（1件）').click()
     restored = page.locator('#content p').filter(has_text='参考監査で').all_text_contents()
     assert restored == before
@@ -36,7 +37,7 @@ def exercise(page, url, seed, role):
 
 def check_backup(page, path):
     target = json.loads(json.loads(path.read_text())['slots']['auto'])
-    page.get_by_role('button', name='SYSTEM').click()
+    goto_tab(page,'SYSTEM')
     page.once('dialog', lambda dialog: dialog.accept())
     started = perf_counter()
     page.locator('#restorefile').set_input_files(str(path.resolve()))

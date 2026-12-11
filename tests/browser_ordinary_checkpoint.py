@@ -6,12 +6,13 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 
+from browser_release_walkthrough import goto_tab
 from playwright.sync_api import expect, sync_playwright
 
 
 def restore(page, payload):
-    if page.locator('[data-tab=SYSTEM]').count():
-        page.locator('[data-tab=SYSTEM]').click()
+    if page.locator('#nav button').count():
+        goto_tab(page,'SYSTEM')
     page.once('dialog', lambda dialog: dialog.accept())
     page.locator('#restorefile').set_input_files({
         'name': 'ordinary.json', 'mimeType': 'application/json', 'buffer': json.dumps(payload).encode(),
@@ -26,7 +27,7 @@ def review(page, payload):
     assert len(state['history']) >= 6
     state['notifications'] = []
     restore(page, {'format': 'DBE-slots-1', 'slots': {'auto': json.dumps(state)}})
-    page.locator('[data-tab=RECORDS]').click()
+    goto_tab(page,'RECORDS')
     timeline = page.locator('section').filter(has=page.get_by_role('heading', name='キャリア年表'))
     timeline.get_by_text('2028年', exact=True).click()
     expect(timeline.get_by_text('一軍・二軍とも出場記録なし')).to_be_visible()
@@ -36,7 +37,7 @@ def review(page, payload):
     if moves:
         assert [(event['day'], event['league']) for event in moves[:3]] == [(71, 'first'), (99, 'farm'), (113, 'first')]
         expect(timeline.get_by_text('第99日 · 二軍降格')).to_be_visible()
-    page.locator('[data-tab=MUSEUM]').click()
+    goto_tab(page,'MUSEUM')
     page.locator('#saveExhibit').click(timeout=120000)
     page.wait_for_function('!busy', timeout=120000)
     exhibits = page.evaluate('async()=>await readExhibits()')

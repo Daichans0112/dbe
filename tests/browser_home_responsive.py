@@ -11,12 +11,12 @@ from threading import Thread
 
 from playwright.sync_api import expect, sync_playwright
 from browser_bridge import Bridge
-from browser_release_walkthrough import acknowledge
+from browser_release_walkthrough import acknowledge, goto_tab
 from career_turning_points_regression import prepared, trial_offer
 from career_final_regression import pitching_fixture
 
 WIDTHS=(320,375,390,430,768,1280,1920)
-TABS=('HOME','PLAYER','RECORDS','WORLD','MUSEUM','EVENTS','SYSTEM')
+TABS=('HOME','PLAYER','TRAINING','WORLD','MORE','RECORDS','MUSEUM','EVENTS','SYSTEM')
 
 
 def fit(page):
@@ -43,13 +43,14 @@ def run(page,url,slots):
     for width in WIDTHS:
         page.set_viewport_size(dict(width=width,height=844))
         for name in TABS:
-            page.locator('#nav').get_by_role('button',name=name,exact=True).click()
+            goto_tab(page,name)
             page.wait_for_function('!busy',timeout=120000)
             fit(page)
         expect(page.locator('#restorefile')).to_be_visible()
     page.set_viewport_size(dict(width=320,height=844))
     page.locator('#nav').get_by_role('button',name='HOME',exact=True).click()
     expect(page.locator('#homeProgress')).to_be_visible()
+    goto_tab(page,'TRAINING')
     page.locator('#homePreparation > summary').click()
     fit(page)
     page.get_by_role('button',name='この選手と練習',exact=True).first.click()
@@ -65,6 +66,7 @@ def run(page,url,slots):
     page.reload()
     page.wait_for_function("window.startupPerformance!=null",timeout=120000)
     assert page.evaluate('state.season_training')=='analysis'
+    goto_tab(page,'HOME')
     expect(page.locator('#homeProgress')).to_be_visible()
     print(f'{len(WIDTHS)} widths x {len(TABS)} tabs; restored preparation and duplicate click passed')
 
@@ -96,7 +98,7 @@ def trial_walkthrough(page, url):
     page.get_by_role('button',name='1週間',exact=True).click()
     expect(page.locator('#notificationDialog')).to_contain_text('トライアル終了',timeout=120000)
     acknowledge(page)
-    page.locator('#nav').get_by_role('button',name='RECORDS',exact=True).click()
+    goto_tab(page,'RECORDS')
     expect(page.get_by_text('節目 · 一軍初出場',exact=True)).to_be_visible()
     fit(page)
     print('320px career trial: choice, seven recorded starts, reload, completion, real debut')
@@ -124,7 +126,7 @@ def pitching_walkthrough(page, url):
     acknowledge(page)
     page.reload()
     expect(panel).to_contain_text('先発 1 / 2',timeout=120000)
-    page.locator('#nav').get_by_role('button',name='RECORDS',exact=True).click()
+    goto_tab(page,'RECORDS')
     expect(page.get_by_text('節目 · 一軍初登板',exact=True)).to_be_visible()
     fit(page)
     print('390px mixed-role pitcher: proposal, first-team start, checkpoint, first appearance')

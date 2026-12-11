@@ -7,6 +7,7 @@ from pathlib import Path
 from threading import Thread
 from time import perf_counter
 
+from browser_release_walkthrough import goto_tab
 from playwright.sync_api import expect, sync_playwright
 
 
@@ -69,7 +70,7 @@ def measure(browser, url, backup):
     }""")
     # Keep the pre-migration raw state authoritative before the UI import.
     page.evaluate("slots => request({op:'restore',slots})", original)
-    page.get_by_role('button', name='SYSTEM').click()
+    goto_tab(page,'SYSTEM')
     page.once('dialog', lambda dialog: dialog.accept())
     started = perf_counter()
     page.locator('#restorefile').set_input_files(str(backup.resolve()))
@@ -80,7 +81,7 @@ def measure(browser, url, backup):
     assert stored['format'] == 'DBE-slots-gzip-1'
     compressed_boot = reload_and_verify(page, original)
     assert page.evaluate('[state.year,state.player.id]') == [state['next_year'], state['focus']]
-    page.get_by_role('button', name='SYSTEM').click()
+    goto_tab(page,'SYSTEM')
     with page.expect_download() as download:
         page.locator('#backup').click()
     exported = json.loads(Path(download.value.path()).read_text(encoding='utf-8'))

@@ -17,6 +17,19 @@ def acknowledge(page):
         page.wait_for_function('!busy',timeout=120000)
     raise AssertionError('notification queue did not clear')
 
+def goto_tab(page, name):
+    nav=page.locator('#nav')
+    direct=nav.locator(f'[data-tab="{name}"]')
+    if direct.count():
+        direct.click()
+        return direct
+    parent='PLAYER' if name=='RECORDS' else 'MORE'
+    button=nav.locator(f'[data-tab="{parent}"]')
+    button.click()
+    page.locator(f'#subnav [data-section="{name}"]').click()
+    return button
+
+
 def run(browser,url,role):
     context=browser.new_context(viewport={'width':390,'height':844})
     page=context.new_page()
@@ -47,25 +60,26 @@ def run(browser,url,role):
     expect(page.locator('#progressDialog')).to_have_count(0)
     for tab in ('PLAYER','RECORDS','WORLD','MUSEUM','EVENTS','SYSTEM','HOME'):
         page.wait_for_function('!busy',timeout=120000)
-        button=page.locator('#nav [data-tab='+tab+']')
-        button.click()
+        button=goto_tab(page,tab)
         expect(button).to_have_class('active')
         expect(page.locator('#content section').first).to_be_visible(timeout=120000)
         if tab=='WORLD':
+            page.locator('[data-world-mode=roster]').click()
             expect(page.locator('#worldSearch')).to_be_visible(timeout=120000)
         if tab=='MUSEUM':
             expect(page.locator('#saveExhibit')).to_be_visible(timeout=120000)
-    page.locator('[data-tab=MUSEUM]').click()
+    goto_tab(page,'MUSEUM')
     page.locator('#saveExhibit').click(timeout=120000)
     page.wait_for_function('!busy',timeout=120000)
     assert len(page.evaluate('async()=>await readExhibits()'))==1
-    page.locator('[data-tab=HOME]').click()
+    goto_tab(page,'TRAINING')
     page.locator('#homePreparation > summary').click()
     cards=page.locator('.training-card')
     assert cards.count()>0
     assert all(t.strip() for t in cards.locator('strong').all_text_contents())
     page.get_by_role('button',name='動作解析・技術研究').click()
-    page.wait_for_function("state.season_training==='analysis'",timeout=120000)
+    page.wait_for_function("state.season_training==='analysis' && !busy",timeout=120000)
+    goto_tab(page,'HOME')
     page.get_by_role('button',name='1週間',exact=True).click()
     page.wait_for_function('state.day>=7',timeout=120000)
     page.wait_for_function('!busy',timeout=120000)
@@ -74,9 +88,9 @@ def run(browser,url,role):
     assert practice>0
     expect(page.locator('.progress-feedback')).to_contain_text(f'動作解析・技術研究：{practice}日実施')
     acknowledge(page)
-    page.locator('[data-tab=RECORDS]').click()
+    goto_tab(page,'RECORDS')
     expect(page.locator('section').filter(has=page.get_by_role('heading',name='キャリア年表'))).to_contain_text('プロ入り')
-    page.locator('[data-tab=SYSTEM]').click()
+    goto_tab(page,'SYSTEM')
     before=page.evaluate("async()=>await readSlots()")
     assert json.loads(before['auto'])['awakening_policy']==2
     page.reload()
@@ -88,10 +102,10 @@ def run(browser,url,role):
     assert page.evaluate('async()=>await readExhibits()')==[]
     page.evaluate("""async exhibits=>{const slots=await readSlots();await importBackup(new File([JSON.stringify({format:'DBE-slots-2',slots,exhibits})],'test.json'));}""",exhibits)
     assert page.evaluate('async()=>await readExhibits()')==exhibits
-    page.locator('[data-tab=MUSEUM]').click()
+    goto_tab(page,'MUSEUM')
     expect(page.locator('#saveExhibit')).to_be_visible(timeout=120000)
     assert page.evaluate('museum!==null')
-    page.locator('[data-tab=SYSTEM]').click()
+    goto_tab(page,'SYSTEM')
     legacy=json.dumps({'format':'DBE-slots-1','slots':before})
     page.once('dialog',lambda d:d.accept())
     page.locator('#restorefile').set_input_files({
@@ -106,7 +120,7 @@ def run(browser,url,role):
     page.evaluate("async()=>await durableAction({op:'new',seed:123456,role:'P',confirm:true})")
     assert page.evaluate("async()=>(await readSlots())['1']")==manual
     assert page.evaluate('async()=>await readExhibits()')==exhibits
-    page.locator('[data-tab=MUSEUM]').click()
+    goto_tab(page,'MUSEUM')
     page.locator('[data-exhibit-favorite]').first.locator('xpath=ancestor::details[1]').locator(':scope > summary').click()
     page.locator('[data-exhibit-favorite]').first.click()
     page.wait_for_function('!busy',timeout=120000)
@@ -118,7 +132,7 @@ def run(browser,url,role):
       achievements:[],moments:[],records:{'2031:first':{G:10,O:20,K:12},'2032:first':{G:5,O:3,K:2}}
     })""")
     page.locator('[data-tab=HOME]').click()
-    page.locator('[data-tab=MUSEUM]').click()
+    goto_tab(page,'MUSEUM')
     page.locator('#museumFavorites').check()
     expect(page.locator('[data-exhibit-compare]')).to_have_count(1)
     page.locator('#museumFavorites').uncheck()
@@ -138,7 +152,7 @@ def run(browser,url,role):
     page.evaluate("async()=>await manageExhibit('older-exhibit','delete')")
     slots_before=page.evaluate('async()=>await readSlots()')
     page.locator('[data-tab=HOME]').click()
-    page.locator('[data-tab=MUSEUM]').click()
+    goto_tab(page,'MUSEUM')
     page.locator('[data-exhibit-delete]').first.locator('xpath=ancestor::details[1]').locator(':scope > summary').click()
     page.once('dialog',lambda d:d.accept())
     page.locator('[data-exhibit-delete]').first.click()
