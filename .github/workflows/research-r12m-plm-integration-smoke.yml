@@ -146,6 +146,13 @@ jobs:
           seed=${{ matrix.seed }}
           gm.RESEARCH_MODE=(.54,2.4,.30)
           variant='bat5-pitch4-height'
+          # Architecture channel offsets must use the same rating transform as G.
+          import inspect
+          from match_model import ratings
+          import textwrap
+          ns=dict(ar.__dict__)
+          exec(textwrap.dedent(inspect.getsource(ar.Study.channels)).replace(',role,0)',',role,2)'),ns)
+          ar.Study.channels=ns['channels']
           class PersistentStudy(ar.Study):
               def profile(self,a,role):
                   # Store primitive *increments* in the serialized player, not
@@ -243,7 +250,7 @@ jobs:
                   return result
               b=Bridge();rows=[]
               with patch('integrated.depth_practice',practice),patch('integrated.default_plan',plan),patch('browser_bridge.finish',finish),patch('traits.EVENTS',{}):
-                  b.step(dict(op='new',seed=seed,role=role,update6_model=1,match_model=0,development_depth=1,experience_focus=1,economy_policy=3,valuation_policy=1))
+                  b.step(dict(op='new',seed=seed,role=role,update6_model=1,match_model=2,development_depth=1,experience_focus=1,economy_policy=3,valuation_policy=1))
                   for _ in range(3):
                       year=b.state['next_year']
                       p=next(p for p in current_players(b.state) if p['id']==b.state['focus'])
