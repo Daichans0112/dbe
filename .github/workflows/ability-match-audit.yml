@@ -1,0 +1,70 @@
+name: Ability marginal effects (research)
+on:
+  push:
+    branches: ['research/r12m-ability-audit']
+    paths: ['tests/ability_match_audit.py','.github/workflows/ability-match-audit.yml']
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Exact product commit to extract
+        default: '3b2048c'
+      seeds:
+        description: Space-separated independent seeds
+        default: '9471 9472 9473'
+      teams:
+        description: Even number of clubs per world
+        default: '2'
+      games:
+        description: First-team games
+        default: '36'
+      farm_games:
+        description: Farm games
+        default: '30'
+      model:
+        description: Competition model
+        type: choice
+        options: [standard, g]
+        default: standard
+
+permissions:
+  contents: read
+
+jobs:
+  effects:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        exposure: [natural]
+        include:
+          - {context: long, exposure: trial}
+          - {context: middle, exposure: trial}
+        context: [C, 1B, 2B, 3B, SS, LF, CF, RF, DH, starter, long, middle, closer]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run production match effects
+        env:
+          REVISION: ${{ inputs.revision || '3b2048c' }}
+          CONTEXT: ${{ matrix.context }}
+          EXPOSURE: ${{ matrix.exposure }}
+          SEEDS: ${{ inputs.seeds || '9471' }}
+          TEAMS: ${{ inputs.teams || '2' }}
+          GAMES: ${{ inputs.games || '18' }}
+          FARM_GAMES: ${{ inputs.farm_games || '14' }}
+          MODEL: ${{ inputs.model || 'standard' }}
+        run: |
+          read -r -a seed_args <<< "$SEEDS"
+          python tests/ability_match_audit.py --revision "$REVISION" --contexts "$CONTEXT" \
+            --seeds "${seed_args[@]}" --teams "$TEAMS" --games "$GAMES" --farm-games "$FARM_GAMES" \
+            --model "$MODEL" --exposure "$EXPOSURE" --output "audit/match-$CONTEXT-$EXPOSURE.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ability-match-${{ matrix.context }}-${{ matrix.exposure }}
+          path: audit/match-*.json
+          if-no-files-found: error
