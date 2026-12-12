@@ -58,3 +58,5 @@ PYTHONPATH=/tmp/r12m-engine python tests/ability_latent_audit.py --revision 3b20
 ```
 
 前回の育成P0の未見36世界年も同ブランチに保存。低能力帯では適応型で伸びが増えた例の一方、一軍出場が減った例もあった。実戦の値を変える際は、単一能力の効果、使われる頻度と選考、育成後の集団分布を別に検証する。[育成P0](GROWTH_P0_RESEARCH.md)
+
+後続の守備・投手役割の研究と再現手順は [ASR Phase 2](ASR_PHASE2.md) を参照。

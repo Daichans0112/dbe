@@ -81,6 +81,6 @@ python tests/asr_phase2_summary.py /tmp/asr-fatigue.json --output /tmp/asr-summa
 
 ## CIと残作業
 
-標準232試行・短縮200試行を含む9ジョブ、計432試行。基準・各操作・相互作用をまとめた256件のCI要約を、seed別の値を保持してリポジトリに保存した。全試合の生データは各CIジョブのArtifactsに含まれる。前回条件の疲労再現16試行と短縮の投手比較、遊撃の別実行はリポジトリに保存。 [9ジョブのCI](https://github.com/Daichans0112/dbe/actions/runs/48931139734) · [全ジョブの要約](audits/asr-phase2/ci-summary.json.gz)
+標準232試行・短縮200試行を含む9ジョブ、計432試行。基準・各操作・相互作用をまとめた256件のCI要約を、seed別の値を保持してリポジトリに保存した。各試行の生データは各CIジョブのArtifactsに含まれる。最終再実行も9ジョブ合格し、seed別の値を含む256件の要約が初回と一致した。前回条件の疲労再現16試行と短縮の投手比較、遊撃の別実行はリポジトリに保存。 [初回CI](https://github.com/Daichans0112/dbe/actions/runs/48931139734) · [最終再実行](https://github.com/Daichans0112/dbe/actions/runs/48931585150) · [全ジョブの要約](audits/asr-phase2/ci-summary.json.gz)
 
 次に残す課題は、守備位置固定の純粋なアウト寄与、二次的なチーム守備スコアを介する失点影響、盗塁可能機会と成功率、個人の登板間隔を揃えた疲労感度、役割変更と投球WARの校正。50:50配線は追加対照用候補。範囲だけを採用する配線や、範囲・適性の係数1での積み増しは現時点で採用候補にしない。仕様採用の判断は保留。
