@@ -91,6 +91,8 @@ class Study:
 
     def settle_dose(self, player, year, dose):
         """Apply owner C accounting before the research market observation."""
+        if dose == 0:
+            return 0., 0.
         role, ability = player.role, player.ability
         selected = (player.id + year) % 4
         menu = tuple(PRACTICE[role])[selected]
@@ -194,8 +196,9 @@ def natural(seed, system, args):
     prepare_market = offseason.prepare_market
     bridge = Bridge()
     with redirect_stdout(StringIO()), patch.object(offseason, 'prepare_market', prepare):
-        bridge.step(dict(op='new',seed=seed,role='B',teams=args.teams,games=(args.games,args.farm_games),
-                         economy_policy=3, match_model=0))
+        command = dict(op='new', seed=seed, role='B', teams=args.teams,
+                       games=(args.games,args.farm_games), economy_policy=3, match_model=0)
+        bridge.step(command)
         # Keep initial draft IDs from the same production pool for all variants.
         init = current_players(bridge.state)
         initialization = {role: summary([mean(_study.core(p['ability'],role))
@@ -211,6 +214,11 @@ def natural(seed, system, args):
             shortlist[role] = sorted(
                 (dict(id=p['id'], observed=mean(_study.core(p['ability'],role))) for p in candidates),
                 key=lambda row: (-row['observed'],row['id']))
+        if args.draft_select:
+            baseline_ids = [p['id'] for p in init]
+            bridge.step(dict(command, candidate=shortlist['B'][0]['id'], confirm=True))
+            assert bridge.state['focus'] == shortlist['B'][0]['id']
+            assert [p['id'] for p in current_players(bridge.state)] == baseline_ids
         for _ in range(args.years):
             assert not bridge.state.get('offseason')
             event_start = advance_season(bridge, bridge.step)
@@ -233,7 +241,7 @@ def natural(seed, system, args):
                            for role in AXES},
                 age=summary([p['ability']['age'] for p in active]),
                 salary=summary([c['salary'] for c in contracts.values()])))
-    return dict(seed=seed,system=system,shortlist=shortlist,years=rows)
+    return dict(seed=seed,system=system,shortlist=shortlist,focus=bridge.state['focus'],years=rows)
 
 
 def fixed_pa(source, args):
@@ -289,6 +297,8 @@ def main():
     parser.add_argument('--farm-games',type=int,default=120)
     parser.add_argument('--pa',type=int,default=10000)
     parser.add_argument('--dose',type=float,default=1)
+    parser.add_argument('--draft-select',action='store_true',
+                        help='choose the highest observed batter on the real three-candidate draft shortlist')
     parser.add_argument('--defense',choices=('legacy','realization'),default='legacy')
     parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args()
