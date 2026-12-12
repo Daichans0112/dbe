@@ -1,0 +1,48 @@
+name: Research r12m NPC practice
+on:
+  push:
+    branches: [research/update6]
+    paths: ['.github/workflows/research-r12m-npc-practice.yml']
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3b2048ca5a626f8d6cc64ed3ad0009ff886d9803
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python - <<'PY'
+          import json,pathlib,sys,copy,random,statistics,collections
+          root=pathlib.Path('/tmp/dbe-parity');root.mkdir()
+          for name,source in json.load(open('engine_bundle.json')).items(): (root/name).write_text(source)
+          sys.path.insert(0,str(root))
+          from integrated import run
+          from player_store import Player
+          from traits import develop
+          from development_depth import practice
+          from health import fatigue_score,fatigue_limit
+          groups=collections.defaultdict(list)
+          for seed in range(1901,1951):
+              d=run(seed=seed,world_seed=seed,stop_day=0,foundation_policy=1,match_model=2,update6_model=1,day_zero_rules=True)
+              for raw in [p for p in d['players'] if p['league']=='farm' and p['role'] in ('B','P')][:24]:
+                  for policy in ('weakest','rotate','adaptive'):
+                      p=Player(**copy.deepcopy(raw));a=p.ability
+                      if a['age']>=a['peak']:continue
+                      start=sum(a['skill']);stalls=0;observed=[0.]*3
+                      for block in range(12):
+                          axis=min(range(3),key=a['skill'].__getitem__) if policy=='weakest' else block%3 if policy=='rotate' or block<3 or block%4==3 else max(range(3),key=lambda j:observed[j])
+                          before=a['skill'][axis]
+                          for day in range(1+block*11,12+block*11):
+                              p.fatigue=0
+                              if day%2==0: practice(p,axis,'normal',day,143)
+                          observed[axis]=a['skill'][axis]-before
+                          stalls+=observed[axis]<.05
+                      direct=sum(a['skill'])-start
+                      develop(p,random.Random(seed*100000+p.id),2027,world_seed=seed)
+                      groups[p.role,policy].append((direct,sum(a['skill'])-start,stalls,max(a['skill'])))
+          for key,rows in sorted(groups.items()):
+              print(json.dumps(dict(role=key[0],policy=key[1],n=len(rows),direct=statistics.mean(x[0] for x in rows),total=statistics.mean(x[1] for x in rows),stalls=statistics.mean(x[2] for x in rows),max_skill=statistics.mean(x[3] for x in rows))))
+          PY
