@@ -60,3 +60,15 @@ Evidence: selection bridge v2 run 48945101048; potential expansion 48945142387; 
 - Annual development: settle earned annual growth for all relevant players including players released or not renewed, before release/retirement assessment; do not erase earned growth/exposure merely because of contract status. Renewal decisions precede retirement/release decisions and subsequent transfer market; reconcile voluntary retirement, guarantees, expiry and unsigned status without duplicate development. Forecast-only market timing experiment is diagnostic, not implementation of this requirement.
 - Practice gains must not be cancelled by annual natural growth; distinguish convergence at genuine talent limits from accounting cancellation.
 - Existing candidate descriptions or CI success never override owner decisions. Reopen a decision only with explicit owner approval; record implementation gaps separately from design choices. No product/main/LAB changes for research.
+
+## 統合検証の残件 (2026-12-12)
+
+[ASR統合の実測と再実行](ASR-INTEGRATED-VALIDATION.md)。既存のLOCKED/PREFERREDは維持。以下は実装・実証の現在地。
+
+| 項目 | 状態と次のゲート |
+|---|---|
+| 年次市場・新人・再現性 C01–C03 | RESEARCH_TESTED。更新案→離脱→市場と離脱者含む事前精算、確定補充、3境界での復元一致。選択付き年次転機を保持した順序、自然な無所属再契約・再昇格、旧版移行を残す。 |
+| 成長会計・希少性 A04/A05/A09 | RESEARCH_TESTED。配分取りこぼしと推定潜在余地不足を分けた。wideで100超0.68%、110超1、120級未観測。追加シード・長期分布・上限感度、選手年とキャリア生涯の区別を残す。 |
+| メンター・覚醒・実戦学習 A06/A07/B05 | RESEARCH_TESTED。実働経路と基本／特殊各1回、自然試合からの学習を確認。自然な師弟の利益、成功／失敗による個別学習、特殊適性と生涯発生率を継続。 |
+| 副次・健康・方針 B01/B02/B06 | RESEARCH_TESTED。追加型Cと主予算消化後の副次配分、適応・革新・耐久・守備適性の短縮試験を追加。自然世界の副次係数・加齢・負傷、弱い選手の出場・契約への因果は未確定。 |
+| 製品実装・公開 D06 | 保留。研究結果を保存し、製品・main・LAB・端末受入の状態は別管理。 |

@@ -85,3 +85,11 @@ B02 remains LOCKED additive C. B06 expanded OPEN: calibrate magnitude, individua
 
 ## Owner rarity preference and integration gate
 Owner prefers strict >100 incidence between coherent (0.40%) and redistribute (1.25%) over the eight-year observation window. Approximately 0.8% is a working calibration reference, not a mandatory quota, not an annual probability, not a hard acceptance threshold. Preserve rare >110 and possible 120-class careers. Keep coherent accounting and within-menu redistribution; adjust ceiling contrast and bounded potential expansion rather than artificially forcing rare players. Tail experiment beb352d and c2f2c0a failed before job creation; c19be8d retries with two seeds and four arms, 128 planned world-years. Mentor native session raises talent to realized ability; independent practice uses legacy axis and separate aging; awakening needs explicit breakthrough routing. All remain existing integration scope; no product changes.
+
+## 統合回帰・暫定校正 (2026-12-12)
+
+[統合証拠、コード、制約](ASR-INTEGRATED-VALIDATION.md)。研究ブランチ `research/asr-integrated-validation`、`f95841a` の [CI](https://github.com/Daichans0112/dbe/actions/runs/48981568579) で6標準世界×8季と投打各6季の復元比較に合格。
+
+- A01/A02/A04/A09 — CANDIDATE / RESEARCH_TESTED。野手5、投手4（高低を維持）、coherent / wide を保留付きの次候補とする。既存生成の上位潜在差を維持し、能力100超は12/1767、110超は1、120以上は0。wideの係数1.0、余地拡張0.6×・各軸年3は試験値。希少性の頻度を割当にしない。修正版は年間主予算から除外された量、配分上の残り、潜在余地不足を個別記録する。
+- A05/A06/A07/B02/B05/B06 — 潜在拡張、基本・特殊覚醒の自由順候補、メンター、週次実戦経験、無所属の主要成長を共通の能力会計へ接続。年1回、基本と特殊各1回のテストを確認。追加型Cは年間主能力枠の消化後も実施した練習量に応じて有効。拡張副次の適応・革新・適性・耐久は短縮試験済み、標準校正不足。師弟の自然発生・教師側の長期利益と健康は引き続き未確定。
+- C01/C02/C03 — 更新案→離脱→市場と市場前年度精算は統合研究で動作。無所属継続から実練習まで再開結果一致を確認し、復帰は未観測。確定時の候補IDは保存して再利用を防止。選択ありの年次イベント、球団間の新人争奪、旧製品セーブとの互換性は未検証。製品移行は保留。
