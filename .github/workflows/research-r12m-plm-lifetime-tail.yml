@@ -1,0 +1,159 @@
+name: Research r12m PLM lifetime tail
+on:
+  push:
+    branches: [research/update6]
+    paths: ['.github/workflows/research-r12m-plm-lifetime-tail.yml']
+jobs:
+  factorial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [4101, 4102, 4103]
+        mode: [fixed, hybrid]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3b2048ca5a626f8d6cc64ed3ad0009ff886d9803
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python - <<'PY'
+          import json,pathlib,sys,copy,random,itertools,statistics
+          root=pathlib.Path('/tmp/dbe-study');root.mkdir()
+          bundle=json.load(open('engine_bundle.json'))
+          # Research-only source injection at the inherited annual growth boundary.
+          src=bundle['traits.py']
+          old="delta=min(7 if age<a.get('second_origin_until',0) else 5,max(0,(a['talent'][j]-baseline)/max(1,peak-age)))*learn if age<peak else -max(0,age-peak-2)*.4*decline"
+          new="delta=(min(max(0,a['talent'][j]-baseline),a['research_curve']['tempo'])*learn if age<peak else -max(0,age-peak-a['research_curve']['plateau'])*a['research_curve']['decline']*decline) if 'research_curve' in a else "+old.split('=',1)[1]
+          assert src.count(old)==1
+          src=src.replace(old,new)
+          old="if age<peak and not a.get('second_origin_until'):delta*=growth_factor(t['timing'],age,peak)"
+          assert src.count(old)==1
+          src=src.replace(old,"if age<peak and not a.get('second_origin_until') and 'research_curve' not in a:delta*=growth_factor(t['timing'],age,peak)")
+          bundle['traits.py']=src
+          # Independently seeded parameters, no consumption of legacy random stream.
+          g=bundle['update6_model.py']
+          g=g.replace('def initialize(a):','def initialize(a):\n    initialize_original(a)\n    if RESEARCH_MODE: initialize_curve(a)\n\ndef initialize_original(a):',1)
+          g+="""
+          RESEARCH_MODE=False
+          def initialize_curve(a):
+              from math import exp
+              def draw(tag): return stream(a,'curve-v1:'+tag)
+              readiness=max(.25,min(.95,draw('readiness').gauss(RESEARCH_MODE[0],.13)))
+              tempo=max(.5,min(6.,draw('tempo').gauss(RESEARCH_MODE[1],.85)))
+              peak=draw('peak').choices(range(22,35),[1,2,3,5,7,9,10,9,7,5,3,2,1])[0]
+              decline=max(.08,min(.55,draw('decline').gauss(RESEARCH_MODE[2],.09)))
+              a['research_curve']=dict(readiness=readiness,tempo=tempo,peak=peak,plateau=2,decline=decline)
+              a['peak']=peak
+              age=a['age']
+              for j,t in enumerate(a['talent']):
+                  # Readiness refers to 18; age-specific starting stock is a provisional trajectory.
+                  v=t*readiness+max(0,min(age,peak)-18)*tempo
+                  v-=decline*max(0,age-peak-2)**2/2
+                  v-=max(0,18-age)*tempo
+                  a['skill'][j]=max(0,min(t,v))
+          """
+          bundle['update6_model.py']=g
+          for name,source in bundle.items(): (root/name).write_text(source)
+          sys.path.insert(0,str(root))
+          import update6_model as gm
+          import integrated,development_depth as dd
+          from unittest.mock import patch
+          sys.path.insert(0,str(pathlib.Path('tests').resolve()))
+          from development_depth_audit import run as career_run
+          mode='${{ matrix.mode }}'
+          seed=${{ matrix.seed }}
+          gm.RESEARCH_MODE=(.54,2.4,.30) 
+          original=integrated.depth_practice
+          exposure=dd.focus_exposure
+          import collections
+          import traits
+          original_budget=traits.remaining_growth
+          for role in ('B','P'):
+              counters=collections.Counter()
+              observed={}
+              maxima={}
+              routes=collections.Counter()
+              def capture(a,source):
+                  key=a['id'];v=max(a['skill'])
+                  if key not in maxima or v>maxima[key][0]:
+                      maxima[key]=(v,a['age'],source)
+              original_develop=traits.develop
+              def develop_watch(p,*args,**kwargs):
+                  capture(p.ability,'pre_annual')
+                  out=original_develop(p,*args,**kwargs)
+                  capture(p.ability,'post_annual')
+                  return out
+              import browser_bridge,development_depth_audit as audit,career
+              orig_current=browser_bridge.current_players
+              def watch_current(state):
+                  rows=orig_current(state)
+                  for p in rows:capture(p['ability'],'snapshot')
+                  return rows
+              orig_fill=career.fill_rookie
+              def fill_watch(*args,**kwargs):
+                  p=orig_fill(*args,**kwargs);capture(p.ability,'rookie');return p
+              def budget(a,before,annual_base,year,direct,exposure):
+                  # Expansion uses actual pre-peak exposure, not training_credit.
+                  # Separate reserve from G's existing one-off discovery.
+                  profile=a['growth_g']
+                  for j,e in enumerate(exposure):
+                      if e<=0:continue
+                      room=max(0.,a['talent'][j]-before[j])
+                      proximity=max(0.,1-room/10)
+                      if proximity<=0:continue
+                      account=profile.setdefault('research_expanded',[0.,0.,0.])
+                      remaining=max(0.,6-account[j])
+                      gain=0.
+                      if mode in ('gradual','hybrid'):
+                          gain+=min(remaining,.6*e*proximity,max(0.,95-a['talent'][j]))
+                      if mode in ('breakthrough','hybrid') and not profile.get('research_breakthrough'):
+                          rng=gm.stream(a,f'potential-break:{year}:{j}')
+                          if rng.random()<.012*min(1.,e)*proximity:
+                              extra=min(max(0.,100-a['talent'][j]-gain),rng.uniform(3,7))
+                              if extra>0:
+                                  gain+=extra
+                                  profile['research_breakthrough']=True
+                                  counters['breakthroughs']+=1
+                      if gain>0:
+                          a['talent'][j]+=gain
+                          account[j]+=gain
+                          counters['expansion']+=gain
+                          counters['expansion_events']+=1
+                  out=original_budget(a,before,annual_base,year,direct,exposure)
+                  key=a['id']
+                  observed[key]=max(observed.get(key,0),max(a['skill']))
+                  return out
+              def wrapper(p,axis,level,day,season_days,**kwargs):
+                  if not isinstance(axis,int) or level!='normal' or kwargs.get('independent'):
+                      out=original(p,axis,level,day,season_days,**kwargs)
+                      capture(p.ability,'practice')
+                      return out
+                  start=p.fatigue;before=sum(p.ability['skill']);used=0
+                  for j in range(3):
+                      w=.6 if j==axis else .2
+                      p.fatigue=start
+                      m0=p.ability['growth_g'].get('maintenance',[0.,0.,0.])[:]
+                      with patch.dict(dd.LEVELS,{'normal':(12*w,.55)}),patch('development_depth.focus_exposure',lambda a,k,e:exposure(a,k,e*w)):
+                          ok=original(p,j,level,day,season_days,**kwargs)
+                      if ok:
+                          used+=1
+                          if p.ability['age']>=p.ability['peak']:
+                              m=p.ability['growth_g']['maintenance'];m[j]=m0[j]+w*(m[j]-m0[j])
+                  p.fatigue=start+(.55 if used else 0)
+                  counters['calls']+=1
+                  counters['gain']+=sum(p.ability['skill'])-before
+                  capture(p.ability,'practice')
+                  return bool(used)
+              with patch('integrated.depth_practice',wrapper),patch('traits.remaining_growth',budget),patch('traits.develop',develop_watch),patch('career.develop',develop_watch),patch('career.fill_rookie',fill_watch),patch('browser_bridge.current_players',watch_current),patch.object(audit,'current_players',watch_current):
+                  result=career_run((seed,role,'depth','normal',20))
+              seasons=[]
+              for y in result['seasons']:
+                  vals=[v for c in y['cohorts'] for v in c['values']]
+                  vals.sort()
+                  seasons.append(dict(year=y['year'],mean=y['mean_active'],p10=vals[int(.1*len(vals))],p90=vals[int(.9*len(vals))],max_mean=vals[-1],league=y['first_league'],focus_league=y['league'],focus_age=y['age'],focus_skill=y['closing'],events=y['events']))
+              print(json.dumps(dict(mode=mode,seed=seed,role=role,seasons=seasons,counters=counters,observed=len(observed),tail={str(t):sum(v>=t for v in observed.values()) for t in (90,100,110,120)},max_observed=max(observed.values(),default=0),lifetime_n=len(maxima),lifetime_tail={str(t):sum(v[0]>=t for v in maxima.values()) for t in (90,100,110,120)},lifetime_max=max((v[0] for v in maxima.values()),default=0),tail_players=[dict(id=k,peak=v[0],age=v[1],source=v[2]) for k,v in maxima.items() if v[0]>=100])))
+          PY
