@@ -18,7 +18,7 @@ jobs:
           ref: 3b2048ca5a626f8d6cc64ed3ad0009ff886d9803
       - uses: actions/checkout@v4
         with:
-          ref: b8f9327fc821e43eb967a6cc99217125173f2b38
+          ref: 9c4d4afe0bc8b6c5fd16377a436e6200e1d028a4
           path: architecture
       - uses: actions/setup-python@v5
         with:
@@ -153,6 +153,7 @@ jobs:
           ns=dict(ar.__dict__)
           exec(textwrap.dedent(inspect.getsource(ar.Study.channels)).replace(',role,0)',',role,2)'),ns)
           ar.Study.channels=ns['channels']
+          assert variant in ar.VARIANTS and 'pitchcraft' not in variant_inputs('P',variant)
           class PersistentStudy(ar.Study):
               def profile(self,a,role):
                   # Store primitive *increments* in the serialized player, not
