@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 3b2048c
+          ref: 3b2048ca5a626f8d6cc64ed3ad0009ff886d9803
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
