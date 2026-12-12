@@ -81,8 +81,15 @@ def trial(params, initial, role, pid, context, arm, rules, level):
     frame=deepcopy(initial)
     target=next(p for p in frame['players'] if p['id']==pid)['ability']
     base=level
-    for axis in ('field','aptitude','catching','arm') if role=='B' else PITCH[1:]:
-        exchange(target,axis,context,base)
+    if rules.get('profile')=='phase1':
+        # ASR 1 changed stamina alone and gave slot 12 the save-trial preference.
+        exchange(target,'stamina',context,base)
+        closer=frame['rosters']['first'][0]['P'][PITCH_SLOTS['closer']]
+        next(p for p in frame['players'] if p['id']==closer)['ability']['event_tactic'] = dict(
+            kind='save_trial',until=max(params['games'])+1)
+    else:
+        for axis in ('field','aptitude','catching','arm') if role=='B' else PITCH[1:]:
+            exchange(target,axis,context,base)
     raised=DEFENSE[arm] if role=='B' else () if arm=='base' else (arm,)
     for axis in raised:
         exchange(target,axis,context,base+20)
@@ -209,7 +216,7 @@ def execute(args):
                 experiments=[(dict(usage=u),a) for u in ('natural','trial') for a in PITCH]
             else:
                 # Cross stamina with exclusions of the carryover and within-game penalty.
-                experiments=[(dict(usage='natural',reset=r,mute=m),a)
+                experiments=[(dict(usage='natural',reset=r,mute=m,**({'profile':'phase1'} if args.profile=='phase1' else {})),a)
                              for r in (False,True) for m in (False,True) for a in ('base','stamina')]
             for rules,arm in experiments:
                 outcome=trial(params,initial,role,pid,context,arm,rules,args.level)
@@ -222,6 +229,8 @@ def main():
     p.add_argument('--revision',default='3b2048c')
     p.add_argument('--kind',choices=('defense','pitch','fatigue'),required=True)
     p.add_argument('--contexts',nargs='+')
+    p.add_argument('--profile',choices=('balanced','phase1'),default='balanced',
+                   help='fatigue-only replay of the prior audit fixture and save-trial preference')
     p.add_argument('--seeds',type=int,nargs='+',default=(9571,9572))
     p.add_argument('--teams',type=int,default=12)
     p.add_argument('--games',type=int,default=143)
@@ -235,6 +244,8 @@ def main():
         or len(set(a.seeds))!=len(a.seeds) or a.teams<2 or a.teams%2 or min(a.games,a.farm_games)<1
         or not 0<=a.level<=80):
         p.error('invalid context, duplicated condition, time or level')
+    if a.profile=='phase1' and (a.kind!='fatigue' or a.contexts!=['starter']):
+        p.error('the phase1 fixture requires --kind fatigue --contexts starter')
     rev=subprocess.check_output(['git','rev-parse','--verify','--end-of-options',a.revision+'^{commit}'],text=True).strip()
     raw=subprocess.check_output(['git','show',f'{rev}:engine_bundle.json'])
     with TemporaryDirectory() as work:
