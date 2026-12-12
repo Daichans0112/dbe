@@ -9,6 +9,7 @@
 | `primitives` | バット操作、球への対応、打球の強さ、ゾーン判断、長打コースへの打ち分け | 球速、変化球の質、投球術、制球、高さの投げ分け |
 | `bat4-pitch5` | 打ち分けをバット操作65%＋打球の強さ35%の派生に統合 | 同上 |
 | `bat5-pitch4` | 5基礎 | 高さの投げ分けを制球65%＋投球術35%の派生に統合 |
+| `bat5-pitch4-height` | 5基礎 | 高さを維持し、投球術を変化球の質65%＋制球35%の派生に統合する反証候補 |
 | `bat5-pitch3` | 5基礎 | さらに投球術を変化球の質70%＋制球30%の派生に統合 |
 | `bat4-pitch4` | 野手4・投手4の組合せ | 実行可能。今回の標準比較は各役割を個別に縮約した4構成 |
 
@@ -16,7 +17,7 @@
 
 ## 実験方法
 
-- 固定打席はseed 12417／12419。片側を基準値55に固定し、製品の打席判定を直接呼ぶ。単独効果は対象軸だけを+10、同水準比較は対象軸を+10した後に全軸から共通値を引いて投影平均55へ戻す。試行番号ごとに乱数を揃え、前の打席の分岐で次の打席の乱数が変わらないようにした。健康、走者、起用や球種ごとの配球はこの試験の対象外。
+- 固定打席は以前の能力研究で使用していないseed 12417／12419。片側を基準値55に固定し、製品の打席判定を直接呼ぶ。単独効果は対象軸だけを+10、同水準比較は対象軸を+10した後に全軸から共通値を引いて投影平均55へ戻す。試行番号ごとに乱数を揃え、前の打席の分岐で次の打席の乱数が変わらないようにした。旧アダプターは非線形変換の前後で平均化して、打ち分けだけの増加が本塁打にも波及したため、各結果で変換した差分を個別に渡すよう修正した。健康、走者、起用や球種ごとの配球はこの試験の対象外。
 - 標準12球団・143/120日程の同じ2シードで、初期選手と製品の試合・起用・契約を使用。固定練習試験では、初期二軍の投打各12人に方針を割り当て、残りは同じID・年度のローテーション方針を使う。年3単位を均等な努力として供給し、日次PLMの獲得速度・疲労・故障差は推定しない。実際の出場と退団は進行に従う。初期集団から引退者を除外せず保存し、両腕生存者の差も別集計する。
 - 補充新人は候補3人を既存生成関数で作り、観測能力・守備適性またはスタミナに独立したスカウト誤差を加えて選ぶ。候補IDは世界内で重複しない。成約した1人だけがオフシーズン確定時にロスター・契約・新人イベントへ入る。試算では候補を消費しない。合同ドラフトや球団間の争奪戦は含まない。実際の入団者・全候補・採用根拠を記録する。
 
@@ -45,8 +46,24 @@
 python -m pip install numpy scipy
 python tests/asr_architecture_regression.py
 python tests/asr_architecture_run.py --years 0 --seeds 12417 12419 --systems primitives bat4-pitch5 bat5-pitch4 bat5-pitch3 --pa 12000 --mechanisms --coupled-pa --output /tmp/asr-pa.json
-python tests/asr_architecture_run.py --years 3 --seeds 12417 12419 --systems primitives bat4-pitch5 bat5-pitch4 bat5-pitch3 --pa 0 --rookie-pool 3 --dose 3 --output /tmp/asr-axes.json
-python tests/asr_architecture_run.py --years 8 --seeds 12417 12419 --systems bat5-pitch4 --pa 0 --rookie-pool 3 --dose 3 --menus 1 0 --output /tmp/asr-menu-a.json
-python tests/asr_architecture_run.py --years 8 --seeds 12417 12419 --systems bat5-pitch4 --pa 0 --rookie-pool 3 --dose 3 --menus 2 3 --output /tmp/asr-menu-b.json
+python tests/asr_architecture_run.py --years 2 --seeds 12417 12419 --systems primitives bat4-pitch5 bat5-pitch4 bat5-pitch3 --pa 0 --rookie-pool 3 --dose 3 --output /tmp/asr-axes.json
+python tests/asr_architecture_run.py --years 4 --seeds 12417 12419 --systems bat5-pitch4 --pa 0 --rookie-pool 3 --dose 3 --menus 1 0 --output /tmp/asr-menu-a.json
+python tests/asr_architecture_run.py --years 4 --seeds 12417 12419 --systems bat5-pitch4 --pa 0 --rookie-pool 3 --dose 3 --menus 2 3 --output /tmp/asr-menu-b.json
 python tests/asr_convergence_summary.py /tmp/asr-pa.json /tmp/asr-axes.json /tmp/asr-menu-a.json /tmp/asr-menu-b.json --output /tmp/asr-summary.json
 ```
+
+## 固定打席の結果
+
+124条件、148万8,000打席。下表の各条件は2シード合計24,000打席。純粋な増分は対象軸だけ+10。同水準欄は他軸も含めて投影平均55に戻した結果。結果は比較対象内の割合で、球速や制球の変換係数を現実の統計へ校正した値ではない。
+
+| 結果 | 共通の基準選手 | 対象軸だけ+10 | 同水準に中心化 |
+|---|---:|---:|---:|
+| 野手の打ち分けによる二塁打率 | 4.1667% | 4.4000% | 4.3500% |
+| 投手の変化球の質による奪三振率 | 19.9458% | 20.6417% | 20.1958% |
+| 投球術による奪三振率 | 19.9458% | 20.8000% | 20.2042% |
+| 投球術による与四球率 | 7.9333% | 7.7958% | 7.9542% |
+| 高さの投げ分けによる通常アウト率 | 48.2042% | 48.8458% | 48.8125% |
+
+打ち分けの純粋な増分で三振、四球、本塁打、アウト、失策出塁の件数は一致。二塁打は1,000→1,056、単打は3,857→3,802。打球の種類に固有の効果があり、平均化で生まれた副作用とは独立。投手では変化球の質と投球術の奪三振効果が同水準で0.008ポイント差まで近づいた。投球術の純粋な与四球効果は残る一方、高さの軸は純粋な三振・四球に影響せず、通常アウトを約0.64ポイント増やした。この結果から、投球術を派生化し、高さを維持する4軸も反証候補に追加した。配球や対戦打者ごとの投球術は引き続き未計測。
+
+[固定打席の生データ](audits/asr-convergence/fixed-pa.json.gz)

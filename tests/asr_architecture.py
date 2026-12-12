@@ -91,6 +91,7 @@ def field_range(range_rating, proficiency):
 VARIANTS = {
     'bat4-pitch5': {'B': {'gap_contact': {'bat_control': .65, 'impact': .35}}, 'P': {}},
     'bat5-pitch4': {'B': {}, 'P': {'contact_management': {'command': .65, 'pitchcraft': .35}}},
+    'bat5-pitch4-height': {'B': {}, 'P': {'pitchcraft': {'breaking_quality': .65, 'command': .35}}},
     'bat4-pitch4': {
         'B': {'gap_contact': {'bat_control': .65, 'impact': .35}},
         'P': {'contact_management': {'command': .65, 'pitchcraft': .35}},
