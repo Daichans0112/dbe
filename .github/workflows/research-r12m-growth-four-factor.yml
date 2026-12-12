@@ -1,0 +1,59 @@
+name: Research r12m independent growth factors
+on:
+  push:
+    branches: [research/update6]
+    paths: ['.github/workflows/research-r12m-growth-four-factor.yml']
+jobs:
+  factorial:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3b2048ca5a626f8d6cc64ed3ad0009ff886d9803
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python - <<'PY'
+          import json,pathlib,sys,copy,random,itertools,statistics
+          root=pathlib.Path('/tmp/dbe-study');root.mkdir()
+          bundle=json.load(open('engine_bundle.json'))
+          # Research-only source injection at the inherited annual growth boundary.
+          src=bundle['traits.py']
+          old="delta=min(7 if age<a.get('second_origin_until',0) else 5,max(0,(a['talent'][j]-baseline)/max(1,peak-age)))*learn if age<peak else -max(0,age-peak-2)*.4*decline"
+          new="delta=(min(max(0,a['talent'][j]-baseline),a['research_curve']['tempo'])*learn if age<peak else -max(0,age-peak-a['research_curve']['plateau'])*a['research_curve']['decline']*decline) if 'research_curve' in a else "+old.split('=',1)[1]
+          assert src.count(old)==1
+          src=src.replace(old,new)
+          old="if age<peak and not a.get('second_origin_until'):delta*=growth_factor(t['timing'],age,peak)"
+          assert src.count(old)==1
+          src=src.replace(old,"if age<peak and not a.get('second_origin_until') and 'research_curve' not in a:delta*=growth_factor(t['timing'],age,peak)")
+          bundle['traits.py']=src
+          for name,source in bundle.items(): (root/name).write_text(source)
+          sys.path.insert(0,str(root))
+          from integrated import run
+          from player_store import Player
+          from traits import develop
+          from unittest.mock import patch
+          # Initial readiness, tempo, peak age, post-peak decline: crossed, not inferred.
+          # Plateau fixed at 2 to isolate decline; G budget retained in every arm.
+          for role in ('B','P'):
+              base=next(p for p in run(seed=3311,world_seed=3311,stop_day=0,foundation_policy=1,match_model=2,update6_model=1,day_zero_rules=True)['players'] if p['role']==role)
+              for readiness,tempo,peak,decline in itertools.product((.4,.7),(2.,4.),(24,32),(.2,.6)):
+                  curves=[]
+                  for seed in range(16):
+                      p=Player(**copy.deepcopy(base));a=p.ability
+                      a['age']=18;a['peak']=peak;a['talent']=[80.]*3;a['skill']=[80*readiness]*3
+                      a['traits']={k:'normal' for k in a['traits']}
+                      a['research_curve']=dict(tempo=tempo,plateau=2,decline=decline)
+                      a['growth_g']=dict(efficiency=1.,reserve=[0.]*3,discovered=True)
+                      # Hold stochastic annual draws paired; remove narrative/awakening shocks.
+                      with patch('traits.EVENTS',{}),patch('awakening.awaken',return_value=None):
+                          curve=[statistics.mean(a['skill'])]
+                          for year in range(2027,2050):
+                              develop(p,random.Random(seed*10000+year),year)
+                              curve.append(statistics.mean(a['skill']))
+                      assert all(0<=v<=100 for v in curve)
+                      curves.append(curve)
+                  means=[statistics.mean(c[i] for c in curves) for i in range(24)]
+                  print(json.dumps(dict(role=role,readiness=readiness,tempo=tempo,peak=peak,decline=decline,n=len(curves),age18=means[0],age22=means[4],age26=means[8],age32=means[14],age40=means[22],max_mean=max(means))))
+          PY
