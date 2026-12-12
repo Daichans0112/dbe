@@ -1,4 +1,4 @@
-name: Research r12m PLM integration tail expansion
+name: Research r12m PLM tail expansion
 on:
   push:
     branches: [research/update6]
@@ -10,8 +10,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        seed: [5301, 5302, 5401]
-        experiment: ['reference', 'relaxed', 'expansion', 'joint']
+        seed: [5301, 5401]
+        mode: [renewal_first]
+        secondary: [personal3]
+        balance: [reference, relaxed, expansion, joint]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -148,7 +150,7 @@ jobs:
           variant='bat5-pitch4-height'
           secondary_model='personal3'
           balance='coherent'
-          tail='${{ matrix.experiment }}'
+          tail='${{ matrix.balance }}'
           # Architecture channel offsets must use the same rating transform as G.
           import inspect
           from match_model import ratings
