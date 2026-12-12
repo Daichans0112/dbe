@@ -1,0 +1,58 @@
+# DBE ASR design baseline — owner decisions and preferred implementation proposals
+2026-12-12. Canonical design companion to ASR-OPEN-ITEMS-REGISTER.md. This is not a product implementation report. Evidence is bounded by recovered conversations and recorded research results; absence of an item is not rejection.
+
+## Status model
+Design status and delivery status are independent.
+Design: LOCKED = explicitly decided by owner; PREFERRED = owner-supported direction / promising implementation proposal, not final coefficients; CANDIDATE = research suggestion or evidence-supported proposal without confirmed owner approval; OPEN = unresolved; DEFERRED = retained outside this term.
+Delivery: DESIGN_ONLY / RESEARCH_CODE / RESEARCH_TESTED / PRODUCT_IMPLEMENTED / DEVICE_ACCEPTED. A successful research CI does not imply integrated product implementation. Product implementation and device acceptance require evidence. Never promote based on enthusiasm or a percentage estimate. Never reopen LOCKED without owner approval; changes to PREFERRED require explicit rationale, evidence and owner review before replacement.
+
+## A. Ability and growth
+| ID | Design status | Direction / constraint | Delivery evidence / next gate |
+|---|---|---|---|
+| A01 | LOCKED | Reconsider primary abilities from baseball constructs; no existing three-axis or 2/3/4-axis restriction. Rename in natural Japanese; distinguish primitives from derived competitive results. | Phase3 trial projection only; independent generation/training/market and final names OPEN. |
+| A02 | PREFERRED | Prioritize split primitive architecture: batting bat control, coverage, power, approach; pitching velocity, pitching craft (not 欺瞞性), pitch quality, command. These are examples, not fixed final axes. | research/asr-phase3 docs/ASR_PHASE3.md; neutral projection and short trials, not equivalent independent populations. |
+| A03 | PREFERRED | Independent readiness, growth tempo, peak age, decline; preserve archetypes and rare combinations rather than forcing one trajectory. | RESEARCH_TESTED 48942567501, 48942866926; opening vs rolled-forward cohort, farm distinction and axis-specific strengths still unresolved. |
+| A04 | LOCKED | Earned practice gains must not be cancelled by annual natural growth. Upper limits are safeguards, not the primary mechanism of inflation control; distinguish true talent saturation from clipping. | Accounting mismatch remains; cap stress 48948441787 supports limited dependence only in tested configurations. |
+| A05 | CANDIDATE | Bounded potential expansion near saturation; effort exposure even when immediate gain stops; rare breakthroughs distinct from ordinary growth. | RESEARCH_TESTED 48945142387, 48945404212. Combined experience multiplier and reserve elasticity 48946002785, 48948441787; exact coefficients not owner-approved (tested rate 1.5, reserve 15, ordinary ceiling 95). |
+| A06 | PREFERRED | Basic and special awakenings need not occur in fixed order; preserve specialness and explore 2–3 career-specific special awakenings. | DESIGN_ONLY for new proposals; existing awakening implementation not proof of these changes. |
+| A07 | CANDIDATE | Learn/teach/peer mentoring, teacher benefit, pupil legacy; bounded direct gains plus experience, meaningful mentor value. | RESEARCH_TESTED 48954226457 only for student direct gain/limited exposure; teacher benefit, full PLM and peer learning open. |
+| A08 | CANDIDATE | Defense range, position aptitude, catching and arm distinct; pitch primitives and derived K/H without duplication; preserve weapons, techniques, distinctions and earned nicknames as distinct concepts. | Phase2/3 partial research; final semantics, coefficients and integration open. |
+| A09 | OPEN | Strict >100 vs =100, 110/120 and joint trait tails, G discovery ceiling and trained_rating constraint. | 48945340683, 48948441787; rare 120 observed, route not proven. |
+
+## B. Practice, body and action
+| ID | Design status | Direction / constraint | Delivery evidence / next gate |
+|---|---|---|---|
+| B01 | LOCKED | Roughly four ordinary menus per role; each grows multiple relevant primary abilities at different weights; small relevant secondary growth; intensity separate, special projects/rest/mentor separate. No standalone quickness menu by default. | Research wrappers only; menu names, meaningful mapping, weights, UI and all-axis implementation open. |
+| B02 | LOCKED | Secondary growth C/additive: do not reduce primary growth to fund it. | c8be3bf experiment compares A/B only as diagnostics. Arbitrary axis-to-body mapping is NOT accepted; redesign from actual menu content. |
+| B03 | PREFERRED | Stronger, materially felt training gains; triple-dose candidate favored for research, not final multiplier. Early growth and cumulative career value matter. | 48942866926, 48946002785; controlled test removed fatigue, natural test differs in menu/intensity. |
+| B04 | CANDIDATE | Adaptive NPC intensity and fatigue/injury/recovery tradeoff; no hidden talent access in choices; weak-axis focus plus specialization/stall escape. | 48954592915; adaptive reduced workload, but single-axis experiment; health parity and all intensities with composite practice open. |
+| B05 | PREFERRED | Actual match/PA learning, match events; growth effect subject to verification. | J3 directional/latent candidate 48948594207; menu switches observed, weak-point improvement not demonstrated. |
+| B06 | OPEN | Learning/adaptation/innovation growth, secondary physical gains, physical durability and recovery parity, unsigned practice, common player/NPC rules. | Existing separate routes are not integrated. |
+
+## C. Selection, market and career
+| ID | Design status | Direction / constraint | Delivery evidence / next gate |
+|---|---|---|---|
+| C01 | LOCKED | Contract renewal before retirement/release, then transfer/recontract market. Settle earned annual development for released/not renewed players too; do not discard it because of status. Exact transactional timing of settlement must preserve these requirements and avoid duplicate aging. | Existing implementation violates requirement; projection-only 4c47393 is diagnostic, NOT implementation. |
+| C02 | PREFERRED | Released players can continue meaningful growth, repeated trials/re-entry and comeback through real opportunities, not guaranteed rescue. | Actual repeated comeback evidence insufficient; independent aging/exposure and market gates open. |
+| C03 | CANDIDATE | Minimum viable rookie selection with noisy scouting and probabilistic selection, preserve weak-player careers; unique candidate identity and actual draft competition. | 48945101048 tested vacancy filling only; common IDs, ~3% fallback, no genuine cross-club draft. |
+| C04 | PREFERRED | Draft rank and celebration, progress graphs with labeled x/y axes, richer events and visible changes in growth rate. | Owner feedback 2026-12-11; device acceptance and implementation evidence not verified here. |
+| C05 | CANDIDATE | Optional farewell/manual final game, release ceremony and inactivity window, actual seeded routes. | Existing register; approval not independently recovered. |
+
+## D. Product/competition/roadmap preservation
+| ID | Design status | Direction / constraint | Delivery evidence / next gate |
+|---|---|---|---|
+| D01 | PREFERRED | Team standings, pennant race, HOME own-team rank and team batting average/ERA, title races and rival visibility, meaningful match events. | Owner request 2026-12-11; U7–U9 allocation and exact device status require checking existing approved plan. |
+| D02 | CANDIDATE | U8 lineup, pitcher deployment, postseason, club strategy and competitive balance. | Existing register; integrated research not complete. |
+| D03 | CANDIDATE | U9 relationships, lineage, branching offseason arcs and 300–500 event nodes; 1/4 to 5/4 or 6/4 arcs are exploration, not approved probabilities. | DESIGN_ONLY as new plan; no product claim. |
+| D04 | PREFERRED | Optional video reward examples: high-intensity practice without fatigue, fatigue reduction of 30 percentage points on 0–100 scale (not relative 30%), set form to excellent; permanent ad-free access as paid concept. | Recovered user proposal 2026-12-11; deferred monetization design, no approved pricing, balance and release implementation open. |
+| D05 | DEFERRED | GLOBAL/LEGACY/FRANCHISE: overseas/independent leagues, GM/watch, 330-year vision; do not impose a hard horizon by assumption. Preserve onboarding, save slots, release quality, monetization topics. | Roadmap, not current ASR deliverables. |
+| D06 | LOCKED | Separate research from authorized product work. U7 approved pending work prioritized when Codex returns; no autonomous Codex polling; do not merge divergent branches wholesale; no unauthorized product/main/LAB change. | Existing register and conversation. |
+
+## Research-to-delivery gates
+1. Read this baseline and open-items register before starting each new research task or handoff. Identify IDs addressed, status and remaining gate.
+2. Persist owner decisions and positive feedback as LOCKED or PREFERRED only when supported; record date/source, and do not conflate favorable feedback with final selection. A preferred proposal survives chat transitions.
+3. Store empirical evidence with exact commit/run, tested configuration, limitations and next implementation task. Do not claim completion from CI submission or separate experiments.
+4. Track design / research code / research-tested / product implementation / device acceptance separately. Report concrete transitions rather than arbitrary percentage increments. If no product code changed, say so.
+5. Before proposing a new alternative, check for conflict with LOCKED/PREFERRED; if conflict, keep as diagnostic or explicitly request a decision only when necessary.
+6. Final integration must reconcile growth accounting, all selected systems together, independent holdout seeds, long horizons, save/replay, performance and device acceptance. No numeric acceptance threshold is approved yet.
+7. Coverage limitation: recovered chat evidence is incomplete; unverified historical approval remains CANDIDATE/OPEN rather than silently promoted or discarded. This is a living baseline, not a claim of exhaustive recovery.
