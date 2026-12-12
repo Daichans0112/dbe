@@ -1,0 +1,52 @@
+name: Research r12m role population
+on:
+  push:
+    branches: [research/update6]
+    paths: ['.github/workflows/research-r12m-role-population.yml']
+jobs:
+  population:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3b2048ca5a626f8d6cc64ed3ad0009ff886d9803
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python - <<'PY'
+          import json,pathlib
+          root=pathlib.Path('/tmp/dbe-depth');root.mkdir()
+          for name,source in json.load(open('engine_bundle.json')).items(): (root/name).write_text(source)
+          PY
+      - env:
+          PYTHONPATH: /tmp/dbe-depth:tests
+        run: |
+          python - <<'PY'
+          from browser_bridge import Bridge,current_players
+          from simulation_lab import advance_season
+          from concurrent.futures import ProcessPoolExecutor
+          from statistics import mean
+          import json
+          def task(seed):
+              b=Bridge()
+              b.step(dict(op='new',seed=seed,role='B',update6_model=1,match_model=2,development_depth=1,economy_policy=3,valuation_policy=1))
+              def snap():
+                  return {p['id']:dict(role=p['role'],league=p['league'],age=p['ability']['age'],skill=mean(p['ability']['skill']),room=mean(max(0,t-s) for t,s in zip(p['ability']['talent'],p['ability']['skill'])),timing=p['ability']['traits']['timing'],fatigue=p['fatigue']) for p in current_players(b.state)}
+              opening=snap();mid={}
+              def observe(s): mid.update(snap())
+              advance_season(b,b.step,observe_market=observe)
+              end=snap()
+              return [dict(seed=seed,id=k,opening=v,mid=mid.get(k),end=end.get(k)) for k,v in opening.items() if v['league'] in ('first','farm')]
+          with ProcessPoolExecutor(2) as pool: rows=[r for batch in pool.map(task,range(1401,1409)) for r in batch]
+          for role in ('B','P'):
+              for lo,hi in [(18,22),(23,27),(28,32),(33,45)]:
+                  q=[r for r in rows if r['opening']['role']==role and lo<=r['opening']['age']<=hi and r['mid'] and r['end']]
+                  if q: print(json.dumps(dict(role=role,age=[lo,hi],n=len(q),initial=mean(r['opening']['skill'] for r in q),room=mean(r['opening']['room'] for r in q),daily=mean(r['mid']['skill']-r['opening']['skill'] for r in q),annual=mean(r['end']['skill']-r['mid']['skill'] for r in q),fatigue=mean(r['mid']['fatigue'] for r in q),exit=sum(r['end']['league'] not in ('first','farm') for r in q))))
+          open('population.json','w').write(json.dumps(rows))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: population
+          path: population.json
