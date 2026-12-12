@@ -1,0 +1,48 @@
+name: Research r12m growth tempo
+on:
+  push:
+    branches: [research/update6]
+    paths: ['.github/workflows/research-r12m-growth-tempo.yml']
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3b2048ca5a626f8d6cc64ed3ad0009ff886d9803
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python - <<'PY'
+          import json,pathlib,sys,copy,random,statistics,collections
+          root=pathlib.Path('/tmp/dbe-parity');root.mkdir()
+          for name,source in json.load(open('engine_bundle.json')).items(): (root/name).write_text(source)
+          sys.path.insert(0,str(root))
+          from integrated import run
+          from player_store import Player
+          from traits import develop
+          from development_depth import practice
+          from health import fatigue_score,fatigue_limit
+          groups=collections.defaultdict(list)
+          import development_depth as dd
+          from unittest.mock import patch
+          for seed in range(3001,3051):
+              d=run(seed=seed,world_seed=seed,stop_day=0,foundation_policy=1,match_model=2,update6_model=1,day_zero_rules=True)
+              for raw in [p for p in d['players'] if p['league']=='farm'][:24]:
+                  for mode in ('base','compressed2','compressed4'):
+                      p=Player(**copy.deepcopy(raw));a=p.ability;start=sum(a['skill']);peak=a['peak'];age=a['age'];best=max(a['skill']);best_age=age
+                      if mode!='base':a['peak']=max(age+2,peak-int(mode[-1]))
+                      early=None
+                      for y in range(15):
+                          for day in range(1,144):
+                              p.fatigue=.4*fatigue_limit(p.role)
+                              with patch.dict(dd.LEVELS,{'normal':(4 if mode=='base' else 8,.55)}):
+                                  practice(p,day%3,'normal',y*365+day,143)
+                          develop(p,random.Random(seed*100000+p.id+y*100000000),2027+y,world_seed=seed)
+                          if y==2:early=sum(a['skill'])-start
+                          if max(a['skill'])>best:best=max(a['skill']);best_age=a['age']
+                      groups[p.role,mode].append((early,best,best_age,sum(a['skill'])-start,int(best>=100)))
+          for key,rows in sorted(groups.items()):
+              print(json.dumps(dict(role=key[0],mode=key[1],n=len(rows),means=list(map(statistics.mean,zip(*rows))))))
+          PY
