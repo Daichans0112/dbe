@@ -1,0 +1,66 @@
+name: Research r12m composite-budget
+on:
+  push:
+    branches: [research/update6]
+    paths: ['.github/workflows/research-r12m-composite-budget.yml']
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3b2048ca5a626f8d6cc64ed3ad0009ff886d9803
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python - <<'PY'
+          import json,pathlib,sys,copy,random,statistics,collections
+          root=pathlib.Path('/tmp/dbe-study');root.mkdir()
+          for name,source in json.load(open('engine_bundle.json')).items(): (root/name).write_text(source)
+          sys.path.insert(0,str(root))
+          from integrated import run
+          from player_store import Player
+          from traits import develop
+          from development_depth import practice
+          from health import fatigue_limit
+          groups=collections.defaultdict(list)
+          from unittest.mock import patch
+          import development_depth as dd
+          def composite(p,weights,day):
+              # Split actual dosage, preserve one session fatigue and pre-session fatigue.
+              start=p.fatigue; used=0
+              for axis,w in enumerate(weights):
+                  p.fatigue=start
+                  with patch.dict(dd.LEVELS,{'normal':(4*w,.55)}), patch('development_depth.focus_exposure',lambda a,j,e: original_exposure(a,j,e*w)):
+                      before=copy.deepcopy(p.ability.get('growth_g',{}).get('maintenance',[0.,0.,0.]))
+                      ok=practice(p,axis,'normal',day,143)
+                      if ok:
+                          used+=1
+                          if p.ability['age']>=p.ability['peak']:
+                              m=p.ability['growth_g']['maintenance'];m[axis]=before[axis]+w*(m[axis]-before[axis])
+              p.fatigue=start+(.55 if used else 0)
+              assert p.fatigue-start<=.55000001
+          original_exposure=dd.focus_exposure
+          import update6_model as g
+          original_growth=g.remaining_growth
+          for seed in range(2701,2731):
+              d=run(seed=seed,world_seed=seed,stop_day=0,foundation_policy=1,match_model=2,update6_model=1,day_zero_rules=True)
+              for raw in [p for p in d['players'] if p['league']=='farm'][:24]:
+                  for mode in (0.,.5,1.):
+                      p=Player(**copy.deepcopy(raw));a=p.ability;initial=sum(a['skill']);direct=0;stalls=0
+                      for y in range(3):
+                          year_start=sum(a['skill'])
+                          for day in range(1,144):
+                              p.fatigue=.4*fatigue_limit(p.role);before=sum(a['skill']);t=y*365+day
+                              composite(p,(1/3,)*3,t)
+                              gain=sum(a['skill'])-before;direct+=gain;stalls+=gain<1e-8
+                          year_direct=sum(a['skill'])-year_start
+                          def shared(a,before,annual_base,year,direct,exposure):
+                              return original_growth(a,before,annual_base,year,[x+mode*max(0,year_direct)/3 for x in direct],exposure)
+                          with patch('update6_model.remaining_growth',shared), patch('traits.remaining_growth',shared,create=True):
+                              develop(p,random.Random(seed*100000+p.id+y*100000000),2027+y,world_seed=seed)
+                      groups[p.role,mode].append((sum(a['skill'])-initial,direct,stalls,max(a['skill'])))
+          for key,rows in sorted(groups.items()):
+              print(json.dumps(dict(role=key[0],mode=key[1],n=len(rows),means=list(map(statistics.mean,zip(*rows))))))
+          PY
