@@ -1,0 +1,13 @@
+{
+  "B": {
+    "split": {"bat_control": 65, "coverage": 35, "power": 60, "approach": 70}
+  },
+  "P": {
+    "split": {
+      "velocity_kmh": 153,
+      "deception": 50,
+      "command": 66,
+      "pitch_mix": [{"quality": 70, "share": 0.65}, {"quality": 45, "share": 0.35}]
+    }
+  }
+}
