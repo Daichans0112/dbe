@@ -1,0 +1,49 @@
+name: Research r12m baseline
+on:
+  push:
+    branches: [research/update6]
+    paths: ['.github/workflows/research-r12m-baseline.yml']
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3b2048c
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Extract pinned engine
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          root=pathlib.Path('/tmp/dbe-depth')
+          root.mkdir()
+          for name,source in json.load(open('engine_bundle.json')).items():
+              (root/name).write_text(source)
+          PY
+      - name: Paired baseline
+        env:
+          PYTHONPATH: /tmp/dbe-depth:tests
+        run: |
+          python - <<'PY'
+          from development_depth_audit import run
+          from concurrent.futures import ProcessPoolExecutor
+          from statistics import mean
+          import json
+          tasks=[(seed,role,policy,level,3) for seed in (901,902,903,904) for role in ('B','P') for policy,level in [('g',''),('depth','normal'),('depth','light')]]
+          with ProcessPoolExecutor(2) as pool:
+              rows=list(pool.map(run,tasks))
+          for i in range(0,len(rows),3):
+              assert all(r['initial']==rows[i]['initial'] for r in rows[i:i+3])
+          for role in ('B','P'):
+              for policy,level in [('g',None),('depth','normal'),('depth','light')]:
+                  group=[r for r in rows if r['role']==role and r['policy']==policy and r['workload']==level]
+                  print(json.dumps(dict(role=role,policy=policy,level=level,n=len(group),gain=mean(sum(r['seasons'][-1]['closing'])-sum(r['initial']) for r in group),first_games=sum(s['first'].get('G',0) for r in group for s in r['seasons']),unsigned=sum(s['league']=='unsigned' for r in group for s in r['seasons']),returns=sum(s['events'].count('market_return') for r in group for s in r['seasons'])),ensure_ascii=False))
+          open('baseline.json','w').write(json.dumps(rows))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: baseline
+          path: baseline.json
