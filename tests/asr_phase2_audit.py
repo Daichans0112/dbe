@@ -32,15 +32,15 @@ def replace(source, anchor, substitute):
 def instrument(bundle, root):
     """Hooks receive primitive evidence and never draw randomness."""
     match=bundle['match.py']
-    match=replace(match,"   if (inning>=8", """   closer_call=(inning>=8 and outs==0 and 0<st['lead']<=3 and j!=d['closer'] and d['closer'] not in st['used'] and eligible(d,'P',d['closer'],day) and d['load'][d['closer']]<2.5)
-   limit_call=bf>=limit and (outs==0 or bf>=limit+4)
-   runs_call=j<ns and st['allowed']>=5
-   if (inning>=8""")
-    # Reuse the exact original conditions, evaluated once.
-    lines=match.splitlines(keepends=True)
-    condition=next(i for i,l in enumerate(lines) if l.startswith('   if (inning>=8'))
-    lines[condition]="   if closer_call or limit_call or runs_call:\n"
-    match=''.join(lines)
+    # A changed production predicate must be reviewed before the auditor
+    # assigns cause labels. Never replace a partially matching condition.
+    closer="(inning>=8 and outs==0 and 0<st['lead']<=3 and j!=d['closer'] and d['closer'] not in st['used'] and eligible(d,'P',d['closer'],day) and d['load'][d['closer']]<2.5)"
+    limit="(bf>=limit and (outs==0 or bf>=limit+4))"
+    runs="(j<ns and st['allowed']>=5)"
+    decision=f"   if {closer} or {limit} or {runs}:"
+    traced=(f"   closer_call={closer}\n   limit_call={limit}\n   runs_call={runs}\n"
+            "   if closer_call or limit_call or runs_call:")
+    match=replace(match,decision,traced)
     match=replace(match,"     st['exit'][j]=st['lead']-runs;", """     _asr_trace('exit',d,j,day,inning,bf,d['load'][j],limit,
                 ('closer' if closer_call else 'limit' if limit_call else 'runs'),
                 d['P'][j]['O']-st['initial_outs'][j])
