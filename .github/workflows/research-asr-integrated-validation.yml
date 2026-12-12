@@ -1,0 +1,72 @@
+name: ASR integrated validation
+on:
+  push:
+    branches: [research/asr-integrated-validation]
+    paths: ['research/update6/asr_integrated_*.py', '.github/workflows/research-asr-integrated-validation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        role: [B, P]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: git fetch --no-tags origin 3b2048ca5a626f8d6cc64ed3ad0009ff886d9803 9c4d4afe0bc8b6c5fd16377a436e6200e1d028a4
+      - run: |
+          for lane in 0 1; do
+            ASR_RESUME="$lane" python -B research/update6/asr_integrated_paths.py >"world-$lane.jsonl"
+          done
+          python -B research/update6/asr_integrated_verify.py --replay world-0.jsonl world-1.jsonl
+        env:
+          ASR_SEED: '5301'
+          ASR_ROLES: ${{ matrix.role }}
+          ASR_TEAMS: '2'
+          ASR_GAMES: '36,30'
+          ASR_YEARS: '6'
+          ASR_SECONDARY: extended
+          ASR_CONTINUE: '1'
+  natural:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        tail: [reference, joint]
+        include:
+          - seed: '5301'
+            role: B
+          - seed: '5401'
+            role: P
+        seed: ['5301','5401']
+        exclude: []
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: git fetch --no-tags origin 3b2048ca5a626f8d6cc64ed3ad0009ff886d9803 9c4d4afe0bc8b6c5fd16377a436e6200e1d028a4
+      - run: |
+          python -B research/update6/asr_integrated_paths.py > world.jsonl
+          python -B research/update6/asr_integrated_verify.py world.jsonl | tee summary.json
+        env:
+          ASR_SEED: ${{ matrix.seed }}
+          ASR_ROLES: ${{ matrix.role }}
+          ASR_TAIL: ${{ matrix.tail }}
+          ASR_YEARS: '8'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asr-${{ matrix.seed }}-${{ matrix.tail }}
+          path: |
+            world.jsonl
+            summary.json
