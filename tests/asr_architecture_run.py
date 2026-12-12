@@ -39,10 +39,11 @@ def corrected_range(ability, fit):
 
 
 class Study:
-    def __init__(self, seed, system, defense='legacy'):
+    def __init__(self, seed, system, defense='legacy', spread=8):
         self.seed = seed
         self.system = system
         self.defense = defense
+        self.spread = spread
         self._cache = {}
         self.practiced = {}
         self.ledger = []
@@ -50,7 +51,7 @@ class Study:
     def profile(self, ability, role):
         cache_key = (ability['id'], tuple(ability['skill']), role)
         if cache_key not in self._cache:
-            self._cache[cache_key] = generate(ability['skill'], role, self.seed, ability['id'])
+            self._cache[cache_key] = generate(ability['skill'], role, self.seed, ability['id'], self.spread)
         p = self._cache[cache_key].copy()
         for key, value in self.practiced.get(ability['id'], {}).items():
             if key in p:
@@ -225,15 +226,18 @@ def natural(seed, system, args):
             state=bridge.state
             year=state['next_year']-1
             roster=current_players(state)
-            totals=Counter()
+            groups={'B':Counter(), 'P':Counter()}
             for p in roster:
-                if p['role']=='B':
-                    totals.update(p['records'].get(f'{year}:first', {}))
+                groups[p['role']].update(p['records'].get(f'{year}:first', {}))
+            totals, pitchers=groups['B'], groups['P']
             hits, ab, pa=batting(totals)
+            field={k:totals[k] for k in ('FCH','FO','FE','FCE','FTE','SB','CS')}
+            pitching={k:pitchers[k] for k in ('O','R','ER','G')}
             active=[p for p in roster if p['league'] in ('first','farm')]
             events=Counter(e['event'] for e in state['events'][event_start:])
             contracts=state['economy']['active']
             rows.append(dict(year=year, pa=pa, avg=hits/ab, hr=totals['HR'], k=totals['K'], bb=totals['BB'],
+                field=field, pitching=pitching,
                 initial=initialization, events=events, market=_study.ledger[-1],
                 active={role: summary([mean(_study.core(p['ability'],role)) for p in active if p['role']==role])
                         for role in AXES},
@@ -264,6 +268,16 @@ def fixed_pa(source, args):
     ns = dict(dbe_v06=dbe_v06, Counter=Counter, opportunity=opportunity, field_record=field_record)
     exec(compile(code, 'match.py fixed PA research extract', 'exec'), ns)
     judge = ns['judge']
+    def observe(seed, role, study, ability):
+        values=study.core(ability,role)
+        flat=ratings([55,55,55],'P' if role=='B' else 'B',0)
+        rated=ratings(values,role,0)
+        offsets=study.channels(ability,role)
+        rng=Random(seed)
+        inputs=(*rated,*flat,*offsets,0.) if role=='B' else (*flat,*rated,0.,0.,offsets[1])
+        return dict(core=values, mean=mean(values), pa=args.pa,
+                    counts=Counter(judge(rng,*inputs) for _ in range(args.pa)))
+
     # Competing shapes have exactly equal unweighted reference ratings.
     rows=[]
     for seed in args.seeds:
@@ -273,16 +287,24 @@ def fixed_pa(source, args):
                 for system in args.systems:
                     study=Study(seed,system)
                     ability={'id':1,'skill':raw}
-                    values=study.core(ability,role)
-                    flat=ratings([55,55,55],'P' if role=='B' else 'B',0)
-                    rated=ratings(values,role,0)
-                    offsets=study.channels(ability,role)
-                    rng=Random(seed)
-                    counts=Counter(judge(rng,*rated,*flat,*offsets,0.) if role=='B'
-                                   else judge(rng,*flat,*rated,0.,0.,offsets[1])
-                                   for _ in range(args.pa))
-                    rows.append(dict(seed=seed,role=role,shape=shape,system=system,
-                                     reference=raw,core=values,mean=mean(values),pa=args.pa,counts=counts))
+                    rows.append(dict(seed=seed,role=role,shape=shape,system=system,reference=raw,
+                                     **observe(seed,role,study,ability)))
+            if args.mechanisms:
+                ability={'id':1,'skill':[55,55,55]}
+                study=Study(seed,'primitives',spread=0)
+                rows.append(dict(seed=seed,role=role,system='primitives',mechanism='flat',
+                                 **observe(seed,role,study,ability)))
+                for axis in AXES[role]:
+                    focused=dict.fromkeys(AXES[role],55)
+                    focused[axis]+=10
+                    center=mean(equivalent_core(role,focused))-55
+                    study.practiced[1]={name:v-55-center for name,v in focused.items()}
+                    rows.append(dict(seed=seed,role=role,system='primitives',
+                        mechanism='centered_axis',choice=axis,**observe(seed,role,study,ability)))
+                for menu in PRACTICE[role]:
+                    study.practiced[1]=allocate(role,menu,4)['primary']
+                    rows.append(dict(seed=seed,role=role,system='primitives',
+                        mechanism='dose_4',choice=menu,**observe(seed,role,study,ability)))
     return rows
 
 
@@ -296,6 +318,8 @@ def main():
     parser.add_argument('--games',type=int,default=143)
     parser.add_argument('--farm-games',type=int,default=120)
     parser.add_argument('--pa',type=int,default=10000)
+    parser.add_argument('--mechanisms',action='store_true',
+                        help='also probe isolated five-axis shapes and equal four-unit menu allocations')
     parser.add_argument('--dose',type=float,default=1)
     parser.add_argument('--draft-select',action='store_true',
                         help='choose the highest observed batter on the real three-candidate draft shortlist')
