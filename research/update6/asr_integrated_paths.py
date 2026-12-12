@@ -324,12 +324,13 @@ for role in roles:
             return False
         ledger=a.get('development_practice',{})
         used=ledger.get('used',0) if ledger.get('year')==year else 0.
-        if used>=dd.ANNUAL_LIMIT:return False
         target,load=dd.LEVELS[level]
         fatigue=1-min(.70,score/100)
         eff=(.65+.7*attributes(a)['learning']/100)*traits.absorption(a)
         if a['age']>=a['peak']:eff*=.55*max(.20,1-max(0,a['age']-29)/20)
-        budget=min(dd.ANNUAL_LIMIT-used,target*3*eff*fatigue/season_days)
+        earned=target*3*eff*fatigue/season_days
+        budget=min(max(0,dd.ANNUAL_LIMIT-used),earned)
+        counts['annual_limit_unavailable']+=earned-budget
         j=axis if isinstance(axis,int) else 3
         menu=list(PRACTICE[p.role])[j]
         values=study.sync(a,p.role) if balance=='coherent' else study.profile(a,p.role)
@@ -364,10 +365,12 @@ for role in roles:
         assert abs(applied+out['unspent_primary']-budget)<1e-8
         use_budget(a,year,applied,dd.ANNUAL_LIMIT)
         secondary=0.
-        secondary_plan = dict(out['secondary'])
+        # Physical/latent benefit follows the completed session even when
+        # the ordinary primary allowance has already been spent.
+        secondary_plan=allocate(p.role,menu,earned,variant=variant)['secondary']
         if secondary_model=='extended':
             for key, coefficient in SECONDARIES.get((p.role,j),{}).items():
-                secondary_plan[key] = budget*coefficient
+                secondary_plan[key] = earned*coefficient
         for k,v in secondary_plan.items():
             if k=='aptitude' and a.get('pos') not in a.get('apt',{}):
                 continue
@@ -509,6 +512,15 @@ for role in roles:
         learner=copy.deepcopy(pupil);learner.fatigue=0
         learner.ability['age']=min(learner.ability['age'],learner.ability['peak']-1)
         learner.ability.pop('development_practice',None)
+        at_limit=copy.deepcopy(learner)
+        at_limit.ability['development_practice']=dict(year=2027,used=dd.ANNUAL_LIMIT)
+        at_limit.ability.pop('research_secondary_caps',None)
+        before=study.profile(at_limit.ability,role)
+        extra_before=counts['secondary']
+        assert practice(at_limit,0,'normal',1,143)
+        assert study.profile(at_limit.ability,role)==before
+        assert counts['secondary']>extra_before
+        assert at_limit.ability['development_practice']['used']==dd.ANNUAL_LIMIT
         dd.observe_week(learner,{'K':12,'1B':8,'OUT':10},0)
         assert practice(learner,0,'normal',1,143)
         assert counts['match_learning_exposure']>prior_counts['match_learning_exposure']
@@ -553,6 +565,7 @@ for role in roles:
             mentor_attempts=counts['mentor_attempts']-prior_counts['mentor_attempts'],
             mentor_in_match_loop=counts['mentor_attempts']-attempts_before,
             mentor_gain=counts['mentor_gain']-prior_counts['mentor_gain'],independent_sessions=1,
+            additive_at_primary_limit=True,
             basic=basic['secret']['kind'],
             special=special['secret']['kind'] if os.environ.get('ASR_AWAKENING','free_order')=='free_order' else None,
             match_exposure=counts['match_learning_exposure']-prior_counts['match_learning_exposure'])),flush=True)
