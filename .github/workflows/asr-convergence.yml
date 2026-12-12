@@ -2,7 +2,7 @@ name: ASR ability convergence
 on:
   push:
     branches: [research/asr-convergence]
-    paths: ['tests/asr_architecture*.py', 'tests/asr_rookie_selection.py', '.github/workflows/asr-convergence.yml']
+    paths: ['tests/asr_architecture*.py', 'tests/asr_rookie_selection.py', 'tests/asr_convergence_summary.py', '.github/workflows/asr-convergence.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,7 +26,8 @@ jobs:
       - run: |
           python tests/asr_architecture_run.py --years 3 --seeds ${{ matrix.seed }} \
             --systems primitives bat4-pitch5 bat5-pitch4 bat5-pitch3 --pa 4000 \
-            --mechanisms --rookie-pool 3 --dose 3 --output comparison.json
+            --mechanisms --coupled-pa --rookie-pool 3 --dose 3 --output comparison.json
+          python tests/asr_convergence_summary.py comparison.json --output validated-summary.json
       - run: |
           for result in a b; do
             python tests/asr_architecture_run.py --years 2 --seeds ${{ matrix.seed }} \
@@ -40,3 +41,4 @@ jobs:
           path: |
             comparison.json
             replay-a.json
+            validated-summary.json

@@ -316,8 +316,21 @@ def fixed_pa(source, args):
         offsets=study.channels(ability,role)
         rng=Random(seed)
         inputs=(*rated,*flat,*offsets,0.) if role=='B' else (*flat,*rated,0.,0.,offsets[1])
-        return dict(core=values, mean=mean(values), pa=args.pa,
-                    counts=Counter(judge(rng,*inputs) for _ in range(args.pa)))
+        if args.coupled_pa:
+            # Reset each PA independently so branching in one PA cannot change
+            # the uniforms consumed by the next PA in its paired arm.
+            streams=Random(seed)
+            counts=Counter()
+            for _ in range(args.pa):
+                rng.seed(streams.getrandbits(64))
+                counts[judge(rng,*inputs)]+=1
+        else:
+            counts=Counter(judge(rng,*inputs) for _ in range(args.pa))
+        result=dict(core=values, mean=mean(values), pa=args.pa, counts=counts)
+        if study.system in ('primitives', *VARIANTS):
+            profile=study.profile(ability,role)
+            result['primitives']={key:profile[key] for key in variant_inputs(role,study.system)}
+        return result
 
     # Competing shapes have exactly equal unweighted reference ratings.
     rows=[]
@@ -362,6 +375,7 @@ def main():
     parser.add_argument('--games',type=int,default=143)
     parser.add_argument('--farm-games',type=int,default=120)
     parser.add_argument('--pa',type=int,default=10000)
+    parser.add_argument('--coupled-pa',action='store_true',help='pair random inputs separately for each fixed PA')
     parser.add_argument('--mechanisms',action='store_true',
                         help='also probe isolated five-axis shapes and equal four-unit menu allocations')
     parser.add_argument('--dose',type=float,default=1)
