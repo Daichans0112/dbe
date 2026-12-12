@@ -40,3 +40,13 @@ Codex handoff: use saved branch/commit/report as canonical source when owner sig
 | GLOBAL, LEGACY, FRANCHISE | Deferred: overseas/independent leagues, 330-year vision, GM/watch; no hard cap assumed | ChatGPT |
 | Monetization, onboarding, save slots, assisted records, release quality | Deferred; optional ads and bounded benefits, no approved prices | ChatGPT |
 Working baseline: owner accepts approximate 85% coverage rather than exhaustive administrative reconstruction. This is not a measured completeness score. Use existing detailed docs as evidence; update only material deltas. Resume research rather than expanding register every turn.
+
+
+## 2026-12-12 convergence gates
+Four research tracks (do not retire existing rows):
+- A Ability and growth: primary-axis architecture, initial/rolled-forward cohort consistency, preserve axis-specific strengths, potential elasticity, awakening and mentor accounting, joint trait tails. Compare strict >100 vs exact 100 and >120; audit G reserve discovery ceiling and trained_rating.
+- B Practice, body and decisions: intensity/fatigue/injury/recovery role parity, four menus and secondary physical gains, match evidence J3 individual effectiveness, NPC specialization and stall escape, unsigned training parity. Verify annual credit and maintenance accounting.
+- C Selection, market and career: unique candidate identities, noisy scouting, club competition, unsigned repeat opportunities, development/market order T4, consistent independent aging.
+- D Integration and validation: all adopted mechanisms together, independent holdout seeds, long horizons, save/replay and performance. Audit double counting and cap sensitivity including combined relaxation.
+Completion gates: architecture decision; meaningful individual effort response; long-world competitive stability; low cap dependence; explainable rare tails; reconciled growth ledger; player/NPC parity; career diversity; reproducibility and quality. No numeric acceptance thresholds approved yet.
+Evidence: selection bridge v2 run 48945101048; potential expansion 48945142387; stall exposure 48945404212; effort response 48946002785; lifetime tail 48945340683; cap stress 48948441787; match learning 48948594207; mentor paired 48954226457. These are separate research configurations, not proof of full integration. Health intensity experiment commit 41e65b694fcafdba8b96d7382b5a5242587fb078 pending verification. Preserve U8/U9 and deferred roadmap; no product/main/LAB changes.
