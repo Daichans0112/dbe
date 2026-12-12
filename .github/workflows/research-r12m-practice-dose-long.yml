@@ -1,0 +1,78 @@
+name: Research r12m practice-dose-long
+on:
+  push:
+    branches: [research/update6]
+    paths: ['.github/workflows/research-r12m-practice-dose-long.yml']
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [2803, 2804, 2805, 2806]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3b2048ca5a626f8d6cc64ed3ad0009ff886d9803
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python - <<'PY'
+          import json,pathlib,sys,copy,random,statistics,collections
+          root=pathlib.Path('/tmp/dbe-study');root.mkdir()
+          for name,source in json.load(open('engine_bundle.json')).items(): (root/name).write_text(source)
+          sys.path.insert(0,str(root))
+          from integrated import run
+          from player_store import Player
+          from traits import develop
+          from development_depth import practice
+          from health import fatigue_limit
+          groups=collections.defaultdict(list)
+          from unittest.mock import patch
+          import development_depth as dd
+          original_exposure=dd.focus_exposure
+          sys.path.insert(0,str(pathlib.Path('tests').resolve()))
+          import integrated
+          from development_depth_audit import run as career_run
+          original=integrated.depth_practice
+          for seed in (${{ matrix.seed }},):
+              for role in ('B',):
+                  for mode in ('single','composite','dose2','dose3'):
+                      counters=collections.Counter()
+                      def wrapper(p,axis,level,day,season_days,**kwargs):
+                          if mode=='single' or not isinstance(axis,int) or level!='normal' or kwargs.get('independent'):
+                              before=sum(p.ability['skill'])
+                              out=original(p,axis,level,day,season_days,**kwargs)
+                              if isinstance(axis,int) and level=='normal' and not kwargs.get('independent'):
+                                  gain=sum(p.ability['skill'])-before
+                                  counters['calls']+=1;counters['zero']+=gain<1e-8;counters['tiny']+=0<gain<.01;counters['meaningful']+=gain>=.05;counters['gain']+=gain
+                              return out
+                          start=p.fatigue; before=sum(p.ability['skill']);used=0
+                          for j in range(3):
+                              w=.6 if j==axis else .2
+                              p.fatigue=start
+                              m0=copy.deepcopy(p.ability.get('growth_g',{}).get('maintenance',[0.,0.,0.]))
+                              with patch.dict(dd.LEVELS,{'normal':(4*w*({'dose2':2,'dose3':3}.get(mode,1)),.55)}),patch('development_depth.focus_exposure',lambda a,k,e:original_exposure(a,k,e*w)):
+                                  ok=original(p,j,level,day,season_days,**kwargs)
+                              if ok:
+                                  used+=1
+                                  if p.ability['age']>=p.ability['peak']:
+                                      m=p.ability['growth_g']['maintenance'];m[j]=m0[j]+w*(m[j]-m0[j])
+                          p.fatigue=start+(.55 if used else 0)
+                          counters['calls']+=1
+                          gain=sum(p.ability['skill'])-before
+                          counters['zero']+=gain<1e-8;counters['tiny']+=0<gain<.01;counters['meaningful']+=gain>=.05;counters['gain']+=gain
+                          return bool(used)
+                      probe=Player(**copy.deepcopy(next(p for p in run(seed=seed,world_seed=seed,stop_day=0,foundation_policy=1,match_model=2,update6_model=1,day_zero_rules=True)['players'] if p['role']==role)))
+                      probe.ability['age']=18;probe.ability['peak']=29;probe.ability['skill']=[30.]*3;probe.ability['talent']=[90.]*3;probe.fatigue=0
+                      wrapper(probe,0,'normal',1,143)
+                      probe_gain=sum(probe.ability['skill'])-90
+                      if mode=='composite': reference=probe_gain
+                      if mode in ('dose2','dose3'): assert abs(probe_gain/reference-int(mode[-1]))<1e-6
+                      counters.clear()
+                      with patch('integrated.depth_practice',wrapper):
+                          result=career_run((seed,role,'depth','normal',15))
+                      print(json.dumps(dict(role=role,mode=mode,seed=seed,result=result,counters=counters),ensure_ascii=False))
+          PY
