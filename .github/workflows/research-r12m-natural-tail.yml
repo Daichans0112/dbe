@@ -1,0 +1,57 @@
+name: Research r12m natural tail
+on:
+  push:
+    branches: [research/update6]
+    paths: ['.github/workflows/research-r12m-natural-tail.yml']
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3b2048ca5a626f8d6cc64ed3ad0009ff886d9803
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python - <<'PY'
+          import json,pathlib,sys,copy,random,statistics,collections
+          root=pathlib.Path('/tmp/dbe-parity');root.mkdir()
+          for name,source in json.load(open('engine_bundle.json')).items(): (root/name).write_text(source)
+          sys.path.insert(0,str(root))
+          from integrated import run
+          from player_store import Player
+          from traits import develop
+          from development_depth import practice
+          from health import fatigue_score,fatigue_limit
+          groups=collections.defaultdict(list)
+          sys.path.insert(0,str(pathlib.Path('tests').resolve()))
+          from browser_bridge import Bridge,current_players
+          from simulation_lab import advance_season
+          from contract_market import can_continue
+          from contextlib import redirect_stdout
+          import os
+          for seed in (2901,2902,2903,2904):
+              b=Bridge(); seen={}; peaks={}; ages={}; initial={}
+              with open(os.devnull,'w') as sink,redirect_stdout(sink):
+                  b.step(dict(op='new',seed=seed,role='B',update6_model=1,match_model=2,development_depth=1,economy_policy=3,valuation_policy=1))
+                  def observe():
+                      for p in current_players(b.state):
+                          a=p['ability'];i=p['id']
+                          if p['league'] not in ('first','farm'):continue
+                          seen[i]=p['role'];initial.setdefault(i,max(a['talent']))
+                          v=max(a['skill'])
+                          if v>peaks.get(i,-1):peaks[i]=v;ages[i]=a['age']
+                  def decide(command):
+                      if command['op']=='market_decision':
+                          market=b.state['offseason']['market']
+                          if can_continue(b.state,market) and not market['options']:command=dict(op='market_decision',decision='continue')
+                      b.step(command)
+                  observe()
+                  for y in range(15):
+                      advance_season(b,decide,observe_market=lambda s:observe())
+                      observe()
+              for role in ('B','P'):
+                  ids=[i for i in seen if seen[i]==role]
+                  print(json.dumps(dict(role=role,seed=seed,n=len(ids),initial_talent100=sum(initial[i]>=100 for i in ids),thresholds={str(t):sum(peaks[i]>=t for i in ids) for t in (90,100,110,120)},maximum=max(peaks[i] for i in ids),top=sorted([(peaks[i],ages[i],i) for i in ids],reverse=True)[:10])))
+          PY
