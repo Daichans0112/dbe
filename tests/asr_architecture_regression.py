@@ -3,7 +3,7 @@ from math import fsum, isclose
 from statistics import mean
 import unittest
 
-from asr_architecture import AXES, PRACTICE, allocate, equivalent_core, field_range, generate
+from asr_architecture import AXES, PRACTICE, VARIANTS, allocate, equivalent_core, expanded, field_range, generate, variant_inputs
 from asr_architecture_run import SYSTEMS, Study
 
 
@@ -36,6 +36,25 @@ class ArchitectureTest(unittest.TestCase):
             for invalid in (-1, float('nan'), float('inf')):
                 with self.assertRaises(ValueError):
                     allocate(role, menu, invalid)
+
+    def test_variant_budget_and_derived_axis(self):
+        for variant, by_role in VARIANTS.items():
+            for role, erased in by_role.items():
+                keys = set(variant_inputs(role, variant))
+                self.assertEqual(keys, set(AXES[role])-erased.keys())
+                for menu in PRACTICE[role]:
+                    base = allocate(role, menu, 3.4)
+                    candidate = allocate(role, menu, 3.4, variant=variant)
+                    self.assertEqual(set(candidate['primary']), keys)
+                    self.assertAlmostEqual(fsum(candidate['primary'].values()), 3.4)
+                    self.assertEqual(candidate['secondary'], base['secondary'])
+                    at_limit = allocate(role, menu,3.4,dict.fromkeys(keys,0),variant=variant)
+                    self.assertAlmostEqual(at_limit['unspent_primary'], 3.4)
+                source = {key: 40+i*3 for i,key in enumerate(variant_inputs(role,variant))}
+                result = expanded(role,variant,source)
+                self.assertEqual({k:result[k] for k in source},source)
+                for key, weights in erased.items():
+                    self.assertAlmostEqual(result[key],fsum(source[src]*w for src,w in weights.items()))
 
     def test_range_and_fit(self):
         self.assertEqual(field_range(106, 70), 106)

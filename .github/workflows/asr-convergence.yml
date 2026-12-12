@@ -1,0 +1,42 @@
+name: ASR ability convergence
+on:
+  push:
+    branches: [research/asr-convergence]
+    paths: ['tests/asr_architecture*.py', 'tests/asr_rookie_selection.py', '.github/workflows/asr-convergence.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [12417, 12419]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy
+      - run: python tests/asr_architecture_regression.py
+      - run: |
+          python tests/asr_architecture_run.py --years 3 --seeds ${{ matrix.seed }} \
+            --systems primitives bat4-pitch5 bat5-pitch4 bat5-pitch3 --pa 4000 \
+            --mechanisms --rookie-pool 3 --dose 3 --output comparison.json
+      - run: |
+          for result in a b; do
+            python tests/asr_architecture_run.py --years 2 --seeds ${{ matrix.seed }} \
+              --teams 2 --games 18 --farm-games 14 --systems bat5-pitch4 --pa 0 \
+              --rookie-pool 3 --menus 1 0 --dose 3 --output "replay-$result.json"
+          done
+          cmp replay-a.json replay-b.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: convergence-${{ matrix.seed }}
+          path: |
+            comparison.json
+            replay-a.json

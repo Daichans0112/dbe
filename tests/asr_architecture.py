@@ -63,12 +63,16 @@ def equivalent_core(role, skills):
     return ((a+b)/2, (c+d)/2, e[0]) if role == 'B' else (a, (b+c)/2, d)
 
 
-def allocate(role, menu, primary_budget, room=None):
+def allocate(role, menu, primary_budget, room=None, *, variant=None):
     """PLM owns the earned dose and natural growth. ASR only allocates one dose."""
     if not isfinite(primary_budget) or primary_budget < 0:
         raise ValueError('primary budget must be finite and nonnegative')
     weights, secondary = PRACTICE[role][menu]
     primary = {key: primary_budget*weight/100 for key, weight in zip(AXES[role], weights)}
+    for key, recipients in VARIANTS.get(variant, {}).get(role, {}).items():
+        points = primary.pop(key)
+        for src, share in recipients.items():
+            primary[src] += points*share
     if room is not None:
         if set(room) != primary.keys() or any(not isfinite(v) or v < 0 for v in room.values()):
             raise ValueError('room must contain finite nonnegative headroom for every primitive')
@@ -80,3 +84,38 @@ def allocate(role, menu, primary_budget, room=None):
 def field_range(range_rating, proficiency):
     """Proficiency attenuates coverage only. Catching and arm are separate."""
     return range_rating*(.5+.5*min(1, max(0, proficiency/70)))
+
+
+# Variant keys select a research-only mapping. The default allocate signature
+# and original primitives remain compatible with the already archived trials.
+VARIANTS = {
+    'bat4-pitch5': {'B': {'gap_contact': {'bat_control': .65, 'impact': .35}}, 'P': {}},
+    'bat5-pitch4': {'B': {}, 'P': {'contact_management': {'command': .65, 'pitchcraft': .35}}},
+    'bat4-pitch4': {
+        'B': {'gap_contact': {'bat_control': .65, 'impact': .35}},
+        'P': {'contact_management': {'command': .65, 'pitchcraft': .35}},
+    },
+    'bat5-pitch3': {
+        'B': {},
+        'P': {'pitchcraft': {'breaking_quality': .70, 'command': .30},
+              'contact_management': {'command': .755, 'breaking_quality': .245}},
+    },
+}
+
+
+def variant_inputs(role, variant):
+    return tuple(k for k in AXES[role] if k not in VARIANTS.get(variant, {}).get(role, {}))
+
+
+def expanded(role, variant, values):
+    derived = VARIANTS.get(variant, {}).get(role, {})
+    return dict(values, **{key: fsum(values[src]*ratio for src, ratio in weights.items())
+                           for key, weights in derived.items()})
+
+
+def generate_variant(core, role, seed, player_id, spread, variant):
+    source = generate(core, role, seed, player_id, spread)
+    values = {k: source[k] for k in variant_inputs(role, variant)}
+    baseline = equivalent_core(role, expanded(role, variant, values))
+    adjustment = (fsum(core)-fsum(baseline))/3
+    return {k: x+adjustment for k, x in values.items()}
