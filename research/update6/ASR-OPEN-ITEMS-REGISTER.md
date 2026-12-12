@@ -1,4 +1,6 @@
 # ASR living open-items register
+
+**Mandatory companion: [ASR-DESIGN-BASELINE.md](ASR-DESIGN-BASELINE.md).** Read both before new research or handoff. The baseline records owner decisions and favored implementation proposals separately from delivery status. Its LOCKED requirements override conflicting exploratory rows below. PREFERRED proposals remain active until deliberately reviewed; do not silently revert. Historical rows below preserve scope, not current delivery status; consult baseline evidence and latest CI.
 Do not silently drop items when focus shifts. Existing detailed evidence remains in individual research docs. Update this register on material changes, not every minor experiment.
 
 | Item | Status / next gate | Owner |
@@ -7,11 +9,11 @@ Do not silently drop items when focus shifts. Existing detailed evidence remains
 | Composite practice and spillover | Candidate; natural bridge done, dose v2 pending, meaningful gains and natural exposure weighting pending | ChatGPT |
 | Growth budget | Independent provisional; audit sharing wrapper | ChatGPT |
 | Four career phase parameters | Conceptual grid registered, engine integration pending; factorial tempo pending | ChatGPT |
-| Rare realized 100/110/120 | Natural tail CI pending | ChatGPT |
-| Recruit viability, pre-entry pool, noisy scout, actual draft | Candidate; new workflow blocked, unresolved | ChatGPT |
+| Rare realized 100/110/120 | Natural tail and cap stress tested (48945340683, 48948441787); exact 100/120 and causal routes unresolved | ChatGPT |
+| Recruit viability, pre-entry pool, noisy scout, actual draft | Vacancy-fill research tested (48945101048); true draft and unique candidate identity unresolved | ChatGPT |
 | Weak career, unsigned return, repeated trials | Actual return evidence insufficient; retain distinct market and opportunity gates | ChatGPT |
 | Awakening basic/special free order and new career-specific specials | Candidate; natural survival and eligibility calibration pending | ChatGPT |
-| Mentor learn/teach/peer, teacher benefit, pupil legacy | Design candidate; empirical verification pending | ChatGPT |
+| Mentor learn/teach/peer, teacher benefit, pupil legacy | Design candidate; paired mentor CI tested (48954226457); full PLM/teacher/peer benefits unresolved | ChatGPT |
 | Defense range wiring, aptitude proficiency, role value | Codex Phase2 reviewed, Phase3 proposed | Codex |
 | Pitch primitives and derived K/H, stamina, quick, substitution | Codex Phase2 reviewed, Phase3 proposed | Codex |
 | U8 club selection, contention, competitive balance | Research candidates; natural integration pending | ChatGPT |
@@ -49,7 +51,7 @@ Four research tracks (do not retire existing rows):
 - C Selection, market and career: unique candidate identities, noisy scouting, club competition, unsigned repeat opportunities, development/market order T4, consistent independent aging.
 - D Integration and validation: all adopted mechanisms together, independent holdout seeds, long horizons, save/replay and performance. Audit double counting and cap sensitivity including combined relaxation.
 Completion gates: architecture decision; meaningful individual effort response; long-world competitive stability; low cap dependence; explainable rare tails; reconciled growth ledger; player/NPC parity; career diversity; reproducibility and quality. No numeric acceptance thresholds approved yet.
-Evidence: selection bridge v2 run 48945101048; potential expansion 48945142387; stall exposure 48945404212; effort response 48946002785; lifetime tail 48945340683; cap stress 48948441787; match learning 48948594207; mentor paired 48954226457. These are separate research configurations, not proof of full integration. Health intensity experiment commit 41e65b694fcafdba8b96d7382b5a5242587fb078 pending verification. Preserve U8/U9 and deferred roadmap; no product/main/LAB changes.
+Evidence: selection bridge v2 run 48945101048; potential expansion 48945142387; stall exposure 48945404212; effort response 48946002785; lifetime tail 48945340683; cap stress 48948441787; match learning 48948594207; mentor paired 48954226457. These are separate research configurations, not proof of full integration. Health intensity experiment 48954592915 tested single-axis adaptive workloads; full composite integration open. Preserve U8/U9 and deferred roadmap; no product/main/LAB changes.
 
 
 ## Owner decisions — binding, supersede conflicting candidate descriptions (2026-12-12)
