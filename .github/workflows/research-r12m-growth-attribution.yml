@@ -1,0 +1,70 @@
+name: Research r12m growth attribution
+on:
+  push:
+    branches: [research/update6]
+    paths: ['.github/workflows/research-r12m-growth-attribution.yml']
+jobs:
+  population:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3b2048ca5a626f8d6cc64ed3ad0009ff886d9803
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python - <<'PY'
+          import json,pathlib
+          root=pathlib.Path('/tmp/dbe-depth');root.mkdir()
+          for name,source in json.load(open('engine_bundle.json')).items(): (root/name).write_text(source)
+          PY
+      - env:
+          PYTHONPATH: /tmp/dbe-depth:tests
+        run: |
+          python - <<'PY'
+          from browser_bridge import Bridge,current_players
+          from simulation_lab import advance_season
+          from concurrent.futures import ProcessPoolExecutor
+          from statistics import mean
+          import traits,copy
+          original=traits.develop
+          def observed(p,*args,**kw):
+              kw['observe']=True
+              return original(p,*args,**kw)
+          traits.develop=observed
+          import json
+          def task(seed):
+              b=Bridge()
+              b.step(dict(op='new',seed=seed,role='B',update6_model=1,match_model=2,development_depth=1,economy_policy=3,valuation_policy=1))
+              def snap():
+                  return {p['id']:dict(role=p['role'],league=p['league'],age=p['ability']['age'],skill=mean(p['ability']['skill']),room=mean(max(0,t-s) for t,s in zip(p['ability']['talent'],p['ability']['skill'])),timing=p['ability']['traits']['timing'],peak=p['ability']['peak'],efficiency=p['ability']['growth_g']['efficiency'],fatigue=p['fatigue'],ledger=p['ability'].get('career_observations',{})) for p in current_players(b.state)}
+              opening=snap();mid={}
+              def observe(s): mid.update(snap())
+              advance_season(b,b.step,observe_market=observe)
+              end=snap()
+              return [dict(seed=seed,id=k,opening=v,mid=mid.get(k),end=end.get(k)) for k,v in opening.items() if v['league'] in ('first','farm')]
+          with ProcessPoolExecutor(2) as pool: rows=[r for batch in pool.map(task,range(1501,1509)) for r in batch]
+          for role in ('B','P'):
+              for lo,hi in [(18,22),(23,27),(28,32),(33,45)]:
+                  q=[r for r in rows if r['opening']['role']==role and lo<=r['opening']['age']<=hi and r['mid'] and r['end']]
+                  if q: print(json.dumps(dict(role=role,age=[lo,hi],n=len(q),initial=mean(r['opening']['skill'] for r in q),room=mean(r['opening']['room'] for r in q),daily=mean(r['mid']['skill']-r['opening']['skill'] for r in q),annual=mean(r['end']['skill']-r['mid']['skill'] for r in q),fatigue=mean(r['mid']['fatigue'] for r in q),exit=sum(r['end']['league'] not in ('first','farm') for r in q))))
+          for role in ('B','P'):
+              q=[r for r in rows if r['opening']['role']==role and 23<=r['opening']['age']<=27 and r['mid'] and r['end']]
+              for retained in (True,False):
+                  z=[r for r in q if (r['end']['league'] in ('first','farm'))==retained]
+                  if not z: continue
+                  print(json.dumps(dict(role=role,retained=retained,n=len(z),room=mean(r['mid']['room'] for r in z),peak=mean(r['opening']['peak'] for r in z),efficiency=mean(r['opening']['efficiency'] for r in z),annual=mean(r['end']['skill']-r['mid']['skill'] for r in z))))
+                  sources={}
+                  for r in z:
+                      entry=r['end']['ledger'].get('2027',{})
+                      for k,v in entry.get('annual_sources',entry.get('offseason',{}).get('sources',{})).items():
+                          sources[k]=sources.get(k,0)+sum(v.get('skill'+str(j),0) for j in range(3))/3
+                  print(json.dumps(dict(role=role,retained=retained,sources={k:v/len(z) for k,v in sources.items()})))
+          open('population.json','w').write(json.dumps(rows))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: population
+          path: population.json
