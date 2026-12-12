@@ -385,7 +385,35 @@ for role in ('B','P'):
         b.step(dict(op='new',seed=seed,role=role,update6_model=1,match_model=2,development_depth=1,experience_focus=1,economy_policy=3,valuation_policy=1))
         for p in current_players(b.state):
             observe_tail(Player(**p))
-        for _ in range(8):
+        # Isolated route checks on cloned players: natural worlds may never
+        # exercise a user-selected mentor or unsigned plan.
+        pool=[Player(**copy.deepcopy(p)) for p in current_players(b.state) if p['role']==role and p['league']=='farm']
+        pupil=min(pool,key=lambda p:mean(p.ability['skill']))
+        teacher=max((q for q in pool if q.club==pupil.club and q.id!=pupil.id),key=lambda p:mean(p.ability['skill']))
+        prior_counts=counts.copy();prior_tail=lifetime.copy()
+        pupil.fatigue=teacher.fatigue=0
+        pupil.injured_until=teacher.injured_until=pupil.rest_until=teacher.rest_until=0
+        # Find a deterministic actual mentor result, not a mocked outcome.
+        for day in range(0,365,7):
+            pupil.fatigue=teacher.fatigue=0
+            mentor(pupil,teacher,day,seed)
+        assert counts['mentor_attempts']>prior_counts['mentor_attempts']
+        assert all(e['gain']>=0 for e in pupil.ability.get('mentor_history',[]))
+        unsigned=copy.deepcopy(pupil);unsigned.league='unsigned'
+        unsigned.fatigue=0;unsigned.injured_until=unsigned.rest_until=0
+        assert practice(unsigned,0,'normal',0,143,independent=True)
+        assert counts['independent_sessions']==prior_counts['independent_sessions']+1
+        # Real box-score observations produce a nonzero experience weight.
+        learner=copy.deepcopy(pupil);learner.fatigue=0
+        learner.ability['age']=min(learner.ability['age'],learner.ability['peak']-1)
+        learner.ability.pop('development_practice',None)
+        dd.observe_week(learner,{'K':12,'1B':8,'OUT':10},0)
+        assert practice(learner,0,'normal',1,143)
+        assert counts['match_learning_exposure']>prior_counts['match_learning_exposure']
+        print(json.dumps(dict(route_probe=True,seed=seed,role=role,tail=tail,mentor_attempts=counts['mentor_attempts']-prior_counts['mentor_attempts'],mentor_gain=counts['mentor_gain']-prior_counts['mentor_gain'],independent_sessions=1,match_exposure=counts['match_learning_exposure']-prior_counts['match_learning_exposure'])))
+        counts.clear();counts.update(prior_counts)
+        lifetime.clear();lifetime.update(prior_tail)
+        for _ in range(int(os.environ.get('ASR_YEARS','8'))):
             year=b.state['next_year']
             p=next(p for p in current_players(b.state) if p['id']==b.state['focus'])
             if p['league'] in ('first','farm'):
