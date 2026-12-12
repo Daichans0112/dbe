@@ -1,0 +1,71 @@
+name: Research r12m growth budget bottleneck
+on:
+  push:
+    branches: [research/update6]
+    paths: ['.github/workflows/research-r12m-growth-budget-bottleneck.yml']
+jobs:
+  factorial:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3b2048ca5a626f8d6cc64ed3ad0009ff886d9803
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python - <<'PY'
+          import json,pathlib,sys,copy,random,itertools,statistics
+          from unittest.mock import patch
+          root=pathlib.Path('/tmp/dbe-study');root.mkdir()
+          bundle=json.load(open('engine_bundle.json'))
+          src=bundle['update6_model.py']
+          old='unused = max(0,budget-sum(direct))'
+          assert src.count(old)==1
+          bundle['update6_model.py']=src.replace(old,"unused = max(0,budget-a.get('research_offset',1.)*sum(direct))")
+          for name,source in bundle.items(): (root/name).write_text(source)
+          sys.path.insert(0,str(root))
+          import development_depth as dd
+          from integrated import run
+          from player_store import Player
+          from traits import develop
+          from update6_model import remaining_growth
+          import traits
+          base=run(seed=3341,world_seed=3341,stop_day=0,foundation_policy=1,match_model=2,update6_model=1,day_zero_rules=True)['players']
+          for role in ('B','P'):
+            template=next(p for p in base if p['role']==role)
+            for dose,cap,offset,room in itertools.product((1,2,3),(12,24,1000),(0.,.5,1.),(15.,55.)):
+              rows=[]
+              for seed in range(8):
+                p=Player(**copy.deepcopy(template));a=p.ability
+                a['age']=18;a['peak']=30;a['skill']=[30.]*3;a['talent']=[30+room]*3
+                a['traits']={k:'normal' for k in a['traits']}
+                a['growth_g']=dict(efficiency=1.,reserve=[0.]*3,discovered=True)
+                a['world_seed']=3341+seed;a['research_offset']=offset
+                a.pop('development_practice',None)
+                p.injured_until=p.rest_until=0
+                total_daily=total_annual=0.;cap_days=0;room_days=0;budgets=[]
+                def observe(a,before,annual_base,year,direct,exposure):
+                  out=remaining_growth(a,before,annual_base,year,direct,exposure);budgets.append(out);return out
+                with patch('traits.EVENTS',{}),patch('awakening.awaken',return_value=None),patch('traits.remaining_growth',observe),patch.object(dd,'ANNUAL_LIMIT',float(cap)),patch.dict(dd.LEVELS,{'normal':(4*dose,.55)}):
+                  for year in range(2027,2033):
+                    before=sum(a['skill'])
+                    for day in range(1,144):
+                      p.fatigue=0 # controlled exposure, not natural-world workload
+                      j=min(range(3),key=a['skill'].__getitem__)
+                      used=a.get('development_practice',{})
+                      if used.get('year')==year and used['used']>=cap-1e-8:cap_days+=1
+                      if a['talent'][j]-a['skill'][j]<=1e-8:room_days+=1
+                      dd.practice(p,j,'normal',(year-2027)*365+day,143)
+                    daily=sum(a['skill'])-before
+                    # Real depth ledger, plus explicit direct credit for isolated annual settlement.
+                    # Do not claim the production scheduler forwards this credit without auditing it.
+                    a['training_credit']=[daily/3]*3
+                    total_daily+=daily
+                    pre=sum(a['skill'])
+                    develop(p,random.Random(seed*10000+year),year)
+                    total_annual+=sum(a['skill'])-pre
+                assert abs(sum(a['skill'])-90-total_daily-total_annual)<1e-7
+                rows.append(dict(daily=total_daily,annual=total_annual,cap_days=cap_days,room_days=room_days,final=sum(a['skill'])/3,annual_used=sum(b['annual_used'] for b in budgets)))
+              print(json.dumps(dict(role=role,dose=dose,cap=cap,offset=offset,room=room,n=len(rows),**{k:statistics.mean(r[k] for r in rows) for k in rows[0]})))
+          PY
