@@ -1,0 +1,57 @@
+name: Research r12m recruit-selection-engine
+on:
+  push:
+    branches: [research/update6]
+    paths: ['.github/workflows/research-r12m-recruit-selection-engine.yml']
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3b2048ca5a626f8d6cc64ed3ad0009ff886d9803
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python - <<'PY'
+          import json,pathlib,sys,copy,random,statistics,collections
+          root=pathlib.Path('/tmp/dbe-study');root.mkdir()
+          for name,source in json.load(open('engine_bundle.json')).items(): (root/name).write_text(source)
+          sys.path.insert(0,str(root))
+          from integrated import run
+          from player_store import Player
+          from traits import develop
+          from development_depth import practice
+          from health import fatigue_limit
+          groups=collections.defaultdict(list)
+          from career import fill_rookie
+          from player_store import Store
+          for seed in range(3201,3221):
+              d=run(seed=seed,world_seed=seed,stop_day=0,foundation_policy=1,match_model=2,update6_model=1,day_zero_rules=True)
+              for role in ('B','P'):
+                  roster=Store(Player(**copy.deepcopy(p)) for p in d['players'])
+                  club=next(p.club for p in roster.players.values() if p.league=='farm')
+                  rng=random.Random(seed)
+                  for trial in range(20):
+                      candidates=[]
+                      for k in range(5):
+                          s=copy.deepcopy(roster);events=[]
+                          p=fill_rookie(s,rng,events,2027,club,'farm',role,seed,2,foundation_policy=1,match_model=2,update6_model=1)
+                          x,y,z=p.ability['skill']
+                          viable=(max(x,y)>=20 and x+y>=30) if role=='B' else (max(x,y)>=20 and z>=12)
+                          score=.65*(x+y+z)/3+.35*max(x,y,z)+rng.gauss(0,8)
+                          candidates.append((p,viable,score))
+                      eligible=[c for c in candidates if c[1]]
+                      chosen=max(eligible,key=lambda c:c[2]) if eligible else None
+                      for mode,c in [('direct',candidates[0]),('selected',chosen)]:
+                          if c is None:groups[role,mode].append(None);continue
+                          p,v,_=c
+                          groups[role,mode].append((v,sum(p.ability['skill'])/3,max(p.ability['talent']),max(p.ability['skill'])>=50 and min(p.ability['skill'])<20))
+                      if chosen:
+                          assert chosen[0].id not in roster.players
+                          assert chosen[1]
+          for (role,mode),rows in groups.items():
+              rr=[r for r in rows if r is not None]
+              print(json.dumps(dict(role=role,mode=mode,n=len(rr),unfilled=len(rows)-len(rr),viable=sum(r[0] for r in rr),mean=statistics.mean(r[1] for r in rr),talent100=sum(r[2]>=100 for r in rr),special=sum(r[3] for r in rr))))
+          PY
