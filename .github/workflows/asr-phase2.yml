@@ -1,0 +1,50 @@
+name: ASR Phase 2 production-engine research
+on:
+  push:
+    branches: ['research/asr-phase2']
+    paths: ['tests/asr_phase2_audit.py','tests/asr_phase2_summary.py','.github/workflows/asr-phase2.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {kind: defense, context: C, teams: 12, games: 143, farm: 120}
+          - {kind: defense, context: SS, teams: 12, games: 143, farm: 120}
+          - {kind: defense, context: CF, teams: 12, games: 143, farm: 120}
+          - {kind: defense, context: '1B 2B 3B LF RF', teams: 4, games: 36, farm: 30}
+          - {kind: pitch, context: starter, teams: 12, games: 143, farm: 120}
+          - {kind: pitch, context: long, teams: 12, games: 143, farm: 120}
+          - {kind: pitch, context: middle, teams: 12, games: 143, farm: 120}
+          - {kind: pitch, context: closer, teams: 12, games: 143, farm: 120}
+          - {kind: fatigue, context: starter, teams: 12, games: 143, farm: 120}
+    env:
+      KIND: ${{ matrix.kind }}
+      CONTEXT: ${{ matrix.context }}
+      TEAMS: ${{ matrix.teams }}
+      GAMES: ${{ matrix.games }}
+      FARM: ${{ matrix.farm }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run matched conditions against r12m
+        run: |
+          read -r -a contexts <<< "$CONTEXT"
+          python tests/asr_phase2_audit.py --kind "$KIND" --contexts "${contexts[@]}" \
+            --teams "$TEAMS" --games "$GAMES" --farm-games "$FARM" --output result.json
+          python tests/asr_phase2_summary.py result.json --output summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asr-${{ matrix.kind }}-${{ matrix.teams }}-${{ strategy.job-index }}
+          path: |
+            result.json
+            summary.json
