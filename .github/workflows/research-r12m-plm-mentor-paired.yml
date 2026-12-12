@@ -1,0 +1,109 @@
+name: Research r12m PLM mentor paired
+on:
+  push:
+    branches: [research/update6]
+    paths: ['.github/workflows/research-r12m-plm-mentor-paired.yml']
+jobs:
+  factorial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [4501, 4502, 4503, 4504]
+        mode: [off, legacy, bounded, exposure]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3b2048ca5a626f8d6cc64ed3ad0009ff886d9803
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python - <<'PY'
+          import json,pathlib,sys,copy,random,itertools,statistics
+          root=pathlib.Path('/tmp/dbe-study');root.mkdir()
+          bundle=json.load(open('engine_bundle.json'))
+          # Research-only source injection at the inherited annual growth boundary.
+          src=bundle['traits.py']
+          old="delta=min(7 if age<a.get('second_origin_until',0) else 5,max(0,(a['talent'][j]-baseline)/max(1,peak-age)))*learn if age<peak else -max(0,age-peak-2)*.4*decline"
+          new="delta=(min(max(0,a['talent'][j]-baseline),a['research_curve']['tempo'])*learn if age<peak else -max(0,age-peak-a['research_curve']['plateau'])*a['research_curve']['decline']*decline) if 'research_curve' in a else "+old.split('=',1)[1]
+          assert src.count(old)==1
+          src=src.replace(old,new)
+          old="if age<peak and not a.get('second_origin_until'):delta*=growth_factor(t['timing'],age,peak)"
+          assert src.count(old)==1
+          src=src.replace(old,"if age<peak and not a.get('second_origin_until') and 'research_curve' not in a:delta*=growth_factor(t['timing'],age,peak)")
+          bundle['traits.py']=src
+          # Independently seeded parameters, no consumption of legacy random stream.
+          g=bundle['update6_model.py']
+          g=g.replace('def initialize(a):','def initialize(a):\n    initialize_original(a)\n    if RESEARCH_MODE: initialize_curve(a)\n\ndef initialize_original(a):',1)
+          g+="""
+          RESEARCH_MODE=False
+          def initialize_curve(a):
+              from math import exp
+              def draw(tag): return stream(a,'curve-v1:'+tag)
+              readiness=max(.25,min(.95,draw('readiness').gauss(RESEARCH_MODE[0],.13)))
+              tempo=max(.5,min(6.,draw('tempo').gauss(RESEARCH_MODE[1],.85)))
+              peak=draw('peak').choices(range(22,35),[1,2,3,5,7,9,10,9,7,5,3,2,1])[0]
+              decline=max(.08,min(.55,draw('decline').gauss(RESEARCH_MODE[2],.09)))
+              a['research_curve']=dict(readiness=readiness,tempo=tempo,peak=peak,plateau=2,decline=decline)
+              a['peak']=peak
+              age=a['age']
+              for j,t in enumerate(a['talent']):
+                  # Readiness refers to 18; age-specific starting stock is a provisional trajectory.
+                  v=t*readiness+max(0,min(age,peak)-18)*tempo
+                  v-=decline*max(0,age-peak-2)**2/2
+                  v-=max(0,18-age)*tempo
+                  a['skill'][j]=max(0,min(t,v))
+          """
+          bundle['update6_model.py']=g
+          # Keep the save validator and actual daily cap consistent in the annual stress arm.
+          if '${{ matrix.mode }}'=='annual_relaxed':
+              bundle['development_depth.py']=bundle['development_depth.py'].replace('ANNUAL_LIMIT = 12.','ANNUAL_LIMIT = 120.')
+          for name,source in bundle.items(): (root/name).write_text(source)
+          sys.path.insert(0,str(root))
+          import update6_model as gm
+          import mentoring,traits
+          from integrated import run
+          from player_store import Player
+          from unittest.mock import patch
+          gm.RESEARCH_MODE=(.54,2.4,.30)
+          seed=${{ matrix.seed }}
+          mode='${{ matrix.mode }}'
+          base=[Player(**p) for p in run(seed=seed,world_seed=seed,stop_day=0,foundation_policy=1,match_model=2,update6_model=1,day_zero_rules=True)['players']]
+          for role in ('B','P'):
+              for club in sorted({p.club for p in base}):
+                  pool=[p for p in base if p.role==role and p.club==club]
+                  p=copy.deepcopy(min(pool,key=lambda p:statistics.mean(p.ability['skill'])))
+                  q=copy.deepcopy(max(pool,key=lambda p:statistics.mean(p.ability['skill'])))
+                  if p.id==q.id:continue
+                  a=p.ability;b=q.ability
+                  a['age']=20;a['peak']=30;b['age']=28;b['peak']=34
+                  p.injured_until=p.rest_until=q.injured_until=q.rest_until=0
+                  opening=a['skill'][:];initial_talent=a['talent'][:]
+                  gain=clipped=student_load=teacher_load=0.;attempts=0
+                  for year in range(2027,2030):
+                      for day in range(7,144,7):
+                          p.fatigue=q.fatigue=0
+                          if mode=='off':continue
+                          before=a['skill'][:];talent=a['talent'][:]
+                          mentoring.session(p,q,(year-2027)*365+day,seed)
+                          if p.fatigue>0:
+                              attempts+=1
+                              if mode in ('bounded','exposure'):q.fatigue+=.10
+                          if mode in ('bounded','exposure'):
+                              for j in range(3):
+                                  raw=a['skill'][j]-before[j]
+                                  allowed=min(max(0,talent[j]-before[j]),max(0,raw))
+                                  clipped+=max(0,raw-allowed)
+                                  a['skill'][j]=before[j]+allowed
+                                  a['talent'][j]=talent[j]
+                                  if mode=='exposure' and raw>0:
+                                      gm.focus_exposure(a,j,raw*.2)
+                          gain+=sum(a['skill'])-sum(before)
+                          student_load+=p.fatigue;teacher_load+=q.fatigue
+                      with patch('traits.EVENTS',{}),patch('awakening.awaken',return_value=None):
+                          traits.develop(p,random.Random(f'{seed}:{p.id}:{year}'),year)
+                          traits.develop(q,random.Random(f'{seed}:{q.id}:{year}'),year)
+                  print(json.dumps(dict(mode=mode,seed=seed,role=role,club=club,id=p.id,opening=statistics.mean(opening),final=statistics.mean(a['skill']),direct=gain,clipped=clipped,talent_gain=sum(a['talent'])-sum(initial_talent),attempts=attempts,student_load=student_load,teacher_load=teacher_load,history=len(a.get('mentor_history',[])))))
+          PY
