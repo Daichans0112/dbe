@@ -11,10 +11,7 @@ jobs:
       fail-fast: false
       matrix:
         seed: [5301, 5302, 5401]
-        mode: [renewal_first]
-        secondary: [personal3]
-        balance: [coherent]
-        tail: [reference, relaxed, expansion, joint]
+        experiment: ['reference', 'relaxed', 'expansion', 'joint']
     steps:
       - uses: actions/checkout@v4
         with:
@@ -65,9 +62,9 @@ jobs:
           """
           bundle['update6_model.py']=g
           # Keep the save validator and actual daily cap consistent in the annual stress arm.
-          if '${{ matrix.mode }}'=='annual_relaxed':
+          if 'renewal_first'=='annual_relaxed':
               bundle['development_depth.py']=bundle['development_depth.py'].replace('ANNUAL_LIMIT = 12.','ANNUAL_LIMIT = 120.')
-          mode='${{ matrix.mode }}'
+          mode='renewal_first'
           if mode!='legacy':
               src=bundle['offseason.py']
               old="  o['market']=stage(s,list(store.players.values()),a)"
@@ -149,9 +146,9 @@ jobs:
           seed=${{ matrix.seed }}
           gm.RESEARCH_MODE=(.54,2.4,.30)
           variant='bat5-pitch4-height'
-          secondary_model='${{ matrix.secondary }}'
-          balance='${{ matrix.balance }}'
-          tail='${{ matrix.tail }}'
+          secondary_model='personal3'
+          balance='coherent'
+          tail='${{ matrix.experiment }}'
           # Architecture channel offsets must use the same rating transform as G.
           import inspect
           from match_model import ratings
