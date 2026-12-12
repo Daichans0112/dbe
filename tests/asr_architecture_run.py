@@ -24,10 +24,10 @@ SYSTEMS = (*BASE_SYSTEMS, *VARIANTS)
 # The standard product uses a single contact/power/suppression signal at both
 # outlets. Split only the consumers that have independent baseball meanings.
 MATCH_CHANNELS = (
-    ('strike-.23*c+strikeout*k', 'strike-.23*(c+dc)+strikeout*k'),
-    ('power+slug*w-hr_suppression*h', 'power+slug*(w+dw)-hr_suppression*(h+dh)'),
-    ('base=contact*c-hit_suppression*h', 'base=contact*(c-dc)-hit_suppression*(h-dh)'),
-    ('.19,.18*w', '.19,.18*(w-dw)'),
+    ('strike-.23*c+strikeout*k', 'strike-.23*(c+dck)+strikeout*k'),
+    ('power+slug*w-hr_suppression*h', 'power+slug*(w+dhr)-hr_suppression*(h+dphr)'),
+    ('base=contact*c-hit_suppression*h', 'base=contact*(c+dhit)-hit_suppression*(h+dphit)'),
+    ('.19,.18*w', '.19,.18*(w+dxb)'),
 )
 
 
@@ -82,19 +82,20 @@ class Study:
 
     def channels(self, ability, role):
         if self.system not in ('primitives', *VARIANTS):
-            return (0., 0.)
+            return (0.,)* (4 if role=='B' else 2)
         from match_model import ratings
 
-        values = responses(role, self.profile(ability, role))
-        center = equivalent_core(role, self.profile(ability, role))
-        # Offset paired outlets in transformed rating units. All technology
-        # and contextual adjustments still enter through the shared rating.
-        weights = [(values[0], values[2]), (values[1], values[3])] if role == 'B' else [(values[1],), (values[2],)]
-        def converted(pair):
-            inputs = (pair[0], pair[-1], center[2]) if role == 'B' else (center[0], pair[0], center[2])
-            return ratings(inputs, role, 0)
-        one, two = map(converted, weights)
-        return ((one[0]-two[0])/2, (one[1]-two[1])/2) if role == 'B' else (0., (one[1]-two[1])/2)
+        profile = self.profile(ability,role)
+        values = responses(role,profile)
+        center = equivalent_core(role,profile)
+        reference = ratings(center,role,0)
+        if role=='B':
+            k, hr, _ = ratings((values[0],values[2],center[2]),role,0)
+            hit, extra, _ = ratings((values[1],values[3],center[2]),role,0)
+            return k-reference[0], hit-reference[0], hr-reference[1], extra-reference[1]
+        _, hr, _ = ratings((center[0],values[1],center[2]),role,0)
+        _, hit, _ = ratings((center[0],values[2],center[2]),role,0)
+        return hr-reference[1], hit-reference[1]
 
     def settle_dose(self, player, year, dose):
         """Apply owner C accounting before the research market observation."""
@@ -137,15 +138,15 @@ def write_engine(bundle, path):
         ('       values=effective(a)', "       values=effective(_asr_adapt(a,'P'))"),
         ("     t['field'][j]=defensive_rating(a,5,f)", "     t['field'][j]=defensive_rating(a,5,_asr_range(a,f))"),
         ("    t['defense']+=.15*sum", "    if _asr_legacy_arm():t['defense']+=.15*sum"),
-        ("    t['no_steals']=", "    t['asr_b']=[_asr_channels(a,'B') for a in c['B']]\n    t['asr_p']=[_asr_channels(a,'P')[1] for a in c['P']]\n    t['no_steals']="),
+        ("    t['no_steals']=", "    t['asr_b']=[_asr_channels(a,'B') for a in c['B']]\n    t['asr_p']=[_asr_channels(a,'P') for a in c['P']]\n    t['no_steals']="),
     ):
         integrated = replace(integrated, old, new)
     bundle['integrated.py'] = integrated + '\nfrom asr_architecture_run import adapt as _asr_adapt, corrected_range as _asr_range, channels as _asr_channels, legacy_arm as _asr_legacy_arm\n'
     match = bundle['match.py']
     for old, new in MATCH_CHANNELS:
         match = replace(match, old, new)
-    match = replace(match, "   intentional=(j in d.get", """   dc,dw=a['asr_b'][i] if 'asr_b' in a else (0.,0.)
-   dh=d['asr_p'][j] if 'asr_p' in d else 0.
+    match = replace(match, "   intentional=(j in d.get", """   dck,dhit,dhr,dxb=a['asr_b'][i] if 'asr_b' in a else (0.,)*4
+   dphr,dphit=d['asr_p'][j] if 'asr_p' in d else (0.,0.)
    intentional=(j in d.get""")
     bundle['match.py'] = match
     for module, old, new in (
@@ -296,7 +297,7 @@ def fixed_pa(source, args):
 
     start = source.index("   elif r.random()<adj(bb_base")
     end = source.index("   if modern and ev", start)
-    code = "def judge(r,c,w,e,k,h,z,dc,dw,dh):\n" + """   adj=dbe_v06.adj
+    code = "def judge(r,c,w,e,k,h,z,dck,dhit,dhr,dxb,dphr,dphit):\n" + """   adj=dbe_v06.adj
    bb_base,k_base,hr_base,hit_base=.078,.21,.027,.295
    eye,control,slug,contact=.25,.22,.68,.12
    strikeout,hr_suppression,hit_suppression=.28,.25,.12
@@ -315,7 +316,7 @@ def fixed_pa(source, args):
         rated=ratings(values,role,0)
         offsets=study.channels(ability,role)
         rng=Random(seed)
-        inputs=(*rated,*flat,*offsets,0.) if role=='B' else (*flat,*rated,0.,0.,offsets[1])
+        inputs=(*rated,*flat,*offsets,0.,0.) if role=='B' else (*flat,*rated,0.,0.,0.,0.,*offsets)
         if args.coupled_pa:
             # Reset each PA independently so branching in one PA cannot change
             # the uniforms consumed by the next PA in its paired arm.

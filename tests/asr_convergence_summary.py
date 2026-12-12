@@ -11,7 +11,23 @@ def summarize(samples):
     ledgers = []
     panels = defaultdict(dict)
     for sample in samples:
-        for row in sample['fixed']:
+        fixed = sample['fixed']
+        if sample['config'].get('coupled_pa') and sample['config'].get('mechanisms'):
+            probes={(row['seed'],row['role'],row.get('mechanism'),row.get('choice')):Counter(row['counts'])
+                    for row in fixed if 'mechanism' in row}
+            for seed in sample['config']['seeds']:
+                if not probes:
+                    continue
+                for role, axis, unchanged in (
+                    ('B','gap_contact',('K','BB','HR','OUT','ROE')),
+                    ('P','breaking_quality',('BB',)),
+                    ('P','contact_management',('K','BB')),
+                ):
+                    flat=probes[seed,role,'flat',None]
+                    altered=probes[seed,role,'pure_axis',axis]
+                    if any(flat[k]!=altered[k] for k in unchanged):
+                        raise ValueError(f'unexpected cross-effect from {axis}')
+        for row in fixed:
             totals = Counter(row['counts'])
             if sum(totals.values()) != row['pa']:
                 raise ValueError('fixed PA total does not match outcome counts')
