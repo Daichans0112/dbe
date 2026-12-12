@@ -1,0 +1,179 @@
+name: Research r12m PLM annual transaction
+on:
+  push:
+    branches: [research/update6]
+    paths: ['.github/workflows/research-r12m-plm-annual-transaction.yml']
+jobs:
+  factorial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [4901, 4902]
+        mode: [legacy, settled, renewal_first]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3b2048ca5a626f8d6cc64ed3ad0009ff886d9803
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python - <<'PY'
+          import json,pathlib,sys,copy,random,itertools,statistics
+          root=pathlib.Path('/tmp/dbe-study');root.mkdir()
+          bundle=json.load(open('engine_bundle.json'))
+          # Research-only source injection at the inherited annual growth boundary.
+          src=bundle['traits.py']
+          old="delta=min(7 if age<a.get('second_origin_until',0) else 5,max(0,(a['talent'][j]-baseline)/max(1,peak-age)))*learn if age<peak else -max(0,age-peak-2)*.4*decline"
+          new="delta=(min(max(0,a['talent'][j]-baseline),a['research_curve']['tempo'])*learn if age<peak else -max(0,age-peak-a['research_curve']['plateau'])*a['research_curve']['decline']*decline) if 'research_curve' in a else "+old.split('=',1)[1]
+          assert src.count(old)==1
+          src=src.replace(old,new)
+          old="if age<peak and not a.get('second_origin_until'):delta*=growth_factor(t['timing'],age,peak)"
+          assert src.count(old)==1
+          src=src.replace(old,"if age<peak and not a.get('second_origin_until') and 'research_curve' not in a:delta*=growth_factor(t['timing'],age,peak)")
+          bundle['traits.py']=src
+          # Independently seeded parameters, no consumption of legacy random stream.
+          g=bundle['update6_model.py']
+          g=g.replace('def initialize(a):','def initialize(a):\n    initialize_original(a)\n    if RESEARCH_MODE: initialize_curve(a)\n\ndef initialize_original(a):',1)
+          g+="""
+          RESEARCH_MODE=False
+          def initialize_curve(a):
+              from math import exp
+              def draw(tag): return stream(a,'curve-v1:'+tag)
+              readiness=max(.25,min(.95,draw('readiness').gauss(RESEARCH_MODE[0],.13)))
+              tempo=max(.5,min(6.,draw('tempo').gauss(RESEARCH_MODE[1],.85)))
+              peak=draw('peak').choices(range(22,35),[1,2,3,5,7,9,10,9,7,5,3,2,1])[0]
+              decline=max(.08,min(.55,draw('decline').gauss(RESEARCH_MODE[2],.09)))
+              a['research_curve']=dict(readiness=readiness,tempo=tempo,peak=peak,plateau=2,decline=decline)
+              a['peak']=peak
+              age=a['age']
+              for j,t in enumerate(a['talent']):
+                  # Readiness refers to 18; age-specific starting stock is a provisional trajectory.
+                  v=t*readiness+max(0,min(age,peak)-18)*tempo
+                  v-=decline*max(0,age-peak-2)**2/2
+                  v-=max(0,18-age)*tempo
+                  a['skill'][j]=max(0,min(t,v))
+          """
+          bundle['update6_model.py']=g
+          # Keep the save validator and actual daily cap consistent in the annual stress arm.
+          if '${{ matrix.mode }}'=='annual_relaxed':
+              bundle['development_depth.py']=bundle['development_depth.py'].replace('ANNUAL_LIMIT = 12.','ANNUAL_LIMIT = 120.')
+          mode='${{ matrix.mode }}'
+          if mode!='legacy':
+              src=bundle['offseason.py']
+              old="  o['market']=stage(s,list(store.players.values()),a)"
+              assert src.count(old)==1
+              src=src.replace(old,"""  if 'research_settlement' not in o:
+           from traits import develop
+           rng=random.Random();rng.setstate(tuples(s['rng']))
+           events=[];ids=[]
+           for p in sorted(store.players.values(),key=lambda p:p.id):
+            if p.league in ROSTER_LEAGUES:
+             events.extend(develop(p,rng,s['next_year'],{},world_seed=origin(s),observe=p.id==s.get('focus')))
+             ids.append(p.id)
+            elif p.league=='unsigned':
+             p.ability['age']+=1;ids.append(p.id)
+           o['research_settlement']=dict(year=s['next_year'],ids=ids,events=events)
+           o['result']['players']=json.loads(store.dumps())['players']
+           s['rng']=rng.getstate()
+          """+old)
+              bundle['offseason.py']=src
+              src=bundle['contract_market.py']
+              src=src.replace("    events = list(state['offseason'].get('independent_settlement', ()))","    settlement=state['offseason'].get('research_settlement',{})\n    settled=set(settlement.get('ids',[]))\n    events=list(settlement.get('events',[]))+list(state['offseason'].get('independent_settlement',()))")
+              src=src.replace("        if p.league=='unsigned' or was_unsigned and p.league in ROSTER_LEAGUES:","        if p.id in settled:\n            pass\n        elif p.league=='unsigned' or was_unsigned and p.league in ROSTER_LEAGUES:")
+              bundle['contract_market.py']=src
+          if mode=='renewal_first':
+              src=bundle['contract_market.py']
+              start=src.index('    for p in active:\n        key = str(p.id)')
+              end=src.index('    rosters = defaultdict(list)',start)
+              src=src[:start]+ '\n'.join([
+                  '    # Renewal candidates and guaranteed contracts precede exit risk.',
+                  '    for p in active:',
+                  "        key=str(p.id);current=ledger['active'][key]",
+                  "        if current['end']>=next_year:continue",
+                  "        del ledger['active'][key]",
+                  '        openings[key]=[p.club,p.league,p.role]',
+                  "        rights[key]='fa' if fa_eligible(ledger,p,institutional) else 'request' if key==requested else 'reserve'",
+                  '', ''])+src[end:]
+              old="    if modern:\n        from market_clearing import clear"
+              assert src.count(old)==1
+              block=[
+                  '    # Renewal quotes above are provisional until retention/exit decisions.',
+                  '    for p in active:',
+                  '        key=str(p.id);current=old_contracts[key]',
+                  "        r=Random(stream_seed(seed,'contract-exit-v1',year,p.id))",
+                  "        voluntary,release=exit_probabilities(p,year,awards['war'],retirement_policy=policy(state),benchmark=baseline[p.role],season_days=days)",
+                  '        retiring,cut=r.random()<voluntary,r.random()<release',
+                  "        failed=rights.get(key)=='reserve' and key not in signed",
+                  '        if not (retiring or cut or failed):continue',
+                  "        guaranteed=current['end']>=next_year",
+                  "        prior=ledger['active'].pop(key,None)",
+                  '        if guaranteed:',
+                  "            ledger['dead'].append(current)",
+                  "            if any(v<0 for v in room(ledger,next_year).values()):",
+                  "                ledger['dead'].pop();ledger['active'][key]=prior;continue",
+                  '        if key in signed:signed.pop(key);terms.pop(key)',
+                  '        if p in rosters[p.club,p.league]:rosters[p.club,p.league].remove(p)',
+                  '        openings[key]=[p.club,p.league,p.role]',
+                  "        if retiring:exits[key]='voluntary_retire';rights.pop(key,None)",
+                  "        else:exits[key]='release';rights[key]='released'",
+                  '    capacity=room(ledger,next_year)',
+                  '    estimate_cache.clear()',
+                  '',
+                  old]
+              src=src.replace(old,'\n'.join(block))
+              bundle['contract_market.py']=src
+          # Research isolation: turning-point accept/decline UI not yet moved to pre-market.
+          # Suppress optional annual turning points in every arm; awakening stays active.
+          for name,source in bundle.items(): (root/name).write_text(source)
+          sys.path.insert(0,str(root))
+          import update6_model as gm,traits,offseason,contract_market
+          from unittest.mock import patch
+          import collections
+          sys.path.insert(0,str(pathlib.Path('tests').resolve()))
+          from development_depth_audit import run as career_run
+          gm.RESEARCH_MODE=(.54,2.4,.30)
+          seed=${{ matrix.seed }}
+          for role in ('B','P'):
+              counts=collections.Counter()
+              original_prepare=offseason.prepare_market
+              original_finish=offseason.finish_market
+              def prepare(state,awards,store):
+                  pre={p.id:p.ability['age'] for p in store.players.values() if p.league!='retired'}
+                  original_prepare(state,awards,store)
+                  settlement=state['offseason'].get('research_settlement')
+                  if mode!='legacy':
+                      assert set(settlement['ids'])==set(pre)
+                      assert all(store.players[k].ability['age']==v+1 for k,v in pre.items())
+                      # Re-enter preparation after serialization; earned growth must not repeat.
+                      from player_store import Store,Player
+                      replay=json.loads(json.dumps(state))
+                      rs=Store(Player(**p) for p in replay['offseason']['result']['players'])
+                      before=json.loads(rs.dumps())
+                      original_prepare(replay,awards,rs)
+                      assert json.loads(rs.dumps())==before
+                      assert replay['offseason']['market']==state['offseason']['market']
+                      counts['idempotent_preparations']+=1
+                  counts['eligible']+=len(pre)
+              def finish(store,r,state,staged,choices,focus,days):
+                  pre={p.id:(p.ability['age'],p.league) for p in store.players.values()}
+                  events,economy=original_finish(store,r,state,staged,choices,focus,days)
+                  settled=set(state['offseason'].get('research_settlement',{}).get('ids',[]))
+                  for pid,(age,league) in pre.items():
+                      p=store.players[pid]
+                      if pid in settled:
+                          assert p.ability['age']==age
+                          counts['settled_once']+=1
+                          if p.league=='retired':counts['settled_exit']+=1
+                      elif league!='retired' and p.league=='retired':
+                          counts['exit_without_age_advance']+=p.ability['age']==age
+                  for e in events:
+                      if e['event'] in ('release','voluntary_retire','contract_renewed','transfer','market_return','market_continue','no_offer_retire'):
+                          counts[e['event']]+=1
+                  return events,economy
+              with patch('offseason.prepare_market',prepare),patch('offseason.finish_market',finish),patch('traits.EVENTS',{}):
+                  result=career_run((seed,role,'depth','normal',5))
+              print(json.dumps(dict(mode=mode,seed=seed,role=role,counters=counts,seasons=[dict(year=y['year'],mean=y['mean_active'],league=y['first_league']) for y in result['seasons']])))
+          PY
