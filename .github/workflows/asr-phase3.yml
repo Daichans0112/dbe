@@ -1,0 +1,27 @@
+name: ASR Phase 3 research smoke
+on:
+  push:
+    branches: ['research/asr-phase3']
+    paths: ['tests/asr_phase3_*.py', '.github/workflows/asr-phase3.yml', 'docs/audits/asr-phase3/independent-inputs.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests/asr_phase3_regression.py
+      - run: |
+          python tests/asr_phase3_run.py --cases legacy b-compact b-split p-compact p-split defense-blend defense-realization combined \
+            --profiles docs/audits/asr-phase3/independent-inputs.json --output comparisons.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asr-phase3-comparisons
+          path: comparisons.json
