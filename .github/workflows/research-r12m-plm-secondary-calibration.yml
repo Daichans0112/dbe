@@ -1,0 +1,56 @@
+name: Research PLM secondary calibration
+on:
+  push:
+    branches: [research/update6]
+    paths: ['.github/workflows/research-r12m-plm-secondary-calibration.yml']
+jobs:
+  calibration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3b2048ca5a626f8d6cc64ed3ad0009ff886d9803
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python - <<'PY'
+          import json,random,statistics,sys,pathlib,math
+          root=pathlib.Path('/tmp/dbe-secondary');root.mkdir()
+          for name,source in json.load(open('engine_bundle.json')).items():(root/name).write_text(source)
+          sys.path.insert(0,str(root))
+          from health import recovery_rate,injury_probability
+          groups={
+            'speed':(.24,.04),'arm':(.15,.02),'stamina':(.18,.04),
+            'field':(.12,.05),'catching':(0,.03),'quick':(0,.05),
+            'dur':(0,.03),'recovery':(.12,.04),
+            'learning':(0,.06),'adaptation':(0,.04),'innovation':(0,.04),
+            'aptitude':(0,.05)}
+          # Controlled sensitivity, not a natural-world result. Dose is an
+          # exogenous annual neutral-learning reference, split into 120 sessions.
+          for key,(decline,rate) in groups.items():
+            for model in ('fixed8','personal','soft'):
+              for multiplier in (1,3,5):
+                for effort in (0,4,8,12):
+                  rows=[]
+                  for seed in range(120):
+                    rng=random.Random(f'secondary:{key}:{seed}')
+                    start=max(20,min(90,rng.gauss(50,12)))
+                    potential=max(start,min(110,start+rng.uniform(8,35)))
+                    value=start;gain=loss=clipped=0.; checkpoints={}
+                    for age in range(18,41):
+                      # Existing physical decline rates where available.
+                      d=max(0,age-27)*decline
+                      value=max(0,value-d);loss+=d
+                      for day in range(120):
+                        feedback=(.65+.007*value) if key=='learning' else 1.
+                        raw=effort/120*rate*multiplier*feedback
+                        room=max(0,(start+8 if model=='fixed8' else potential if model=='personal' else 110)-value)
+                        factor=min(1,room/15) if model=='soft' else 1
+                        applied=min(raw*factor,room)
+                        value+=applied;gain+=applied;clipped+=raw-applied
+                      if age in (22,26,30,35,40):checkpoints[age]=value
+                    rows.append((start,gain,loss,clipped,checkpoints))
+                  m=lambda i:statistics.mean(row[i] for row in rows)
+                  print(json.dumps(dict(ability=key,model=model,multiplier=multiplier,effort=effort,n=len(rows),opening=m(0),gain=m(1),decline=m(2),unrealized=m(3),age={age:statistics.mean(row[4][age] for row in rows) for age in (22,26,30,35,40)},learning_efficiency=statistics.mean(.65+.007*row[4][30] for row in rows) if key=='learning' else None)))
+          PY
