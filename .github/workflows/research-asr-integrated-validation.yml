@@ -40,14 +40,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        tail: [reference, joint]
+        tail: [reference, joint, wide]
         include:
           - seed: '5301'
             role: B
           - seed: '5401'
             role: P
         seed: ['5301','5401']
-        exclude: []
     steps:
       - uses: actions/checkout@v4
         with:

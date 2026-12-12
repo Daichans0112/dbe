@@ -155,7 +155,7 @@ secondary_model=os.environ.get('ASR_SECONDARY','personal3')
 balance=os.environ.get('ASR_BALANCE','coherent')
 tail=os.environ.get('ASR_TAIL','joint' if balance=='coherent' else 'reference')
 assert balance in ('reference','redistribute','coherent')
-assert tail in ('reference','relaxed','expansion','joint')
+assert tail in ('reference','relaxed','expansion','joint','wide')
 assert secondary_model in ('baseline','personal3','personal_soft3','extended')
 menus = os.environ.get('ASR_MENU','adaptive')
 assert menus in ('adaptive','first','last')
@@ -208,7 +208,9 @@ class PersistentStudy(ar.Study):
         # High-end contrast attenuation at generation/ceiling only.
         # No universal 100 clamp: rare native talent can still exceed it.
         attenuation={k:max(.15,min(1,(100-neutral[k])/25)) for k in raw}
-        blend=.5 if tail in ('relaxed','joint') else 0.
+        # Wide keeps the generated ceiling contrast. It changes no draw,
+        # readiness, practice dose, reserve, or frequency of an event.
+        blend=1. if tail=='wide' else .5 if tail in ('relaxed','joint') else 0.
         extra=a.get('research_primitive_expansion',{})
         return {k:neutral[k]+(v-neutral[k])*(attenuation[k]+blend*(1-attenuation[k]))+extra.get(k,0.) for k,v in raw.items()}
     def sync(self,a,role):
@@ -272,7 +274,7 @@ for role in roles:
         if balance=='coherent':study.sync(p.ability,p.role)
         observe_tail(p)
         a=p.ability
-        if tail in ('expansion','joint'):
+        if tail in ('expansion','joint','wide'):
             # Convert accumulated blocked practice to bounded potential,
             # not immediately realized ability. A separate ledger
             # preserves the original native G reserve and discovery.
@@ -347,7 +349,7 @@ for role in roles:
                 for k in eligible:
                     out['primary'][k]+=min(room[k]-out['primary'][k],remaining*weights[k]/total)
             out['unspent_primary']=max(0,budget-fsum(out['primary'].values()))
-        if tail in ('expansion','joint') and out['unspent_primary']>1e-9 and a['age']<a['peak']:
+        if tail in ('expansion','joint','wide') and out['unspent_primary']>1e-9 and a['age']<a['peak']:
             ledger2=a.setdefault('research_blocked_exposure',{})
             weights=allocate(p.role,menu,1,variant=variant)['primary']
             for k,w in weights.items():
@@ -532,7 +534,28 @@ for role in roles:
             assert special and special['secret']['kind'] not in ('skill_breakthrough','potential_breakthrough')
             assert len(awakened.ability['secret_awakenings'])==2
             assert awaken(awakened,later+1,25,30,world_seed=seed) is None
-        print(json.dumps(dict(route_probe=True,seed=seed,role=role,tail=tail,mentor_attempts=counts['mentor_attempts']-prior_counts['mentor_attempts'],mentor_gain=counts['mentor_gain']-prior_counts['mentor_gain'],independent_sessions=1,match_exposure=counts['match_learning_exposure']-prior_counts['match_learning_exposure'])))
+        probe=Bridge()
+        probe.state=copy.deepcopy(b.state)
+        team={p['id']:p for p in current_players(probe.state)}
+        focus=team[focus_id]
+        peer=next(p for p in team.values() if p['club']==focus['club'] and p['role']==role and p['id']!=focus_id)
+        focus['ability']['skill']=[40.]*3
+        focus['ability']['talent']=[85.]*3
+        peer['ability']['skill']=[80.]*3
+        probe._act(dict(op='mentor',partner=peer['id']),False)
+        attempts_before=counts['mentor_attempts']
+        from contextlib import redirect_stdout
+        from io import StringIO
+        with redirect_stdout(StringIO()):
+            probe.step(dict(op='advance',days=7))
+        assert counts['mentor_attempts']>attempts_before
+        print(json.dumps(dict(route_probe=True,seed=seed,role=role,tail=tail,
+            mentor_attempts=counts['mentor_attempts']-prior_counts['mentor_attempts'],
+            mentor_in_match_loop=counts['mentor_attempts']-attempts_before,
+            mentor_gain=counts['mentor_gain']-prior_counts['mentor_gain'],independent_sessions=1,
+            basic=basic['secret']['kind'],
+            special=special['secret']['kind'] if os.environ.get('ASR_AWAKENING','free_order')=='free_order' else None,
+            match_exposure=counts['match_learning_exposure']-prior_counts['match_learning_exposure'])),flush=True)
         counts.clear();counts.update(prior_counts)
         lifetime.clear();lifetime.update(prior_tail)
         for _ in range(int(os.environ.get('ASR_YEARS','8'))):
@@ -544,8 +567,6 @@ for role in roles:
             if p['league']=='unsigned':
                 b.state['independent_plan']=plan(Player(**p))[0]
             start=len(b.state['events'])
-            from contextlib import redirect_stdout
-            from io import StringIO
             with redirect_stdout(StringIO()):
                 b.step(dict(op='advance',days=pause_after))
             if restore_each_year:
