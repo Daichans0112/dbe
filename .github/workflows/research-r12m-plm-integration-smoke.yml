@@ -18,7 +18,7 @@ jobs:
           ref: 3b2048ca5a626f8d6cc64ed3ad0009ff886d9803
       - uses: actions/checkout@v4
         with:
-          ref: b8f9327
+          ref: b8f9327fc821e43eb967a6cc99217125173f2b38
           path: architecture
       - uses: actions/setup-python@v5
         with:
@@ -120,8 +120,14 @@ jobs:
           # Suppress optional annual turning points in every arm; awakening stays active.
           sys.path.insert(0,str(root))
           sys.path.insert(1,str(pathlib.Path('architecture/tests').resolve()))
+          for name,source in bundle.items(): (root/name).write_text(source)
           import asr_architecture_run as ar
           ar.write_engine(bundle,root)
+          # simulation_lab may import engine modules before source patching; reload from patched files.
+          for name in bundle:
+              sys.modules.pop(name.removesuffix('.py'),None)
+          import importlib
+          importlib.invalidate_caches()
           # use the selected architecture's actual match channel adapter
 
           import update6_model as gm,traits,offseason,contract_market,integrated,development_depth as dd,career,browser_bridge
