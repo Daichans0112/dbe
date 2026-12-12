@@ -65,20 +65,7 @@ jobs:
               src=bundle['offseason.py']
               old="  o['market']=stage(s,list(store.players.values()),a)"
               assert src.count(old)==1
-              src=src.replace(old,"""  if 'research_settlement' not in o:
-           from traits import develop
-           rng=random.Random();rng.setstate(tuples(s['rng']))
-           events=[];ids=[]
-           for p in sorted(store.players.values(),key=lambda p:p.id):
-            if p.league in ROSTER_LEAGUES:
-             events.extend(develop(p,rng,s['next_year'],{},world_seed=origin(s),observe=p.id==s.get('focus')))
-             ids.append(p.id)
-            elif p.league=='unsigned':
-             p.ability['age']+=1;ids.append(p.id)
-           o['research_settlement']=dict(year=s['next_year'],ids=ids,events=events)
-           o['result']['players']=json.loads(store.dumps())['players']
-           s['rng']=rng.getstate()
-          """+old)
+              src=src.replace(old,"  if 'research_settlement' not in o:\n   from traits import develop\n   rng=random.Random();rng.setstate(tuples(s['rng']))\n   events=[];ids=[]\n   for p in sorted(store.players.values(),key=lambda p:p.id):\n    if p.league in ROSTER_LEAGUES:\n     events.extend(develop(p,rng,s['next_year'],{},world_seed=origin(s),observe=p.id==s.get('focus')))\n     ids.append(p.id)\n    elif p.league=='unsigned':\n     p.ability['age']+=1;ids.append(p.id)\n   o['research_settlement']=dict(year=s['next_year'],ids=ids,events=events)\n   o['result']['players']=json.loads(store.dumps())['players']\n   s['rng']=rng.getstate()\n"+old)
               bundle['offseason.py']=src
               src=bundle['contract_market.py']
               src=src.replace("    events = list(state['offseason'].get('independent_settlement', ()))","    settlement=state['offseason'].get('research_settlement',{})\n    settled=set(settlement.get('ids',[]))\n    events=list(settlement.get('events',[]))+list(state['offseason'].get('independent_settlement',()))")
@@ -154,7 +141,7 @@ jobs:
                       before=json.loads(rs.dumps())
                       original_prepare(replay,awards,rs)
                       assert json.loads(rs.dumps())==before
-                      assert replay['offseason']['market']==state['offseason']['market']
+                      assert json.loads(json.dumps(replay['offseason']['market']))==json.loads(json.dumps(state['offseason']['market']))
                       counts['idempotent_preparations']+=1
                   counts['eligible']+=len(pre)
               def finish(store,r,state,staged,choices,focus,days):
@@ -165,10 +152,10 @@ jobs:
                       p=store.players[pid]
                       if pid in settled:
                           assert p.ability['age']==age
-                          counts['settled_once']+=1
-                          if p.league=='retired':counts['settled_exit']+=1
+                          counts['finish_preview_settled_once']+=1
+                          if p.league=='retired':counts['finish_preview_settled_exit']+=1
                       elif league!='retired' and p.league=='retired':
-                          counts['exit_without_age_advance']+=p.ability['age']==age
+                          counts['finish_preview_exit_without_age_advance']+=p.ability['age']==age
                   for e in events:
                       if e['event'] in ('release','voluntary_retire','contract_renewed','transfer','market_return','market_continue','no_offer_retire'):
                           counts[e['event']]+=1
