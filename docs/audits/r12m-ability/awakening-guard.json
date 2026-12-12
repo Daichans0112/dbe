@@ -1,0 +1,31 @@
+{
+  "revision": "3b2048ca5a626f8d6cc64ed3ad0009ff886d9803",
+  "engine_sha256": "9b36bb7a1a142298d0759ff1e1d95089c2a9588dfa29a14318d01815d94ef425",
+  "python": "3.12.14",
+  "config": {
+    "revision": "3b2048ca5a626f8d6cc64ed3ad0009ff886d9803",
+    "seeds": [
+      13001,
+      13002
+    ],
+    "years": 12,
+    "teams": 12,
+    "games": [
+      143,
+      120
+    ],
+    "focus_role": "B",
+    "mode": "default",
+    "economy": 2,
+    "guard_only": true
+  },
+  "guard": {
+    "seed": 8,
+    "age": 30,
+    "year": 2039,
+    "gate": "前世の記憶",
+    "unblocked": "前世の記憶",
+    "prior_basic_blocks": true
+  },
+  "worlds": []
+}

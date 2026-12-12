@@ -1,0 +1,77 @@
+name: Research · ability careers and awakening
+on:
+  push:
+    branches: ['research/r12m-ability-audit']
+    paths: ['tests/ability_career_audit.py', '.github/workflows/ability-career-audit.yml']
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: 'Frozen engine commit. The audit always records its bundle hash.'
+        default: '3b2048ca5a626f8d6cc64ed3ad0009ff886d9803'
+        type: string
+      years:
+        description: 'Natural seasons per seed'
+        default: 12
+        type: number
+permissions:
+  contents: read
+jobs:
+  awakening-guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - env:
+          REVISION: ${{ inputs.revision || '3b2048ca5a626f8d6cc64ed3ad0009ff886d9803' }}
+        run: python tests/ability_career_audit.py --revision "$REVISION" --guard-only --output guard.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: awakening-guard
+          path: guard.json
+          if-no-files-found: error
+  natural:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {seed: 13011, mode: default, role: B}
+          - {seed: 13012, mode: default, role: P}
+          - {seed: 13011, mode: g, role: B}
+          - {seed: 13012, mode: g, role: P}
+          - {seed: 13011, mode: depth, role: B}
+          - {seed: 13012, mode: depth, role: P}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - env:
+          REVISION: ${{ inputs.revision || '3b2048ca5a626f8d6cc64ed3ad0009ff886d9803' }}
+          YEARS: ${{ inputs.years || 12 }}
+          SEED: ${{ matrix.seed }}
+          MODE: ${{ matrix.mode }}
+          ROLE: ${{ matrix.role }}
+        run: |
+          python tests/ability_career_audit.py --revision "$REVISION" --years "$YEARS" --seeds "$SEED" --mode "$MODE" --focus-role "$ROLE" --output career.json
+          python - <<'PY'
+          import json
+          p=json.load(open('career.json'))
+          m=p['worlds'][0]['cohorts']['full_opening']
+          print({k:v for k,v in m.items() if k not in ('by_age','observed_skill_curve')})
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ability-career-${{ matrix.seed }}-${{ matrix.mode }}
+          path: career.json
+          if-no-files-found: error

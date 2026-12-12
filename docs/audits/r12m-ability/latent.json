@@ -1,0 +1,1184 @@
+{
+  "revision": "3b2048c",
+  "kind": "controlled production functions",
+  "seed": 55141,
+  "legendary_fixture": false,
+  "cells": [
+    {
+      "role": "B",
+      "axis": "learning",
+      "level": 30,
+      "trials": 2000,
+      "practice_gain": 0.003341103341099938,
+      "inventions": 25,
+      "legendary_inventions": 0,
+      "transmissions": 86,
+      "mentor_gain": 0.05825,
+      "conversion": [
+        {
+          "year": 2027,
+          "id": 1,
+          "event": "conversion_training",
+          "club": 0,
+          "league": "farm",
+          "pos": "2B",
+          "before": 32.707598462603926,
+          "after": 39.4959515728014
+        }
+      ]
+    },
+    {
+      "role": "B",
+      "axis": "learning",
+      "level": 50,
+      "trials": 2000,
+      "practice_gain": 0.0038850038850029023,
+      "inventions": 25,
+      "legendary_inventions": 0,
+      "transmissions": 140,
+      "mentor_gain": 0.075,
+      "conversion": [
+        {
+          "year": 2027,
+          "id": 1,
+          "event": "conversion_training",
+          "club": 0,
+          "league": "farm",
+          "pos": "2B",
+          "before": 32.707598462603926,
+          "after": 39.4959515728014
+        }
+      ]
+    },
+    {
+      "role": "B",
+      "axis": "learning",
+      "level": 70,
+      "trials": 2000,
+      "practice_gain": 0.0044289044289058666,
+      "inventions": 25,
+      "legendary_inventions": 0,
+      "transmissions": 188,
+      "mentor_gain": 0.0935,
+      "conversion": [
+        {
+          "year": 2027,
+          "id": 1,
+          "event": "conversion_training",
+          "club": 0,
+          "league": "farm",
+          "pos": "2B",
+          "before": 32.707598462603926,
+          "after": 39.4959515728014
+        }
+      ]
+    },
+    {
+      "role": "B",
+      "axis": "learning",
+      "level": 90,
+      "trials": 2000,
+      "practice_gain": 0.004972804972808831,
+      "inventions": 25,
+      "legendary_inventions": 0,
+      "transmissions": 232,
+      "mentor_gain": 0.117,
+      "conversion": [
+        {
+          "year": 2027,
+          "id": 1,
+          "event": "conversion_training",
+          "club": 0,
+          "league": "farm",
+          "pos": "2B",
+          "before": 32.707598462603926,
+          "after": 39.4959515728014
+        }
+      ]
+    },
+    {
+      "role": "B",
+      "axis": "adaptation",
+      "level": 30,
+      "trials": 2000,
+      "practice_gain": 0.0038850038850029023,
+      "inventions": 25,
+      "legendary_inventions": 0,
+      "transmissions": 140,
+      "mentor_gain": 0.075,
+      "conversion": [
+        {
+          "year": 2027,
+          "id": 1,
+          "event": "conversion_training",
+          "club": 0,
+          "league": "farm",
+          "pos": "2B",
+          "before": 32.707598462603926,
+          "after": 38.545582137373756
+        }
+      ]
+    },
+    {
+      "role": "B",
+      "axis": "adaptation",
+      "level": 50,
+      "trials": 2000,
+      "practice_gain": 0.0038850038850029023,
+      "inventions": 25,
+      "legendary_inventions": 0,
+      "transmissions": 140,
+      "mentor_gain": 0.075,
+      "conversion": [
+        {
+          "year": 2027,
+          "id": 1,
+          "event": "conversion_training",
+          "club": 0,
+          "league": "farm",
+          "pos": "2B",
+          "before": 32.707598462603926,
+          "after": 39.4959515728014
+        }
+      ]
+    },
+    {
+      "role": "B",
+      "axis": "adaptation",
+      "level": 70,
+      "trials": 2000,
+      "practice_gain": 0.0038850038850029023,
+      "inventions": 25,
+      "legendary_inventions": 0,
+      "transmissions": 140,
+      "mentor_gain": 0.075,
+      "conversion": [
+        {
+          "year": 2027,
+          "id": 1,
+          "event": "conversion_training",
+          "club": 0,
+          "league": "farm",
+          "pos": "2B",
+          "before": 32.707598462603926,
+          "after": 40.446321008229056
+        }
+      ]
+    },
+    {
+      "role": "B",
+      "axis": "adaptation",
+      "level": 90,
+      "trials": 2000,
+      "practice_gain": 0.0038850038850029023,
+      "inventions": 25,
+      "legendary_inventions": 0,
+      "transmissions": 140,
+      "mentor_gain": 0.075,
+      "conversion": [
+        {
+          "year": 2027,
+          "id": 1,
+          "event": "conversion_training",
+          "club": 0,
+          "league": "farm",
+          "pos": "2B",
+          "before": 32.707598462603926,
+          "after": 41.396690443656695
+        }
+      ]
+    },
+    {
+      "role": "B",
+      "axis": "innovation",
+      "level": 30,
+      "trials": 2000,
+      "practice_gain": 0.0038850038850029023,
+      "inventions": 6,
+      "legendary_inventions": 0,
+      "transmissions": 140,
+      "mentor_gain": 0.0695,
+      "conversion": [
+        {
+          "year": 2027,
+          "id": 1,
+          "event": "conversion_training",
+          "club": 0,
+          "league": "farm",
+          "pos": "2B",
+          "before": 32.707598462603926,
+          "after": 39.4959515728014
+        }
+      ]
+    },
+    {
+      "role": "B",
+      "axis": "innovation",
+      "level": 50,
+      "trials": 2000,
+      "practice_gain": 0.0038850038850029023,
+      "inventions": 25,
+      "legendary_inventions": 0,
+      "transmissions": 140,
+      "mentor_gain": 0.075,
+      "conversion": [
+        {
+          "year": 2027,
+          "id": 1,
+          "event": "conversion_training",
+          "club": 0,
+          "league": "farm",
+          "pos": "2B",
+          "before": 32.707598462603926,
+          "after": 39.4959515728014
+        }
+      ]
+    },
+    {
+      "role": "B",
+      "axis": "innovation",
+      "level": 70,
+      "trials": 2000,
+      "practice_gain": 0.0038850038850029023,
+      "inventions": 45,
+      "legendary_inventions": 0,
+      "transmissions": 140,
+      "mentor_gain": 0.082,
+      "conversion": [
+        {
+          "year": 2027,
+          "id": 1,
+          "event": "conversion_training",
+          "club": 0,
+          "league": "farm",
+          "pos": "2B",
+          "before": 32.707598462603926,
+          "after": 39.4959515728014
+        }
+      ]
+    },
+    {
+      "role": "B",
+      "axis": "innovation",
+      "level": 90,
+      "trials": 2000,
+      "practice_gain": 0.0038850038850029023,
+      "inventions": 69,
+      "legendary_inventions": 0,
+      "transmissions": 140,
+      "mentor_gain": 0.08925,
+      "conversion": [
+        {
+          "year": 2027,
+          "id": 1,
+          "event": "conversion_training",
+          "club": 0,
+          "league": "farm",
+          "pos": "2B",
+          "before": 32.707598462603926,
+          "after": 39.4959515728014
+        }
+      ]
+    },
+    {
+      "role": "P",
+      "axis": "learning",
+      "level": 30,
+      "trials": 2000,
+      "practice_gain": 0.003341103341099938,
+      "inventions": 27,
+      "legendary_inventions": 0,
+      "transmissions": 86,
+      "mentor_gain": 0.05825,
+      "conversion": []
+    },
+    {
+      "role": "P",
+      "axis": "learning",
+      "level": 50,
+      "trials": 2000,
+      "practice_gain": 0.0038850038850029023,
+      "inventions": 27,
+      "legendary_inventions": 0,
+      "transmissions": 140,
+      "mentor_gain": 0.075,
+      "conversion": []
+    },
+    {
+      "role": "P",
+      "axis": "learning",
+      "level": 70,
+      "trials": 2000,
+      "practice_gain": 0.0044289044289058666,
+      "inventions": 27,
+      "legendary_inventions": 0,
+      "transmissions": 188,
+      "mentor_gain": 0.0935,
+      "conversion": []
+    },
+    {
+      "role": "P",
+      "axis": "learning",
+      "level": 90,
+      "trials": 2000,
+      "practice_gain": 0.004972804972808831,
+      "inventions": 27,
+      "legendary_inventions": 0,
+      "transmissions": 232,
+      "mentor_gain": 0.117,
+      "conversion": []
+    },
+    {
+      "role": "P",
+      "axis": "adaptation",
+      "level": 30,
+      "trials": 2000,
+      "practice_gain": 0.0038850038850029023,
+      "inventions": 27,
+      "legendary_inventions": 0,
+      "transmissions": 140,
+      "mentor_gain": 0.075,
+      "conversion": []
+    },
+    {
+      "role": "P",
+      "axis": "adaptation",
+      "level": 50,
+      "trials": 2000,
+      "practice_gain": 0.0038850038850029023,
+      "inventions": 27,
+      "legendary_inventions": 0,
+      "transmissions": 140,
+      "mentor_gain": 0.075,
+      "conversion": []
+    },
+    {
+      "role": "P",
+      "axis": "adaptation",
+      "level": 70,
+      "trials": 2000,
+      "practice_gain": 0.0038850038850029023,
+      "inventions": 27,
+      "legendary_inventions": 0,
+      "transmissions": 140,
+      "mentor_gain": 0.075,
+      "conversion": []
+    },
+    {
+      "role": "P",
+      "axis": "adaptation",
+      "level": 90,
+      "trials": 2000,
+      "practice_gain": 0.0038850038850029023,
+      "inventions": 27,
+      "legendary_inventions": 0,
+      "transmissions": 140,
+      "mentor_gain": 0.075,
+      "conversion": []
+    },
+    {
+      "role": "P",
+      "axis": "innovation",
+      "level": 30,
+      "trials": 2000,
+      "practice_gain": 0.0038850038850029023,
+      "inventions": 7,
+      "legendary_inventions": 0,
+      "transmissions": 140,
+      "mentor_gain": 0.0695,
+      "conversion": []
+    },
+    {
+      "role": "P",
+      "axis": "innovation",
+      "level": 50,
+      "trials": 2000,
+      "practice_gain": 0.0038850038850029023,
+      "inventions": 27,
+      "legendary_inventions": 0,
+      "transmissions": 140,
+      "mentor_gain": 0.075,
+      "conversion": []
+    },
+    {
+      "role": "P",
+      "axis": "innovation",
+      "level": 70,
+      "trials": 2000,
+      "practice_gain": 0.0038850038850029023,
+      "inventions": 50,
+      "legendary_inventions": 0,
+      "transmissions": 140,
+      "mentor_gain": 0.082,
+      "conversion": []
+    },
+    {
+      "role": "P",
+      "axis": "innovation",
+      "level": 90,
+      "trials": 2000,
+      "practice_gain": 0.0038850038850029023,
+      "inventions": 75,
+      "legendary_inventions": 0,
+      "transmissions": 140,
+      "mentor_gain": 0.08925,
+      "conversion": []
+    }
+  ],
+  "stacks": [
+    {
+      "role": "B",
+      "traits": {},
+      "profile": "reference",
+      "curve": [
+        {
+          "age": 20,
+          "ability": 35.0
+        },
+        {
+          "age": 21,
+          "ability": 39.66585434520039
+        },
+        {
+          "age": 22,
+          "ability": 44.69395043930896
+        },
+        {
+          "age": 23,
+          "ability": 48.91838002935364
+        },
+        {
+          "age": 24,
+          "ability": 53.296514504190284
+        },
+        {
+          "age": 25,
+          "ability": 58.2509934802313
+        },
+        {
+          "age": 26,
+          "ability": 61.87687060829905
+        },
+        {
+          "age": 27,
+          "ability": 66.38963007645407
+        },
+        {
+          "age": 28,
+          "ability": 70.96244543020805
+        },
+        {
+          "age": 29,
+          "ability": 75.0401806108227
+        },
+        {
+          "age": 30,
+          "ability": 75.0942691804487
+        },
+        {
+          "age": 31,
+          "ability": 74.81933291387958
+        },
+        {
+          "age": 32,
+          "ability": 74.96855558868845
+        },
+        {
+          "age": 33,
+          "ability": 74.81827520909609
+        },
+        {
+          "age": 34,
+          "ability": 74.75169879431111
+        },
+        {
+          "age": 35,
+          "ability": 73.27346652516354
+        },
+        {
+          "age": 36,
+          "ability": 71.1109618791347
+        },
+        {
+          "age": 37,
+          "ability": 69.21705885621678
+        },
+        {
+          "age": 38,
+          "ability": 66.53764084263386
+        },
+        {
+          "age": 39,
+          "ability": 62.586940142340296
+        },
+        {
+          "age": 40,
+          "ability": 58.75811038635348
+        }
+      ]
+    },
+    {
+      "role": "B",
+      "traits": {
+        "learning": "learner",
+        "longevity": "long_peak",
+        "body": "iron"
+      },
+      "profile": "growth_body_favorable",
+      "curve": [
+        {
+          "age": 20,
+          "ability": 35.0
+        },
+        {
+          "age": 21,
+          "ability": 40.80474323408927
+        },
+        {
+          "age": 22,
+          "ability": 46.79032999102145
+        },
+        {
+          "age": 23,
+          "ability": 51.758479288285
+        },
+        {
+          "age": 24,
+          "ability": 56.67332724962121
+        },
+        {
+          "age": 25,
+          "ability": 61.91877731409498
+        },
+        {
+          "age": 26,
+          "ability": 65.50778490156588
+        },
+        {
+          "age": 27,
+          "ability": 69.68459086350147
+        },
+        {
+          "age": 28,
+          "ability": 73.56687388529681
+        },
+        {
+          "age": 29,
+          "ability": 75.59620755441381
+        },
+        {
+          "age": 30,
+          "ability": 75.6502961240398
+        },
+        {
+          "age": 31,
+          "ability": 75.37535985747067
+        },
+        {
+          "age": 32,
+          "ability": 75.52458253227955
+        },
+        {
+          "age": 33,
+          "ability": 75.56630215268719
+        },
+        {
+          "age": 34,
+          "ability": 75.88372573790222
+        },
+        {
+          "age": 35,
+          "ability": 74.98149346875465
+        },
+        {
+          "age": 36,
+          "ability": 73.58698882272581
+        },
+        {
+          "age": 37,
+          "ability": 72.6530857998079
+        },
+        {
+          "age": 38,
+          "ability": 71.20246778622499
+        },
+        {
+          "age": 39,
+          "ability": 68.74936708593141
+        },
+        {
+          "age": 40,
+          "ability": 66.68693732994458
+        }
+      ]
+    },
+    {
+      "role": "B",
+      "traits": {
+        "learning": "stagnant",
+        "longevity": "short_peak",
+        "body": "glass"
+      },
+      "profile": "growth_body_adverse",
+      "curve": [
+        {
+          "age": 20,
+          "ability": 35.0
+        },
+        {
+          "age": 21,
+          "ability": 37.61585434520038
+        },
+        {
+          "age": 22,
+          "ability": 40.74109224622648
+        },
+        {
+          "age": 23,
+          "ability": 43.22332624808178
+        },
+        {
+          "age": 24,
+          "ability": 45.83785739447737
+        },
+        {
+          "age": 25,
+          "ability": 49.001639271356446
+        },
+        {
+          "age": 26,
+          "ability": 50.94026476948202
+        },
+        {
+          "age": 27,
+          "ability": 53.49531444040339
+        },
+        {
+          "age": 28,
+          "ability": 56.18046675188716
+        },
+        {
+          "age": 29,
+          "ability": 58.52667430630097
+        },
+        {
+          "age": 30,
+          "ability": 58.580762875926965
+        },
+        {
+          "age": 31,
+          "ability": 58.305826609357844
+        },
+        {
+          "age": 32,
+          "ability": 58.45504928416671
+        },
+        {
+          "age": 33,
+          "ability": 58.14476890457435
+        },
+        {
+          "age": 34,
+          "ability": 57.75819248978938
+        },
+        {
+          "age": 35,
+          "ability": 55.7999602206418
+        },
+        {
+          "age": 36,
+          "ability": 52.99745557461296
+        },
+        {
+          "age": 37,
+          "ability": 50.30355255169504
+        },
+        {
+          "age": 38,
+          "ability": 46.600134538112115
+        },
+        {
+          "age": 39,
+          "ability": 41.40143383781855
+        },
+        {
+          "age": 40,
+          "ability": 36.100604081831726
+        }
+      ]
+    },
+    {
+      "role": "B",
+      "traits": {
+        "timing": "late",
+        "learning": "stagnant",
+        "longevity": "long_peak",
+        "body": "iron"
+      },
+      "profile": "late_mixed",
+      "curve": [
+        {
+          "age": 20,
+          "ability": 35.0
+        },
+        {
+          "age": 21,
+          "ability": 36.15726307535912
+        },
+        {
+          "age": 22,
+          "ability": 37.739266228045366
+        },
+        {
+          "age": 23,
+          "ability": 38.63125405066176
+        },
+        {
+          "age": 24,
+          "ability": 39.71026944041083
+        },
+        {
+          "age": 25,
+          "ability": 41.42140918479522
+        },
+        {
+          "age": 26,
+          "ability": 41.98357315141366
+        },
+        {
+          "age": 27,
+          "ability": 43.30873189713123
+        },
+        {
+          "age": 28,
+          "ability": 46.71149371809786
+        },
+        {
+          "age": 29,
+          "ability": 49.86430717440524
+        },
+        {
+          "age": 30,
+          "ability": 53.57112364222941
+        },
+        {
+          "age": 31,
+          "ability": 57.00868737566029
+        },
+        {
+          "age": 32,
+          "ability": 60.870410050469154
+        },
+        {
+          "age": 33,
+          "ability": 64.8326296708768
+        },
+        {
+          "age": 34,
+          "ability": 69.27855325609183
+        },
+        {
+          "age": 35,
+          "ability": 69.00032098694425
+        },
+        {
+          "age": 36,
+          "ability": 68.4378163409154
+        },
+        {
+          "age": 37,
+          "ability": 68.5439133179975
+        },
+        {
+          "age": 38,
+          "ability": 68.13329530441457
+        },
+        {
+          "age": 39,
+          "ability": 66.72019460412099
+        },
+        {
+          "age": 40,
+          "ability": 65.69776484813417
+        }
+      ]
+    },
+    {
+      "role": "P",
+      "traits": {},
+      "profile": "reference",
+      "curve": [
+        {
+          "age": 20,
+          "ability": 35.0
+        },
+        {
+          "age": 21,
+          "ability": 39.23848761923854
+        },
+        {
+          "age": 22,
+          "ability": 44.0470939779303
+        },
+        {
+          "age": 23,
+          "ability": 49.558829876004175
+        },
+        {
+          "age": 24,
+          "ability": 53.44522338319063
+        },
+        {
+          "age": 25,
+          "ability": 58.653982148850055
+        },
+        {
+          "age": 26,
+          "ability": 62.797189449818944
+        },
+        {
+          "age": 27,
+          "ability": 67.06678406230667
+        },
+        {
+          "age": 28,
+          "ability": 71.9498297281044
+        },
+        {
+          "age": 29,
+          "ability": 75.93370737824472
+        },
+        {
+          "age": 30,
+          "ability": 75.71417454148265
+        },
+        {
+          "age": 31,
+          "ability": 75.87935663294418
+        },
+        {
+          "age": 32,
+          "ability": 76.11011788399681
+        },
+        {
+          "age": 33,
+          "ability": 75.77156103326678
+        },
+        {
+          "age": 34,
+          "ability": 74.93773952361363
+        },
+        {
+          "age": 35,
+          "ability": 74.52499914837101
+        },
+        {
+          "age": 36,
+          "ability": 72.43382564106928
+        },
+        {
+          "age": 37,
+          "ability": 70.514340862292
+        },
+        {
+          "age": 38,
+          "ability": 68.09866020667003
+        },
+        {
+          "age": 39,
+          "ability": 64.86908266605403
+        },
+        {
+          "age": 40,
+          "ability": 60.784764027662554
+        }
+      ]
+    },
+    {
+      "role": "P",
+      "traits": {
+        "learning": "learner",
+        "longevity": "long_peak",
+        "body": "iron"
+      },
+      "profile": "growth_body_favorable",
+      "curve": [
+        {
+          "age": 20,
+          "ability": 35.0
+        },
+        {
+          "age": 21,
+          "ability": 40.377376508127426
+        },
+        {
+          "age": 22,
+          "ability": 46.156828739829095
+        },
+        {
+          "age": 23,
+          "ability": 52.433001502637815
+        },
+        {
+          "age": 24,
+          "ability": 56.82232467610876
+        },
+        {
+          "age": 25,
+          "ability": 62.314546949379114
+        },
+        {
+          "age": 26,
+          "ability": 66.39795386587954
+        },
+        {
+          "age": 27,
+          "ability": 70.26746418419044
+        },
+        {
+          "age": 28,
+          "ability": 74.26673676602249
+        },
+        {
+          "age": 29,
+          "ability": 75.93370737824472
+        },
+        {
+          "age": 30,
+          "ability": 75.71417454148265
+        },
+        {
+          "age": 31,
+          "ability": 75.87935663294418
+        },
+        {
+          "age": 32,
+          "ability": 76.11011788399681
+        },
+        {
+          "age": 33,
+          "ability": 75.96356103326679
+        },
+        {
+          "age": 34,
+          "ability": 75.51373952361364
+        },
+        {
+          "age": 35,
+          "ability": 75.67699914837102
+        },
+        {
+          "age": 36,
+          "ability": 74.35382564106929
+        },
+        {
+          "age": 37,
+          "ability": 73.39434086229201
+        },
+        {
+          "age": 38,
+          "ability": 72.20746020667005
+        },
+        {
+          "age": 39,
+          "ability": 70.47548266605405
+        },
+        {
+          "age": 40,
+          "ability": 68.15756402766257
+        }
+      ]
+    },
+    {
+      "role": "P",
+      "traits": {
+        "learning": "stagnant",
+        "longevity": "short_peak",
+        "body": "glass"
+      },
+      "profile": "growth_body_adverse",
+      "curve": [
+        {
+          "age": 20,
+          "ability": 35.0
+        },
+        {
+          "age": 21,
+          "ability": 37.188487619238536
+        },
+        {
+          "age": 22,
+          "ability": 40.070196406512466
+        },
+        {
+          "age": 23,
+          "ability": 43.767231444290665
+        },
+        {
+          "age": 24,
+          "ability": 45.996763264144484
+        },
+        {
+          "age": 25,
+          "ability": 49.44456670644204
+        },
+        {
+          "age": 26,
+          "ability": 52.00126954462344
+        },
+        {
+          "age": 27,
+          "ability": 54.61992730705082
+        },
+        {
+          "age": 28,
+          "ability": 57.78636500400189
+        },
+        {
+          "age": 29,
+          "ability": 60.47007238224661
+        },
+        {
+          "age": 30,
+          "ability": 60.25053954548453
+        },
+        {
+          "age": 31,
+          "ability": 60.415721636946074
+        },
+        {
+          "age": 32,
+          "ability": 60.646482887998694
+        },
+        {
+          "age": 33,
+          "ability": 60.147926037268675
+        },
+        {
+          "age": 34,
+          "ability": 58.99410452761551
+        },
+        {
+          "age": 35,
+          "ability": 58.1013641523729
+        },
+        {
+          "age": 36,
+          "ability": 55.370190645071155
+        },
+        {
+          "age": 37,
+          "ability": 52.65070586629388
+        },
+        {
+          "age": 38,
+          "ability": 49.21102521067192
+        },
+        {
+          "age": 39,
+          "ability": 44.73344767005592
+        },
+        {
+          "age": 40,
+          "ability": 39.17712903166444
+        }
+      ]
+    },
+    {
+      "role": "P",
+      "traits": {
+        "timing": "late",
+        "learning": "stagnant",
+        "longevity": "long_peak",
+        "body": "iron"
+      },
+      "profile": "late_mixed",
+      "curve": [
+        {
+          "age": 20,
+          "ability": 35.0
+        },
+        {
+          "age": 21,
+          "ability": 35.72989634939727
+        },
+        {
+          "age": 22,
+          "ability": 37.05074151088542
+        },
+        {
+          "age": 23,
+          "ability": 39.158139874485165
+        },
+        {
+          "age": 24,
+          "ability": 39.835032148418215
+        },
+        {
+          "age": 25,
+          "ability": 41.82573319140982
+        },
+        {
+          "age": 26,
+          "ability": 42.98991385004356
+        },
+        {
+          "age": 27,
+          "ability": 44.33370983729711
+        },
+        {
+          "age": 28,
+          "ability": 48.10903616936345
+        },
+        {
+          "age": 29,
+          "ability": 51.49425032164945
+        },
+        {
+          "age": 30,
+          "ability": 54.89013586492397
+        },
+        {
+          "age": 31,
+          "ability": 58.74872324332588
+        },
+        {
+          "age": 32,
+          "ability": 62.691984494378495
+        },
+        {
+          "age": 33,
+          "ability": 66.46592764364848
+        },
+        {
+          "age": 34,
+          "ability": 70.14460613399532
+        },
+        {
+          "age": 35,
+          "ability": 70.93186575875272
+        },
+        {
+          "age": 36,
+          "ability": 70.44069225145097
+        },
+        {
+          "age": 37,
+          "ability": 70.52120747267371
+        },
+        {
+          "age": 38,
+          "ability": 70.37432681705174
+        },
+        {
+          "age": 39,
+          "ability": 69.68234927643573
+        },
+        {
+          "age": 40,
+          "ability": 68.40443063804426
+        }
+      ]
+    }
+  ]
+}

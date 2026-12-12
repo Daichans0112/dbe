@@ -1,0 +1,42 @@
+name: Ability latent and trait audit
+on:
+  push:
+    branches: ['research/r12m-ability-audit']
+    paths: ['tests/ability_latent_audit.py', '.github/workflows/ability-latent-audit.yml']
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: 'Engine revision for this audit'
+        default: '3b2048c'
+      trials:
+        description: 'Paired trials per role, latent axis and value'
+        default: '2000'
+jobs:
+  controlled:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        context: [ordinary, eligible]
+    env:
+      REVISION: ${{ inputs.revision || '3b2048c' }}
+      TRIALS: ${{ inputs.trials || '2000' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - run: |
+          commit=$(git rev-parse --verify --end-of-options "${REVISION}^{commit}")
+          mkdir -p /tmp/ability-engine
+          git show "${commit}:engine_bundle.json" | python -c 'import json,pathlib,sys; root=pathlib.Path("/tmp/ability-engine"); [(root/name).write_text(src) for name,src in json.load(sys.stdin).items()]'
+          extra=()
+          if [[ "${{ matrix.context }}" == eligible ]]; then extra+=(--legendary); fi
+          PYTHONPATH=/tmp/ability-engine python tests/ability_latent_audit.py --revision "$commit" --trials "$TRIALS" "${extra[@]}" --output latent.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 'latent-${{ matrix.context }}'
+          path: latent.json
