@@ -1,0 +1,45 @@
+name: Research r12m recruit
+on:
+  push:
+    branches: [research/update6]
+    paths: ['.github/workflows/research-r12m-recruit.yml']
+jobs:
+  recruit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3b2048ca5a626f8d6cc64ed3ad0009ff886d9803
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Actual opening recruit audit
+        run: |
+          python - <<'PY'
+          import json,pathlib,sys,statistics,collections
+          root=pathlib.Path('/tmp/dbe-recruit')
+          root.mkdir()
+          for name,source in json.load(open('engine_bundle.json')).items():
+              (root/name).write_text(source)
+          sys.path.insert(0,str(root))
+          from integrated import run
+          groups=collections.defaultdict(list)
+          for seed in range(1001,1101):
+              d=run(seed=seed,world_seed=seed,stop_day=0,foundation_policy=1,match_model=2,update6_model=1,day_zero_rules=True)
+              for p in d['players']:
+                  a=p['ability']
+                  route=a['profile'].get('entry_route','不明')
+                  if p['league']=='farm' and route!='不明':
+                      groups[p['role'],route].append(a)
+          for (role,route),pool in sorted(groups.items()):
+              for mode in ('all','floor','viability'):
+                  def accept(a):
+                      x,y,z=a['skill']
+                      if mode=='all': return True
+                      if mode=='floor': return min(x,y,z)>=15
+                      return max(x,y)>=20 and (x+y>=30 if role=='B' else z>=12)
+                  q=[a for a in pool if accept(a)]
+                  print(json.dumps(dict(role=role,route=route,mode=mode,n=len(q),pool=len(pool),mean=statistics.mean(statistics.mean(a['skill']) for a in q) if q else None,special=sum(max(a['skill'])>=50 and min(a['skill'])<20 for a in q),zero2=sum(sum(x<.5 for x in a['skill'])>=2 for a in q),talent_mean=statistics.mean(statistics.mean(a['talent']) for a in q) if q else None),ensure_ascii=False))
+          assert sum(map(len,groups.values()))==2400
+          PY
